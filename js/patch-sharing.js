@@ -212,7 +212,12 @@
  }
  function updateViewerStatus(){
   if(!status)return;status.replaceChildren();if(viewerError)status.append(el('p',viewerError,'shareError'));
-  patchUpdateNotice.hidden=!state||!viewerPending;
+  const showNotice=Boolean(state&&viewerPending);
+  if(patchUpdateNotice.hidden===showNotice){
+   patchUpdateNotice.hidden=!showNotice;
+   if(showNotice)patchUpdateNotice.showPopover?.();
+   else patchUpdateNotice.hidePopover?.();
+  }
   const ids=new Set(state?.snapshot.fixtures.map(row=>row.id)||[]);for(const [id,draft] of drafts){if(draft.body.trim()&&!ids.has(id)){const box=el('div','','shareOrphanDraft'),field=el('textarea');field.readOnly=true;field.value=draft.body;field.setAttribute('aria-label','Unsent note for removed fixture');box.append(el('p','A fixture was removed from the updated patch. Copy your unsent note before dismissing it.'),field,button('Dismiss draft',()=>{drafts.delete(id);updateViewerStatus()}));status.append(box)}}
  }
  async function refreshViewer(force=false){
@@ -270,6 +275,7 @@
   if(isViewer){document.body.classList.add('shareViewerMode');document.body.classList.add('hasAppNavigation');const footerLink=document.querySelector('.appFooterBrandLink');if(footerLink){footerLink.removeAttribute('onclick');footerLink.href=location.href;footerLink.onclick=event=>{event.preventDefault();header?.scrollIntoView({behavior:'smooth'})}}header=document.querySelector('.topHeader');header.id='shareViewHeader';header.classList.add('shareViewerHeader');window.addEventListener('scroll',positionGeneralNote,true);window.addEventListener('resize',positionGeneralNote);document.addEventListener('click',closeSummaryOnOutsideClick,true);
    patchUpdateNotice=el('aside','','appUpdateNotice sharePatchUpdateNotice');
    patchUpdateNotice.setAttribute('aria-label','Shared patch update');
+   patchUpdateNotice.setAttribute('popover','manual');
    patchUpdateNotice.hidden=true;
    const updateMessage=el('span','A new Fixture Patch is available.','updateMessage');
    updateMessage.setAttribute('role','status');

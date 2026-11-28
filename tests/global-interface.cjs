@@ -183,18 +183,22 @@ const universe=source('renderUniverseDetailView');
 assert(!universe.includes('universeDetailToolbar'));assert(!universe.includes('fixturePatchSubTabsMarkup'));
 assert(universe.includes('universeCountStat'));assert(universe.includes('moveSelectedUniverse()'));assert(universe.includes('moveActiveUniverse()'));
 console.log('PASS: global Home centring, shared Fan Out name mode, and full-footprint hover/focus.');
-// Each live fixture table measures its own Type, Mode and Notes; only other columns absorb spare space.
+// Each fixture group fills its sheet and reserves the remaining space for notes.
 vm.runInContext(source('expandLivePatchColumns'),c);
 const settings=[{fixed:45},{min:80,max:220},{min:90,max:280},{min:90,max:260},{min:90,max:300},{fixed:110}];
 const keys=['fixId','fixture','mode','location','notes','colour1'];
 const short=[45,100,110,150,90,110];c.expandLivePatchColumns(short,keys,settings,[45,100,110,150,65,110],1400);
-assert.equal(short[1],100);assert.equal(short[2],110);assert.equal(short[4],90);assert.equal(short[3],150);
+assert.equal(short[1],100);assert.equal(short[2],110);assert.equal(short[4],885);assert.equal(short[3],150);
 const noted=[45,100,110,150,300,110];c.expandLivePatchColumns(noted,keys,settings,[45,100,110,150,700,110],1400);
-assert.equal(noted[1],100);assert.equal(noted[2],110);assert.equal(noted[4],700);assert.equal(noted[3],150);
+assert.equal(noted[1],100);assert.equal(noted[2],110);assert.equal(noted[4],885);assert.equal(noted[3],150);
 const other=[45,180,240,180,90,110];c.expandLivePatchColumns(other,keys,settings,[45,180,240,180,65,110],1400);
-assert.equal(other[1],180);assert.equal(other[2],240);assert.equal(other[4],90,'Notes in one fixture group must not widen another group');
+assert.equal(other[1],180);assert.equal(other[2],240);assert.equal(other[4],645);
 const long=[45,220,280,260,300,110];c.expandLivePatchColumns(long,keys,settings,[45,800,900,500,4000,110],1400);
 assert.equal(long[1],220);assert.equal(long[2],280);assert.equal(long[4],485);assert.equal(long.reduce((a,b)=>a+b),1400);
+const protectedId=[100,280,110];c.expandLivePatchColumns(protectedId,['fixId','mode','colour1'],[{min:45,max:220},settings[2],settings[5]],[100,280,110],350);
+assert.deepEqual(protectedId,[100,140,110]);
+const simple=[55,65];c.expandLivePatchColumns(simple,['fixId','universe'],[{min:45,max:220},{min:45,max:220}],simple.slice(),600);
+assert.equal(simple.reduce((a,b)=>a+b),600);
 const withoutNotes=[45,100,110,150,110];
 c.expandLivePatchColumns(withoutNotes,keys.filter(k=>k!=='notes'),settings.filter((_,i)=>i!==4),withoutNotes.slice(),1055);
 assert.deepEqual(withoutNotes,[45,300,300,300,110]);

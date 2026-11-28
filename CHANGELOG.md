@@ -1,3 +1,8 @@
+## V62.1 — Fixture Patch column widths and viewer update notice
+
+- Keep Fix IDs on one line at 16 pt and fill each fixture table to the available width. Allow room for shared notes and indented replies.
+- Keep the shared patch update notice at the top of the viewer while scrolling.
+
 ## V62 — Fixture Patch viewer and shared-note PDF export
 
 - Size fixture identifiers and addressing columns to their content and label the merged column Uni/Add. Preserve viewer columns and reading position when loading a published patch.

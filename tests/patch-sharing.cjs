@@ -59,11 +59,12 @@ assert.equal(extended.schema,2);assert.deepEqual(Object.keys(extended.logos),['t
 assert.equal(extended.presentation.columns.mode,false);assert.deepEqual(extended.summaryNotes,['Cover note']);
 
 // Notes measure the widest individual line/header, never the concatenation of every note.
-const measureScope={CSS:{escape:x=>x},getComputedStyle:()=>({fontSize:'14px',fontWeight:'400',fontStyle:'normal',fontFamily:'Arial'}),patchTextWidth:value=>value.length*7};
-vm.createContext(measureScope);vm.runInContext(html.match(/function patchColumnContentWidth\([^\n]+/)[0],measureScope);
-const part=(text,note=false)=>({textContent:text,matches:()=>false,closest:()=>note?{}:null});
-const noteCells=[{...part('Notes'),tagName:'TH',querySelectorAll:()=>[]},{tagName:'TD',querySelectorAll:()=>[part('Owner'),...Array.from({length:40},()=>part('Crew\nShort note',true))]}];
-assert.equal(measureScope.patchColumnContentWidth({querySelectorAll:()=>noteCells},'notes'),104);
+const measureScope={CSS:{escape:x=>x},getComputedStyle:node=>({fontSize:'14px',fontWeight:'400',fontStyle:'normal',fontFamily:'Arial',paddingLeft:node.pad||0}),patchTextWidth:value=>value.length*7};
+vm.createContext(measureScope);vm.runInContext(html.slice(html.indexOf('function patchFieldWidth('),html.indexOf('function distributePatchColumnWidths(')),measureScope);
+const cell={pad:6},thread={parentElement:cell,pad:11},card={parentElement:thread,pad:7,dataset:{},closest:()=>null};
+const part=text=>({textContent:text,parentElement:card,matches:()=>false,closest:()=>card});
+cell.querySelectorAll=()=>Array.from({length:40},()=>part('Crew\nShort note'));
+assert.equal(measureScope.patchColumnContentWidth({querySelectorAll:()=>[cell]},'notes'),95);
 
 // Exercise inline note entry, identity, blur/Enter, retries and preservation across rerenders without a browser.
 const sharingSource=fs.readFileSync('js/patch-sharing.js','utf8');
@@ -176,7 +177,7 @@ console.log('PASS: original app header reused, opening dialog validates and reme
  const scope={fixturePatchViewOptions:{tableFormats:{fixId:{fontSize:8,unit:'px'}}},patchFormatCss:x=>x,patchColumnDefaultFormat:()=>({fontSize:16,unit:'pt'}),document:{}};
  vm.createContext(scope);vm.runInContext(html.match(/function patchTableFormatCss\([^\n]+/)[0],scope);assert.equal(scope.patchTableFormatCss('fixId').fontSize,16);assert.equal(scope.patchTableFormatCss('fixId').unit,'pt');
  const fields=['1','12','123','1234'].map(text=>({textContent:text,style:{},dataset:{},scrollWidth:300,clientWidth:30,closest:s=>s.includes('fixId')?{}:null}));
- vm.runInContext(html.match(/function fitPatchTableText\([^\n]+/)[0],scope);scope.fitPatchTableText({querySelectorAll:()=>fields});assert(fields.every(f=>f.style.fontSize==='16pt'));
+ vm.runInContext(html.match(/function fitPatchTableText\([^\n]+/)[0],scope);scope.fitPatchTableText({querySelectorAll:()=>fields});assert(fields.every(f=>f.style.fontSize==='16pt'&&f.style.whiteSpace==='nowrap'));
 }
 console.log('PASS: 1–4 digit Fix IDs remain 16 pt with no per-cell font fitting.');
 

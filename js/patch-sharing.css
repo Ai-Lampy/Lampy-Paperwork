@@ -43,7 +43,7 @@ body.shareViewerMode{padding-left:0!important}
 @media(hover:none){.shareNoteControls{position:static;justify-content:flex-end;opacity:1;pointer-events:auto}}
 @media print{.shareNoteControls,.shareGeneralNoteDock{display:none!important}}
 
-.shareViewerMode .sharePatchUpdateNotice{position:fixed;inset:0 0 auto;z-index:30}
+.shareViewerMode .sharePatchUpdateNotice{position:fixed;inset:0 0 auto;margin:0;width:100%;max-width:none;height:auto;border:0;border-bottom:2px solid #000;z-index:30}
 .shareViewerMode:has(.shareSummaryPane.open,#fixturePatchPdfModal:not(.hidden)) .shareGeneralNoteDock{display:none}
 #fixturePatchPdfModal .pdfPreviewSidePane>.zoomControls{grid-template-columns:repeat(3,minmax(0,1fr))}
 #fixturePatchPdfModal .patchPdfNotesOptions{display:block}
