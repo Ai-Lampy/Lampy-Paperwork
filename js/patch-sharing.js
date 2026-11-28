@@ -68,6 +68,23 @@
   toggle.textContent=collapsed?'Show':'Hide';
   toggle.setAttribute('aria-expanded',String(!collapsed));
  }
+ function noteHeading(note){return [note.name,note.jobRole,noteDate(note)].filter(Boolean).join(' · ')}
+ function pdfNoteCards(items){
+  if(!items.length)return '';
+  const host=el('div','','shareNotes'),cards=new Map();
+  for(const note of items){
+   const card=el('div','','shareNote'+(note.parentSeq?' shareNoteReply':''));
+   card.style.background=core.colour(note.seq);
+   card.append(el('strong',noteHeading(note)),el('span',note.body,'shareNoteBody'));
+   cards.set(note.seq,card);
+   const parent=cards.get(note.parentSeq);
+   if(!parent){host.append(card);continue}
+   let thread=parent.querySelector('.shareReplies');
+   if(!thread){thread=el('div','','shareReplies');parent.append(thread)}
+   thread.append(card);
+  }
+  return host.outerHTML;
+ }
  function notesFor(id){return notes.filter(note=>note.fixtureId===id&&!note.parentSeq)}
  function noteText(id){return notes.filter(note=>note.fixtureId===id).map(note=>(note.parentSeq?'Reply — ':'')+note.name+' ('+note.jobRole+(noteDate(note)?' · '+noteDate(note):'')+'): '+note.body).join('\n')}
  function noteMarkup(id){const host=el('div');notesFor(id).forEach(note=>host.append(noteCard(note)));return host.innerHTML}
@@ -201,7 +218,22 @@
  async function refreshViewer(force=false){
   if(polling)return;polling=true;
   try{if(!viewer)throw Error('This viewer link is incomplete or invalid. Ask the owner for a new link.');const result=await readState(viewer,notes);viewerError='';if(loadedVersion&&loadedVersion!==result.version&&!force){viewerPending=true;updateViewerStatus();return}
-   state=result;notes=result.notes;if(!loadedVersion||loadedVersion!==result.version){bridge.load(result.snapshot);loadedVersion=result.version;for(const draft of allDrafts()){draft.version=loadedVersion;draft.requestId=crypto.randomUUID();draft.payload=null;if(draft.body.trim())draft.error='Patch updated. Review your note before sending.';draft.sync?.()}viewerPending=false;bridge.renderHeader();document.title=result.snapshot.title+' · Fixture Patch';renderViewer()}else decorate(document);updateViewerStatus();
+   const updating=loadedVersion!==0&&loadedVersion!==result.version;
+   function applySnapshot(){
+    state=result;notes=result.notes;
+    bridge.load(result.snapshot,updating);loadedVersion=result.version;
+    for(const draft of allDrafts()){
+     draft.version=loadedVersion;draft.requestId=crypto.randomUUID();draft.payload=null;
+     if(draft.body.trim())draft.error='Patch updated. Review your note before sending.';
+     draft.sync?.();
+    }
+    viewerPending=false;bridge.renderHeader();document.title=result.snapshot.title+' ~ Fixture Patch';renderViewer();
+   }
+   if(!loadedVersion||updating){
+    if(updating&&bridge.preserveReadingPosition)bridge.preserveReadingPosition(applySnapshot);
+    else applySnapshot();
+   }else{state=result;notes=result.notes;decorate(document)}
+   updateViewerStatus();
   }catch(error){viewerError=error.message;if([404,410].includes(error.status)){state=null;notes=[];renderViewer();document.querySelector('[data-share-note]')?.close()}updateViewerStatus();if(!state)renderViewer()}finally{polling=false}
  }
  function attachNoteEditor(cell,id){
@@ -256,5 +288,5 @@
   }
   setInterval(()=>{if(!document.hidden)refresh().catch(()=>{})},20000);window.addEventListener('focus',()=>refresh().catch(()=>{}));
  }
- return root.LampyPatchShare={isViewer,isOwnerLink,setup,useProject,get projectKey(){if(!projectKey)projectKey=crypto.randomUUID();return projectKey},renderViewer,decorateOwner,noteMarkup,get snapshot(){return isViewer?state?.snapshot:null},noteText,ownerDialog,refresh,error:error=>{const d=dialog('Patch sharing');d.append(el('p',error.message||String(error),'shareError'))}};
+ return root.LampyPatchShare={isViewer,isOwnerLink,setup,useProject,get projectKey(){if(!projectKey)projectKey=crypto.randomUUID();return projectKey},renderViewer,decorateOwner,noteMarkup,pdfNoteCards,noteHeading,get sharedNotes(){return notes.slice()},get snapshot(){return isViewer?state?.snapshot:null},noteText,ownerDialog,refresh,error:error=>{const d=dialog('Patch sharing');d.append(el('p',error.message||String(error),'shareError'))}};
 })(globalThis);

@@ -1,3 +1,10 @@
+## V62 — Fixture Patch viewer and shared-note PDF export
+
+- Size fixture identifiers and addressing columns to their content and label the merged column Uni/Add. Preserve viewer columns and reading position when loading a published patch.
+- Always show available tour, vendor and personal logos in the viewer header, independently of the owner’s header settings. Use Project Name ~ Fixture Patch for the header and browser tab, and show the published project revision and date below the header title.
+- Pin update notices above the sheet and hide the floating note control behind open summaries and PDF export.
+- Add collapsible Notes, compact Output Options, step zoom, shared-note author filters, coloured note cards and a final General Notes section to Fixture Patch PDF export.
+
 ## V61.5 — Patch columns and viewer notes
 
 - Size Type, Mode and Position to each group’s content when Notes is visible. Share spare space between those columns when Notes is hidden.

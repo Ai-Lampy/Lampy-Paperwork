@@ -42,3 +42,18 @@ body.shareViewerMode{padding-left:0!important}
 .shareGeneralNoteHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.shareGeneralNoteHeading h2{font-size:17px;margin:0 0 10px}.shareGeneralNoteHeading .close{align-self:flex-start}.shareComposeText{box-sizing:border-box;width:100%;min-height:100px;padding:8px;resize:vertical;font:14px/1.4 var(--app-font)}.shareGeneralNotePopup form>.btn{margin-top:8px}.shareGeneralHistory{max-height:180px;overflow:auto;margin-bottom:10px}.shareGeneralNotes{margin:12px 0;border-top:1px solid #ccc;padding:12px 0}.shareGeneralNotes>h2{font:700 18px var(--app-font)}.shareReplyQuote{margin:12px 0;padding:10px;border-left:3px solid #999;background:#f4f5f7;white-space:pre-wrap;overflow-wrap:anywhere}.shareGeneralNotePopup .shareError:empty{display:none}
 @media(hover:none){.shareNoteControls{position:static;justify-content:flex-end;opacity:1;pointer-events:auto}}
 @media print{.shareNoteControls,.shareGeneralNoteDock{display:none!important}}
+
+.shareViewerMode .sharePatchUpdateNotice{position:fixed;inset:0 0 auto;z-index:30}
+.shareViewerMode:has(.shareSummaryPane.open,#fixturePatchPdfModal:not(.hidden)) .shareGeneralNoteDock{display:none}
+#fixturePatchPdfModal .pdfPreviewSidePane>.zoomControls{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fixturePatchPdfModal .patchPdfNotesOptions{display:block}
+#fixturePatchPdfModal .patchPdfNotesOptions>summary,#fixturePatchPdfModal .pdfPreviewFormatting>summary{font-size:14px;font-weight:700;cursor:pointer}
+#fixturePatchPdfModal .patchPdfNotesOptions[open]>summary{margin-bottom:8px}
+#fixturePatchPdfModal .pdfPreviewFormattingGrid :is(label,select,input),#fixturePatchPdfModal .patchPdfSharedOptions label{font-size:13px}
+#fixturePatchPdfModal .pdfPreviewFormattingGrid select{padding:8px;min-height:0;height:39px}
+.patchPdfGroup td.notes .shareNote{box-sizing:border-box;width:fit-content;max-width:100%;margin:3px auto;padding:4px 6px;white-space:pre-wrap}
+.patchPdfGroup td.notes .shareNoteBody{display:block}
+.patchPdfGeneralNotes .patchPdfSummaryNotes{box-sizing:border-box;margin:0;width:100%;border:1.5px solid #9b9b9b;border-radius:20px;padding:8px 12px}
+.patchPdfGeneralNotes .patchPdfSummaryNotesTitle{font-size:14px;border-bottom:1px solid #9b9b9b;padding-bottom:2mm;text-align:center}
+
+.shareViewerHeader #viewerRevision{margin-top:2px;text-align:center;font-family:var(--project-subheader-font,serif);font-size:14px;font-weight:600;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
