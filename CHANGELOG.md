@@ -1,3 +1,9 @@
+## V62.2 — Fixture Patch PDF controls, notes and viewer tab title
+
+- Keep the preview on the current page when changing shared notes or columns. Add an expandable column list and compact zoom controls.
+- Export visible shared notes and replies as note cards, including general notes on the final pages.
+- Dismiss the sharing and viewer notes dialogs by clicking outside. Keep the project name and Fixture Patch in the shared viewer tab.
+
 ## V62.1 — Fixture Patch column widths and viewer update notice
 
 - Keep Fix IDs on one line at 16 pt and fill each fixture table to the available width. Allow room for shared notes and indented replies.

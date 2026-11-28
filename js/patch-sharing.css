@@ -45,7 +45,22 @@ body.shareViewerMode{padding-left:0!important}
 
 .shareViewerMode .sharePatchUpdateNotice{position:fixed;inset:0 0 auto;margin:0;width:100%;max-width:none;height:auto;border:0;border-bottom:2px solid #000;z-index:30}
 .shareViewerMode:has(.shareSummaryPane.open,#fixturePatchPdfModal:not(.hidden)) .shareGeneralNoteDock{display:none}
-#fixturePatchPdfModal .pdfPreviewSidePane>.zoomControls{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fixturePatchPdfModal .pdfPreviewSidePane>.zoomControls{display:inline-flex;align-self:flex-start;gap:2px}
+#fixturePatchPdfModal [data-patch-pdf-zoom]{width:auto;min-width:28px;min-height:26px;height:26px;padding:1px 6px;border:1px solid #999;border-radius:4px;font:600 13px var(--app-font)}
+#fixturePatchPdfModal .pdfPreviewFormatting{display:block;border:1px solid #d9dee7;padding:10px;border-radius:8px;background:#fff}
+#fixturePatchPdfModal .pdfPreviewFormatting>summary{background:none;padding:0}
+#fixturePatchPdfModal .pdfPreviewFormatting[open]>summary{border-bottom:1.5px solid #969393;padding-bottom:5px}
+#fixturePatchPdfModal .pdfPreviewFormattingGrid{padding:8px 0 0;gap:8px}
+#fixturePatchPdfModal [data-patch-pdf-hidden-columns]{display:block}
+#fixturePatchPdfModal [data-patch-pdf-hidden-columns]>summary{cursor:pointer;font-size:14px;font-weight:700}
+#fixturePatchPdfModal .patchPdfColumnList{display:grid;gap:4px;margin-top:8px}
+#fixturePatchPdfModal .patchPdfColumnList label{display:flex;align-items:center;gap:5px;font-size:13px}
+.patchPdfGroup td.notes{vertical-align:middle}
+.patchPdfGroup td.notes .patchPdfCellText:empty{display:none}
+.patchPdfGroup td.notes>.shareNotes{width:100%;display:grid;justify-items:center}
+.patchPdfGroup td.notes .shareNotes>.shareNote{justify-self:center}
+.patchPdfGeneralNotes>.shareNote{margin:5px 0}
+.patchPdfGeneralNotes .shareNoteBody{display:block}
 #fixturePatchPdfModal .patchPdfNotesOptions{display:block}
 #fixturePatchPdfModal .patchPdfNotesOptions>summary,#fixturePatchPdfModal .pdfPreviewFormatting>summary{font-size:14px;font-weight:700;cursor:pointer}
 #fixturePatchPdfModal .patchPdfNotesOptions[open]>summary{margin-bottom:8px}
@@ -53,7 +68,5 @@ body.shareViewerMode{padding-left:0!important}
 #fixturePatchPdfModal .pdfPreviewFormattingGrid select{padding:8px;min-height:0;height:39px}
 .patchPdfGroup td.notes .shareNote{box-sizing:border-box;width:fit-content;max-width:100%;margin:3px auto;padding:4px 6px;white-space:pre-wrap}
 .patchPdfGroup td.notes .shareNoteBody{display:block}
-.patchPdfGeneralNotes .patchPdfSummaryNotes{box-sizing:border-box;margin:0;width:100%;border:1.5px solid #9b9b9b;border-radius:20px;padding:8px 12px}
-.patchPdfGeneralNotes .patchPdfSummaryNotesTitle{font-size:14px;border-bottom:1px solid #9b9b9b;padding-bottom:2mm;text-align:center}
 
 .shareViewerHeader #viewerRevision{margin-top:2px;text-align:center;font-family:var(--project-subheader-font,serif);font-size:14px;font-weight:600;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
