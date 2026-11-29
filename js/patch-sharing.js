@@ -1,33 +1,42 @@
-/* Capability links: public viewers can append notes; the private owner link manages snapshots. */
 (function(root){
  'use strict';
- const core=root.LampyShareCore,match=location.hash.match(/^#patch-(view|owner)=([a-zA-Z0-9_-]{1,100})\.([a-f0-9]{64})(?:\.([a-f0-9]{64}))?$/),isViewer=location.hash.startsWith('#patch-view='),isOwnerLink=location.hash.startsWith('#patch-owner=');
+ const core=root.LampyShareCore,match=location.hash.match(/^#patch-view=([a-zA-Z0-9_-]{1,100})\.([a-f0-9]{64})$/),isViewer=location.hash.startsWith('#patch-view=');
  const API=new URL('./js/patch-sharing-config.json',location.href),KEY='lampy-patch-share-owners-v1';
  let bridge,base,projectKey='',connection=null,state=null,polling=false,loadedVersion=0,notes=[],viewerError='',viewerPending=false,header,status,viewerName='',viewerRole='';
  const collapsedNotes=new Set();
  let patchUpdateNotice;
  const drafts=new Map(),replyDrafts=new Map();let summaryPane=null,summaryKind='',generalDock=null,generalPopup=null,generalAnchor=null,generalDraft=null;
- const viewer=isViewer&&match?{id:match[2],token:match[3]}:null;
+ const viewer=isViewer&&match?{id:match[1],token:match[2]}:null;
  let registry={};try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))registry=saved}catch{}
  const el=(tag,text='',className='')=>{const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node};
  function button(label,run,className='btn'){const node=el('button',label,className);node.type='button';node.onclick=async()=>{node.disabled=true;try{await run()}catch(error){showError(error.name==='TimeoutError'||error.name==='AbortError'?Error('The sharing service took too long to respond. Try again.'):error instanceof TypeError?Error('Could not reach the sharing service. Check your connection and try again.'):error)}finally{node.disabled=false}};return node}
  function showError(error){const hostDialog=document.querySelector('dialog.shareDialog[open]'),container=hostDialog||status||dialog('Patch sharing');let host=container.querySelector('.shareError');if(!host){host=el('p','','shareError');container.append(host)}host.textContent=error.message||String(error);host.setAttribute('role','alert')}
  function saveRegistry(){localStorage.setItem(KEY,JSON.stringify(registry))}
- function useProject(key){if(isViewer)return;if(key!==projectKey)collapsedNotes.clear();projectKey=core.ID.test(key||'')?key:crypto.randomUUID();connection=registry[projectKey]||null;state=null;notes=[];if(bridge)refresh().catch(()=>{})}
- function link(kind,connection){const url=new URL(location.href);url.search='';url.hash='patch-'+kind+'='+connection.id+'.'+(kind==='owner'?connection.owner+'.'+connection.viewer:connection.viewer);return url.href}
+ function useProject(key){if(isViewer)return;if(key!==projectKey){collapsedNotes.clear();closeSummary();replyDrafts.clear()}projectKey=core.ID.test(key||'')?key:crypto.randomUUID();connection=registry[projectKey]||null;state=null;notes=[];if(bridge)refresh().catch(()=>{})}
+ function viewerLink(connection){const url=new URL(location.href);url.search='';url.hash='patch-view='+connection.id+'.'+connection.viewer;return url.href}
+ let authorKey;
+ function viewerAuthorKey(){
+  if(authorKey)return authorKey;
+  const key='lampy-share-author:'+viewer.id;
+  try{
+   const saved=localStorage.getItem(key);if(core.TOKEN.test(saved))return authorKey=saved;
+   authorKey=core.token();localStorage.setItem(key,authorKey);
+  }catch{authorKey||=core.token()}
+  return authorKey;
+ }
  const serviceUpdateMessage='Patch sharing is unavailable because the server still requires account sign-in. The Cloudflare sharing Worker needs updating. You do not need to sign in.';
  async function request(connection,action='',method='GET',data){
   if(!base){const response=await fetch(API,{cache:'no-store',signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('Could not load patch sharing configuration.');const config=await response.json();base=new URL(config.apiURL);if(base.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(base.hostname))throw Error('Patch sharing requires HTTPS.')}
   const token=connection.owner||connection.token;if(!core.TOKEN.test(token))throw Error('Invalid sharing link.');
-  const response=await fetch(new URL(connection.id+(action.startsWith('?')?action:action?'/'+action:''),base),{method,credentials:'omit',cache:'no-store',headers:{[connection.owner?'X-Lampy-Owner':'X-Lampy-Share']:token,...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(20000)});
+  const response=await fetch(new URL(connection.id+(action.startsWith('?')?action:action?'/'+action:''),base),{method,credentials:'omit',cache:'no-store',headers:{[connection.owner?'X-Lampy-Owner':'X-Lampy-Share']:token,...(isViewer?{'X-Lampy-Author':viewerAuthorKey()}:{}),...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(20000)});
   if(response.status===401||response.redirected){const error=Error(serviceUpdateMessage);error.status=response.status;throw error}
   let value;try{value=await response.json()}catch{throw Error('The sharing service returned an unexpected response. Check the Cloudflare Worker and API-path configuration.')}
   if(!response.ok){const error=Error(value.error||'Patch sharing failed.');error.status=response.status;throw error}return value;
  }
  async function readState(target,previous=[]){
-  const merged=new Map(previous.map(note=>[note.seq,note]));let after=Math.max(0,...merged.keys()),result;
+  const merged=new Map(previous.map(note=>[note.seq,note]));let after=Math.max(0,...merged.keys()),result,epoch=state?.noteEpoch;
   for(let page=0;page<41;page++){
-   result=await request(target,'?after='+after);for(const note of result.notes)merged.set(note.seq,note);
+   result=await request(target,'?after='+after+(epoch==null?'':'&epoch='+epoch));if(result.reset){merged.clear();after=0}epoch=result.noteEpoch;for(const note of result.notes)merged.set(note.seq,note);
    if(!result.more)return {...result,notes:[...merged.values()].sort((a,b)=>a.seq-b.seq)};
    after=Math.max(after,...result.notes.map(note=>note.seq));
   }
@@ -36,7 +45,7 @@
  function noteCard(note,withReplies=true){
   const card=el('div','','shareNote'+(note.parentSeq?' shareNoteReply':''));
   card.dataset.noteSeq=String(note.seq);
-  card.style.background=core.colour(note.seq);
+  card.style.background=core.colour(note.colourKey||note.name.trim().toLowerCase());
   const header=el('strong',note.name+' · '+note.jobRole);
   const date=noteDate(note);
   if(date)header.append(el('time',' · '+date,'shareNoteDate'));
@@ -47,15 +56,44 @@
    document.querySelectorAll('.shareNote[data-note-seq="'+note.seq+'"]').forEach(node=>setNoteCollapsed(node,collapsedNotes.has(note.seq)));
    bridge?.resizePatch?.();
   },'shareCollapseButton');
-  if(!note.parentSeq&&!state?.revoked&&(isViewer||connection?.owner)){
+  if(!state?.revoked&&(isViewer||connection?.owner)){
    const reply=button('Reply',()=>replyDialog(note),'shareReplyButton');
    reply.setAttribute('aria-label','Reply to note from '+note.name);
    controls.append(reply);
   }
+  if(isViewer&&note.mine)controls.append(button('Edit',()=>editNote(note),'shareEditButton'));
+  if(connection?.owner||isViewer&&note.mine)controls.append(button('Delete',async()=>{
+   if(confirm('Delete this note? Its replies will stay in the thread.'))await mutateNote(note,'DELETE');
+  },'shareDeleteButton'));
   controls.append(toggle);
   card.append(header,el('span',note.body,'shareNoteBody'),controls);
   setNoteCollapsed(card,collapsedNotes.has(note.seq));
-  if(withReplies){const replies=notes.filter(item=>item.parentSeq===note.seq);if(replies.length){const thread=el('div','','shareReplies');replies.forEach(item=>thread.append(noteCard(item,false)));card.append(thread)}}return card;
+  if(withReplies){
+   const parents=new Map([[note.seq,card]]),threads=new Map();
+   for(const item of notes){
+    const parent=parents.get(item.parentSeq);if(!parent)continue;
+    let thread=threads.get(item.parentSeq);
+    if(!thread){thread=el('div','','shareReplies');parent.append(thread);threads.set(item.parentSeq,thread)}
+    const child=noteCard(item,false);thread.append(child);parents.set(item.seq,child);
+   }
+  }
+  return card;
+ }
+ async function mutateNote(note,method,body){
+  const target=isViewer?viewer:connection;
+  try{await request(target,'notes',method,{seq:note.seq,revision:note.revision,body})}
+  finally{
+   while(polling)await new Promise(resolve=>setTimeout(resolve,25));
+   if(target===(isViewer?viewer:connection))await refresh();
+  }
+ }
+ function editNote(note){
+  const d=dialog('Edit note'),field=el('textarea','','shareComposeText');
+  field.setAttribute('aria-label','Note text');field.value=note.body;field.rows=4;field.maxLength=2000;
+  d.append(field,button('Save',async()=>{
+   if(!field.value.trim()){field.focus();throw Error('Enter a note before saving.')}
+   await mutateNote(note,'PUT',field.value);d.close();
+  },'btn primary'));field.focus();
  }
  function noteDate(note){
   if(!note.createdAt)return '';
@@ -74,7 +112,7 @@
   const host=el('div','','shareNotes'),cards=new Map();
   for(const note of items){
    const card=el('div','','shareNote'+(note.parentSeq?' shareNoteReply':''));
-   card.style.background=core.colour(note.seq);
+   card.style.background=core.colour(note.colourKey||note.name.trim().toLowerCase());
    card.append(el('strong',noteHeading(note)),el('span',note.body,'shareNoteBody'));
    cards.set(note.seq,card);
    const parent=cards.get(note.parentSeq);
@@ -89,7 +127,7 @@
  function noteText(id){return notes.filter(note=>note.fixtureId===id).map(note=>(note.parentSeq?'Reply — ':'')+note.name+' ('+note.jobRole+(noteDate(note)?' · '+noteDate(note):'')+'): '+note.body).join('\n')}
  function noteMarkup(id){const host=el('div');notesFor(id).forEach(note=>host.append(noteCard(note)));return host.innerHTML}
  function generalNotes(){return notes.filter(note=>(note.scope==='patch'||note.fixtureId==='')&&!note.parentSeq)}
- function renderGeneralNotes(scope=document){const patch=scope.querySelector?.('.fixturePatchView');if(!patch)return;const items=generalNotes();
+ function renderGeneralNotes(scope=document){if(summaryKind==='ownerNotes')openSummary('ownerNotes');const patch=scope.querySelector?.('.fixturePatchView');if(!patch)return;const items=generalNotes();
   if(isViewer){
    const toolbar=patch.querySelector('.fixturePatchToolbarLeft');
    const existing=toolbar?.querySelector('.shareNotesPaneButton');
@@ -125,7 +163,7 @@
  function openGeneralNote(){
   if(!state)return;if(!viewerName.trim()||!viewerRole.trim()){guidance(openGeneralNote);return}if(generalPopup){closeGeneralNote();return}
   generalPopup=el('section','','shareGeneralNotePopup');generalPopup.setAttribute('role','dialog');generalPopup.setAttribute('aria-label','General patch note');const heading=el('div','','shareGeneralNoteHeading');heading.append(el('h2','General patch note'),button('×',closeGeneralNote,'close'));generalPopup.append(heading);
-  const items=generalNotes();if(items.length){const history=el('div','','shareGeneralHistory');items.forEach(note=>history.append(noteCard(note)));generalPopup.append(history)}generalDock.append(generalPopup);generalDock.querySelector('button')?.setAttribute('aria-expanded','true');noteComposer(generalPopup,{done:closeGeneralNote});generalPopup.onkeydown=event=>{if(event.key==='Escape'){event.stopPropagation();closeGeneralNote();generalDock.querySelector('button')?.focus()}};positionGeneralNote();
+  generalDock.append(generalPopup);generalDock.querySelector('button')?.setAttribute('aria-expanded','true');noteComposer(generalPopup,{done:closeGeneralNote});generalPopup.onkeydown=event=>{if(event.key==='Escape'){event.stopPropagation();closeGeneralNote();generalDock.querySelector('button')?.focus()}};positionGeneralNote();
  }
  function positionGeneralNote(){
   const box=generalAnchor?.getBoundingClientRect?.();if(!generalDock||!box)return;const width=document.documentElement.clientWidth||window.innerWidth,height=window.innerHeight,top=Math.max(12,Math.min(box.top,height-54)),right=Math.max(12,width-box.right);generalDock.style.top=top+'px';generalDock.style.right=right+'px';
@@ -181,21 +219,38 @@
   d.append(el('p','Viewers can filter the patch, export a PDF, view summaries and add notes. Project logos, Console Info and patch notes are included. Fixture data stays read-only. Ordinary project edits do not change the shared snapshot.'));
   if(!connection||!state){d.append(button('Create viewer link',create,'btn primary'));return}
   if(state.revoked){d.append(el('p','This viewer link is revoked.'),button('Create new viewer link',create,'btn primary'));return}
-  linkField(d,'Viewer link — send this to your crew',link('view',connection),'Copy viewer link');linkField(d,'Private owner-management link — keep this safe; do not send it to viewers',link('owner',connection),'Copy private link');
-  d.append(el('p','Save the private link somewhere safe. Anyone with it can publish or revoke this patch. There is no account or password recovery.'));
+  linkField(d,'Viewer link — send this to your crew',viewerLink(connection),'Copy viewer link');
   const actions=el('div','','shareActions');actions.append(button('Make current patch live',async()=>{
    if(!confirm('Replace the shared snapshot with the current Fixture Patch? Existing viewer notes will be retained.'))return;
    await request(connection,'snapshot','PUT',{version:state.version,snapshot:await prepareSnapshot()});await refresh();await ownerDialog();
   },'btn primary'),button('Viewer notes',ownerNotes),button('Revoke viewer link',async()=>{if(!confirm('Revoke this viewer link? Anyone using it will lose access.'))return;await request(connection,'revoke','POST',{});await refresh();await ownerDialog()}));d.append(actions);
  }
- async function ownerNotes(){if(!connection)throw Error('Create a shared patch first.');await refresh();const d=dialog('Viewer notes',true),list=el('div','','shareNoteList');if(!notes.length)list.append(el('p','No viewer notes yet.'));notes.filter(note=>!note.parentSeq).forEach(note=>{list.append(el('strong',note.fixtureLabel),noteCard(note))});d.append(list,button('Mark notes read',async()=>{await request(connection,'read','POST',{seq:Math.max(0,...notes.map(n=>n.seq))});await refresh();d.close()}));}
+ async function ownerNotes(){
+  if(!connection)throw Error('Create a shared patch first.');
+  document.querySelector('dialog.shareDialog[open]')?.close();
+  openSummary('ownerNotes');await refresh();
+ }
  function toolbar(){const wrap=el('div','','shareActions');wrap.append(button('Share patch',ownerDialog),button('Viewer notes',ownerNotes));return wrap}
  function decorateOwner(){if(isViewer)return;const toolbarHost=document.querySelector('.fixturePatchToolbarActions');if(toolbarHost&&!toolbarHost.querySelector('[data-share-toolbar]')){const buttons=toolbar();buttons.dataset.shareToolbar='1';toolbarHost.append(buttons)}decorate()}
  function closeSummary(){summaryPane?.remove();summaryPane=null;summaryKind=''}
- function closeSummaryOnOutsideClick(event){if(summaryPane&&!summaryPane.contains(event.target))closeSummary()}
+ function closeSummaryOnOutsideClick(event){if(summaryPane&&!summaryPane.contains(event.target)&&!event.target.closest?.('dialog.shareDialog'))closeSummary()}
  function openSummary(kind){
   summaryKind=kind;if(!summaryPane){summaryPane=el('aside','','frontEditorPane fixtureSummaryPane shareSummaryPane');summaryPane.setAttribute('aria-label','Patch summary');document.body.append(summaryPane)}
-  summaryPane.replaceChildren();const head=el('div','','frontEditorHead'),body=el('div','','frontEditorBody');head.append(el('h2',kind==='notes'?'Notes':kind==='fixtures'?'Fixture Summary':'Position Summary'),button('×',closeSummary,'close'));summaryPane.append(head,body);
+  const scroll=summaryPane.querySelector('.frontEditorBody')?.scrollTop||0;
+  summaryPane.replaceChildren();const head=el('div','','frontEditorHead'),body=el('div','','frontEditorBody');head.append(el('h2',kind==='ownerNotes'?'Viewer Notes':kind==='notes'?'Notes':kind==='fixtures'?'Fixture Summary':'Position Summary'),button('×',closeSummary,'close'));summaryPane.append(head,body);
+  if(kind==='ownerNotes'){
+   summaryPane.setAttribute('aria-label','Viewer notes');
+   if(!notes.length)body.append(el('p','No viewer notes yet.'));
+   const bySeq=new Map(notes.map(note=>[note.seq,note]));
+   for(const note of notes.slice().sort((a,b)=>b.createdAt-a.createdAt||b.seq-a.seq)){
+    const parent=bySeq.get(note.parentSeq);
+    body.append(el('strong',note.fixtureLabel+(parent?' · Reply to '+parent.name:'')),noteCard(note,false));
+   }
+   if(notes.length)head.insertBefore(button('Mark notes read',async()=>{
+    await request(connection,'read','POST',{seq:Math.max(...notes.map(n=>n.seq))});await refresh();
+   }),head.lastChild);
+   summaryPane.classList.add('open');body.scrollTop=scroll;return;
+  }
   if(kind==='notes'){summaryPane.setAttribute('aria-label','General patch notes');generalNotes().forEach(note=>body.append(noteCard(note)));summaryPane.classList.add('open');return}
   summaryPane.setAttribute('aria-label','Patch summary');
   body.innerHTML=kind==='fixtures'?bridge.fixtureSummary():bridge.positionSummary();body.querySelectorAll('[onclick]').forEach(n=>n.removeAttribute('onclick'));
@@ -231,7 +286,7 @@
  }
  async function refreshViewer(force=false){
   if(polling)return;polling=true;
-  try{if(!viewer)throw Error('This viewer link is incomplete or invalid. Ask the owner for a new link.');const result=await readState(viewer,notes);viewerError='';if(loadedVersion&&loadedVersion!==result.version&&!force){viewerPending=true;updateViewerStatus();return}
+  try{if(!viewer)throw Error('This viewer link is incomplete or invalid. Ask the owner for a new link.');const result=await readState(viewer,notes);viewerError='';if(loadedVersion&&loadedVersion!==result.version&&!force){viewerPending=true;notes=result.notes;state.noteEpoch=result.noteEpoch;decorate(document);updateViewerStatus();return}
    const updating=loadedVersion!==0&&loadedVersion!==result.version;
    function applySnapshot(){
     state=result;notes=result.notes;
@@ -280,8 +335,8 @@
   }return core.snapshot({...raw,logos});
  }
  async function setup(options){
-  bridge=options;
-  if(isViewer){document.body.classList.add('shareViewerMode');document.body.classList.add('hasAppNavigation');const footerLink=document.querySelector('.appFooterBrandLink');if(footerLink){footerLink.removeAttribute('onclick');footerLink.href=location.href;footerLink.onclick=event=>{event.preventDefault();header?.scrollIntoView({behavior:'smooth'})}}header=document.querySelector('.topHeader');header.id='shareViewHeader';header.classList.add('shareViewerHeader');window.addEventListener('scroll',positionGeneralNote,true);window.addEventListener('resize',positionGeneralNote);document.addEventListener('click',closeSummaryOnOutsideClick,true);
+  bridge=options;document.addEventListener?.('click',closeSummaryOnOutsideClick,true);
+  if(isViewer){document.body.classList.add('shareViewerMode');document.body.classList.add('hasAppNavigation');const footerLink=document.querySelector('.appFooterBrandLink');if(footerLink){footerLink.removeAttribute('onclick');footerLink.href=location.href;footerLink.onclick=event=>{event.preventDefault();header?.scrollIntoView({behavior:'smooth'})}}header=document.querySelector('.topHeader');header.id='shareViewHeader';header.classList.add('shareViewerHeader');window.addEventListener('scroll',positionGeneralNote,true);window.addEventListener('resize',positionGeneralNote);
    patchUpdateNotice=el('aside','','appUpdateNotice sharePatchUpdateNotice');
    patchUpdateNotice.setAttribute('aria-label','Shared patch update');
    patchUpdateNotice.setAttribute('popover','manual');
@@ -295,13 +350,10 @@
    document.body.prepend(patchUpdateNotice);
    status=el('div','','shareViewerStatus');header.after(status);try{const identity=JSON.parse(sessionStorage.getItem('lampy-share-identity:'+viewer?.id)||'{}');viewerName=typeof identity.name==='string'?identity.name.slice(0,120):'';viewerRole=typeof identity.role==='string'?identity.role.slice(0,120):''}catch{}await refreshViewer();if(state&&(!viewerName.trim()||!viewerRole.trim()))guidance();
   }else{
-   if(isOwnerLink){if(!match||!core.TOKEN.test(match[4]||''))throw Error('This owner-management link is incomplete. Use the complete private link saved when you created the share.');const offered={id:match[2],owner:match[3],viewer:match[4]},result=await request(offered);const d=dialog('Private patch management');d.append(el('p','Shared patch: '+result.snapshot.title+'. Open the matching project before linking these management controls to it. Your current project will not be replaced.'));
-    d.append(button('Use with current project',async()=>{const old=connection;connection={...offered,viewer:offered.viewer||(old?.id===offered.id?old.viewer:undefined)};registry[projectKey]=connection;saveRegistry();state=result;notes=result.notes;bridge.persist();d.close();await ownerDialog()}));
-   }
    const recovery=button('Recover saved projects',()=>root.LampyLocalRecovery.show());document.getElementById('actionSidebar')?.append(recovery);
    await refresh().catch(()=>{});
   }
   setInterval(()=>{if(!document.hidden)refresh().catch(()=>{})},20000);window.addEventListener('focus',()=>refresh().catch(()=>{}));
  }
- return root.LampyPatchShare={isViewer,isOwnerLink,setup,useProject,get projectKey(){if(!projectKey)projectKey=crypto.randomUUID();return projectKey},renderViewer,decorateOwner,noteMarkup,pdfNoteCards,noteHeading,get sharedNotes(){return notes.slice()},get exportNotes(){return notes.filter(note=>!collapsedNotes.has(note.seq)&&!collapsedNotes.has(note.parentSeq))},get snapshot(){return isViewer?state?.snapshot:null},noteText,ownerDialog,refresh,error:error=>{const d=dialog('Patch sharing');d.append(el('p',error.message||String(error),'shareError'))}};
+ return root.LampyPatchShare={isViewer,setup,useProject,get projectKey(){if(!projectKey)projectKey=crypto.randomUUID();return projectKey},renderViewer,decorateOwner,noteMarkup,pdfNoteCards,noteHeading,get sharedNotes(){return notes.slice()},get exportNotes(){const hidden=new Set(collapsedNotes);return notes.filter(note=>{if(hidden.has(note.parentSeq))hidden.add(note.seq);return !hidden.has(note.seq)})},get snapshot(){return isViewer?state?.snapshot:null},noteText,ownerDialog,refresh,error:error=>{const d=dialog('Patch sharing');d.append(el('p',error.message||String(error),'shareError'))}};
 })(globalThis);

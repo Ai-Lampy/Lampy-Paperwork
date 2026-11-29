@@ -1,3 +1,21 @@
+## V62.5 shared note management
+
+**Production status, 29 November 2026.** Migration `0004-patch-note-management.sql` was applied to `lampy-paperwork-accounts`. The migration ledger, four new columns and `patch_note_mutated` trigger were verified. Worker version `1d9bcec7-d908-4fe1-b793-17645b579fd7` reached 100% of traffic at 02:07 UTC in deployment `84412bcf-2a1b-4a9a-9665-d2dedbdb4048`.
+
+The public API returned 204 for the V62.5 note-author preflight, 403 for a share request without a credential and 410 for the retired session endpoint. Note writes and deletion passed against an isolated Worker and D1 database. The deployed version retained all six bindings and the previous usage model. Billing was unchanged. The connection lacks subscription-read access.
+
+**Remaining release step:** Upload the V62.5 files to GitHub and run the manual Pages workflow with release version `62.5`.
+
+Steps 1–4 below record the Cloudflare deployment procedure for reference.
+
+1. Confirm the account with `npx --yes pnpm@11.25.0 exec wrangler whoami`.
+2. List pending migrations with `npx --yes pnpm@11.25.0 exec wrangler d1 migrations list AUTH_DB --remote`. For an installation already on migration 0003, the pending migration is `0004-patch-note-management.sql`.
+3. Apply it with `npx --yes pnpm@11.25.0 exec wrangler d1 migrations apply AUTH_DB --remote`. Run the list command again to confirm it completed.
+4. Run `npx --yes pnpm@11.25.0 exec wrangler deploy` from the same directory to bundle the Worker and its shared JavaScript.
+5. Publish Pages using the manual workflow with `62.5`. Open the original project in the browser that created the share to manage it. The Share Fixture Patch dialog provides the crew viewer link.
+
+Existing notes predate browser authorship credentials. Owners can remove them. New viewer notes support editing and deletion from the browser profile that posted them.
+
 # V61: replace accounts with Fixture Patch sharing
 
 The sharing backend was deployed with approval on 2026-11-28. See the deployment record below. Keep Workers Free. Do not change billing, delete databases, delete R2 objects, rename resources or recreate the Worker.
@@ -77,12 +95,12 @@ Expected: **204**, exact allowed origin and `X-Lampy-Owner`/`X-Lampy-Share` allo
 
 Upload the V61 files and deletions from the release manifest. Run the existing manual GitHub Pages workflow with version `61`. Uploading source alone does not publish the site.
 
-After publication, create a test share, save the private owner link, open the viewer in a separate window, add a test note and verify the owner notification. Edit the owner project and verify the viewer stays unchanged until **Make current patch live** is pressed. Verify revocation. These live checks have not been performed by the local implementation tests.
+After publication, create a test share, open the viewer in a separate window, add a test note and verify the owner notification. Edit the owner project and verify the viewer stays unchanged until **Make current patch live** is pressed. Verify revocation. These live checks have not been performed by the local implementation tests.
 
 ## Sharing operation and limits
 
 - Viewer links are bearer links. Anyone receiving one can read the snapshot and add notes after entering a name and job role. Those names are self-declared.
-- Owner links are separate bearer capabilities. Keep them private and backed up. No account recovery exists. Owner tokens stay out of `.lampy` project files; the public project-sharing ID only associates local controls with the project.
+- The creating browser stores the owner credential locally. Reopen the project in that browser to publish, moderate notes or revoke the share. Clearing its site data removes that access. The project file contains only the share association ID.
 - Snapshots include only fixture fields, position colours, project title and measurement units. They exclude contacts, profiles, other paperwork, GDTF archives and account metadata.
 - Ordinary saves never publish. Each explicit publication replaces the snapshot and keeps notes, including notes for removed fixtures in the owner’s Viewer notes list.
 - Requests are limited to 1 MiB; normalized snapshots to 800,000 bytes and 5,000 fixtures. Notes are capped at 2,000 characters and fetched in pages of 250.

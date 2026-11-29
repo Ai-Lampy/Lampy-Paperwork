@@ -14,14 +14,14 @@ async function rate(db,key,limit,period=60000){
  const result=await db.prepare('INSERT INTO patch_rate_limits(key,window,count) VALUES(?,?,1) ON CONFLICT(key) DO UPDATE SET window=excluded.window,count=CASE WHEN window=excluded.window THEN count+1 ELSE 1 END RETURNING count').bind(key,now).first();
  if(result.count>limit)fail(429,'Too many requests. Try again shortly.');
 }
-function publicNote(row){return {seq:row.seq,scope:row.fixture_id===''?'patch':'fixture',parentSeq:row.parent_seq??null,authorType:row.author_type||'viewer',fixtureId:row.fixture_id,fixtureLabel:row.fixture_label,name:row.name,jobRole:row.job_role,body:row.body,version:row.version,createdAt:row.created_at}}
+function publicNote(row,authorHash){return {colourKey:row.author_hash?.slice(0,12),mine:!!authorHash&&row.author_hash===authorHash,revision:row.revision,seq:row.seq,scope:row.fixture_id===''?'patch':'fixture',parentSeq:row.parent_seq??null,authorType:row.author_type||'viewer',fixtureId:row.fixture_id,fixtureLabel:row.fixture_label,name:row.name,jobRole:row.job_role,body:row.body,version:row.version,createdAt:row.created_at}}
 export default {async fetch(request,env){
  const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
  try{
   const origin=request.headers.get('Origin'),allowed=(env.ALLOWED_ORIGINS||'https://ailampy.com').split(',').map(x=>x.trim());
   if(origin&&!allowed.includes(origin))fail(403,'Origin not allowed.');
   if(origin){headers['Access-Control-Allow-Origin']=origin;headers.Vary='Origin'}
-  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET,POST,PUT,OPTIONS','Access-Control-Allow-Headers':'Content-Type,X-Lampy-Owner,X-Lampy-Share'}});
+  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET,POST,PUT,DELETE,OPTIONS','Access-Control-Allow-Headers':'Content-Type,X-Lampy-Owner,X-Lampy-Share,X-Lampy-Author'}});
   const url=new URL(request.url),prefix=env.SHARE_PREFIX||PREFIX;
   if(url.pathname==='/signed-out')return new Response(null,{status:303,headers:{...headers,Location:env.APP_URL||'https://ailampy.com/paperwork/'}});
   if(!url.pathname.startsWith(prefix+'/'))fail(410,'Sign-in and account services have been retired.');
@@ -34,7 +34,7 @@ export default {async fetch(request,env){
   const digest=await hash(credential),now=Date.now();
   let share=await db.prepare('SELECT * FROM patch_shares WHERE id=?').bind(id).first();
   if(request.method==='POST'&&parts.length===1&&!share){
-   if(!owner)fail(403,'An owner link is required.');const input=await body(request);
+   if(!owner)fail(403,'Open the project in its owner browser.');const input=await body(request);
    if(!Core.TOKEN.test(input.viewerToken)||input.viewerToken===owner)fail(400,'Invalid viewer token.');
    const snapshot=Core.snapshot(input.snapshot),encoded=JSON.stringify(snapshot);if(new TextEncoder().encode(encoded).length>800000)fail(413,'This patch is too large to share.');
    // Bound anonymous use on the free plan. IP values are hashed and never stored raw.
@@ -46,10 +46,14 @@ export default {async fetch(request,env){
   }
   if(!share||digest!==(owner?share.owner_hash:share.viewer_hash))fail(404,'Shared patch not found.');
   if(share.revoked&&!owner)fail(410,'This sharing link has been revoked.');
+  const authorKey=request.headers.get('X-Lampy-Author');
+  if(authorKey&&!Core.TOKEN.test(authorKey))fail(403,'Invalid note author credential.');
+  const authorHash=!owner&&authorKey?await hash(id+':'+authorKey):null;
   if(request.method==='GET'&&parts.length===1||request.method==='POST'&&parts.length===1&&owner){
-   const after=Math.max(0,Number(url.searchParams.get('after'))||0);
-   const notes=await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND seq>? ORDER BY seq LIMIT 251').bind(id,after).all();
-   return new Response(JSON.stringify({id,version:share.version,revoked:!!share.revoked,readSeq:owner?share.read_seq:undefined,snapshot:JSON.parse(share.snapshot),more:notes.results.length>250,notes:notes.results.slice(0,250).map(publicNote)}),{headers});
+   const reset=url.searchParams.has('epoch')&&Number(url.searchParams.get('epoch'))!==share.note_epoch;
+   const after=reset?0:Math.max(0,Number(url.searchParams.get('after'))||0);
+   const notes=await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND deleted=0 AND seq>? ORDER BY seq LIMIT 251').bind(id,after).all();
+   return new Response(JSON.stringify({id,noteEpoch:share.note_epoch,reset,version:share.version,revoked:!!share.revoked,readSeq:owner?share.read_seq:undefined,snapshot:JSON.parse(share.snapshot),more:notes.results.length>250,notes:notes.results.slice(0,250).map(row=>publicNote(row,authorHash))}),{headers});
   }
   if(request.method==='POST'&&parts[1]==='notes'){
    const input=Core.note(await body(request));
@@ -57,18 +61,31 @@ export default {async fetch(request,env){
    if(share.revoked)fail(410,'This sharing link has been revoked.');
    const authorType=owner?'owner':'viewer';
    const prior=await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND request_id=?').bind(id,input.requestId).first();
-   if(prior){if(prior.fixture_id!==input.fixtureId||(prior.parent_seq??null)!==(input.parentSeq??null)||(prior.author_type||'viewer')!==authorType||prior.body!==input.body||prior.name!==input.name||prior.job_role!==input.jobRole||prior.version!==input.version)fail(409,'This note request has already been used.');return new Response(JSON.stringify(publicNote(prior)),{headers})}
+   if(prior){if(prior.deleted||prior.author_hash!==authorHash)fail(409,'This note request has already been used.');if(prior.fixture_id!==input.fixtureId||(prior.parent_seq??null)!==(input.parentSeq??null)||(prior.author_type||'viewer')!==authorType||prior.body!==input.body||prior.name!==input.name||prior.job_role!==input.jobRole||prior.version!==input.version)fail(409,'This note request has already been used.');return new Response(JSON.stringify(publicNote(prior,authorHash)),{headers})}
    if(input.version!==share.version)fail(409,'The owner published a new patch. Refresh before sending your note.');
    const parent=input.parentSeq?await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND seq=?').bind(id,input.parentSeq).first():null;
-   if(input.parentSeq&&(!parent||parent.parent_seq||parent.fixture_id!==input.fixtureId))fail(400,'Reply to an original note in this shared patch.');
+   if(input.parentSeq&&(!parent||parent.deleted||parent.fixture_id!==input.fixtureId))fail(400,'Choose an existing comment in this thread.');
    const fixture=input.scope==='patch'?null:JSON.parse(share.snapshot).fixtures.find(row=>row.id===input.fixtureId);if(!parent&&input.scope!=='patch'&&!fixture)fail(400,'Fixture is not in this shared patch.');
    const label=parent?.fixture_label||(input.scope==='patch'?'General patch note':fixture.fixId+' · '+fixture.fixture);
    await rate(db,'notes:'+id,30);
-   const result=await db.prepare('INSERT OR IGNORE INTO patch_notes(share_id,request_id,fixture_id,fixture_label,name,job_role,body,version,created_at,parent_seq,author_type) SELECT ?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM patch_shares WHERE id=? AND version=? AND revoked=0) AND (SELECT COUNT(*) FROM patch_notes WHERE share_id=?)<10000 AND (SELECT COUNT(*) FROM patch_notes)<50000').bind(id,input.requestId,input.fixtureId,label,input.name,input.jobRole,input.body,input.version,now,input.parentSeq??null,authorType,id,input.version,id).run();
+   const result=await db.prepare('INSERT OR IGNORE INTO patch_notes(share_id,request_id,fixture_id,fixture_label,name,job_role,body,version,created_at,parent_seq,author_type,author_hash) SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE (? IS NULL OR EXISTS(SELECT 1 FROM patch_notes WHERE share_id=? AND seq=? AND deleted=0)) AND EXISTS(SELECT 1 FROM patch_shares WHERE id=? AND version=? AND revoked=0) AND (SELECT COUNT(*) FROM patch_notes WHERE share_id=?)<10000 AND (SELECT COUNT(*) FROM patch_notes)<50000').bind(id,input.requestId,input.fixtureId,label,input.name,input.jobRole,input.body,input.version,now,input.parentSeq??null,authorType,authorHash,input.parentSeq??null,id,input.parentSeq??null,id,input.version,id).run();
    if(!result.meta.changes)fail(409,'Patch changed or the note limit was reached. Refresh and try again.');
-   const saved=await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND request_id=?').bind(id,input.requestId).first();return new Response(JSON.stringify(publicNote(saved)),{status:201,headers});
+   const saved=await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND request_id=?').bind(id,input.requestId).first();return new Response(JSON.stringify(publicNote(saved,authorHash)),{status:201,headers});
   }
-  if(!owner)fail(403,'Only the owner link can manage this patch.');
+  if(parts[1]==='notes'&&['PUT','DELETE'].includes(request.method)){
+   const input=await body(request),remove=request.method==='DELETE';
+   if(!Number.isSafeInteger(input.seq)||!Number.isSafeInteger(input.revision))fail(400,'Choose a saved note.');
+   const row=await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND seq=?').bind(id,input.seq).first();
+   if(!row||row.deleted)fail(404,'Note has been removed.');
+   if(!(owner&&remove)&&!(authorHash&&authorHash===row.author_hash))fail(403,'You can only change your own notes.');
+   const text=remove?'':input.body;
+   if(typeof text!=='string'||(!remove&&!text.trim())||text.length>2000)fail(400,'Enter a note of up to 2,000 characters.');
+   await rate(db,'notes:'+id,30);
+   const result=await db.prepare('UPDATE patch_notes SET body=?,deleted=?,revision=revision+1 WHERE share_id=? AND seq=? AND revision=? AND deleted=0 AND EXISTS(SELECT 1 FROM patch_shares WHERE id=? AND (revoked=0 OR ?=1))').bind(text.trim(),remove?1:0,id,input.seq,input.revision,id,owner?1:0).run();
+   if(!result.meta.changes)fail(409,'This note changed. Refresh before trying again.');
+   return new Response(JSON.stringify({ok:true}),{headers});
+  }
+  if(!owner)fail(403,'Only the project owner can manage this patch.');
   const input=await body(request);
   if(request.method==='PUT'&&parts[1]==='snapshot'){
    if(share.revoked)fail(410,'Create a new share after revoking a link.');

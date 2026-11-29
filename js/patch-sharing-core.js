@@ -43,6 +43,6 @@
  }
  function note(source){const general=source?.scope==='patch',parentSeq=source?.parentSeq==null?null:Number(source.parentSeq),out={requestId:text(source?.requestId,100),fixtureId:general?'':text(source?.fixtureId,100),name:text(source?.name,120).trim(),jobRole:text(source?.jobRole,120).trim(),body:text(source?.body,2000).trim(),version:Number(source?.version)};if(!ID.test(out.requestId)||(!general&&!ID.test(out.fixtureId))||(general&&source.fixtureId)||(source?.scope&&!['patch','fixture'].includes(source.scope))||(parentSeq!==null&&(!Number.isSafeInteger(parentSeq)||parentSeq<1))||!out.name||!out.jobRole||!out.body||!Number.isInteger(out.version)||out.version<1)throw Error('Enter your name, job role and a note.');if(general)out.scope='patch';if(parentSeq!==null)out.parentSeq=parentSeq;return out}
  function token(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')}
- function colour(seq){return `hsl(${Math.round(Number(seq)*137.508)%360} 65% 92%)`}
+ function colour(seq){if(typeof seq==='string'){let hash=0;for(const char of seq)hash=(Math.imul(31,hash)+char.charCodeAt(0))>>>0;seq=hash%360}return `hsl(${Math.round(Number(seq)*137.508)%360} 65% 92%)`}
  return {snapshot,note,token,colour,TOKEN,ID};
 });

@@ -1,3 +1,9 @@
+## V62.5 — Shared note management and viewer columns
+
+- Share a viewer link and manage the patch directly from its owner browser.
+- Edit or delete your own viewer notes, reply at any level and keep one highlight colour per viewer. Owners can remove notes and review activity newest first in a side pane.
+- Compose general notes separately and apply column choices with Done.
+
 ## V62.4 — Fixture Patch PDF column sizing and page sharing
 
 - Start viewer PDFs with the published patch columns. Size headings, addresses and mode names from their text in both exporters.

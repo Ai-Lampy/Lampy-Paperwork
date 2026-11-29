@@ -114,12 +114,12 @@ When explicitly requested, run against localhost and the built artifact. Use sep
 ## V61 sharing and account removal
 
 - Home opens without sign-in or an Account sidebar button. Legacy `?portal=signin` links also open Home.
-- Create a share from a local project; save both viewer and private owner links. Verify project download contains neither token.
+- Create a share from a local project; copy the viewer link. Verify the owner credential stays in the creating browser and outside the project download.
 - Open the viewer in a second window: no fixture editing, adds or removal; filters, Hero statistics, summaries and PDF remain available.
 - Name and job role are mandatory for notes. Each note has an attributed header and a light background.
 - Owner sees notes in the Notes column and an unread sidebar badge. Mark notes read clears only the acknowledged notes.
 - Ordinary saves do not change the shared snapshot. Explicit publication replaces it. Stale note submissions keep their draft and request a refresh.
 - Revoking the viewer link removes viewer access. Test invalid links and unavailable API without overwriting local work.
-- Use the private link on another browser, open the matching project and reconnect management explicitly.
+- Reopen the project in its creating browser and verify publication, deletion and revocation. A viewer link in another browser provides only viewer controls.
 - Menu > Recover saved projects downloads earlier local project copies without sign-in or modifying the originals.
 - Reopen the owner project after using a viewer; fixture rows, other paperwork and settings are unchanged.

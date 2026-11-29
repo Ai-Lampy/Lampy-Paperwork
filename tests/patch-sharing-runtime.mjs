@@ -26,18 +26,30 @@ try{
  const reply=await value('/notes','POST',viewer,{...note,requestId:'viewer-reply',parentSeq:first.seq,body:'Viewer comment',authorType:'owner'},true);assert.equal(reply.parentSeq,first.seq);assert.equal(reply.authorType,'viewer');
  const ownerReply=await value('/notes','POST',owner,{...note,requestId:'owner-reply',parentSeq:first.seq,body:'Owner comment'});assert.equal(ownerReply.authorType,'owner');assert.equal((await value('/notes','POST',owner,{...note,requestId:'owner-reply',parentSeq:first.seq,body:'Owner comment'})).seq,ownerReply.seq);
  assert.equal((await send('/notes','POST',viewer,{...note,requestId:'bad-parent',parentSeq:999999},true)).status,400);
- assert.equal((await send('/notes','POST',viewer,{...note,requestId:'nested',parentSeq:reply.seq},true)).status,400);
+ const author={'X-Lampy-Author':Core.token()},other={'X-Lampy-Author':Core.token()};
+ const nested=await value('/notes','POST',viewer,{...note,requestId:'nested',parentSeq:reply.seq},true,author);
+ assert.equal(nested.parentSeq,reply.seq);assert.equal(nested.mine,true);
+ const change={seq:nested.seq,revision:nested.revision,body:'Updated nested reply'};
+ assert.equal((await send('/notes','PUT',viewer,change,true,other)).status,403);
+ assert.equal((await send('/notes','DELETE',viewer,change,true,other)).status,403);
+ await value('/notes','PUT',viewer,change,true,author);
+ assert.equal((await send('/notes','PUT',viewer,change,true,author)).status,409);
+ const edited=await value('?epoch=0&after='+nested.seq,'GET',viewer,null,true,author);
+ assert(edited.reset);assert.equal(edited.notes.at(-1).body,change.body);
+ await value('/notes','DELETE',owner,{seq:reply.seq,revision:0});
+ assert.equal((await value()).notes.find(n=>n.seq===nested.seq).parentSeq,first.seq);
+ await value('/notes','DELETE',viewer,{seq:nested.seq,revision:1},true,author);
  assert.equal((await send('/notes','POST',viewer,{...note,requestId:'wrong-scope',parentSeq:general.seq},true)).status,400);
  assert.equal((await send('/notes','POST',viewer,{...note,requestId:'owner-reply',parentSeq:first.seq,body:'Owner comment'},true)).status,409);
  // Parent IDs from another share must never create cross-share threads.
  await test.db.prepare('INSERT INTO patch_shares(id,owner_hash,viewer_hash,snapshot,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind('other-share','owner','viewer',JSON.stringify(Core.snapshot(snapshot)),Date.now(),Date.now()).run();
  const foreign=await test.db.prepare('INSERT INTO patch_notes(share_id,request_id,fixture_id,fixture_label,name,job_role,body,version,created_at) VALUES(?,?,?,?,?,?,?,?,?) RETURNING seq').bind('other-share','foreign-note','fixture-1','Other fixture','Other crew','LX','Private to another share',1,Date.now()).first();
  assert.equal((await send('/notes','POST',viewer,{...note,requestId:'cross-share',parentSeq:foreign.seq},true)).status,400);
- const ownerState=await value();assert.equal(ownerState.notes.length,8);assert.equal(ownerState.readSeq,0);
+ const ownerState=await value();assert.equal(ownerState.notes.length,7);assert.equal(ownerState.readSeq,0);
  await value('/read','POST',owner,{seq:first.seq});assert.equal((await value()).readSeq,first.seq);
  assert.equal((await send('/snapshot','PUT',owner,{version:99,snapshot})).status,409);
  await value('/snapshot','PUT',owner,{version:1,snapshot:{...snapshot,title:'New publication'}});
- shared=await value('','GET',viewer,null,true);assert.equal(shared.version,2);assert.equal(shared.snapshot.title,'New publication');assert.equal(shared.notes.length,8);
+ shared=await value('','GET',viewer,null,true);assert.equal(shared.version,2);assert.equal(shared.snapshot.title,'New publication');assert.equal(shared.notes.length,7);
  assert.equal((await send('/notes','POST',viewer,{...note,requestId:'stale'},true)).status,409);
  assert.equal((await send('/notes','POST',owner,{...note,requestId:'owner-note',version:2})).status,403);
  assert.equal((await send('/notes','POST',viewer,{...note,requestId:'stale-general',scope:'patch',fixtureId:''},true)).status,409);
@@ -45,10 +57,10 @@ try{
  // Large histories are bounded and resumable rather than returned in one response.
  await test.db.batch(Array.from({length:251},(_,n)=>test.db.prepare('INSERT INTO patch_notes(share_id,request_id,fixture_id,fixture_label,name,job_role,body,version,created_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,'page-'+n,'fixture-1','1 · Wash','Crew','Lighting','Paged note',2,Date.now())));
  const firstPage=await value();assert.equal(firstPage.notes.length,250);assert.equal(firstPage.more,true);
- const next=await value('?after='+firstPage.notes.at(-1).seq);assert.equal(next.notes.length,9);assert.equal(next.more,false);
+ const next=await value('?after='+firstPage.notes.at(-1).seq);assert.equal(next.notes.length,8);assert.equal(next.more,false);
  await value('/revoke','POST',owner,{});assert.equal((await send('','GET',viewer,null,true)).status,410);assert.equal((await send('/notes','POST',viewer,{...note,version:2},true)).status,410);assert.equal((await value()).revoked,true);
  // Previous account tables/objects have no route in the replacement Worker.
  assert.equal((await test.mf.dispatchFetch(origin+'/paperwork/account-api/projects/private')).status,410);
  const options=await send('','OPTIONS',null);assert(options.headers.get('Access-Control-Allow-Headers').includes('X-Lampy-Share'));
- console.log('PASS: general notes, viewer/owner replies, server attribution, invalid/nested parent rejection; real Worker/D1 sharing, capability isolation, snapshot publication, immutable/idempotent notes, concurrent writers, notification cursors, revocation and retired account routes.');
+ console.log('PASS: general notes, viewer/owner replies, server attribution, nested replies, author edits, owner deletion, refresh and reply preservation; real Worker/D1 sharing, capability isolation, snapshot publication, idempotent notes, concurrent writers, notification cursors, revocation and retired account routes.');
 }finally{await test.close()}
