@@ -101,7 +101,7 @@ ShareTestElement.prototype.querySelectorAll=function(selector){if(selector==='h1
  const body=new ShareTestElement('body'),sheet=new ShareTestElement('main');body.append(sheet);const existingHeader=new ShareTestElement('header');existingHeader.className='topHeader';body.append(existingHeader);let renders=0,headerRenders=0,loaded;
  const data=Core.snapshot({title:'Shared show',fixtures:[{id:'one',fixture:'Wash'}],logos:{tour:{name:'Tour',dataUrl:'data:image/png;base64,AAAA'},vendor:{name:'Vendor',dataUrl:'data:image/png;base64,AAAA'},secondary:{name:'Personal',dataUrl:'data:image/png;base64,AAAA'}},summaryNotes:['Keep clear'],control:{consoles:[],npus:[],parameters:0}});
  let publishedVersion=1;const publishedNotes=[];const events={},document={body,addEventListener:(name,fn,capture)=>{events[name]=fn;assert.equal(capture,true)},createElement:tag=>new ShareTestElement(tag),querySelector:s=>body.querySelector(s),querySelectorAll:s=>body.querySelectorAll(s),getElementById:id=>id==='sheet'?sheet:null};
- const scope={document,location:{href:'https://lampy.example/#patch-view=share.'+'b'.repeat(64),hash:'#patch-view=share.'+'b'.repeat(64)},URL,AbortSignal,crypto:globalThis.crypto,sessionStorage:{getItem:()=>JSON.stringify({name:'Crew',role:'Lighting'}),setItem(){}},localStorage:{getItem:()=> '1',setItem(){}},LampyShareCore:Core,setInterval(){},addEventListener(){},fetch:async url=>Response.json(String(url).endsWith('patch-sharing-config.json')?{apiURL:'https://api.example/shares/'}:{version:publishedVersion,snapshot:data,notes:publishedNotes,more:false})};scope.window=scope;
+ const scope={document,location:{href:'https://lampy.example/#patch-view=share.'+'b'.repeat(64),hash:'#patch-view=share.'+'b'.repeat(64)},URL,AbortSignal,crypto:globalThis.crypto,sessionStorage:{getItem:()=>JSON.stringify({name:'Crew',role:'Lighting'}),setItem(){}},localStorage:{getItem:()=> '1',setItem(){}},LampyShareCore:Core,setInterval(){},addEventListener:(name,fn)=>{events[name]=fn},fetch:async url=>Response.json(String(url).endsWith('patch-sharing-config.json')?{apiURL:'https://api.example/shares/'}:{version:publishedVersion,snapshot:data,notes:publishedNotes,more:false})};scope.window=scope;
  vm.runInNewContext(sharingSource,scope);
  const make=(cls)=>{const node=new ShareTestElement('div');node.className=cls;return node};
  await scope.LampyPatchShare.setup({load:value=>loaded=value,renderHeader:()=>{headerRenders++},renderPatch:()=>{renders++;const patch=make('fixturePatchView'),toolbar=make('fixturePatchToolbar');toolbar.append(make('fixturePatchToolbarLeft'),make('fixturePatchStats'),make('fixturePatchToolbarRight'));patch.append(toolbar,make('fixturePatchControlBody'),make('fixturePatchPage'));sheet.append(patch)},fixtureSummary:()=>'<div>Fixture summary</div>',positionSummary:()=>'<div>Position summary</div>',controlMarkup:()=>'<table>Console Info</table>',exportPatch(){}});
@@ -123,6 +123,10 @@ ShareTestElement.prototype.querySelectorAll=function(selector){if(selector==='h1
  assert(!notice.hidden && notice.classList.contains('appUpdateNotice'));
  await notice.children[1].onclick();
  assert(notice.hidden);assert.equal(renders,2);
+ let reloads=0;scope.location.reload=()=>reloads++;
+ events.hashchange();assert.equal(reloads,0);
+ scope.location.hash='#patch-view=another.'+'a'.repeat(64);events.hashchange();assert.equal(reloads,1,'Switching viewer links in the same tab must load the new project');
+
  console.log('PASS: main patch renderer and controls retained, summaries open beside the patch, all header logos and shared notes displayed.');
 })().catch(error=>{console.error(error);process.exitCode=1});
 
@@ -193,7 +197,7 @@ console.log('PASS: 1–4 digit Fix IDs remain 16 pt with no per-cell font fittin
 })().catch(error=>{console.error(error);process.exitCode=1});
 {
  const nav=new ShareTestElement('button'),icon=new ShareTestElement('span'),svg=new ShareTestElement('svg');icon.className='appNavigationIcon';icon.append(svg);nav.append(icon);
- const scope={notes:[{seq:1},{seq:2},{seq:3}],state:{readSeq:1},bridge:{},document:{querySelector:()=>nav,querySelectorAll:()=>[]},el:(tag,text,cls)=>{const n=new ShareTestElement(tag);n.textContent=text;n.className=cls;return n}};
+ const scope={inlineEditor:null,restoreInlineEditor(){},notes:[{seq:1},{seq:2},{seq:3}],state:{readSeq:1},bridge:{},document:{querySelector:()=>nav,querySelectorAll:()=>[]},el:(tag,text,cls)=>{const n=new ShareTestElement(tag);n.textContent=text;n.className=cls;return n}};
  vm.createContext(scope);vm.runInContext(sharingSource.slice(sharingSource.indexOf(' function decorate('),sharingSource.indexOf(' function dialog(')),scope);scope.renderGeneralNotes=()=>{};scope.decorate();assert.equal(icon.querySelector('.shareBadge').textContent,'2');assert.equal(icon.children[0],svg);assert.equal(nav.children.length,1);assert.equal(nav.attributes['aria-description'],'2 unread viewer notes');scope.state.readSeq=3;scope.decorate();assert.equal(icon.querySelector('.shareBadge'),null);assert.equal(icon.children[0],svg);
 }
 console.log('PASS: unread count sits inside the existing icon anchor; zero unread notes remove the badge.');
@@ -202,14 +206,14 @@ console.log('PASS: unread count sits inside the existing icon anchor; zero unrea
 (async()=>{
  const requests=[],notes=[],replyDrafts=new Map(),savedIdentity={};let response=async data=>({seq:notes.length+1,...data}),closed=0;
  const scope={core:Core,crypto:globalThis.crypto,isViewer:true,loadedVersion:3,state:{version:3},viewer:{id:'share'},connection:null,viewerName:'Crew',viewerRole:'Lighting',replyDrafts,generalDraft:null,notes,bridge:{},document:{},sessionStorage:{getItem:()=>null,setItem:(k,v)=>savedIdentity[k]=v},decorate(){},updateViewerStatus(){},refresh:async()=>{},el:(tag,text='',cls='')=>{const n=new ShareTestElement(tag);n.textContent=text;n.className=cls;return n},request:async(target,action,method,data)=>{requests.push({...data});return response(data)}};
- vm.createContext(scope);vm.runInContext(sharingSource.slice(sharingSource.indexOf(' function newNoteDraft('),sharingSource.indexOf(' function replyDialog(')),scope);
+ vm.createContext(scope);vm.runInContext(sharingSource.slice(sharingSource.indexOf(' function newNoteDraft('),sharingSource.indexOf(' function closeGeneralNote(')),scope);
  const host=new ShareTestElement('section'),field=scope.noteComposer(host,{done:()=>closed++}),form=host.children[0];field.value='General note';field.oninput();
  response=async()=>{throw Error('Offline')};await form.onsubmit({preventDefault(){}});assert.equal(scope.generalDraft.body,'General note');assert(scope.generalDraft.error.includes('Offline'));assert.equal(closed,0);
  response=async data=>({seq:1,...data});await form.onsubmit({preventDefault(){}});assert.equal(requests[0].requestId,requests[1].requestId);assert.equal(notes[0].scope,'patch');assert.equal(notes[0].fixtureId,'');assert.equal(scope.generalDraft.body,'');assert.equal(closed,1);
  scope.loadedVersion=4;const newer=new ShareTestElement('section');scope.noteComposer(newer,{done(){}});assert.equal(scope.generalDraft.version,4,'An empty reused composer takes the latest snapshot version');
  const parent={seq:8,fixtureId:'fixture-1',scope:'fixture',name:'First crew'},replyHost=new ShareTestElement('dialog');const replyField=scope.noteComposer(replyHost,{parent,done:()=>closed++});replyField.value='Reply content';replyField.oninput();await replyHost.children[0].onsubmit({preventDefault(){}});const payload=requests.at(-1);assert.equal(payload.parentSeq,8);assert.equal(payload.fixtureId,'fixture-1');assert.equal(payload.body,'Reply content');assert.equal(payload.name,'Crew');assert.equal(payload.version,4);
  scope.isViewer=false;scope.connection={id:'share',owner:'private'};scope.bridge.ownerIdentity=()=>({name:'Owner',role:''});const ownerHost=new ShareTestElement('dialog');scope.noteComposer(ownerHost,{parent,done(){}});const identityFields=ownerHost.children[0].children[0].children.map(n=>n.children[0]);assert.equal(identityFields.length,2);assert.equal(identityFields[0].value,'Owner');assert.equal(identityFields[1].required,true);
- const threading={collapsedNotes:new Set(),notes:[{...parent,body:'Original',jobRole:'Crew'},{seq:9,parentSeq:8,fixtureId:'fixture-1',name:'Second',jobRole:'Crew',body:'Reply',authorType:'viewer'}],isViewer:true,state:{},connection:null,core:Core,el:scope.el,button:(text,run,cls)=>{const n=scope.el('button',text,cls);n.onclick=run;return n},replyDialog(){}};vm.createContext(threading);vm.runInContext(sharingSource.slice(sharingSource.indexOf(' function noteCard('),sharingSource.indexOf(' function generalNotes(')),threading);const card=threading.noteCard(threading.notes[0]);assert.equal(card.querySelectorAll('.shareReplyButton').length,2);assert.equal(card.querySelectorAll('.shareNoteReply').length,1);assert(threading.noteText('fixture-1').includes('Reply — Second'));
+ const threading={collapsedNotes:new Set(),notes:[{...parent,body:'Original',jobRole:'Crew'},{seq:9,parentSeq:8,fixtureId:'fixture-1',name:'Second',jobRole:'Crew',body:'Reply',authorType:'viewer'}],isViewer:true,state:{},connection:null,core:Core,el:scope.el,button:(text,run,cls)=>{const n=scope.el('button',text,cls);n.onclick=run;return n}};vm.createContext(threading);vm.runInContext(sharingSource.slice(sharingSource.indexOf(' function noteCard('),sharingSource.indexOf(' function generalNotes(')),threading);const card=threading.noteCard(threading.notes[0]);assert.equal(card.querySelectorAll('.shareReplyButton').length,2);assert.equal(card.querySelectorAll('.shareNoteReply').length,1);assert(threading.noteText('fixture-1').includes('Reply — Second'));
  const comment=threading.notes[1];
  comment.authorType='owner';comment.createdAt=Date.UTC(2026,10,28,12);
  const ownerCard=threading.noteCard(comment,false);
@@ -219,6 +223,16 @@ console.log('PASS: unread count sits inside the existing icon anchor; zero unrea
  await toggle.onclick();assert.equal(toggle.textContent,'Show');assert.equal(toggle.attributes['aria-expanded'],'false');
  assert.equal(threading.noteCard(comment,false).dataset.collapsed,'true');
  await toggle.onclick();assert.equal(ownerCard.dataset.collapsed,'false');
+ const actions=[],mine={...comment,mine:true};
+ threading.openInlineEditor=(card,n,action)=>actions.push([card,n,action]);
+ threading.mutateNote=async(n,method)=>actions.push(method);
+ let confirms=0;threading.confirm=()=>{confirms++;return false};
+ const myCard=threading.noteCard(mine,false);
+ await myCard.querySelector('.shareEditButton').onclick();await myCard.querySelector('.shareReplyButton').onclick();
+ assert.deepEqual(actions,[[myCard,mine,'edit'],[myCard,mine,'reply']]);
+ await myCard.querySelector('.shareDeleteButton').onclick();assert.equal(confirms,1);assert.equal(actions.length,2);
+ threading.isViewer=false;threading.connection={owner:'owner'};await threading.noteCard(comment,false).querySelector('.shareDeleteButton').onclick();
+ assert.equal(confirms,1);assert.equal(actions.at(-1),'DELETE','Owner moderation deletes without a prompt');
  console.log('PASS: general note and reply composer identity, parent linkage, failed-draft retention, idempotent retry, refreshed versions and threaded rendering.');
 })().catch(error=>{console.error(error);process.exitCode=1});
 

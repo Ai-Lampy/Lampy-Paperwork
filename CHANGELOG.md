@@ -1,3 +1,8 @@
+## V62.6 — Inline shared note actions and viewer tab titles
+
+- Edit and reply directly on shared notes. Owner deletion takes one click, and action labels stay on one line.
+- Opening a viewer link in an existing Lampy tab loads the shared project and its tab title.
+
 ## V62.5 — Shared note management and viewer columns
 
 - Share a viewer link and manage the patch directly from its owner browser.

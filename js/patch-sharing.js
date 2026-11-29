@@ -4,7 +4,7 @@
  const API=new URL('./js/patch-sharing-config.json',location.href),KEY='lampy-patch-share-owners-v1';
  let bridge,base,projectKey='',connection=null,state=null,polling=false,loadedVersion=0,notes=[],viewerError='',viewerPending=false,header,status,viewerName='',viewerRole='';
  const collapsedNotes=new Set();
- let patchUpdateNotice;
+ let patchUpdateNotice,inlineEditor=null;
  const drafts=new Map(),replyDrafts=new Map();let summaryPane=null,summaryKind='',generalDock=null,generalPopup=null,generalAnchor=null,generalDraft=null;
  const viewer=isViewer&&match?{id:match[1],token:match[2]}:null;
  let registry={};try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))registry=saved}catch{}
@@ -12,7 +12,7 @@
  function button(label,run,className='btn'){const node=el('button',label,className);node.type='button';node.onclick=async()=>{node.disabled=true;try{await run()}catch(error){showError(error.name==='TimeoutError'||error.name==='AbortError'?Error('The sharing service took too long to respond. Try again.'):error instanceof TypeError?Error('Could not reach the sharing service. Check your connection and try again.'):error)}finally{node.disabled=false}};return node}
  function showError(error){const hostDialog=document.querySelector('dialog.shareDialog[open]'),container=hostDialog||status||dialog('Patch sharing');let host=container.querySelector('.shareError');if(!host){host=el('p','','shareError');container.append(host)}host.textContent=error.message||String(error);host.setAttribute('role','alert')}
  function saveRegistry(){localStorage.setItem(KEY,JSON.stringify(registry))}
- function useProject(key){if(isViewer)return;if(key!==projectKey){collapsedNotes.clear();closeSummary();replyDrafts.clear()}projectKey=core.ID.test(key||'')?key:crypto.randomUUID();connection=registry[projectKey]||null;state=null;notes=[];if(bridge)refresh().catch(()=>{})}
+ function useProject(key){if(isViewer)return;if(key!==projectKey){closeInlineEditor();collapsedNotes.clear();closeSummary();replyDrafts.clear()}projectKey=core.ID.test(key||'')?key:crypto.randomUUID();connection=registry[projectKey]||null;state=null;notes=[];if(bridge)refresh().catch(()=>{})}
  function viewerLink(connection){const url=new URL(location.href);url.search='';url.hash='patch-view='+connection.id+'.'+connection.viewer;return url.href}
  let authorKey;
  function viewerAuthorKey(){
@@ -57,13 +57,13 @@
    bridge?.resizePatch?.();
   },'shareCollapseButton');
   if(!state?.revoked&&(isViewer||connection?.owner)){
-   const reply=button('Reply',()=>replyDialog(note),'shareReplyButton');
+   const reply=button('Reply',()=>openInlineEditor(card,note,'reply'),'shareReplyButton');
    reply.setAttribute('aria-label','Reply to note from '+note.name);
    controls.append(reply);
   }
-  if(isViewer&&note.mine)controls.append(button('Edit',()=>editNote(note),'shareEditButton'));
+  if(isViewer&&note.mine)controls.append(button('Edit',()=>openInlineEditor(card,note,'edit'),'shareEditButton'));
   if(connection?.owner||isViewer&&note.mine)controls.append(button('Delete',async()=>{
-   if(confirm('Delete this note? Its replies will stay in the thread.'))await mutateNote(note,'DELETE');
+   if(connection?.owner||confirm('Delete this note? Its replies will stay in the thread.'))await mutateNote(note,'DELETE');
   },'shareDeleteButton'));
   controls.append(toggle);
   card.append(header,el('span',note.body,'shareNoteBody'),controls);
@@ -87,13 +87,45 @@
    if(target===(isViewer?viewer:connection))await refresh();
   }
  }
- function editNote(note){
-  const d=dialog('Edit note'),field=el('textarea','','shareComposeText');
-  field.setAttribute('aria-label','Note text');field.value=note.body;field.rows=4;field.maxLength=2000;
-  d.append(field,button('Save',async()=>{
-   if(!field.value.trim()){field.focus();throw Error('Enter a note before saving.')}
-   await mutateNote(note,'PUT',field.value);d.close();
-  },'btn primary'));field.focus();
+ function closeInlineEditor(){
+  if(!inlineEditor)return;
+  inlineEditor.host.remove();inlineEditor=null;
+ }
+ function openInlineEditor(card,note,action){
+  const current=inlineEditor;
+  if(current?.host.parentElement===card&&current.action===action){current.host.querySelector('textarea')?.focus();return}
+  if(current?.host.querySelector('[aria-busy="true"]'))return;
+  closeInlineEditor();closeGeneralNote();
+  const host=el('div','','shareInlineEditor');host.dataset.action=action;
+  const editor={host,seq:note.seq,action,pane:card.closest('.shareSummaryPane')};
+  inlineEditor=editor;
+  const close=()=>{if(inlineEditor===editor){closeInlineEditor();decorate()}};
+  const cancel=button('Cancel',()=>{if(host.querySelector('[aria-busy="true"]'))return;if(action==='reply')replyDrafts.delete(note.seq);close()},'shareInlineCancel');
+  host.onclick=event=>event.stopPropagation();
+  host.onkeydown=event=>{event.stopPropagation();if(event.key==='Escape'){event.preventDefault();cancel.click()}};
+  card.append(host);
+  if(action==='reply'){
+   noteComposer(host,{parent:note,done:close});host.querySelector('form').append(cancel);return;
+  }
+  const form=el('form'),field=el('textarea','','shareComposeText'),message=el('p','','shareError'),save=el('button','Save','btn primary');
+  field.setAttribute('aria-label','Note text');field.value=note.body;field.required=true;field.rows=3;field.maxLength=2000;
+  message.setAttribute('role','status');save.type='submit';
+  form.onsubmit=async event=>{
+   event.preventDefault();if(save.disabled)return;
+   if(!field.value.trim()){message.textContent='Enter a note before saving.';field.focus();return}
+   field.readOnly=true;save.disabled=cancel.disabled=true;form.setAttribute('aria-busy','true');
+   try{await mutateNote(note,'PUT',field.value);close()}
+   catch(error){message.textContent=error.message}
+   finally{field.readOnly=false;save.disabled=cancel.disabled=false;form.removeAttribute('aria-busy')}
+  };
+  field.onkeydown=event=>{if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)&&!event.isComposing){event.preventDefault();form.requestSubmit()}};
+  form.append(field,message,save,cancel);host.append(form);field.focus();
+ }
+ function restoreInlineEditor(){
+  if(!inlineEditor||inlineEditor.host.isConnected)return;
+  const {host,seq,pane}=inlineEditor;
+  const scope=pane||document.querySelector('.fixturePatchView');
+  scope?.querySelector('.shareNote[data-note-seq="'+seq+'"]')?.append(host);
  }
  function noteDate(note){
   if(!note.createdAt)return '';
@@ -127,16 +159,16 @@
  function noteText(id){return notes.filter(note=>note.fixtureId===id).map(note=>(note.parentSeq?'Reply — ':'')+note.name+' ('+note.jobRole+(noteDate(note)?' · '+noteDate(note):'')+'): '+note.body).join('\n')}
  function noteMarkup(id){const host=el('div');notesFor(id).forEach(note=>host.append(noteCard(note)));return host.innerHTML}
  function generalNotes(){return notes.filter(note=>(note.scope==='patch'||note.fixtureId==='')&&!note.parentSeq)}
- function renderGeneralNotes(scope=document){if(summaryKind==='ownerNotes')openSummary('ownerNotes');const patch=scope.querySelector?.('.fixturePatchView');if(!patch)return;const items=generalNotes();
+ function renderGeneralNotes(scope=document){if(summaryKind==='ownerNotes'&&!summaryPane?.querySelector('.shareInlineEditor'))openSummary('ownerNotes');const patch=scope.querySelector?.('.fixturePatchView');if(!patch)return;const items=generalNotes();
   if(isViewer){
    const toolbar=patch.querySelector('.fixturePatchToolbarLeft');
    const existing=toolbar?.querySelector('.shareNotesPaneButton');
    if(items.length&&!existing)toolbar?.append(button('Notes',()=>openSummary('notes'),'btn shareNotesPaneButton'));
    if(!items.length)existing?.remove();
-   if(summaryKind==='notes'&&summaryPane)openSummary('notes');
+   if(summaryKind==='notes'&&summaryPane&&!summaryPane.querySelector('.shareInlineEditor'))openSummary('notes');
    return;
   }
-  let section=patch.querySelector('.shareGeneralNotes');if(!items.length){section?.remove();return}if(!section){section=el('section','','shareGeneralNotes');patch.append(section)}section.replaceChildren(el('h2','General patch notes'));items.forEach(note=>section.append(noteCard(note)))}
+  let section=patch.querySelector('.shareGeneralNotes');if(!items.length){section?.remove();return}if(!section){section=el('section','','shareGeneralNotes');patch.append(section)}if(section.querySelector('.shareInlineEditor'))return;section.replaceChildren(el('h2','General patch notes'));items.forEach(note=>section.append(noteCard(note)))}
  function allDrafts(){return [...drafts.values(),...replyDrafts.values(),generalDraft].filter(Boolean)}
  function newNoteDraft(){return {body:'',requestId:crypto.randomUUID(),version:isViewer?loadedVersion:state?.version,error:'',sending:false,payload:null}}
  function noteIdentity(){if(isViewer)return {name:viewerName,role:viewerRole};try{const saved=JSON.parse(sessionStorage.getItem('lampy-share-identity:'+connection?.id)||'null');if(saved)return saved}catch{}return bridge.ownerIdentity?.()||{name:'',role:''}}
@@ -146,18 +178,15 @@
   const identity=noteIdentity(),form=el('form'),fields={},identityRow=el('div','','shareIdentity'),field=el('textarea','','shareComposeText'),message=el('p','','shareError'),submit=el('button',parent?'Post reply':'Post note','btn primary');
   if(!identity.name?.trim()||!identity.role?.trim())for(const [key,label] of [['name','Name'],['role','Job Role']]){const wrapper=el('label',label),input=el('input');input.name=key;input.required=true;input.maxLength=120;input.value=identity[key]||'';wrapper.append(input);identityRow.append(wrapper);fields[key]=input}
   field.rows=4;field.maxLength=2000;field.required=true;field.value=draft.body;field.setAttribute('aria-label',parent?'Reply':'General patch note');field.placeholder=parent?'Write your reply…':'Add a general patch note…';submit.type='submit';message.setAttribute('role','status');
-  const sync=()=>{field.readOnly=draft.sending;submit.disabled=draft.sending;message.textContent=draft.sending?'Sending…':draft.error;message.hidden=!message.textContent};draft.sync=sync;
+  const sync=()=>{form.setAttribute('aria-busy',String(draft.sending));field.readOnly=draft.sending;submit.disabled=draft.sending;message.textContent=draft.sending?'Sending…':draft.error;message.hidden=!message.textContent};draft.sync=sync;
   field.oninput=()=>{draft.body=field.value;draft.error='';sync()};field.onkeydown=event=>{if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)&&!event.isComposing){event.preventDefault();form.requestSubmit()}};
-  form.onsubmit=async event=>{event.preventDefault();if(draft.sending)return;draft.body=field.value;const name=(fields.name?.value||identity.name||'').trim(),role=(fields.role?.value||identity.role||'').trim();
+  form.onsubmit=async event=>{event.preventDefault();if(draft.sending)return;draft.body=field.value;const target=isViewer?viewer:connection,name=(fields.name?.value||identity.name||'').trim(),role=(fields.role?.value||identity.role||'').trim();
    try{const payload=core.note({requestId:draft.requestId,scope:parent?(parent.scope||'fixture'):'patch',fixtureId:parent?.fixtureId||'',parentSeq:parent?.seq,name,jobRole:role,body:draft.body,version:draft.version});
     if(draft.payload&&JSON.stringify({...payload,requestId:''})!==JSON.stringify({...draft.payload,requestId:''})){draft.requestId=crypto.randomUUID();payload.requestId=draft.requestId}draft.payload=payload;draft.sending=true;sync();
-    const saved=await request(isViewer?viewer:connection,'notes','POST',payload);if(!notes.some(note=>note.seq===saved.seq))notes.push(saved);try{sessionStorage.setItem('lampy-share-identity:'+(isViewer?viewer.id:connection.id),JSON.stringify({name,role}))}catch{}if(isViewer){viewerName=name;viewerRole=role}draft.body='';draft.error='';draft.payload=null;draft.requestId=crypto.randomUUID();draft.version=isViewer?loadedVersion:state?.version;decorate(document);updateViewerStatus();done();
-   }catch(error){draft.error=error.message+' Your text is kept here.';if(error.status===409){await refresh().catch(()=>{});if(!isViewer){draft.version=state?.version;draft.requestId=crypto.randomUUID();draft.payload=null}}}finally{draft.sending=false;sync()}
+    const saved=await request(target,'notes','POST',payload);if(target!==(isViewer?viewer:connection))return;if(!notes.some(note=>note.seq===saved.seq))notes.push(saved);try{sessionStorage.setItem('lampy-share-identity:'+(isViewer?viewer.id:connection.id),JSON.stringify({name,role}))}catch{}if(isViewer){viewerName=name;viewerRole=role}draft.body='';draft.error='';draft.payload=null;draft.requestId=crypto.randomUUID();draft.version=isViewer?loadedVersion:state?.version;decorate(document);updateViewerStatus();done();
+   }catch(error){if(target!==(isViewer?viewer:connection))return;draft.error=error.message+' Your text is kept here.';if(error.status===409){await refresh().catch(()=>{});if(!isViewer){draft.version=state?.version;draft.requestId=crypto.randomUUID();draft.payload=null}}}finally{draft.sending=false;sync()}
   };
   form.append(identityRow,field,message,submit);host.append(form);sync();(fields.name||field).focus();return field;
- }
- function replyDialog(note){
-  if(isViewer&&(!viewerName.trim()||!viewerRole.trim())){guidance(()=>replyDialog(note));return}closeGeneralNote();const d=dialog('Reply to '+note.name);const quote=el('blockquote',note.body,'shareReplyQuote');d.append(quote);noteComposer(d,{parent:note,done:()=>d.close()});
  }
  function closeGeneralNote(){generalPopup?.remove();generalPopup=null;generalDock?.querySelector('button')?.setAttribute('aria-expanded','false')}
  function openGeneralNote(){
@@ -171,14 +200,15 @@
  }
  function mountGeneralNote(anchor){generalAnchor=anchor;if(!generalDock){generalDock=el('div','','shareGeneralNoteDock');const add=button('+ Note',openGeneralNote,'btn primary shareGeneralNoteButton');add.setAttribute('aria-expanded','false');add.setAttribute('aria-haspopup','dialog');generalDock.append(add);document.body.append(generalDock)}generalDock.hidden=false;positionGeneralNote();window.requestAnimationFrame?.(positionGeneralNote)}
  function decorate(scope=document){
+  if(inlineEditor&&!notes.some(note=>note.seq===inlineEditor.seq))closeInlineEditor();
   renderGeneralNotes(scope);
   scope.querySelectorAll('.fixturePatchView [data-patch-row]').forEach(row=>{
    const cell=row.querySelector('[data-patch-column="notes"]');if(!cell)return;
-   const old=cell.querySelector('.shareNotes');const list=el('div','','shareNotes');notesFor(row.dataset.patchRow).forEach(note=>list.append(noteCard(note)));
+   const old=cell.querySelector('.shareNotes');if(old?.querySelector('.shareInlineEditor'))return;const list=el('div','','shareNotes');notesFor(row.dataset.patchRow).forEach(note=>list.append(noteCard(note)));
    if(old)old.replaceWith(list);else cell.append(list);
    if(isViewer){attachNoteEditor(cell,row.dataset.patchRow)}
   });
-  bridge?.resizePatch?.();
+  restoreInlineEditor();bridge?.resizePatch?.();
   const nav=document.querySelector('[data-sheet-tab="fixturePatch"]');if(nav){nav.querySelector('.shareBadge')?.remove();nav.removeAttribute('aria-description');const count=notes.filter(note=>note.authorType!=='owner'&&note.seq>(state?.readSeq||0)).length;if(count){const badge=el('span',String(count),'shareBadge');badge.title=count+' unread viewer notes';nav.setAttribute('aria-description',badge.title);(nav.querySelector('.appNavigationIcon')||nav).append(badge)}}
  }
  function dialog(title,dismissOutside=false){document.querySelector('dialog.shareDialog')?.close();const d=el('dialog','','shareDialog');d.append(el('h2',title));if(dismissOutside){
@@ -232,7 +262,7 @@
  }
  function toolbar(){const wrap=el('div','','shareActions');wrap.append(button('Share patch',ownerDialog),button('Viewer notes',ownerNotes));return wrap}
  function decorateOwner(){if(isViewer)return;const toolbarHost=document.querySelector('.fixturePatchToolbarActions');if(toolbarHost&&!toolbarHost.querySelector('[data-share-toolbar]')){const buttons=toolbar();buttons.dataset.shareToolbar='1';toolbarHost.append(buttons)}decorate()}
- function closeSummary(){summaryPane?.remove();summaryPane=null;summaryKind=''}
+ function closeSummary(){if(inlineEditor?.pane)closeInlineEditor();summaryPane?.remove();summaryPane=null;summaryKind=''}
  function closeSummaryOnOutsideClick(event){if(summaryPane&&!summaryPane.contains(event.target)&&!event.target.closest?.('dialog.shareDialog'))closeSummary()}
  function openSummary(kind){
   summaryKind=kind;if(!summaryPane){summaryPane=el('aside','','frontEditorPane fixtureSummaryPane shareSummaryPane');summaryPane.setAttribute('aria-label','Patch summary');document.body.append(summaryPane)}
@@ -265,7 +295,7 @@
    patch.querySelectorAll('.fixturePatchGroupGear,.fixturePatchLock').forEach(n=>{n.disabled=true;n.setAttribute('tabindex','-1');n.setAttribute('aria-hidden','true');n.removeAttribute('onclick')});patch.querySelectorAll('.fixturePatchTable input,.fixturePatchTable select').forEach(n=>n.disabled=true);
    const details=el('details','','sharePatchDetails'),body=el('div','','sharePatchDetailsBody');details.append(el('summary','Console Info & Notes'));body.innerHTML=bridge.controlMarkup(state.snapshot.control);const items=state.snapshot.summaryNotes||[];if(items.some(note=>note.trim())){body.append(el('h3','Notes'));const list=el(state.snapshot.summaryNoteStyle==='numbered'?'ol':'ul');items.filter(note=>note.trim()).forEach(note=>list.append(el('li',note)));body.append(list)}patch.append(details);details.append(body);
   }
-  decorate(sheet);if(summaryPane)openSummary(summaryKind);
+  decorate(sheet);if(summaryPane&&summaryKind!=='notes')openSummary(summaryKind);
  }
  function guidance(onContinue){
   const d=dialog('Using the shared Fixture Patch'),list=el('ol'),form=el('form'),identity=el('div','','shareIdentity');
@@ -289,14 +319,14 @@
   try{if(!viewer)throw Error('This viewer link is incomplete or invalid. Ask the owner for a new link.');const result=await readState(viewer,notes);viewerError='';if(loadedVersion&&loadedVersion!==result.version&&!force){viewerPending=true;notes=result.notes;state.noteEpoch=result.noteEpoch;decorate(document);updateViewerStatus();return}
    const updating=loadedVersion!==0&&loadedVersion!==result.version;
    function applySnapshot(){
-    state=result;notes=result.notes;
+    state=result;notes=result.notes;document.title=result.snapshot.title+' ~ Fixture Patch';
     bridge.load(result.snapshot,updating);loadedVersion=result.version;
     for(const draft of allDrafts()){
      draft.version=loadedVersion;draft.requestId=crypto.randomUUID();draft.payload=null;
      if(draft.body.trim())draft.error='Patch updated. Review your note before sending.';
      draft.sync?.();
     }
-    viewerPending=false;bridge.renderHeader();document.title=result.snapshot.title+' ~ Fixture Patch';renderViewer();
+    viewerPending=false;bridge.renderHeader();renderViewer();
    }
    if(!loadedVersion||updating){
     if(updating&&bridge.preserveReadingPosition)bridge.preserveReadingPosition(applySnapshot);
@@ -322,7 +352,7 @@
    }catch(error){draft.error=error.message+' Click the cell and press Enter to retry.';if(error.status===409){draft.error=error.message+' Your text is kept in this cell.';refreshViewer().catch(()=>{})}showError(error)}finally{draft.sending=false;draft.sync()}
   };
   field.onblur=send;field.onkeydown=event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();send().then(()=>{if(!draft.error)field.blur()})}};
-  cell.onclick=event=>{if(event.target.closest?.('button,a'))return;if(event.target!==field)field.focus()};cell.append(field,message);sync();
+  cell.onclick=event=>{if(event.target.closest?.('button,a,.shareInlineEditor'))return;if(event.target!==field)field.focus()};cell.append(field,message);sync();
  }
  async function prepareSnapshot(){
   const raw=await bridge.snapshot(),logos={};for(const [key,logo] of Object.entries(raw.logos||{})){const source=logo?.dataUrl||logo?.src;if(!source)continue;
@@ -335,7 +365,12 @@
   }return core.snapshot({...raw,logos});
  }
  async function setup(options){
-  bridge=options;document.addEventListener?.('click',closeSummaryOnOutsideClick,true);
+  bridge=options;
+  const initialHash=location.hash;
+  window.addEventListener('hashchange',()=>{
+   if(location.hash!==initialHash&&(isViewer||location.hash.startsWith('#patch-view=')))location.reload();
+  });
+  document.addEventListener?.('click',closeSummaryOnOutsideClick,true);
   if(isViewer){document.body.classList.add('shareViewerMode');document.body.classList.add('hasAppNavigation');const footerLink=document.querySelector('.appFooterBrandLink');if(footerLink){footerLink.removeAttribute('onclick');footerLink.href=location.href;footerLink.onclick=event=>{event.preventDefault();header?.scrollIntoView({behavior:'smooth'})}}header=document.querySelector('.topHeader');header.id='shareViewHeader';header.classList.add('shareViewerHeader');window.addEventListener('scroll',positionGeneralNote,true);window.addEventListener('resize',positionGeneralNote);
    patchUpdateNotice=el('aside','','appUpdateNotice sharePatchUpdateNotice');
    patchUpdateNotice.setAttribute('aria-label','Shared patch update');

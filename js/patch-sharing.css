@@ -28,8 +28,8 @@ body.shareViewerMode{padding-left:0!important}
 
 /* Note controls sit above the transparent inline editor without changing row geometry. */
  .shareNote{position:relative}
-.shareNoteControls{display:flex;gap:4px;position:absolute;right:3px;top:2px;opacity:0;pointer-events:none;background:inherit}
-.shareNoteControls button{border:1px solid #777;border-radius:4px;padding:2px 5px;background:#fff;color:#111;font:12px/1.3 var(--app-font);cursor:pointer}
+.shareNoteControls{display:flex;flex-wrap:wrap;justify-content:flex-end;width:max-content;max-width:100%;gap:4px;position:absolute;right:3px;top:2px;opacity:0;pointer-events:none;background:inherit}
+.shareNoteControls button{flex:0 0 auto;white-space:nowrap;word-break:normal;overflow-wrap:normal;border:1px solid #777;border-radius:4px;padding:2px 5px;background:#fff;color:#111;font:12px/1.3 var(--app-font);cursor:pointer}
 .shareNote:hover>.shareNoteControls,.shareNote:focus-within>.shareNoteControls{opacity:1;pointer-events:auto}
 .shareNote[data-collapsed="true"]>:is(.shareNoteBody,.shareReplies),.shareNote[data-collapsed="true"]>strong>.shareNoteDate,.shareNote[data-collapsed="true"]>.shareNoteControls>.shareReplyButton{display:none}
 .shareReplies{margin-top:6px;padding-left:9px;border-left:2px solid #7776}
@@ -39,7 +39,7 @@ body.shareViewerMode{padding-left:0!important}
 .shareGeneralNoteButton{opacity:.85}
 .shareViewerMode .fixturePatchView td.notes .shareNoteEntry{pointer-events:none}.shareViewerMode .fixturePatchView td.notes .shareNoteEntry:focus,.shareViewerMode .fixturePatchView td.notes .shareNoteEntry[data-draft="true"]{pointer-events:auto;z-index:2}
 .shareGeneralNoteAnchor{display:inline-block;width:82px;min-height:34px}.shareGeneralNoteDock{position:fixed;z-index:27}.shareGeneralNoteDock[hidden]{display:none}.shareGeneralNoteButton{margin:0!important}.shareGeneralNotePopup{position:fixed;top:calc(100% + 8px);right:0;box-sizing:border-box;width:min(380px,calc(100vw - 24px));max-height:var(--share-note-room,70vh);overflow:auto;padding:14px;border:1px solid #999;border-radius:8px;background:#fff;box-shadow:0 5px 20px #0003;color:#111;font-family:var(--app-font)}
-.shareGeneralNoteHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.shareGeneralNoteHeading h2{font-size:17px;margin:0 0 10px}.shareGeneralNoteHeading .close{align-self:flex-start}.shareComposeText{box-sizing:border-box;width:100%;min-height:100px;padding:8px;resize:vertical;font:14px/1.4 var(--app-font)}.shareGeneralNotePopup form>.btn{margin-top:8px}.shareGeneralNotes{margin:12px 0;border-top:1px solid #ccc;padding:12px 0}.shareGeneralNotes>h2{font:700 18px var(--app-font)}.shareReplyQuote{margin:12px 0;padding:10px;border-left:3px solid #999;background:#f4f5f7;white-space:pre-wrap;overflow-wrap:anywhere}.shareGeneralNotePopup .shareError:empty{display:none}
+.shareGeneralNoteHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.shareGeneralNoteHeading h2{font-size:17px;margin:0 0 10px}.shareGeneralNoteHeading .close{align-self:flex-start}.shareComposeText{box-sizing:border-box;width:100%;min-height:100px;padding:8px;resize:vertical;font:14px/1.4 var(--app-font)}.shareGeneralNotePopup form>.btn{margin-top:8px}.shareGeneralNotes{margin:12px 0;border-top:1px solid #ccc;padding:12px 0}.shareGeneralNotes>h2{font:700 18px var(--app-font)}.shareGeneralNotePopup .shareError:empty{display:none}
 @media(hover:none){.shareNoteControls{position:static;justify-content:flex-end;opacity:1;pointer-events:auto}}
 @media print{.shareNoteControls,.shareGeneralNoteDock{display:none!important}}
 
@@ -77,3 +77,11 @@ body.shareViewerMode{padding-left:0!important}
 
 .shareReplies .shareReplies .shareReplies .shareReplies{padding-left:0;border-left:0}
 .shareSummaryPane[aria-label="Viewer notes"] .frontEditorBody>strong{display:block;margin:10px 0 3px}
+
+.shareNote:has(>.shareInlineEditor)>.shareNoteControls,.shareNote:has(>.shareInlineEditor[data-action="edit"])>.shareNoteBody{display:none}
+.fixturePatchView td.notes .shareNote:has(.shareInlineEditor){width:100%}
+.shareInlineEditor{position:relative;margin-top:4px;white-space:normal}
+.shareInlineEditor .shareComposeText{display:block;width:100%;min-height:4em;margin:0 0 4px}
+.shareInlineEditor button{width:auto;white-space:nowrap;margin-right:4px}
+.shareInlineEditor .shareIdentity input{box-sizing:border-box;width:100%;min-width:0}
+.shareInlineEditor .shareError:empty{display:none}
