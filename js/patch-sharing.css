@@ -59,7 +59,11 @@ body.shareViewerMode{padding-left:0!important}
 .patchPdfGroup td.notes .patchPdfCellText:empty{display:none}
 .patchPdfGroup td.notes>.shareNotes{width:100%;display:grid;justify-items:center}
 .patchPdfGroup td.notes .shareNotes>.shareNote{justify-self:center}
-.patchPdfGeneralNotes>.shareNote{margin:5px 0}
+.patchPdfGeneralNotes{margin:4px 0 0;padding:4px 0;border:0}
+.patchPdfGeneralNotes>h2{margin:0 0 4px;font-size:16px}
+.patchPdfGeneralNotes .shareNote{width:fit-content;max-width:100%;margin:2px 0;padding:3px 6px;font-size:13px;line-height:1.2}
+.patchPdfGeneralNotes .shareNote strong{font-size:12px}
+.patchPdfGeneralNotes .shareReplies{margin-top:3px;padding-left:6px}
 .patchPdfGeneralNotes .shareNoteBody{display:block}
 #fixturePatchPdfModal .patchPdfNotesOptions{display:block}
 #fixturePatchPdfModal .patchPdfNotesOptions>summary,#fixturePatchPdfModal .pdfPreviewFormatting>summary{font-size:14px;font-weight:700;cursor:pointer}

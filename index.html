@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Lampy Paperwork — browser-based lighting paperwork, fixture patch, power, network, rack and MVR tools." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Cpath d='M21 9h22v8l-5 9v9h-4v20h-4V35h-4v-9l-5-9z' fill='%23fff'/%3E%3C/svg%3E" />
-<title>Lampy Paperwork V62.2</title>
+<title>Lampy Paperwork V62.3</title>
 <style>
 :root{--label-w:18mm;--label-h:34mm;--label-gap:0.5mm;--gap-y:2mm;--radius:3mm;--border:1mm;--border-col:#ffffff;--front-aux-w:18mm;--front-aux-h:34mm;--front-output-w:72mm;--front-output-h:34mm;--rear-soca-w:70mm;--rear-soca-h:50mm;--rear-aux-w:85mm;--rear-aux-h:30mm;--rear-aux-gap:5mm;--rear-output-w:90mm;--rear-output-h:60mm;--top-size:18pt;--bottom-size:14pt;--top-align:center;--bottom-align:center;--top-v-align:center;--bottom-v-align:center;--top-font:Cochin,'Times New Roman',Times,serif;--bottom-font:Cochin,'Times New Roman',Times,serif;--top-weight:700;--bottom-weight:700;--top-transform:none;--bottom-transform:none;--top-text-align:center;--bottom-text-align:center;--app-font:Arial,Helvetica,sans-serif;--project-header-font:Arial,Helvetica,sans-serif;--project-subheader-font:Arial,Helvetica,sans-serif;--project-body-font:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}body{margin:0;font-family:var(--project-body-font);background:#f6f7f9;color:#111}h1{margin:0;font-size:28px;font-family:var(--project-header-font)}h2{font-family:var(--project-header-font)}h3,h4{font-family:var(--project-subheader-font)}h2,h3{margin:0 0 12px}button,input,select,textarea{font-style:inherit;font-variant-caps:inherit;font-weight:inherit;font-width:inherit;font-size:inherit;line-height:inherit;font-family:inherit;font-size-adjust:inherit;font-kerning:inherit;font-variant-alternates:inherit;font-variant-ligatures:inherit;font-variant-numeric:inherit;font-variant-east-asian:inherit;font-variant-position:inherit;font-variant-emoji:inherit;font-feature-settings:inherit;font-optical-sizing:inherit;font-variation-settings:inherit}.reportIssueBtn{border:2px solid #111;background:#fff;color:#111;border-radius:60px;padding:8px 8px;font-weight:900;text-decoration:none;white-space:nowrap}.reportIssueBtn:hover{background:#111;color:#fff}.btn{border:2px solid #000;background:rgb(217, 217, 217);border-radius:7px;padding:10px 12px;cursor:pointer}.btn:hover{background:#f7f9fc}.btn.primary{background:#00a61d;color:#fff;border:2px solid #000;font-weight:700}.btn.danger{color:#b42318}.btn.add{font-weight:800;font-size:14px;line-height:1;padding:8px;background:#00a61d;color:#fff;border:2px solid #000}.gear{font-size:24px;border:1px solid #d9dee7;background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer}.gear:hover{background:#f7f9fc}.tourLogoSlot{display:flex;align-items:center;justify-content:center;width:165px;min-width:0;max-width:100%}.tourLogo{display:block;max-width:160px;max-height:54px;object-fit:contain}.tourLogoExport{position:absolute;top:5mm;right:5mm;z-index:3}.tourLogoUploadPreview{border:1px dashed #cfd6e1;border-radius:8px;background:#fff;min-height:130px;display:flex;align-items:center;justify-content:center;padding:14px}.tourLogoUploadPreview img{max-width:260px;max-height:120px;object-fit:contain}.logoActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.menuButton{position:fixed;right:18px;top:18px;z-index:18;border:1px solid #d9dee7;background:#111;color:#fff;border-radius:999px;width:46px;height:46px;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(16,24,40,.18)}.menuButton:hover{background:#2a2a2a}.actionSidebar{position:fixed;right:18px;top:74px;width:min(260px,calc(100vw - 36px));z-index:17;border:1px solid #dfe3ea;border-radius:10px;background:#fff;box-shadow:0 18px 48px rgba(16,24,40,.22);padding:12px;transform:translateX(calc(100% + 28px));transition:transform .18s ease}.actionMenuOpen .actionSidebar{transform:translateX(0)}.actionSidebar h2{font-size:15px;margin:0 0 10px}.actionSidebar .btn{width:100%;margin:0 0 8px;text-align:left;font-weight:800}
@@ -946,7 +946,10 @@ table tbody td,table tbody th,table tbody input,table tbody select,table tbody t
 a.reportIssueBtn,.homeHero,.homeHero *,.homeGrid,.homeGrid *,.consoleControlCard,.consoleControlCard *,.npuControlCard,.npuControlCard *,.rackDeviceLibraryCard,.rackDeviceLibraryCard *,.rackSettingsCard,.rackSettingsCard *{font-family:var(--app-font)}
 /* V46 Fixture Patch layout and export. */
 .fixturePatchView{width:1400px;min-width:1400px;margin:0 auto}.fixturePatchToolbar,.fixturePatchControlBody,.fixturePatchPage{width:1400px;box-sizing:border-box}.fixturePatchPage{padding:18px 18px 28px}.fixturePatchToolbarActions{scale:.9;transform-origin:right center}.fixturePatchToolbarActions>.fixturePatchActionButton{width:110px!important;min-width:110px!important;font-size:14px}.fixturePatchToolbarActions>.fixturePatchActionStrong{font-weight:800}.fixturePatchTitle strong{font-family:var(--project-header-font)}.fixturePatchTitle span{font-family:var(--project-subheader-font)}
-.patchPdfPageHeader h2,.exportPage .patchPdfPageHeader h2{font-size:var(--patch-pdf-main-size,var(--pdf-title-size,18pt))}.patchPdfPageHeader h3,.exportPage .patchPdfPageHeader h3{font-size:var(--patch-pdf-sub-size,var(--pdf-subtitle-size,16pt))}.patchPdfScaleSlot{position:relative;width:100%;overflow:visible}.patchPdfScaledWrap{position:absolute;top:0;left:0;width:max-content;min-width:100%;transform-origin:top left}.patchPdfSupplement{display:grid;gap:4mm}.patchPdfSupplementTitle{margin:0;text-align:center;font-family:var(--project-header-font);font-size:20pt;font-weight:900;text-decoration:underline}.patchPdfSupplementTable{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--project-body-font)}.patchPdfSupplementTable th{border:2px solid #000;background:#8d8d8d;color:#fff;padding:2mm 1.5mm;font-family:var(--project-subheader-font);font-size:12pt;font-weight:900}.patchPdfSupplementTable td{border:1px solid #9b9b9b;padding:2mm 1.5mm;font-size:10pt;font-weight:700;vertical-align:top}.patchPdfSupplementTable td strong,.patchPdfSupplementTable td span{display:block}.patchPdfEmptyRevision{border:2px dashed #9b9b9b;padding:8mm;text-align:center;font-weight:800;color:#667085}
+.patchPdfPageHeader h2,.exportPage .patchPdfPageHeader h2{font-size:var(--patch-pdf-main-size,var(--pdf-title-size,18pt))}.patchPdfPageHeader h3,.exportPage .patchPdfPageHeader h3{font-size:var(--patch-pdf-sub-size,var(--pdf-subtitle-size,16pt))}.patchPdfScaleSlot{position:relative;width:100%;overflow:visible}.patchPdfScaledWrap{display:flow-root;width:100%}
+.patchPdfGroup .fixturePatchTable th{white-space:normal;overflow-wrap:anywhere}
+.patchPdfGroup td .patchPdfCellText{max-height:none;overflow:visible;overflow-wrap:anywhere}
+.patchPdfGroup td.colour .patchPdfColourPill{overflow-wrap:anywhere}.patchPdfSupplement{display:grid;gap:4mm}.patchPdfSupplementTitle{margin:0;text-align:center;font-family:var(--project-header-font);font-size:20pt;font-weight:900;text-decoration:underline}.patchPdfSupplementTable{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--project-body-font)}.patchPdfSupplementTable th{border:2px solid #000;background:#8d8d8d;color:#fff;padding:2mm 1.5mm;font-family:var(--project-subheader-font);font-size:12pt;font-weight:900}.patchPdfSupplementTable td{border:1px solid #9b9b9b;padding:2mm 1.5mm;font-size:10pt;font-weight:700;vertical-align:top}.patchPdfSupplementTable td strong,.patchPdfSupplementTable td span{display:block}.patchPdfEmptyRevision{border:2px dashed #9b9b9b;padding:8mm;text-align:center;font-weight:800;color:#667085}
 .powerSheetView{width:min(1400px,100%);max-width:1400px;min-width:0;margin-inline:auto}.powerSheetToolbar{width:min(1400px,100%);max-width:1400px;box-sizing:border-box}.powerSheetToolbarActions>.powerPrimaryAction{font-size:14px;font-weight:800;padding:8px}.powerSheetTable:not(.powerExtraSheet){width:min(1400px,100%)!important;max-width:1400px!important;table-layout:fixed!important}.powerSheetTable:not(.powerExtraSheet) .powerSocaColourCol{width:var(--power-colour-width,30px)!important;min-width:var(--power-colour-width,30px)!important;max-width:var(--power-colour-width,30px)!important;padding:1px!important}.powerSheetTable:not(.powerExtraSheet) .socaName{width:var(--power-socapex-width,112px)!important;min-width:var(--power-socapex-width,112px)!important;max-width:var(--power-socapex-width,112px)!important}.powerSheetTable:not(.powerExtraSheet) .wayCol{width:var(--power-way-width,26px)!important;min-width:var(--power-way-width,26px)!important;max-width:var(--power-way-width,26px)!important}.powerSheetTable:not(.powerExtraSheet) .fixIdCol{width:var(--power-fix-id-width,59px)!important;min-width:var(--power-fix-id-width,59px)!important;max-width:var(--power-fix-id-width,59px)!important}.powerSheetTable:not(.powerExtraSheet) .fixTypeCol{width:var(--power-fix-type-width,117px)!important;min-width:var(--power-fix-type-width,117px)!important;max-width:var(--power-fix-type-width,117px)!important;overflow:hidden}.powerSheetTable:not(.powerExtraSheet) .positionCol{width:var(--power-position-width,115px)!important;min-width:var(--power-position-width,115px)!important;max-width:var(--power-position-width,115px)!important;overflow:hidden}.powerSheetTable:not(.powerExtraSheet) .wattsCol{width:var(--power-watts-width,45px)!important;min-width:var(--power-watts-width,45px)!important;max-width:var(--power-watts-width,45px)!important}.powerSheetTable:not(.powerExtraSheet) .ampsCol{width:var(--power-amps-width,72px)!important;min-width:var(--power-amps-width,72px)!important;max-width:var(--power-amps-width,72px)!important}.powerSheetTable thead .powerHeaderTooltip{position:relative;overflow:visible!important;cursor:help}.powerSheetTable thead .powerHeaderTooltip::after{content:attr(data-column-label);position:absolute;top:calc(100% + 4px);left:50%;z-index:40;transform:translateX(-50%);visibility:hidden;opacity:0;padding:4px 6px;border-radius:4px;background:#111;color:#fff;font:800 11px/1 var(--app-font);text-decoration:none;white-space:nowrap;pointer-events:none}.powerSheetTable thead .powerHeaderTooltip:first-child::after{left:0;transform:none}.powerSheetTable thead .powerHeaderTooltip:hover::after,.powerSheetTable thead .powerHeaderTooltip:focus-visible::after{visibility:visible;opacity:1}.powerSupplyCard{width:auto!important;height:auto!important;flex:0 0 auto!important;border:2px solid #000!important;padding:6px 8px 8px!important}.powerSupplyCard .powerSupplyHead{width:100%!important;height:100%!important;column-gap:6px!important}.powerSupplyCard .powerSupplySummary{display:grid;align-content:center;gap:1px;width:70px;min-width:70px!important;overflow:hidden}.powerSupplyCard .powerSupplySummary strong{font-size:18px!important;line-height:1;overflow:hidden;text-overflow:ellipsis;padding-bottom:4px}.powerSupplyCard .powerSupplyMeta{font-size:10px;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.powerSupplyCard .phaseTotals{width:180px!important;grid-template-columns:repeat(3,58px)!important;gap:3px!important;margin-top:0!important}.powerSupplyCard .phaseTotal{width:58px!important;min-width:58px!important;padding:5px 2px 4px!important;font-size:12px}.powerMultiValueText{white-space:pre-line!important;overflow-wrap:anywhere}.powerPhaseSummary .phaseTotals{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:column!important;align-items:stretch}.powerPhaseSummary .phaseTotal{min-width:0!important}.powerPdfContent>.powerSheetView{width:1400px!important;max-width:1400px!important;margin:0!important}.powerPdfDocumentHeader{display:grid!important;grid-auto-flow:row;row-gap:3px;width:100%!important;max-width:100%!important;box-sizing:border-box;text-align:center!important;border:0!important;background:transparent!important;margin:0!important;padding:2px 12px!important}.powerPdfDocumentHeader h2,.powerPdfDocumentHeader h3,.powerPdfDocumentHeader h4{margin:0;text-align:center}.powerPdfDocumentHeader h2{font-family:var(--pdf-title-font,var(--project-header-font));font-size:var(--pdf-title-size,18pt);font-weight:var(--pdf-title-weight,700);font-style:var(--pdf-title-style,normal);text-decoration:var(--pdf-title-decoration,none);color:var(--pdf-title-colour,#111)}.powerPdfDocumentHeader h3{font-family:var(--pdf-subtitle-font,var(--project-subheader-font));font-size:var(--pdf-subtitle-size,16pt);font-weight:var(--pdf-subtitle-weight,700);font-style:var(--pdf-subtitle-style,normal);text-decoration:var(--pdf-subtitle-decoration,none);color:var(--pdf-subtitle-colour,#111)}.powerPdfDocumentHeader h4{font-family:var(--project-subheader-font);font-size:12pt;font-weight:800;color:#344054}.powerPdfDistroSummary{display:block;width:max-content;max-width:100%}.powerPdfTotals{display:grid;gap:5mm}.powerPdfTotalsGroup{display:block;width:max-content;max-width:100%}.powerPdfTotalsDistroCards{display:grid;align-items:start;gap:10px;width:max-content;max-width:100%}.powerPdfTotalsLabel{font-size:16px;font-weight:900;margin:0 0 2mm}.powerPdfPreviewPage .powerPdfContent{max-width:100%}
 /* V47.3 Power summary-card and table typography refinements. */
 .powerPhaseSummary{width:auto!important;height:auto!important;min-height:0!important;padding:8px!important}
@@ -1131,11 +1134,11 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 </style>
 <style id="dynamicPrintPageStyle">@page{size:A4 landscape;margin:5mm}
 </style>
-<link rel="stylesheet" href="js/app-sidebar.css?v=62.2">
-<script src="js/patch-pdf-front-page.js?v=62.2"></script>
-<script src="js/loom-pdf.js?v=62.2"></script>
-<script src="js/loom-colours.js?v=62.2"></script>
-<script src="js/app-sidebar.js?v=62.2"></script>
+<link rel="stylesheet" href="js/app-sidebar.css?v=62.3">
+<script src="js/patch-pdf-front-page.js?v=62.3"></script>
+<script src="js/loom-pdf.js?v=62.3"></script>
+<script src="js/loom-colours.js?v=62.3"></script>
+<script src="js/app-sidebar.js?v=62.3"></script>
 </head>
 <body>
 <header class="topHeader"><div class="top"><div id="projectHeaderLogoSlot" class="topLogoGroup"></div><div class="topTitle"><h1 id="appTitle">Untitled Project</h1><div id="viewerRevision" hidden></div></div><div class="topActions"><div id="tourLogoSlot" class="tourLogoSlot"></div><div class="projectErrorsControl" id="projectErrorsControl" hidden><button type="button" class="reportIssueBtn" id="projectErrorsButton" aria-haspopup="menu" aria-expanded="false" aria-controls="projectErrorsMenu" onclick="toggleProjectErrorsMenu()">Errors<span id="projectErrorsBadge" class="projectErrorsBadge" hidden></span></button><div id="projectErrorsMenu" class="projectErrorsMenu" role="menu" hidden></div></div></div></div>
@@ -1214,26 +1217,26 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <div id="positionPdfModal" class="modal hidden"><div class="modalCard" style="width:min(1200px,100%);"><div class="modalHead"><h2>Position Summary Export</h2><button class="close" onclick="closePositionSummaryPreview()">×</button></div><div class="exportControls"><div class="ctl"><label>Paper Size</label><select id="positionPdfPaperSize"><option value="A4">A4</option><option value="A3">A3</option><option value="A2">A2</option><option value="A1">A1</option><option value="A0">A0</option></select></div><div class="ctl"><label>Orientation</label><select id="positionPdfOrientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></div><div class="ctl" data-pdf-preview-dpi-control><label>Export DPI</label><select data-pdf-preview-dpi onchange="updatePdfPreviewDpi(this)"><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="450">450 DPI</option></select></div><div class="ctl"><label>Zoom</label><div class="zoomControls"><button class="btn" type="button" data-position-pdf-zoom="fit">Fit</button><button class="btn" type="button" data-position-pdf-zoom="0.5">50%</button><button class="btn" type="button" data-position-pdf-zoom="0.75">75%</button><button class="btn" type="button" data-position-pdf-zoom="1">100%</button><button class="btn" type="button" data-position-pdf-zoom="1.25">125%</button></div></div><div class="ctl"><label>Layout</label><select id="positionPdfLayout" onchange="updatePositionSummaryLayout(this.value)"><option value="rectangles">Rectangles</option><option value="boxes">Boxes</option></select></div><div class="ctl"><label>Columns</label><input id="positionPdfColumns" type="number" min="1" max="8" value="2" onchange="updatePositionSummaryGrid()"></div><div class="ctl"><label>Rows</label><input id="positionPdfRows" type="number" min="1" max="12" value="6" onchange="updatePositionSummaryGrid()"></div><div class="ctl"><button class="btn primary" type="button" onclick="downloadPositionSummary()">Export to PDF</button></div><div class="ctl" data-pdf-logo-preview-controls></div><div class="hint" id="positionPdfInfo"></div></div><div class="pdfPageStage"><div id="positionPdfPages"></div></div></div></div>
 <aside id="distroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2>Add Distro</h2><button class="close" type="button" onclick="closeDistroSettings()">×</button></div><div class="frontEditorBody"><div id="distroCards"></div></div></aside>
 <aside id="singleDistroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2 id="singleDistroSettingsTitle">Distro Settings</h2><button class="close" onclick="closeSingleDistroSettings()">×</button></div><div id="singleDistroSettingsBody" class="frontEditorBody"></div></aside>
-<script src="js/distro-catalogue.js?v=62.2"></script>
-<script src="js/cable-catalogue.js?v=62.2"></script>
-<script src="js/truck-pack.js?v=62.2"></script>
-<script src="js/truck-pack-view.js?v=62.2"></script>
-<link rel="stylesheet" href="js/truck-pack.css?v=62.2">
-<script src="js/project-core.js?v=62.2"></script>
-<script src="js/patch-sharing-core.js?v=62.2"></script>
-<script src="js/local-project-recovery.js?v=62.2"></script>
-<script src="js/patch-sharing.js?v=62.2"></script>
-<link rel="stylesheet" href="js/patch-sharing.css?v=62.2">
+<script src="js/distro-catalogue.js?v=62.3"></script>
+<script src="js/cable-catalogue.js?v=62.3"></script>
+<script src="js/truck-pack.js?v=62.3"></script>
+<script src="js/truck-pack-view.js?v=62.3"></script>
+<link rel="stylesheet" href="js/truck-pack.css?v=62.3">
+<script src="js/project-core.js?v=62.3"></script>
+<script src="js/patch-sharing-core.js?v=62.3"></script>
+<script src="js/local-project-recovery.js?v=62.3"></script>
+<script src="js/patch-sharing.js?v=62.3"></script>
+<link rel="stylesheet" href="js/patch-sharing.css?v=62.3">
 
-<script src="js/archive.js?v=62.2"></script>
-<script src="js/ui-support.js?v=62.2" defer></script>
-<script src="js/patch-address-review.js?v=62.2" defer></script>
-<script src="js/patch-history.js?v=62.2"></script>
-<script src="js/pdf-filenames.js?v=62.2"></script>
-<script src="js/app-updates.js?v=62.2"></script>
+<script src="js/archive.js?v=62.3"></script>
+<script src="js/ui-support.js?v=62.3" defer></script>
+<script src="js/patch-address-review.js?v=62.3" defer></script>
+<script src="js/patch-history.js?v=62.3"></script>
+<script src="js/pdf-filenames.js?v=62.3"></script>
+<script src="js/app-updates.js?v=62.3"></script>
 <script>
 'use strict';
-const VERSION='62.2';
+const VERSION='62.3';
 const AUTOSAVE_DELAY=700;
 const BACKGROUND_VALIDATION_DELAY=180;
 const DEFAULT_FONT="Cochin,'Times New Roman',Times,serif";
@@ -5524,7 +5527,7 @@ async function fixturePatchDomPdfBytes(){
   return buildPdfFileWithImages(doc.pages,doc.w,doc.h,images);
 }
 async function downloadFixturePatchPdf(){if(!patchFixtureRows().length){alert('Add fixtures before exporting the patch sheet PDF.');return}const button=document.querySelector('#fixturePatchPdfModal .btn.primary'),oldText=button?button.textContent:'';if(button){button.disabled=true;button.textContent='Building PDF...'}try{let bytes;try{bytes=await fixturePatchPreviewPdfBytes()}catch(previewError){console.warn('Fixture Patch preview PDF render failed, using measured preview vector export',previewError);bytes=await fixturePatchDomPdfBytes()}const blob=new Blob([bytes],{type:'application/pdf'}),a=document.createElement('a'),project=ensureProjectInfo().file.projectName||'lampy-paperwork',url=URL.createObjectURL(blob);a.href=url;a.download=pdfExportFilename('patch');a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1000)}catch(e){console.error(e);alert('Could not build the Fixture Patch PDF.')}finally{if(button){button.disabled=false;button.textContent=oldText||'Export to PDF'}}}
-let patchPdfShowShared=true;
+let patchPdfShowShared=true,patchPdfShowGeneral=true;
 const patchPdfHiddenAuthors=new Set();
 let patchPdfNoteGroups=new Map();
 function buildPatchPdfSharedControls(after){
@@ -5535,6 +5538,7 @@ function buildPatchPdfSharedControls(after){
   wrapper.append(input,document.createTextNode(' '+label));section.append(wrapper);
  }
  toggle('Show shared notes',patchPdfShowShared,checked=>patchPdfShowShared=checked);
+ toggle('General Notes',patchPdfShowGeneral,checked=>patchPdfShowGeneral=checked);
  const authors=new Set((globalThis.LampyPatchShare?.exportNotes||[]).map(note=>note.name));
  for(const name of [...authors].sort((a,b)=>a.localeCompare(b)))toggle(name,!patchPdfHiddenAuthors.has(name),checked=>checked?patchPdfHiddenAuthors.delete(name):patchPdfHiddenAuthors.add(name));
  after.after(section);
@@ -5554,7 +5558,7 @@ function patchPdfRowNotes(row){
 }
 function appendPatchPdfGeneralNotes(pages,d){
  const notes=patchPdfNoteGroups.get('');
- if(!notes?.length)return;
+ if(!patchPdfShowGeneral||!notes?.length)return;
  const cards=document.createElement('div');
  cards.innerHTML=LampyPatchShare.pdfNoteCards(notes);
  let section;
@@ -5579,6 +5583,21 @@ function appendPatchPdfGeneralNotes(pages,d){
 let patchPdfZoom='fit';
 function syncPatchPdfPaperControls(){if($('patchPdfShowUniverseTotal'))$('patchPdfShowUniverseTotal').checked=fixturePatchViewOptions.pdf?.showUniverseTotal!==false;if($('patchPdfShowControl'))$('patchPdfShowControl').checked=fixturePatchViewOptions.pdf?.showControl===true;const pdf=fixturePatchViewOptions.pdf||defaultPatchViewOptions().pdf;if($('patchPdfPaperSize'))$('patchPdfPaperSize').value=fixturePatchViewOptions.page.paper||($('paperSize')?.value)||'A4';if($('patchPdfOrientation'))$('patchPdfOrientation').value=fixturePatchViewOptions.page.orientation||($('orientation')?.value)||'landscape';if($('patchPdfHeaderMainSize'))$('patchPdfHeaderMainSize').value=String(pdf.headerMainSize||18);if($('patchPdfHeaderSubSize'))$('patchPdfHeaderSubSize').value=String(pdf.headerSubSize||16);if($('patchPdfShowSummary'))$('patchPdfShowSummary').checked=pdf.showSummary!==false;if($('patchPdfShowRevisionNotes'))$('patchPdfShowRevisionNotes').checked=pdf.showRevisionNotes!==false;patchPdfNotesEditor(pdf);if($('patchPdfShowSummaryNotes'))$('patchPdfShowSummaryNotes').checked=pdf.showSummaryNotes!==false;syncPatchPdfSummaryNotesVisibility()}
 function patchPdfProjectHeader(){const info=ensureProjectInfo().file,project=info.projectName||'Lampy Paperwork',version=String(info.version||'').trim(),font=fixturePatchViewOptions.titleFormat.font||PATCH_TITLE_DEFAULT_FONT,pdf=fixturePatchViewOptions.pdf||defaultPatchViewOptions().pdf;return `<div class="patchPdfPageHeader" style="font-family:${escapeAttr(font)};--patch-pdf-main-size:${pdf.headerMainSize||18}pt;--patch-pdf-sub-size:${pdf.headerSubSize||16}pt"><div><h2>${escapeHtml(project)}</h2><h3>Fixture Patch - ${escapeHtml(version?'Version '+version:'Version')}</h3></div></div>`}
+function patchPdfFixtureGroups(){
+ const sort=fixturePatchViewOptions.sortBy,sections=new Map(),normal=value=>String(value??'').trim().toLowerCase();
+ for(const row of patchPdfExportRows()){
+  const section=sort==='universe'?row.universe:sort==='position'?row.location:'';
+  const type=JSON.stringify([normal(row.manufacturer),normal(row.fixture)]);
+  const mode=JSON.stringify([normal(row.mode),normal(row.channels)]);
+  if(!sections.has(section))sections.set(section,new Map());
+  const types=sections.get(section);
+  if(!types.has(type))types.set(type,new Map());
+  const modes=types.get(type);
+  if(!modes.has(mode))modes.set(mode,{manufacturer:row.manufacturer,fixture:row.fixture,mode:row.mode,channels:row.channels,items:[]});
+  modes.get(mode).items.push(row);
+ }
+ return [...sections.values()].flatMap(types=>[...types.values()].flatMap(modes=>[...modes.values()]));
+}
 function patchPdfExportRows(){return visiblePatchRows()}
 function patchPdfExportColumns(rows=patchPdfExportRows()){return patchColumnDefinitions().filter(col=>(typeof patchPdfColumnSelection!=='undefined'&&patchPdfColumnSelection?patchPdfColumnSelection[col.key]!==false:patchColumnVisible(col.key))&&rows.some(row=>(col.key==='notes'?(String(row.notes||'').trim()||globalThis.LampyPatchShare&&patchPdfNoteGroups.get(row.id)?.length):String(patchColumnValue(row,col)??'').trim()!=='')))}
 function patchPdfHiddenColumns(rows=patchPdfExportRows()){const exported=new Set(patchPdfExportColumns(rows).map(col=>col.key));return patchColumnDefinitions().filter(col=>!exported.has(col.key))}
@@ -5607,20 +5626,22 @@ function createPatchPdfPage(d,pageIndex=0){const page=createExportPage(d,pageInd
 function appendPatchPdfPage(pages,d){const shell=document.createElement('div');shell.className='exportPageShell';const page=createPatchPdfPage(d,pages.querySelectorAll('.exportPage').length);shell.appendChild(page);pages.appendChild(shell);return {shell,page}}
 function patchPdfGroupCount(page){return page.querySelectorAll('.patchPdfGroup').length}
 function fitPatchPdfScaledGroup(slot){
-  if(!slot)return 1;const wrap=slot.querySelector('.patchPdfScaledWrap');if(!wrap)return 1;
-  wrap.style.transform='none';slot.style.height='auto';
-  const available=Math.max(1,slot.clientWidth||slot.parentElement?.clientWidth||1),tables=[...wrap.querySelectorAll('.fixturePatchTable')];
-  if(!slot.patchPdfLayout){
-    wrap.style.width='';applyPatchTableColumnWidths(slot);fitPatchTableText(slot);
-    slot.patchPdfLayout={naturalWidth:Math.max(available,wrap.scrollWidth||1),columns:tables.map(table=>{const widths=[...table.querySelectorAll('col')].map(col=>parseFloat(col.style.width)||1),total=widths.reduce((sum,width)=>sum+width,0);return widths.map(width=>width/total*100)})};
-  }
-  // Continuation pages reuse the complete group's width and column proportions.
-  // Only paper width affects scale: extra rows always continue onto another page.
-  const layout=slot.patchPdfLayout,scale=Math.min(1,available/layout.naturalWidth);
-  wrap.style.width=(available/scale)+'px';
-  tables.forEach((table,index)=>{table.style.width='100%';[...table.querySelectorAll('col')].forEach((col,column)=>col.style.width=layout.columns[index][column]+'%')});
-  fitPatchTableText(slot);const naturalHeight=Math.max(1,wrap.scrollHeight);
-  wrap.style.transform=`scale(${scale})`;slot.style.height=Math.ceil(naturalHeight*scale)+'px';slot.dataset.patchPdfScale=String(scale);return scale;
+ const table=slot.querySelector('.fixturePatchTable');
+ if(!table)return;
+ const cols=[...table.querySelectorAll('col')];
+ if(!slot.patchPdfLayout){
+  // Measure the complete group once, including notes on later pages.
+  applyPatchTableColumnWidths(slot);
+  const widths=cols.map(col=>parseFloat(col.style.width)||1);
+  const id=cols.findIndex(col=>col.dataset.patchColumn==='fixId');
+  const available=Math.max(1,slot.clientWidth);
+  const idWidth=id>=0?widths[id]:0;
+  const rest=widths.reduce((total,width)=>total+width,0)-idWidth;
+  const idPercent=rest?Math.min(100,idWidth/available*100):100;
+  slot.patchPdfLayout=widths.map((width,i)=>i===id?idPercent:width/rest*(100-idPercent));
+ }
+ table.style.width='100%';
+ cols.forEach((col,i)=>col.style.width=slot.patchPdfLayout[i]+'%');
 }
 function preparePatchPdfGroup(block,page){fitPatchPdfScaledGroup(block);return block}
 function patchPdfGroupFits(page,block){const footer=page.querySelector('.pdfPageFooter'),rect=page.getBoundingClientRect(),zoom=page.offsetHeight&&rect.height?rect.height/page.offsetHeight:1,bottom=footer?footer.getBoundingClientRect().top-6*zoom:rect.bottom-20*zoom;return block.getBoundingClientRect().bottom<=bottom}
@@ -5689,7 +5710,7 @@ function patchPreviewScrollAnchor(pages){
   stage.scrollLeft=left;
  };
 }
-function renderFixturePatchPdfPreview(){const request=++patchPdfRenderRequest;if(document.fonts?.status==='loading'){document.fonts.ready.then(()=>{if(request===patchPdfRenderRequest)renderFixturePatchPdfPreview()});return}const pages=$('patchPdfPages');if(!pages)return;const restore=patchPreviewScrollAnchor(pages);pages.innerHTML='';collectPatchPdfNotes();syncPatchPdfHiddenColumnsControl();const d=patchPdfPaperDimensions(),groups=patchGroups(),pdf=fixturePatchViewOptions.pdf||defaultPatchViewOptions().pdf;if(patchPdfHasFrontPage(pdf))appendPatchPdfFrontPage(pages,d,groups,pdf);let patchState=null;groups.forEach(group=>{if(!patchState)patchState=appendPatchPdfPage(pages,d);patchState=addPatchPdfGroup(patchState,group,pages,d)});if(pdf.showRevisionNotes!==false)appendPatchSupplementPages(pages,d,'revision',patchPdfRevisionRows());appendPatchPdfGeneralNotes(pages,d,pdf);if(!pages.querySelector('.exportPage')){const state=appendPatchPdfPage(pages,d);state.page.insertAdjacentHTML('beforeend','<div class="hint">No fixtures patched yet.</div>')}finalisePdfPageChrome(pages.querySelectorAll('.exportPage'));refreshPatchPdfMeasurements(pages);updatePatchPdfZoom();restore?.();runAfterProjectFontsReady(()=>requestAnimationFrame(()=>{if(request!==patchPdfRenderRequest)return;const restore=patchPreviewScrollAnchor(pages);finalisePdfPageChrome(pages.querySelectorAll('.exportPage'));refreshPatchPdfMeasurements(pages);updatePatchPdfZoom();restore?.()}))}
+function renderFixturePatchPdfPreview(){const request=++patchPdfRenderRequest;if(document.fonts?.status==='loading'){document.fonts.ready.then(()=>{if(request===patchPdfRenderRequest)renderFixturePatchPdfPreview()});return}const pages=$('patchPdfPages');if(!pages)return;const restore=patchPreviewScrollAnchor(pages);pages.innerHTML='';collectPatchPdfNotes();syncPatchPdfHiddenColumnsControl();const d=patchPdfPaperDimensions(),groups=patchPdfFixtureGroups(),pdf=fixturePatchViewOptions.pdf||defaultPatchViewOptions().pdf;if(patchPdfHasFrontPage(pdf))appendPatchPdfFrontPage(pages,d,groups,pdf);let patchState=null;groups.forEach(group=>{if(!patchState)patchState=appendPatchPdfPage(pages,d);patchState=addPatchPdfGroup(patchState,group,pages,d)});if(pdf.showRevisionNotes!==false)appendPatchSupplementPages(pages,d,'revision',patchPdfRevisionRows());appendPatchPdfGeneralNotes(pages,d,pdf);if(!pages.querySelector('.exportPage')){const state=appendPatchPdfPage(pages,d);state.page.insertAdjacentHTML('beforeend','<div class="hint">No fixtures patched yet.</div>')}finalisePdfPageChrome(pages.querySelectorAll('.exportPage'));refreshPatchPdfMeasurements(pages);updatePatchPdfZoom();restore?.();runAfterProjectFontsReady(()=>requestAnimationFrame(()=>{if(request!==patchPdfRenderRequest)return;const restore=patchPreviewScrollAnchor(pages);finalisePdfPageChrome(pages.querySelectorAll('.exportPage'));refreshPatchPdfMeasurements(pages);updatePatchPdfZoom();restore?.()}))}
 function updatePatchPdfPaperSettings(){fixturePatchViewOptions.page.paper=$('patchPdfPaperSize')?.value||fixturePatchViewOptions.page.paper||'A4';fixturePatchViewOptions.page.orientation=$('patchPdfOrientation')?.value||fixturePatchViewOptions.page.orientation||'landscape';persist();patchPdfZoom='fit';renderFixturePatchPdfPreview()}
 function syncPatchPdfSummaryNotesVisibility(){const pdf=fixturePatchViewOptions.pdf||{};$('patchPdfShowSummaryNotesControl')?.classList.toggle('hidden',!String(pdf.summaryNotes||'').trim())}
 function updatePatchPdfSummaryNotesVisibility(){const pdf=fixturePatchViewOptions.pdf||(fixturePatchViewOptions.pdf={...defaultPatchViewOptions().pdf});pdf.showSummaryNotes=$('patchPdfShowSummaryNotes')?.checked!==false;persist();renderFixturePatchPdfPreview()}
@@ -5739,7 +5760,7 @@ function setPatchPdfZoom(value){if(value==='in'||value==='out'){
  }else patchPdfZoom=value;
  updatePatchPdfZoom()}
 function updatePatchPdfZoom(){const stage=document.querySelector('#fixturePatchPdfModal .pdfPageStage'),first=document.querySelector('#patchPdfPages .exportPage');if(!stage||!first)return;const baseW=first.offsetWidth||1,baseH=first.offsetHeight||1,fitW=(stage.clientWidth-36)/baseW,fitH=(stage.clientHeight-36)/baseH,fit=Math.min(1,fitW,fitH),scale=patchPdfZoom==='fit'?Math.max(.1,fit):parseFloat(patchPdfZoom||1)||1;scalePdfPageShells('#patchPdfPages .exportPageShell',scale);document.querySelectorAll('[data-patch-pdf-zoom]').forEach(btn=>btn.classList.toggle('active',String(btn.dataset.patchPdfZoom)===String(patchPdfZoom)))}
-function openFixturePatchPdfPreview(){if(!patchFixtureRows().length){alert('Add fixtures before exporting the patch sheet PDF.');return}patchPdfShowShared=true;patchPdfHiddenAuthors.clear();$('fixturePatchPdfModal').querySelector('.patchPdfColumnList')?.replaceChildren();collectPatchPdfNotes();patchPdfColumnSelection=Object.fromEntries(patchColumnDefinitions().map(col=>[col.key,patchColumnVisible(col.key)]));syncPatchPdfPaperControls();patchPdfZoom='fit';const modal=$('fixturePatchPdfModal');modal.classList.remove('hidden');beginPdfLogoPreview('patch','fixturePatchPdfModal');renderFixturePatchPdfPreview()}
+function openFixturePatchPdfPreview(){if(!patchFixtureRows().length){alert('Add fixtures before exporting the patch sheet PDF.');return}patchPdfShowShared=true;patchPdfShowGeneral=true;patchPdfHiddenAuthors.clear();$('fixturePatchPdfModal').querySelector('.patchPdfColumnList')?.replaceChildren();collectPatchPdfNotes();patchPdfColumnSelection=Object.fromEntries(patchColumnDefinitions().map(col=>[col.key,patchColumnVisible(col.key)]));syncPatchPdfPaperControls();patchPdfZoom='fit';const modal=$('fixturePatchPdfModal');modal.classList.remove('hidden');beginPdfLogoPreview('patch','fixturePatchPdfModal');renderFixturePatchPdfPreview()}
 function closeFixturePatchPdfPreview(){$('fixturePatchPdfModal').classList.add('hidden');patchPdfColumnSelection=null;endPdfLogoPreview();closePatchColumnsModal()}
 let powerPdfZoom='fit',powerPdfMode='power',powerPdfShowUnusedSocas=false;
 function powerPdfPaperDimensions(){const paper=(($('powerPdfPaperSize')&&$('powerPdfPaperSize').value)||($('paperSize')&&$('paperSize').value)||'A4').toUpperCase(),orient=(($('powerPdfOrientation')&&$('powerPdfOrientation').value)||($('orientation')&&$('orientation').value)||'landscape').toLowerCase(),dims={A4:[210,297],A3:[297,420],A2:[420,594],A1:[594,841],A0:[841,1189]},d=dims[paper]||dims.A4,w=orient==='landscape'?Math.max(d[0],d[1]):Math.min(d[0],d[1]),h=orient==='landscape'?Math.min(d[0],d[1]):Math.max(d[0],d[1]);return {paper,orient,w,h,ptW:w*PDF_MM_TO_PT,ptH:h*PDF_MM_TO_PT}}

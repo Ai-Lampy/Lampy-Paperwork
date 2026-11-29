@@ -1,3 +1,9 @@
+## V62.3 — Fixture Patch PDF pagination and General Notes
+
+- Keep fixture text and row spacing at their print size when adding shared notes. Continue large groups on the next page.
+- Keep each fixture type together within the selected filters and sort order.
+- Add a General Notes export toggle and reduce spacing around the note cards.
+
 ## V62.2 — Fixture Patch PDF controls, notes and viewer tab title
 
 - Keep the preview on the current page when changing shared notes or columns. Add an expandable column list and compact zoom controls.

@@ -31,16 +31,19 @@ state=c.addPatchPdfGroup(state,{height:200,items:[10]}, {},{});assert.equal(page
 const count=pages.length;state=c.addPatchPdfGroup(state,{height:0,items:[]}, {},{});assert.equal(pages.length,count);
 assert.throws(()=>c.addPatchPdfGroup(state,{height:500,items:[11]}, {},{}),/heading and one row do not fit/,'An impossible single row reports a problem instead of shrinking');
 assert(source('renderFixturePatchPdfPreview').includes('let patchState=null'));
-// Table width fitting is independent of row count, footer space and preview zoom.
-vm.runInContext(source('fitPatchPdfScaledGroup'),c);
-const cols=[{style:{width:'400px'}},{style:{width:'600px'}}],table={style:{},querySelectorAll:()=>cols};
-const wrap={style:{},get scrollWidth(){return parseFloat(this.style.width)||1000},scrollHeight:1000,querySelectorAll:()=>[table]};
-const slot={style:{},dataset:{},clientWidth:500,querySelector:()=>wrap};
-c.applyPatchTableColumnWidths=()=>{cols[0].style.width='400px';cols[1].style.width='600px'};c.fitPatchTableText=()=>{};
-for(const height of [1000,100,3000,1000]){
- wrap.scrollHeight=height;
- assert.equal(c.fitPatchPdfScaledGroup(slot),.5);assert.equal(slot.style.height,Math.ceil(height*.5)+'px');
- assert.equal(parseFloat(wrap.style.width)*Number(slot.dataset.patchPdfScale),500);
- assert.equal(table.style.width,'100%');assert.deepEqual(cols.map(col=>col.style.width),['40%','60%']);
+// The Notes column changes column proportions only. Paper size and Fix ID width stay fixed.
+c.applyPatchTableColumnWidths=()=>{};
+for(const measured of [[80,650],[80,650,300]]){
+ const cols=measured.map((width,i)=>({dataset:{patchColumn:['fixId','fixture','notes'][i]},style:{width:width+'px'}}));
+ const table={style:{},querySelectorAll:()=>cols},slot={clientWidth:700,querySelector:()=>table};
+ c.fitPatchPdfScaledGroup(slot);
+ assert.equal(table.style.width,'100%');assert.equal(parseFloat(cols[0].style.width)*7,80);
+ assert(Math.abs(slot.patchPdfLayout.reduce((a,b)=>a+b)-100)<1e-8);
 }
-console.log('PASS: fresh page per fixture group, readable continuations with stable widths, ordered rows, repeated headings, exact fits and no height-based shrinking.');
+vm.runInContext(source('patchPdfFixtureGroups'),c);
+c.fixturePatchViewOptions={sortBy:'fixId'};
+c.patchPdfExportRows=()=>[['A','wide',1],['B','wide',1],['A','small',2],['A','wide',2]].map(([fixture,mode,universe],id)=>({fixture,mode,universe,id,gdtfMode:id}));
+const grouped=()=>JSON.parse(JSON.stringify(c.patchPdfFixtureGroups().map(group=>group.items.map(row=>row.id))));
+assert.deepEqual(grouped(),[[0,3],[2],[1]]);
+c.fixturePatchViewOptions.sortBy='universe';assert.deepEqual(grouped(),[[0],[1],[2],[3]]);
+console.log('PASS: fixture grouping, explicit sort boundaries, readable continuations, stable text scale and full-width tables.');
