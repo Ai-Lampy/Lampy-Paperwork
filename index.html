@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Lampy Paperwork — browser-based lighting paperwork, fixture patch, power, network, rack and MVR tools." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Cpath d='M21 9h22v8l-5 9v9h-4v20h-4V35h-4v-9l-5-9z' fill='%23fff'/%3E%3C/svg%3E" />
-<title>Lampy Paperwork V62.3</title>
+<title>Lampy Paperwork V62.4</title>
 <style>
 :root{--label-w:18mm;--label-h:34mm;--label-gap:0.5mm;--gap-y:2mm;--radius:3mm;--border:1mm;--border-col:#ffffff;--front-aux-w:18mm;--front-aux-h:34mm;--front-output-w:72mm;--front-output-h:34mm;--rear-soca-w:70mm;--rear-soca-h:50mm;--rear-aux-w:85mm;--rear-aux-h:30mm;--rear-aux-gap:5mm;--rear-output-w:90mm;--rear-output-h:60mm;--top-size:18pt;--bottom-size:14pt;--top-align:center;--bottom-align:center;--top-v-align:center;--bottom-v-align:center;--top-font:Cochin,'Times New Roman',Times,serif;--bottom-font:Cochin,'Times New Roman',Times,serif;--top-weight:700;--bottom-weight:700;--top-transform:none;--bottom-transform:none;--top-text-align:center;--bottom-text-align:center;--app-font:Arial,Helvetica,sans-serif;--project-header-font:Arial,Helvetica,sans-serif;--project-subheader-font:Arial,Helvetica,sans-serif;--project-body-font:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}body{margin:0;font-family:var(--project-body-font);background:#f6f7f9;color:#111}h1{margin:0;font-size:28px;font-family:var(--project-header-font)}h2{font-family:var(--project-header-font)}h3,h4{font-family:var(--project-subheader-font)}h2,h3{margin:0 0 12px}button,input,select,textarea{font-style:inherit;font-variant-caps:inherit;font-weight:inherit;font-width:inherit;font-size:inherit;line-height:inherit;font-family:inherit;font-size-adjust:inherit;font-kerning:inherit;font-variant-alternates:inherit;font-variant-ligatures:inherit;font-variant-numeric:inherit;font-variant-east-asian:inherit;font-variant-position:inherit;font-variant-emoji:inherit;font-feature-settings:inherit;font-optical-sizing:inherit;font-variation-settings:inherit}.reportIssueBtn{border:2px solid #111;background:#fff;color:#111;border-radius:60px;padding:8px 8px;font-weight:900;text-decoration:none;white-space:nowrap}.reportIssueBtn:hover{background:#111;color:#fff}.btn{border:2px solid #000;background:rgb(217, 217, 217);border-radius:7px;padding:10px 12px;cursor:pointer}.btn:hover{background:#f7f9fc}.btn.primary{background:#00a61d;color:#fff;border:2px solid #000;font-weight:700}.btn.danger{color:#b42318}.btn.add{font-weight:800;font-size:14px;line-height:1;padding:8px;background:#00a61d;color:#fff;border:2px solid #000}.gear{font-size:24px;border:1px solid #d9dee7;background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer}.gear:hover{background:#f7f9fc}.tourLogoSlot{display:flex;align-items:center;justify-content:center;width:165px;min-width:0;max-width:100%}.tourLogo{display:block;max-width:160px;max-height:54px;object-fit:contain}.tourLogoExport{position:absolute;top:5mm;right:5mm;z-index:3}.tourLogoUploadPreview{border:1px dashed #cfd6e1;border-radius:8px;background:#fff;min-height:130px;display:flex;align-items:center;justify-content:center;padding:14px}.tourLogoUploadPreview img{max-width:260px;max-height:120px;object-fit:contain}.logoActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.menuButton{position:fixed;right:18px;top:18px;z-index:18;border:1px solid #d9dee7;background:#111;color:#fff;border-radius:999px;width:46px;height:46px;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(16,24,40,.18)}.menuButton:hover{background:#2a2a2a}.actionSidebar{position:fixed;right:18px;top:74px;width:min(260px,calc(100vw - 36px));z-index:17;border:1px solid #dfe3ea;border-radius:10px;background:#fff;box-shadow:0 18px 48px rgba(16,24,40,.22);padding:12px;transform:translateX(calc(100% + 28px));transition:transform .18s ease}.actionMenuOpen .actionSidebar{transform:translateX(0)}.actionSidebar h2{font-size:15px;margin:0 0 10px}.actionSidebar .btn{width:100%;margin:0 0 8px;text-align:left;font-weight:800}
@@ -1134,11 +1134,11 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 </style>
 <style id="dynamicPrintPageStyle">@page{size:A4 landscape;margin:5mm}
 </style>
-<link rel="stylesheet" href="js/app-sidebar.css?v=62.3">
-<script src="js/patch-pdf-front-page.js?v=62.3"></script>
-<script src="js/loom-pdf.js?v=62.3"></script>
-<script src="js/loom-colours.js?v=62.3"></script>
-<script src="js/app-sidebar.js?v=62.3"></script>
+<link rel="stylesheet" href="js/app-sidebar.css?v=62.4">
+<script src="js/patch-pdf-front-page.js?v=62.4"></script>
+<script src="js/loom-pdf.js?v=62.4"></script>
+<script src="js/loom-colours.js?v=62.4"></script>
+<script src="js/app-sidebar.js?v=62.4"></script>
 </head>
 <body>
 <header class="topHeader"><div class="top"><div id="projectHeaderLogoSlot" class="topLogoGroup"></div><div class="topTitle"><h1 id="appTitle">Untitled Project</h1><div id="viewerRevision" hidden></div></div><div class="topActions"><div id="tourLogoSlot" class="tourLogoSlot"></div><div class="projectErrorsControl" id="projectErrorsControl" hidden><button type="button" class="reportIssueBtn" id="projectErrorsButton" aria-haspopup="menu" aria-expanded="false" aria-controls="projectErrorsMenu" onclick="toggleProjectErrorsMenu()">Errors<span id="projectErrorsBadge" class="projectErrorsBadge" hidden></span></button><div id="projectErrorsMenu" class="projectErrorsMenu" role="menu" hidden></div></div></div></div>
@@ -1217,26 +1217,26 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <div id="positionPdfModal" class="modal hidden"><div class="modalCard" style="width:min(1200px,100%);"><div class="modalHead"><h2>Position Summary Export</h2><button class="close" onclick="closePositionSummaryPreview()">×</button></div><div class="exportControls"><div class="ctl"><label>Paper Size</label><select id="positionPdfPaperSize"><option value="A4">A4</option><option value="A3">A3</option><option value="A2">A2</option><option value="A1">A1</option><option value="A0">A0</option></select></div><div class="ctl"><label>Orientation</label><select id="positionPdfOrientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></div><div class="ctl" data-pdf-preview-dpi-control><label>Export DPI</label><select data-pdf-preview-dpi onchange="updatePdfPreviewDpi(this)"><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="450">450 DPI</option></select></div><div class="ctl"><label>Zoom</label><div class="zoomControls"><button class="btn" type="button" data-position-pdf-zoom="fit">Fit</button><button class="btn" type="button" data-position-pdf-zoom="0.5">50%</button><button class="btn" type="button" data-position-pdf-zoom="0.75">75%</button><button class="btn" type="button" data-position-pdf-zoom="1">100%</button><button class="btn" type="button" data-position-pdf-zoom="1.25">125%</button></div></div><div class="ctl"><label>Layout</label><select id="positionPdfLayout" onchange="updatePositionSummaryLayout(this.value)"><option value="rectangles">Rectangles</option><option value="boxes">Boxes</option></select></div><div class="ctl"><label>Columns</label><input id="positionPdfColumns" type="number" min="1" max="8" value="2" onchange="updatePositionSummaryGrid()"></div><div class="ctl"><label>Rows</label><input id="positionPdfRows" type="number" min="1" max="12" value="6" onchange="updatePositionSummaryGrid()"></div><div class="ctl"><button class="btn primary" type="button" onclick="downloadPositionSummary()">Export to PDF</button></div><div class="ctl" data-pdf-logo-preview-controls></div><div class="hint" id="positionPdfInfo"></div></div><div class="pdfPageStage"><div id="positionPdfPages"></div></div></div></div>
 <aside id="distroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2>Add Distro</h2><button class="close" type="button" onclick="closeDistroSettings()">×</button></div><div class="frontEditorBody"><div id="distroCards"></div></div></aside>
 <aside id="singleDistroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2 id="singleDistroSettingsTitle">Distro Settings</h2><button class="close" onclick="closeSingleDistroSettings()">×</button></div><div id="singleDistroSettingsBody" class="frontEditorBody"></div></aside>
-<script src="js/distro-catalogue.js?v=62.3"></script>
-<script src="js/cable-catalogue.js?v=62.3"></script>
-<script src="js/truck-pack.js?v=62.3"></script>
-<script src="js/truck-pack-view.js?v=62.3"></script>
-<link rel="stylesheet" href="js/truck-pack.css?v=62.3">
-<script src="js/project-core.js?v=62.3"></script>
-<script src="js/patch-sharing-core.js?v=62.3"></script>
-<script src="js/local-project-recovery.js?v=62.3"></script>
-<script src="js/patch-sharing.js?v=62.3"></script>
-<link rel="stylesheet" href="js/patch-sharing.css?v=62.3">
+<script src="js/distro-catalogue.js?v=62.4"></script>
+<script src="js/cable-catalogue.js?v=62.4"></script>
+<script src="js/truck-pack.js?v=62.4"></script>
+<script src="js/truck-pack-view.js?v=62.4"></script>
+<link rel="stylesheet" href="js/truck-pack.css?v=62.4">
+<script src="js/project-core.js?v=62.4"></script>
+<script src="js/patch-sharing-core.js?v=62.4"></script>
+<script src="js/local-project-recovery.js?v=62.4"></script>
+<script src="js/patch-sharing.js?v=62.4"></script>
+<link rel="stylesheet" href="js/patch-sharing.css?v=62.4">
 
-<script src="js/archive.js?v=62.3"></script>
-<script src="js/ui-support.js?v=62.3" defer></script>
-<script src="js/patch-address-review.js?v=62.3" defer></script>
-<script src="js/patch-history.js?v=62.3"></script>
-<script src="js/pdf-filenames.js?v=62.3"></script>
-<script src="js/app-updates.js?v=62.3"></script>
+<script src="js/archive.js?v=62.4"></script>
+<script src="js/ui-support.js?v=62.4" defer></script>
+<script src="js/patch-address-review.js?v=62.4" defer></script>
+<script src="js/patch-history.js?v=62.4"></script>
+<script src="js/pdf-filenames.js?v=62.4"></script>
+<script src="js/app-updates.js?v=62.4"></script>
 <script>
 'use strict';
-const VERSION='62.3';
+const VERSION='62.4';
 const AUTOSAVE_DELAY=700;
 const BACKGROUND_VALIDATION_DELAY=180;
 const DEFAULT_FONT="Cochin,'Times New Roman',Times,serif";
@@ -5036,7 +5036,7 @@ function parsePatchUniverseAddress(value,separator){
   if(matches.length!==1)throw Error('Use one unambiguous Universe/Address pair separated by '+JSON.stringify(separator)+'.');
   const result=matches[0];if(result.universe&&Number(result.universe)<1)throw Error('Universe must be a positive integer.');return result;
 }
-function patchColumnDefinitions(){return fixturePatchViewOptions.universeAddress?.enabled?PATCH_COLUMNS.flatMap(col=>col.key==='universe'?[{key:'universeAddress',label:'Uni/Add',cls:'universeAddress',field:'universeAddress',width:106}]:col.key==='address'?[]:[col]):PATCH_COLUMNS}
+function patchColumnDefinitions(options=fixturePatchViewOptions){return options.universeAddress?.enabled?PATCH_COLUMNS.flatMap(col=>col.key==='universe'?[{key:'universeAddress',label:'Uni/Add',cls:'universeAddress',field:'universeAddress',separator:options.universeAddress.separator,width:106}]:col.key==='address'?[]:[col]):PATCH_COLUMNS}
 function updatePatchUniverseAddress(enabled,separator){
   if(enabled&&!validPatchSeparator(separator)){alert('Enter a non-empty separator on one line before merging.');renderPatchColumnsModal();return}
   const old=fixturePatchViewOptions.universeAddress||{};fixturePatchViewOptions.universeAddress=normalisePatchUniverseAddress({...old,enabled,separator});persist();renderPatchColumnsModal();refreshPatchColumnViews();
@@ -5061,7 +5061,7 @@ function patchCellClipboardValue(cell){const controls=[...cell.querySelectorAll(
 function patchCellPasteEdits(cell,value){const control=cell.querySelector('[data-patch-field]');if(!control||control.disabled)return [];if(cell.dataset.patchColumn==='universeAddress'){const pair=parsePatchUniverseAddress(value,fixturePatchViewOptions.universeAddress.separator);return Object.entries(pair).map(([field,value])=>({id:control.dataset.patchId,field,value}))}return fixturePatchControlAcceptsValue(control,value)?[{id:control.dataset.patchId,field:control.dataset.patchField,value:['colour1','colour2'].includes(control.dataset.patchField)?colourTextToHex(value,''):value}]:[]}
 function patchColumnVisible(key){return key==='universeAddress'?fixturePatchViewOptions.universeAddress?.visible!==false:fixturePatchViewOptions.columns[key]!==false}
 function patchVisibleColumns(){return patchColumnDefinitions().filter(col=>patchColumnVisible(col.key))}
-function patchColumnValue(row,col){if(col.key==='notes'){const shared=globalThis.LampyPatchShare?.noteText(row.id);return [row.notes,shared].filter(Boolean).join('\n')}return col.key==='universeAddress'?patchUniverseAddressText(row):col.key==='fixture'?fixtureDisplayName(row,'patch'):(row[col.field]??'')}
+function patchColumnValue(row,col){if(col.key==='notes'){const shared=globalThis.LampyPatchShare?.noteText(row.id);return [row.notes,shared].filter(Boolean).join('\n')}return col.key==='universeAddress'?patchUniverseAddressText(row,col.separator):col.key==='fixture'?fixtureDisplayName(row,'patch'):(row[col.field]??'')}
 function patchCompareRows(a,b){const by=fixturePatchViewOptions.sortBy,dir=fixturePatchViewOptions.sortDir==='desc'?-1:1,field={fixId:'fixId',universe:'universe',type:'fixture',position:'location'}[by]||'fixId',av=a[field]??'',bv=b[field]??'',an=parseFloat(av),bn=parseFloat(bv);let out;if(Number.isFinite(an)&&Number.isFinite(bn)&&String(av).trim()!==''&&String(bv).trim()!=='')out=an-bn;else out=String(av).localeCompare(String(bv),undefined,{numeric:true,sensitivity:'base'});return out*dir}
 function visiblePatchRows(){const f=fixturePatchViewOptions.filters,sheet=activePatchSheet();return activePatchRows().filter(row=>(!f.type||row.fixture===f.type)&&(!f.universe||String(row.universe)===String(f.universe))&&(!f.position||row.location===f.position)&&(!sheet||!f.diffOnly||!!sheet.diffs?.[row.id])).sort(patchCompareRows)}
 function patchFilterOptions(field){const rows=activePatchRows(),values=[...new Set(rows.map(row=>String(row[field]||'').trim()).filter(Boolean))];return values.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}))}
@@ -5088,7 +5088,7 @@ function patchSideBySideValue(row,col){if(!row)return'';const value=patchColumnV
 function patchColumnWidthSetting(key){if(key==='universeAddress')return {min:45,max:220};if(PATCH_FIXED_COLUMN_WIDTHS[key])return {fixed:PATCH_FIXED_COLUMN_WIDTHS[key]};const setting=PATCH_COLUMN_WIDTHS[key]||{min:80,max:220};return {...setting}}
 function patchTableColgroup(cols,includeSelection=false){return '<colgroup>'+(includeSelection?'<col class="patchBulkSelectCol" style="width:34px">':'')+cols.map(col=>`<col data-patch-column="${escapeAttr(col.key)}">`).join('')+'</colgroup>'}
 function patchTextWidth(value,font){const canvas=patchTextWidth.canvas||(patchTextWidth.canvas=document.createElement('canvas')),ctx=canvas.getContext('2d');ctx.font=font||'16px serif';return ctx.measureText(String(value??'')).width}
-function patchFieldWidth(field,cell,text){
+function patchFieldWidth(field,cell,text,words=false){
  const style=getComputedStyle(field),font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
  let inset=0;
  for(let node=field;node;node=node.parentElement){
@@ -5096,9 +5096,9 @@ function patchFieldWidth(field,cell,text){
   for(const side of ['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'])inset+=parseFloat(box[side])||0;
   if(node===cell)break;
  }
- return Math.ceil(Math.max(...String(text??'').split(/\r?\n/).map(line=>patchTextWidth(line,font)))+inset+1);
+ return Math.ceil(Math.max(...String(text??'').split(words?/\s+/:/\r?\n/).map(line=>patchTextWidth(line,font)))+inset+1);
 }
-function patchColumnContentWidth(table,key){
+function patchColumnContentWidth(table,key,words=false){
  let widest=0;
  for(const cell of table.querySelectorAll(`th[data-patch-column="${CSS.escape(key)}"],td[data-patch-column="${CSS.escape(key)}"]`)){
   if(key==='notes'){
@@ -5107,12 +5107,12 @@ function patchColumnContentWidth(table,key){
     const card=part.closest('.shareNote');
     if(card?.closest('[data-collapsed="true"] .shareReplies')||(card?.dataset.collapsed==='true'&&part.tagName!=='STRONG'))continue;
     const value=part.matches('input,textarea')?part.value:card?.dataset.collapsed==='true'?part.firstChild?.textContent:part.textContent;
-    widest=Math.max(widest,patchFieldWidth(part,cell,value));
+    widest=Math.max(widest,patchFieldWidth(part,cell,value,words&&cell.tagName!=='TH'));
    }
   }else{
-   const control=cell.querySelector('input,select'),field=control||cell.querySelector('.patchCellText,.patchPdfCellText')||cell;
+   const control=cell.querySelector('input,select'),field=control||cell.querySelector('.patchCellText,.patchPdfCellText,.patchPdfColourPill')||cell;
    const value=key==='universeAddress'&&control?patchCellClipboardValue(cell):control?(control.tagName==='SELECT'?control.options[control.selectedIndex]?.text:control.value):field.textContent;
-   widest=Math.max(widest,patchFieldWidth(field,cell,value));
+   widest=Math.max(widest,patchFieldWidth(field,cell,value,words&&cell.tagName!=='TH'));
   }
  }
  return widest;
@@ -5545,8 +5545,8 @@ function buildPatchPdfSharedControls(after){
 }
 function collectPatchPdfNotes(){
  patchPdfNoteGroups=new Map();
- if(!patchPdfShowShared)return;
  for(const note of globalThis.LampyPatchShare?.exportNotes||[]){
+  if(note.fixtureId?!patchPdfShowShared:!patchPdfShowGeneral)continue;
   if(patchPdfHiddenAuthors.has(note.name))continue;
   if(!patchPdfNoteGroups.has(note.fixtureId))patchPdfNoteGroups.set(note.fixtureId,[]);
   patchPdfNoteGroups.get(note.fixtureId).push(note);
@@ -5598,14 +5598,15 @@ function patchPdfFixtureGroups(){
  }
  return [...sections.values()].flatMap(types=>[...types.values()].flatMap(modes=>[...modes.values()]));
 }
+function patchPdfPresentation(){return globalThis.LampyPatchShare?.isViewer&&LampyPatchShare.snapshot?.presentation||fixturePatchViewOptions}
 function patchPdfExportRows(){return visiblePatchRows()}
-function patchPdfExportColumns(rows=patchPdfExportRows()){return patchColumnDefinitions().filter(col=>(typeof patchPdfColumnSelection!=='undefined'&&patchPdfColumnSelection?patchPdfColumnSelection[col.key]!==false:patchColumnVisible(col.key))&&rows.some(row=>(col.key==='notes'?(String(row.notes||'').trim()||globalThis.LampyPatchShare&&patchPdfNoteGroups.get(row.id)?.length):String(patchColumnValue(row,col)??'').trim()!=='')))}
-function patchPdfHiddenColumns(rows=patchPdfExportRows()){const exported=new Set(patchPdfExportColumns(rows).map(col=>col.key));return patchColumnDefinitions().filter(col=>!exported.has(col.key))}
+function patchPdfExportColumns(rows=patchPdfExportRows()){return patchColumnDefinitions(patchPdfPresentation()).filter(col=>(typeof patchPdfColumnSelection!=='undefined'&&patchPdfColumnSelection?patchPdfColumnSelection[col.key]!==false:patchColumnVisible(col.key))&&rows.some(row=>(col.key==='notes'?(String(row.notes||'').trim()||globalThis.LampyPatchShare&&patchPdfNoteGroups.get(row.id)?.length):String(patchColumnValue(row,col)??'').trim()!=='')))}
+function patchPdfHiddenColumns(rows=patchPdfExportRows()){const exported=new Set(patchPdfExportColumns(rows).map(col=>col.key));return patchColumnDefinitions(patchPdfPresentation()).filter(col=>!exported.has(col.key))}
 function syncPatchPdfHiddenColumnsControl(){
  const list=$('fixturePatchPdfModal')?.querySelector('.patchPdfColumnList');if(!list)return;
  const rows=patchPdfExportRows(),visible=new Set(patchPdfExportColumns(rows).map(col=>col.key));
  if(!list.children.length){
-  for(const col of patchColumnDefinitions()){
+  for(const col of patchColumnDefinitions(patchPdfPresentation())){
    const label=document.createElement('label'),input=document.createElement('input');
    input.type='checkbox';input.dataset.column=col.key;
    input.onchange=()=>{patchPdfColumnSelection[col.key]=input.checked;renderFixturePatchPdfPreview()};
@@ -5613,7 +5614,7 @@ function syncPatchPdfHiddenColumnsControl(){
   }
  }
  for(const input of list.querySelectorAll('input')){
-  const col=patchColumnDefinitions().find(col=>col.key===input.dataset.column);
+  const col=patchColumnDefinitions(patchPdfPresentation()).find(col=>col.key===input.dataset.column);
   const populated=col&&rows.some(row=>String(patchColumnValue(row,col)??'').trim()!==''||(col.key==='notes'&&patchPdfNoteGroups.has(row.id)));
   input.checked=visible.has(input.dataset.column);
   input.disabled=!populated||(input.checked&&visible.size===1);
@@ -5625,21 +5626,37 @@ function patchPdfGroupElement(group,rows,columns=patchPdfExportColumns(group.ite
 function createPatchPdfPage(d,pageIndex=0){const page=createExportPage(d,pageIndex,'Fixture Patch');page.classList.add('patchPdfPreviewPage');if(pageIndex===0){const wrap=document.createElement('div');wrap.innerHTML=patchPdfProjectHeader();setUnifiedPdfHeaderCenter(page,wrap.firstElementChild)}return page}
 function appendPatchPdfPage(pages,d){const shell=document.createElement('div');shell.className='exportPageShell';const page=createPatchPdfPage(d,pages.querySelectorAll('.exportPage').length);shell.appendChild(page);pages.appendChild(shell);return {shell,page}}
 function patchPdfGroupCount(page){return page.querySelectorAll('.patchPdfGroup').length}
+function patchPdfColumnWidths(table,cols,available){
+ const measures=cols.map(col=>{
+  const key=col.dataset.patchColumn,full=patchColumnContentWidth(table,key);
+  const header=table.querySelector(`th[data-patch-column="${key}"]`);
+  const heading=patchFieldWidth(header,header,header.textContent);
+  const numeric=['fixId','universe','address','universeAddress','channels'].includes(key);
+  const minimum=numeric?full:Math.max(heading,Math.min(available/3,patchColumnContentWidth(table,key,true)));
+  return {key,minimum,ideal:Math.max(minimum,key==='notes'?Math.min(full,available/3):full)};
+ });
+ const widths=measures.map(m=>m.ideal);
+ let spare=available-widths.reduce((a,b)=>a+b,0);
+ if(spare<0){
+  // Spend spare space in the notes column before wrapping fixture names or modes.
+  const notes=measures.findIndex(m=>m.key==='notes');
+  if(notes>=0){const take=Math.min(-spare,widths[notes]-measures[notes].minimum);widths[notes]-=take;spare+=take}
+  const capacity=widths.map((width,i)=>width-measures[i].minimum),total=capacity.reduce((a,b)=>a+b,0);
+  if(total>0){const shrink=Math.min(1,-spare/total);capacity.forEach((room,i)=>widths[i]-=room*shrink)}
+ }else{
+  const flexible=measures.map((m,i)=>['fixture','location','notes','mode'].includes(m.key)?i:-1).filter(i=>i>=0);
+  const recipients=flexible.length?flexible:widths.map((_,i)=>i);
+  for(const i of recipients)widths[i]+=spare/recipients.length;
+ }
+ const total=widths.reduce((a,b)=>a+b,0);
+ return widths.map(width=>width/total*100);
+}
 function fitPatchPdfScaledGroup(slot){
  const table=slot.querySelector('.fixturePatchTable');
  if(!table)return;
  const cols=[...table.querySelectorAll('col')];
- if(!slot.patchPdfLayout){
-  // Measure the complete group once, including notes on later pages.
-  applyPatchTableColumnWidths(slot);
-  const widths=cols.map(col=>parseFloat(col.style.width)||1);
-  const id=cols.findIndex(col=>col.dataset.patchColumn==='fixId');
-  const available=Math.max(1,slot.clientWidth);
-  const idWidth=id>=0?widths[id]:0;
-  const rest=widths.reduce((total,width)=>total+width,0)-idWidth;
-  const idPercent=rest?Math.min(100,idWidth/available*100):100;
-  slot.patchPdfLayout=widths.map((width,i)=>i===id?idPercent:width/rest*(100-idPercent));
- }
+ if(!cols.length)return;
+ if(!slot.patchPdfLayout)slot.patchPdfLayout=patchPdfColumnWidths(table,cols,Math.max(1,slot.clientWidth));
  table.style.width='100%';
  cols.forEach((col,i)=>col.style.width=slot.patchPdfLayout[i]+'%');
 }
@@ -5647,10 +5664,14 @@ function preparePatchPdfGroup(block,page){fitPatchPdfScaledGroup(block);return b
 function patchPdfGroupFits(page,block){const footer=page.querySelector('.pdfPageFooter'),rect=page.getBoundingClientRect(),zoom=page.offsetHeight&&rect.height?rect.height/page.offsetHeight:1,bottom=footer?footer.getBoundingClientRect().top-6*zoom:rect.bottom-20*zoom;return block.getBoundingClientRect().bottom<=bottom}
 function addPatchPdfGroup(state,group,pages,d){
   if(!group.items.length)return state;
-  if(patchPdfGroupCount(state.page))state=appendPatchPdfPage(pages,d);
+  const occupied=patchPdfGroupCount(state.page)>0;
   const columns=patchPdfExportColumns(group.items),full=patchPdfGroupElement(group,group.items,columns);
   state.page.appendChild(full);preparePatchPdfGroup(full,state.page);
   if(patchPdfGroupFits(state.page,full))return state;
+  if(occupied){
+    state=appendPatchPdfPage(pages,d);full.remove();state.page.appendChild(full);
+    if(patchPdfGroupFits(state.page,full))return state;
+  }
   const layout=full.patchPdfLayout;full.remove();
   let offset=0;
   while(offset<group.items.length){
@@ -5760,7 +5781,7 @@ function setPatchPdfZoom(value){if(value==='in'||value==='out'){
  }else patchPdfZoom=value;
  updatePatchPdfZoom()}
 function updatePatchPdfZoom(){const stage=document.querySelector('#fixturePatchPdfModal .pdfPageStage'),first=document.querySelector('#patchPdfPages .exportPage');if(!stage||!first)return;const baseW=first.offsetWidth||1,baseH=first.offsetHeight||1,fitW=(stage.clientWidth-36)/baseW,fitH=(stage.clientHeight-36)/baseH,fit=Math.min(1,fitW,fitH),scale=patchPdfZoom==='fit'?Math.max(.1,fit):parseFloat(patchPdfZoom||1)||1;scalePdfPageShells('#patchPdfPages .exportPageShell',scale);document.querySelectorAll('[data-patch-pdf-zoom]').forEach(btn=>btn.classList.toggle('active',String(btn.dataset.patchPdfZoom)===String(patchPdfZoom)))}
-function openFixturePatchPdfPreview(){if(!patchFixtureRows().length){alert('Add fixtures before exporting the patch sheet PDF.');return}patchPdfShowShared=true;patchPdfShowGeneral=true;patchPdfHiddenAuthors.clear();$('fixturePatchPdfModal').querySelector('.patchPdfColumnList')?.replaceChildren();collectPatchPdfNotes();patchPdfColumnSelection=Object.fromEntries(patchColumnDefinitions().map(col=>[col.key,patchColumnVisible(col.key)]));syncPatchPdfPaperControls();patchPdfZoom='fit';const modal=$('fixturePatchPdfModal');modal.classList.remove('hidden');beginPdfLogoPreview('patch','fixturePatchPdfModal');renderFixturePatchPdfPreview()}
+function openFixturePatchPdfPreview(){if(!patchFixtureRows().length){alert('Add fixtures before exporting the patch sheet PDF.');return}patchPdfShowShared=true;patchPdfShowGeneral=true;patchPdfHiddenAuthors.clear();$('fixturePatchPdfModal').querySelector('.patchPdfColumnList')?.replaceChildren();collectPatchPdfNotes();const options=patchPdfPresentation();patchPdfColumnSelection=Object.fromEntries(patchColumnDefinitions(options).map(col=>[col.key,col.key==='universeAddress'?options.universeAddress?.visible!==false:options.columns?.[col.key]!==false]));syncPatchPdfPaperControls();patchPdfZoom='fit';const modal=$('fixturePatchPdfModal');modal.classList.remove('hidden');beginPdfLogoPreview('patch','fixturePatchPdfModal');renderFixturePatchPdfPreview()}
 function closeFixturePatchPdfPreview(){$('fixturePatchPdfModal').classList.add('hidden');patchPdfColumnSelection=null;endPdfLogoPreview();closePatchColumnsModal()}
 let powerPdfZoom='fit',powerPdfMode='power',powerPdfShowUnusedSocas=false;
 function powerPdfPaperDimensions(){const paper=(($('powerPdfPaperSize')&&$('powerPdfPaperSize').value)||($('paperSize')&&$('paperSize').value)||'A4').toUpperCase(),orient=(($('powerPdfOrientation')&&$('powerPdfOrientation').value)||($('orientation')&&$('orientation').value)||'landscape').toLowerCase(),dims={A4:[210,297],A3:[297,420],A2:[420,594],A1:[594,841],A0:[841,1189]},d=dims[paper]||dims.A4,w=orient==='landscape'?Math.max(d[0],d[1]):Math.min(d[0],d[1]),h=orient==='landscape'?Math.min(d[0],d[1]):Math.max(d[0],d[1]);return {paper,orient,w,h,ptW:w*PDF_MM_TO_PT,ptH:h*PDF_MM_TO_PT}}
@@ -6046,10 +6067,10 @@ function clearPatchFilters(){fixturePatchViewOptions.filters={type:'',universe:'
 function patchColumnsPane(){let pane=$('patchColumnsPane');if(!pane){pane=document.createElement('aside');pane.id='patchColumnsPane';pane.className='frontEditorPane patchColumnsPane';pane.innerHTML='<div class="frontEditorHead"><h2>Show / Hide Columns</h2><button class="close" type="button" onclick="closePatchColumnsModal()">×</button></div><div id="patchColumnsPaneBody" class="frontEditorBody"></div>';pane.addEventListener('click',e=>e.stopPropagation());document.body.appendChild(pane)}return pane}
 function openPatchColumnsModal(){patchColumnsContext=$('fixturePatchPdfModal')?.classList.contains('hidden')===false?'pdf':'live';const modal=$('patchColumnsModal');if(modal)modal.classList.add('hidden');const pane=patchColumnsPane();renderPatchColumnsModal();pane.classList.add('open')}
 function closePatchColumnsModal(){const modal=$('patchColumnsModal');if(modal)modal.classList.add('hidden');const pane=$('patchColumnsPane');if(pane)pane.classList.remove('open')}
-function renderPatchColumnsModal(){const host=$('patchColumnsPaneBody')||$('patchColumnsBody');if(!host)return;const pdf=patchColumnsContext==='pdf',rows=pdf?patchPdfExportRows():[],visible=new Set(pdf?patchPdfExportColumns(rows).map(col=>col.key):patchVisibleColumns().map(col=>col.key));host.innerHTML=(pdf?'<p>These choices apply only to this PDF session. Empty columns are omitted separately for each fixture type. Columns empty throughout the selection cannot be enabled.</p>':'')+`<div class="patchColumnGrid">${patchColumnDefinitions().map(col=>{const empty=pdf&&!rows.some(row=>String(patchColumnValue(row,col)??'').trim()!==''),selected=visible.has(col.key);return `<button class="patchColumnToggle ${selected?'selected':''}" type="button" aria-pressed="${selected}" ${empty?'disabled title="Empty throughout the exported selection"':''} onclick="togglePatchColumn('${escapeJsAttr(col.key)}',${!selected})">${escapeHtml(col.label)}${empty?' — Empty':''}</button>`}).join('')}</div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button class="btn" type="button" onclick="showAllPatchColumns()">Show All</button><button class="btn primary" type="button" onclick="closePatchColumnsModal()">Done</button></div>`}
+function renderPatchColumnsModal(){const host=$('patchColumnsPaneBody')||$('patchColumnsBody');if(!host)return;const pdf=patchColumnsContext==='pdf',rows=pdf?patchPdfExportRows():[],visible=new Set(pdf?patchPdfExportColumns(rows).map(col=>col.key):patchVisibleColumns().map(col=>col.key));host.innerHTML=(pdf?'<p>These choices apply only to this PDF session. Empty columns are omitted separately for each fixture type. Columns empty throughout the selection cannot be enabled.</p>':'')+`<div class="patchColumnGrid">${patchColumnDefinitions(pdf?patchPdfPresentation():fixturePatchViewOptions).map(col=>{const empty=pdf&&!rows.some(row=>String(patchColumnValue(row,col)??'').trim()!==''),selected=visible.has(col.key);return `<button class="patchColumnToggle ${selected?'selected':''}" type="button" aria-pressed="${selected}" ${empty?'disabled title="Empty throughout the exported selection"':''} onclick="togglePatchColumn('${escapeJsAttr(col.key)}',${!selected})">${escapeHtml(col.label)}${empty?' — Empty':''}</button>`}).join('')}</div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button class="btn" type="button" onclick="showAllPatchColumns()">Show All</button><button class="btn primary" type="button" onclick="closePatchColumnsModal()">Done</button></div>`}
 function refreshPatchColumnViews(){if(!$('fixturePatchPdfModal')?.classList.contains('hidden'))renderFixturePatchPdfPreview();render()}
 function togglePatchColumn(key,checked){if(patchColumnsContext==='pdf'){if(!checked&&patchPdfExportColumns().length===1&&patchPdfExportColumns()[0].key===key){alert('Keep at least one populated PDF column visible.');return}patchPdfColumnSelection[key]=checked;renderPatchColumnsModal();renderFixturePatchPdfPreview();return}if(key==='universeAddress'){fixturePatchViewOptions.universeAddress.visible=checked;if(!patchVisibleColumns().length)fixturePatchViewOptions.universeAddress.visible=true;persist();renderPatchColumnsModal();refreshPatchColumnViews();return}fixturePatchViewOptions.columns[key]=checked;if(!patchVisibleColumns().length){fixturePatchViewOptions.columns[key]=true;renderPatchColumnsModal();return}persist();renderPatchColumnsModal();refreshPatchColumnViews()}
-function showAllPatchColumns(){if(patchColumnsContext==='pdf'){patchPdfColumnSelection=Object.fromEntries(patchColumnDefinitions().map(col=>[col.key,true]));renderPatchColumnsModal();renderFixturePatchPdfPreview();return}fixturePatchViewOptions.columns={...PATCH_COLUMN_DEFAULTS};if(fixturePatchViewOptions.universeAddress)fixturePatchViewOptions.universeAddress.visible=true;persist();renderPatchColumnsModal();refreshPatchColumnViews()}
+function showAllPatchColumns(){if(patchColumnsContext==='pdf'){patchPdfColumnSelection=Object.fromEntries(patchColumnDefinitions(patchPdfPresentation()).map(col=>[col.key,true]));renderPatchColumnsModal();renderFixturePatchPdfPreview();return}fixturePatchViewOptions.columns={...PATCH_COLUMN_DEFAULTS};if(fixturePatchViewOptions.universeAddress)fixturePatchViewOptions.universeAddress.visible=true;persist();renderPatchColumnsModal();refreshPatchColumnViews()}
 function patchFormatPane(){let pane=$('patchFormatPane');if(!pane){pane=document.createElement('aside');pane.id='patchFormatPane';pane.className='frontEditorPane patchFormatPane';pane.innerHTML='<div class="frontEditorHead"><h2>Patch Sheet Format</h2><button class="close" type="button" onclick="closePatchFormatModal()">×</button></div><div id="patchFormatPaneBody" class="frontEditorBody"></div>';pane.addEventListener('click',event=>event.stopPropagation());document.body.appendChild(pane)}return pane}
 
 function closePatchFormatModal(){const modal=$('patchFormatModal');if(modal)modal.classList.add('hidden');const pane=$('patchFormatPane');if(pane)pane.classList.remove('open')}
@@ -7216,6 +7237,13 @@ function initialiseApplicationUpdates(){
 }
 if(!LampyPatchShare.isViewer){initialiseApplicationUpdates();initialiseProjectAutoSave();}
 function fixturePatchSharePdfSettings(){const project=ensureProjectInfo(),pdf=JSON.parse(JSON.stringify(project.projectSettings.pdf)),values={...pdfTemplateValues('Fixture Patch'),page:'{page}',pages:'{pages}',document:'{document}'},settings=LampyPdfFilenames.normalise(pdf.fileNames),selected=LampyPdfFilenames.selected(settings,'patch'),parts=(settings.structures.find(row=>row.id===selected)?.parts||settings.parts).map(part=>['owner','vendor'].includes(part.field)?{field:'custom',custom:part.field==='owner'?project.file.projectOwner:project.production.lightingVendor}:part);for(const group of ['laterHeader','footer'])for(const key of ['left','centre','right'])pdf[group][key]=expandPdfTemplate(pdf[group][key],values);return {project:pdf,options:fixturePatchViewOptions.pdf,logos:project.exportLogos,version:project.file.version,versionDate:project.file.versionDate,filenameParts:parts}}
+async function prepareFixturePatchShareSnapshot(){
+ const key=LampyPatchShare.projectKey;
+ if(!Object.keys(repositoryFixturePatchReference.manufacturers||{}).length)await loadFixturePatchReference();
+ if(key!==LampyPatchShare.projectKey)throw new Error('The project changed while preparing the shared patch.');
+ if(persistTimer||persistIdleHandle!==null)flushPersist();
+ return fixturePatchShareSnapshot();
+}
 function fixturePatchShareSnapshot(){const project=ensureProjectInfo();return {title:project.file.projectName,patchName:String(activePatchSheet()?.name||'').trim()||'Patch',logoVisibility:project.logoVisibility,fixtures:activePatchRows().map(row=>({...row,parameters:fixtureModeParameters(row)})),positions:project.positions,units:project.projectSettings.units,typography:project.projectSettings.typography,pdfExport:fixturePatchSharePdfSettings(),presentation:fixturePatchViewOptions,fixtureNameDisplay:project.fixtureNameDisplay.patch,logos:{tour:projectLogo(),vendor:selectedVendorLogo(),secondary:secondaryLogo()},control:patchPdfControlData(),summaryNotes:patchPdfNoteItems(fixturePatchViewOptions.pdf),summaryNoteStyle:fixturePatchViewOptions.pdf.summaryNoteStyle,revisionNotes:patchPdfRevisionRows()}}
 function preserveViewerPatchPosition(update){
  const sheet=$('sheet'), rows=[...sheet.querySelectorAll('[data-patch-row]')];
@@ -7241,7 +7269,7 @@ function preserveViewerPatchPosition(update){
  restore();requestAnimationFrame(restore);
 }
 LampyPatchShare.setup({
- snapshot:fixturePatchShareSnapshot,
+ snapshot:prepareFixturePatchShareSnapshot,
  preserveReadingPosition:preserveViewerPatchPosition,
  ownerIdentity:()=>({name:ensureProjectInfo().file.projectOwner||'',role:''}),
  persist:()=>persist(),

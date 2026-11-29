@@ -270,7 +270,7 @@
   cell.onclick=event=>{if(event.target.closest?.('button,a'))return;if(event.target!==field)field.focus()};cell.append(field,message);sync();
  }
  async function prepareSnapshot(){
-  const raw=bridge.snapshot(),logos={};for(const [key,logo] of Object.entries(raw.logos||{})){const source=logo?.dataUrl||logo?.src;if(!source)continue;
+  const raw=await bridge.snapshot(),logos={};for(const [key,logo] of Object.entries(raw.logos||{})){const source=logo?.dataUrl||logo?.src;if(!source)continue;
    if(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(source)&&source.length<=200000){logos[key]={name:logo.name||key,dataUrl:source};continue}
    const url=new URL(source,location.href);if(url.protocol!=='data:'&&(url.origin!==location.origin||!url.pathname.includes('/images/')))throw Error('The '+key+' logo must be a project image or a bundled logo.');
    if(url.protocol!=='data:'){const response=await fetch(url,{cache:'force-cache'});if(response.ok){const blob=await response.blob();if(/^image\/(png|jpeg|webp)$/.test(blob.type)&&blob.size<=150000){const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});if(dataUrl.length<=200000){logos[key]={name:logo.name||key,dataUrl};continue}}}}

@@ -11,7 +11,7 @@ for(const mode of ['power','fanOut']){
  assert.equal(c.stripPowerPdfLiveLayout(view),view);assert.deepEqual(host.replacement,[table]);assert.equal(table.rows.length,3);
 }
 assert(source('lockPowerPdfColumnWidth').includes('sample?.offsetWidth'));
-// Every fixture group starts on a fresh page. Tall groups continue at the
+// Complete fixture groups may share available space. Tall groups continue at the
 // same scale, repeat the group heading, and retain all rows in their order.
 const pages=[],preparedLayouts=[];
 c.appendPatchPdfPage=()=>{const page={blocks:[],offsetHeight:300,appendChild(block){this.blocks.push(block);block.parent=this},getBoundingClientRect:()=>({height:300,bottom:300}),querySelector:()=>({getBoundingClientRect:()=>({top:256})})};pages.push(page);return {page}};
@@ -19,26 +19,29 @@ c.patchPdfGroupCount=page=>page.blocks.length;c.patchPdfExportColumns=()=>['same
 c.patchPdfGroupElement=(group,rows,columns)=>({rows,dataset:{},columns,group,heading:'Group',height:20+(group.height-20)*rows.length/group.items.length,querySelector(){return {append:text=>this.heading+=text}},remove(){this.parent.blocks.splice(this.parent.blocks.indexOf(this),1)},getBoundingClientRect(){const i=this.parent.blocks.indexOf(this),top=50+this.parent.blocks.slice(0,i).reduce((n,b)=>n+b.height,0);return {top,bottom:top+this.height}}});
 c.preparePatchPdfGroup=block=>{if(!block.patchPdfLayout)block.patchPdfLayout={naturalWidth:1000,columns:[[40,60]]};preparedLayouts.push(block.patchPdfLayout)};
 let state=c.appendPatchPdfPage();const groups=[{height:70,items:[1,2]},{height:80,items:[3]},{height:90,items:[4,5]}];for(const group of groups)state=c.addPatchPdfGroup(state,group,{},{});
-assert.equal(pages.length,3);assert(pages.every(page=>page.blocks.length===1),'Small groups must not share a page');
+assert.equal(pages.length,2);assert.deepEqual(pages.map(page=>page.blocks.length),[2,1]);
 const tall={height:500,items:[6,7,8]},original=JSON.stringify(tall);
 state=c.addPatchPdfGroup(state,tall,{},{});
-assert.equal(pages.length,6);assert.deepEqual(pages.slice(3).flatMap(page=>page.blocks.flatMap(block=>block.rows)),[6,7,8]);
-const chunks=pages.slice(3).map(page=>page.blocks[0]);assert(chunks.every(block=>block.patchPdfLayout===chunks[0].patchPdfLayout));
+assert.equal(pages.length,5);assert.deepEqual(pages.slice(2).flatMap(page=>page.blocks.flatMap(block=>block.rows)),[6,7,8]);
+const chunks=pages.slice(2).map(page=>page.blocks[0]);assert(chunks.every(block=>block.patchPdfLayout===chunks[0].patchPdfLayout));
 assert.equal(chunks[0].heading,'Group');assert(chunks.slice(1).every(block=>block.heading==='Group (continued)'));
 assert.equal(JSON.stringify(tall),original,'Pagination must not mutate fixture data');
-state=c.addPatchPdfGroup(state,{height:40,items:[9]}, {},{});assert.equal(pages.length,7);assert.deepEqual(pages[6].blocks[0].rows,[9]);
-state=c.addPatchPdfGroup(state,{height:200,items:[10]}, {},{});assert.equal(pages.length,8,'An exactly fitting group has no blank continuation');
+state=c.addPatchPdfGroup(state,{height:40,items:[9]}, {},{});assert.equal(pages.length,6);assert.deepEqual(pages[5].blocks[0].rows,[9]);
+state=c.addPatchPdfGroup(state,{height:200,items:[10]}, {},{});assert.equal(pages.length,7,'An exactly fitting group has no blank continuation');
 const count=pages.length;state=c.addPatchPdfGroup(state,{height:0,items:[]}, {},{});assert.equal(pages.length,count);
 assert.throws(()=>c.addPatchPdfGroup(state,{height:500,items:[11]}, {},{}),/heading and one row do not fit/,'An impossible single row reports a problem instead of shrinking');
 assert(source('renderFixturePatchPdfPreview').includes('let patchState=null'));
 // The Notes column changes column proportions only. Paper size and Fix ID width stay fixed.
-c.applyPatchTableColumnWidths=()=>{};
-for(const measured of [[80,650],[80,650,300]]){
- const cols=measured.map((width,i)=>({dataset:{patchColumn:['fixId','fixture','notes'][i]},style:{width:width+'px'}}));
- const table={style:{},querySelectorAll:()=>cols},slot={clientWidth:700,querySelector:()=>table};
- c.fitPatchPdfScaledGroup(slot);
- assert.equal(table.style.width,'100%');assert.equal(parseFloat(cols[0].style.width)*7,80);
- assert(Math.abs(slot.patchPdfLayout.reduce((a,b)=>a+b)-100)<1e-8);
+vm.runInContext(source('patchPdfColumnWidths'),c);
+const actual={fixId:60,universeAddress:110,mode:100,fixture:230,channels:70,notes:400};
+c.patchColumnContentWidth=(_,key,words)=>words?({fixture:95,notes:80}[key]||actual[key]):actual[key];
+c.patchFieldWidth=()=>40;
+const keys=Object.keys(actual),cols=keys.map(key=>({dataset:{patchColumn:key},style:{}}));
+const table={style:{},querySelector:()=>({textContent:'Title'}),querySelectorAll:()=>cols};
+c.fitPatchPdfScaledGroup({clientWidth:700,querySelector:()=>table});
+for(let i=0;i<cols.length;i++){
+ const width=parseFloat(cols[i].style.width)*7;
+ assert(Math.abs(width-(keys[i]==='notes'?130:actual[keys[i]]))<.001);
 }
 vm.runInContext(source('patchPdfFixtureGroups'),c);
 c.fixturePatchViewOptions={sortBy:'fixId'};

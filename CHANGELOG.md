@@ -1,3 +1,9 @@
+## V62.4 — Fixture Patch PDF column sizing and page sharing
+
+- Start viewer PDFs with the published patch columns. Size headings, addresses and mode names from their text in both exporters.
+- Place complete fixture groups together when they fit and start larger groups on a fresh page.
+- Allow general notes and fixture notes to be exported independently.
+
 ## V62.3 — Fixture Patch PDF pagination and General Notes
 
 - Keep fixture text and row spacing at their print size when adding shared notes. Continue large groups on the next page.
