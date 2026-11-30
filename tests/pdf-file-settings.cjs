@@ -48,8 +48,12 @@ console.log('PASS: V55 filename defaults, per-document persistence, safe names, 
 
 // Captured PDFs use the equivalent transform supported by html2canvas.
 vm.runInContext(source('preparePdfCaptureLogoScale'),ctx);
-const captureStyles={};ctx.preparePdfCaptureLogoScale({querySelectorAll:()=>[{style:{setProperty:(key,value)=>captureStyles[key]=value}}]});
-assert.equal(captureStyles.scale,'none');assert.equal(captureStyles.transform,'scale(1.7)');assert(source('patchPdfPageToJpeg').includes('onclone:preparePdfCaptureLogoScale'));
+for(const portrait of [false,true]){
+ const captureStyles={};
+ ctx.preparePdfCaptureLogoScale({querySelectorAll:()=>[{closest:selector=>portrait&&selector==='.patchPdfPortrait',style:{setProperty:(key,value)=>captureStyles[key]=value}}]});
+ assert.equal(captureStyles.scale,'none');assert.equal(captureStyles.transform,portrait?'none':'scale(1.7)');
+}
+assert(source('patchPdfPageToJpeg').includes('onclone:preparePdfCaptureLogoScale'));
 
 // Remaining-page header and footer expose separate typography settings.
 for(const [fn,prefix] of [['pdfLaterHeaderStyleControlsMarkup','pdf.laterHeader'],['pdfFooterStyleControlsMarkup','pdf.footer.style']]){

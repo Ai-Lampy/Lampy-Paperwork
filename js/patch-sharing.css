@@ -68,8 +68,8 @@ body.shareViewerMode{padding-left:0!important}
 #fixturePatchPdfModal .patchPdfNotesOptions{display:block}
 #fixturePatchPdfModal .patchPdfNotesOptions>summary,#fixturePatchPdfModal .pdfPreviewFormatting>summary{font-size:14px;font-weight:700;cursor:pointer}
 #fixturePatchPdfModal .patchPdfNotesOptions[open]>summary{margin-bottom:8px}
-#fixturePatchPdfModal .pdfPreviewFormattingGrid :is(label,select,input),#fixturePatchPdfModal .patchPdfSharedOptions label{font-size:13px}
-#fixturePatchPdfModal .pdfPreviewFormattingGrid select{padding:8px;min-height:0;height:39px}
+#fixturePatchPdfModal .patchPdfNameOptions select,#fixturePatchPdfModal .pdfPreviewFormattingGrid :is(label,select,input),#fixturePatchPdfModal .patchPdfSharedOptions label{font-size:13px}
+#fixturePatchPdfModal .patchPdfNameOptions select,#fixturePatchPdfModal .pdfPreviewFormattingGrid select{padding:8px;min-height:0;height:39px}
 .patchPdfGroup td.notes .shareNote{box-sizing:border-box;width:fit-content;max-width:100%;margin:3px auto;padding:4px 6px;white-space:pre-wrap}
 .patchPdfGroup td.notes .shareNoteBody{display:block}
 

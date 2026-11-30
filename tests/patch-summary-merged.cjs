@@ -27,13 +27,16 @@ const rows=[{manufacturer:'A',fixture:'Spot',mode:'Full',channels:32,universe:'1
 assert.equal(c.patchPdfPatchedUniverses(groups),2);assert.equal(c.patchPdfPatchedUniverses([{items:rows.slice(0,2)}]),1);assert.equal(c.patchPdfPatchedUniverses([]),0);
 assert.deepEqual(plain(c.patchPdfSummaryRows(groups).map(r=>r.quantity)),[2,1,1,1]);
 const aliases=[{items:[{fixture:'Lamp A',shortName:'Lamp'},{fixture:'Lamp B',shortName:'Lamp'},{fixture:'No alias'}]}];
-assert.deepEqual(plain(c.patchPdfSummaryRows(aliases,'short').map(row=>[row.fixture,row.quantity])),[['Lamp',1],['Lamp',1],['No alias',1]]);
 assert.deepEqual(plain(c.patchPdfSummaryRows(aliases).map(row=>row.fixture)),['Lamp A','Lamp B','No alias']);
 
 for(const width of [720,1050]){assert.deepEqual(plain(c.patchSummaryColumnWidths(width,[0,0,0,0])),[.15,.15,.05,.05].map(n=>width*n));assert.deepEqual(plain(c.patchSummaryColumnWidths(width,[9999,9999,9999,9999])),[.4,.35,.15,.1].map(n=>width*n))}
 const element=()=>({classList:{add(){}},style:{}});c.document={createElement:element};
 const markup=c.patchPdfSupplementElement('summary',c.patchPdfSummaryRows(groups),{widths:[200,160,60,50],final:true,universes:2}).innerHTML;
 
+const viewerTable=c.patchPdfSupplementElement('summary',c.patchPdfSummaryRows(aliases),{filterable:true}).innerHTML;
+assert(viewerTable.includes('data-fixture-type="Lamp A">Lamp A</button>'));
+assert(viewerTable.includes('data-fixture-type="Lamp B">Lamp B</button>'));
+assert(!markup.includes('data-fixture-type='));
 // Summary order is independent of patch grouping and does not mutate source rows.
 const unsorted=[
  {manufacturer:'Zeta',fixture:'Beam',mode:'Full',channels:32},

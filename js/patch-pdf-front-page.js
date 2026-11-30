@@ -37,11 +37,11 @@ function layoutPatchPdfNotes(front){
   body.style.gridTemplateColumns='repeat('+layout.columns+',minmax(0,1fr))';body.replaceChildren();
   layout.chunks.forEach(lines=>{const item=document.createElement('div');lines.forEach(text=>{const line=document.createElement('div');line.className='patchPdfSummaryNoteLine';line.textContent=text;item.appendChild(line)});body.appendChild(item)});
 }
-function appendPatchPdfFrontPage(pages,d,groups,pdf,nameMode='full'){
+function appendPatchPdfFrontPage(pages,d,groups,pdf){
   const state=appendPatchPdfPage(pages,d),front=document.createElement('section'),tables=document.createElement('div'),details=document.createElement('aside');front.className='patchPdfFront';front.dataset.control=String(pdf.showControl===true);front.dataset.portrait=String(d.orient==='portrait');tables.className='patchPdfFrontTables';details.className='patchPdfFrontDetails';front.append(tables,details);state.page.appendChild(front);
   const totals=document.createElement('div');totals.className='patchPdfSummaryTotals';
   const parameter=document.createElement('div');parameter.className='patchPdfParameterTotal';parameter.textContent='Parameter Count - '+fixtureParametersRequired().toLocaleString();totals.appendChild(parameter);
-  if(pdf.showSummary!==false){const rows=patchPdfSummaryRows(groups,nameMode),summary=patchPdfSupplementElement('summary',rows);tables.appendChild(summary);const fixtureTotal=document.createElement('div');fixtureTotal.className='patchPdfFixtureTotal';fixtureTotal.textContent='Total Number of Fixtures = '+rows.reduce((sum,row)=>sum+row.quantity,0);totals.appendChild(fixtureTotal)}
+  if(pdf.showSummary!==false){const rows=patchPdfSummaryRows(groups),summary=patchPdfSupplementElement('summary',rows);tables.appendChild(summary);const fixtureTotal=document.createElement('div');fixtureTotal.className='patchPdfFixtureTotal';fixtureTotal.textContent='Total Number of Fixtures = '+rows.reduce((sum,row)=>sum+row.quantity,0);totals.appendChild(fixtureTotal)}
   if(pdf.showUniverseTotal!==false){const universeTotal=document.createElement('div');universeTotal.className='patchPdfUniverseTotal';universeTotal.textContent='Patched Universes: '+patchPdfPatchedUniverses(groups);totals.appendChild(universeTotal)}
   details.appendChild(totals);
   if(pdf.showControl===true)tables.insertAdjacentHTML('beforeend',patchPdfControlMarkup());

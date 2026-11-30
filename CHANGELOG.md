@@ -1,3 +1,9 @@
+## V62.8 — Fixture names, portrait logos and viewer filtering
+
+- Fixture group titles and summaries always show full fixture names. The export name selector controls the Type column.
+- Portrait patch PDFs use smaller header logos. The fixture name selector matches the other export controls.
+- The viewer Fixture Summary fits its column contents. Select a fixture type to filter the patch.
+
 ## V62.7 — Fixture Patch portrait export and viewer summary
 
 - Choose full or short fixture names in the export. Main and sub header sizes also set the fixture group title and quantity line.

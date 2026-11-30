@@ -266,6 +266,7 @@
  function closeSummaryOnOutsideClick(event){if(summaryPane&&!summaryPane.contains(event.target)&&!event.target.closest?.('dialog.shareDialog'))closeSummary()}
  function openSummary(kind){
   summaryKind=kind;if(!summaryPane){summaryPane=el('aside','','frontEditorPane fixtureSummaryPane shareSummaryPane');summaryPane.setAttribute('aria-label','Patch summary');document.body.append(summaryPane)}
+  summaryPane.dataset.summary=kind;
   const scroll=summaryPane.querySelector('.frontEditorBody')?.scrollTop||0;
   summaryPane.replaceChildren();const head=el('div','','frontEditorHead'),body=el('div','','frontEditorBody');head.append(el('h2',kind==='ownerNotes'?'Viewer Notes':kind==='notes'?'Notes':kind==='fixtures'?'Fixture Summary':'Position Summary'),button('×',closeSummary,'close'));summaryPane.append(head,body);
   if(kind==='ownerNotes'){
@@ -284,6 +285,7 @@
   if(kind==='notes'){summaryPane.setAttribute('aria-label','General patch notes');generalNotes().forEach(note=>body.append(noteCard(note)));summaryPane.classList.add('open');return}
   summaryPane.setAttribute('aria-label','Patch summary');
   body.innerHTML=kind==='fixtures'?bridge.fixtureSummary():bridge.positionSummary();body.querySelectorAll('[onclick]').forEach(n=>n.removeAttribute('onclick'));
+  if(kind==='fixtures')body.querySelectorAll('[data-fixture-type]').forEach(control=>{control.onclick=()=>{closeSummary();bridge.filterFixtureType(control.dataset.fixtureType)}});
   body.querySelectorAll('.homeFixtureInfoButton').forEach(n=>{const card=el('div','','homeFixtureInfoButton');card.innerHTML=n.innerHTML;card.querySelector('.homeDistroMeta:last-child')?.remove();n.replaceWith(card)});summaryPane.classList.add('open');
  }
  function renderViewer(){
