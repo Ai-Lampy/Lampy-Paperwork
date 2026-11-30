@@ -1,3 +1,7 @@
+## V62.16 — Fixture Patch empty Notes column sizing
+
+- When a fixture group has no notes, Type, Mode, Position and Notes share the available width. Longer values get room to stay on one line when space permits.
+
 ## V62.15 — Fixture Patch control layout
 
 - Keep the five patch filters and their actions together on desktop in the main app and shared viewer, including when a fixture type is selected.
