@@ -4,7 +4,9 @@
  const API=new URL('./js/patch-sharing-config.json',location.href),KEY='lampy-patch-share-owners-v1';
  let bridge,base,projectKey='',connection=null,state=null,polling=false,loadedVersion=0,notes=[],viewerError='',viewerPending=false,header,status,viewerName='',viewerRole='';
  const collapsedNotes=new Set();
- let patchUpdateNotice,inlineEditor=null;
+ let patchUpdateNotice,updateMessage,inlineEditor=null,viewerRead=null,pendingRelease='',resume=null;
+ const releaseManifest=new URL('./js/app-version.json',location.href).href;
+ const resumeKey=match?'lampy-patch-view-resume:'+match[1]:null;
  const drafts=new Map(),replyDrafts=new Map();let summaryPane=null,summaryKind='',generalDock=null,generalPopup=null,generalAnchor=null,generalDraft=null;
  const viewer=isViewer&&match?{id:match[1],token:match[2]}:null;
  let registry={};try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))registry=saved}catch{}
@@ -308,7 +310,8 @@
  }
  function updateViewerStatus(){
   if(!status)return;status.replaceChildren();if(viewerError)status.append(el('p',viewerError,'shareError'));
-  const showNotice=Boolean(state&&viewerPending);
+  const showNotice=Boolean(state&&(viewerPending||pendingRelease));
+  updateMessage.textContent=pendingRelease?'A viewer update is available (V'+pendingRelease+').':'A new Fixture Patch is available.';
   if(patchUpdateNotice.hidden===showNotice){
    patchUpdateNotice.hidden=!showNotice;
    if(showNotice)patchUpdateNotice.showPopover?.();
@@ -316,24 +319,35 @@
   }
   const ids=new Set(state?.snapshot.fixtures.map(row=>row.id)||[]);for(const [id,draft] of drafts){if(draft.body.trim()&&!ids.has(id)){const box=el('div','','shareOrphanDraft'),field=el('textarea');field.readOnly=true;field.value=draft.body;field.setAttribute('aria-label','Unsent note for removed fixture');box.append(el('p','A fixture was removed from the updated patch. Copy your unsent note before dismissing it.'),field,button('Dismiss draft',()=>{drafts.delete(id);updateViewerStatus()}));status.append(box)}}
  }
- async function refreshViewer(force=false){
-  if(polling)return;polling=true;
+ function refreshViewer(force=false){
+  if(viewerRead)return force?viewerRead.then(()=>refreshViewer(true)):viewerRead;
+  viewerRead=readViewer(force).finally(()=>{viewerRead=null});
+  return viewerRead;
+ }
+ async function readViewer(force){
+  polling=true;
   try{if(!viewer)throw Error('This viewer link is incomplete or invalid. Ask the owner for a new link.');const result=await readState(viewer,notes);viewerError='';if(loadedVersion&&loadedVersion!==result.version&&!force){viewerPending=true;notes=result.notes;state.noteEpoch=result.noteEpoch;decorate(document);updateViewerStatus();return}
    const updating=loadedVersion!==0&&loadedVersion!==result.version;
    function applySnapshot(){
+    const preferences=resume?.preferences||(updating?bridge.capturePreferences():null);
+    const position=resume?.position||(updating?bridge.capturePosition():null);
     state=result;notes=result.notes;document.title=result.snapshot.title+' ~ Fixture Patch';
-    bridge.load(result.snapshot,updating);loadedVersion=result.version;
+    bridge.load(result.snapshot,Boolean(updating||resume),preferences);loadedVersion=result.version;
     for(const draft of allDrafts()){
-     draft.version=loadedVersion;draft.requestId=crypto.randomUUID();draft.payload=null;
+     if(draft.version!==loadedVersion){draft.version=loadedVersion;draft.requestId=crypto.randomUUID();draft.payload=null}
      if(draft.body.trim())draft.error='Patch updated. Review your note before sending.';
      draft.sync?.();
     }
     viewerPending=false;bridge.renderHeader();renderViewer();
+    if(resume){
+     if(resume.generalOpen)openGeneralNote();
+     if(resume.pane)openSummary(resume.pane);
+     resume=null;try{sessionStorage.removeItem(resumeKey)}catch{}
+    }
+    if(position)bridge.restorePosition(position);
    }
-   if(!loadedVersion||updating){
-    if(updating&&bridge.preserveReadingPosition)bridge.preserveReadingPosition(applySnapshot);
-    else applySnapshot();
-   }else{state=result;notes=result.notes;decorate(document)}
+   if(!loadedVersion||updating){if(force)checkUpdateEditors();applySnapshot()}
+   else{state=result;notes=result.notes;decorate(document)}
    updateViewerStatus();
   }catch(error){viewerError=error.message;if([404,410].includes(error.status)){state=null;notes=[];renderViewer();document.querySelector('[data-share-note]')?.close()}updateViewerStatus();if(!state)renderViewer()}finally{polling=false}
  }
@@ -366,6 +380,38 @@
    const canvas=document.createElement('canvas'),scale=Math.min(1,600/image.naturalWidth,300/image.naturalHeight);canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);const dataUrl=canvas.toDataURL('image/webp',.85);if(dataUrl.length>200000)throw Error('The '+key+' logo is too large to share. Use a smaller project logo.');logos[key]={name:logo.name||key,dataUrl};
   }return core.snapshot({...raw,logos});
  }
+ function restoreViewerSession(){
+  const marker=new URL(location.href).searchParams.get('_lampy_update');
+  if(!marker)return;
+  try{
+   const saved=JSON.parse(sessionStorage.getItem(resumeKey));
+   if(!saved||saved.marker!==marker)return;
+   resume=saved;
+   for(const [id,draft] of saved.fixtures)drafts.set(id,{...newNoteDraft(),...draft});
+   for(const [seq,draft] of saved.replies)replyDrafts.set(seq,{...newNoteDraft(),...draft});
+   if(saved.general)generalDraft={...newNoteDraft(),...saved.general};
+   saved.collapsed.forEach(seq=>collapsedNotes.add(seq));
+   if(root.LampyUpdates.newerVersion(bridge.version,saved.release))pendingRelease=saved.release;
+  }catch{resume=null}
+ }
+ function checkUpdateEditors(){
+  if(allDrafts().some(draft=>draft.sending)||inlineEditor?.host.querySelector('[aria-busy="true"]'))throw Error('Wait for your note to finish sending.');
+  if(inlineEditor?.action==='edit'&&inlineEditor.host.querySelector('textarea')?.value!==notes.find(n=>n.seq===inlineEditor.seq)?.body)throw Error('Save or cancel your note edit before loading the update.');
+ }
+ async function loadViewerUpdate(){
+  checkUpdateEditors();
+  const release=await root.LampyUpdates.publishedVersion(releaseManifest);
+  if(!root.LampyUpdates.newerVersion(bridge.version,release)){
+   pendingRelease='';await refreshViewer(true);return;
+  }
+  checkUpdateEditors();
+  const url=new URL(root.LampyUpdates.freshURL(location.href)),marker=url.searchParams.get('_lampy_update');
+  const draftData=({body,version,requestId,payload})=>({body,version,requestId,payload});
+  const entered=map=>[...map].filter(([,draft])=>draft.body).map(([id,draft])=>[id,draftData(draft)]);
+  const session={marker,release,position:bridge.capturePosition(),preferences:bridge.capturePreferences(),fixtures:entered(drafts),replies:entered(replyDrafts),general:generalDraft?.body?draftData(generalDraft):null,collapsed:[...collapsedNotes],pane:summaryKind,generalOpen:!!generalPopup};
+  try{sessionStorage.setItem(resumeKey,JSON.stringify(session))}catch{throw Error('Could not keep your place and unsent notes in this tab. Free browser storage and try again.')}
+  location.replace(url.href);
+ }
  async function setup(options){
   bridge=options;
   const initialHash=location.hash;
@@ -378,14 +424,15 @@
    patchUpdateNotice.setAttribute('aria-label','Shared patch update');
    patchUpdateNotice.setAttribute('popover','manual');
    patchUpdateNotice.hidden=true;
-   const updateMessage=el('span','A new Fixture Patch is available.','updateMessage');
+   updateMessage=el('span','A new Fixture Patch is available.','updateMessage');
    updateMessage.setAttribute('role','status');
-   patchUpdateNotice.append(updateMessage,button('Load updated patch',async()=>{
-    if(allDrafts().some(draft=>draft.sending))throw Error('Wait for your note to finish sending.');
-    await refreshViewer(true);
-   },'btn primary'),el('small','Keeps your unsent notes.'));
+   const loadButton=button('Load updated patch',loadViewerUpdate,'btn primary');
+   loadButton.onpointerdown=event=>{if(document.activeElement?.matches('.shareNoteEntry'))event.preventDefault()};
+   patchUpdateNotice.append(updateMessage,loadButton,el('small','Keeps your unsent notes.'));
    document.body.prepend(patchUpdateNotice);
-   status=el('div','','shareViewerStatus');header.after(status);try{const identity=JSON.parse(sessionStorage.getItem('lampy-share-identity:'+viewer?.id)||'{}');viewerName=typeof identity.name==='string'?identity.name.slice(0,120):'';viewerRole=typeof identity.role==='string'?identity.role.slice(0,120):''}catch{}await refreshViewer();if(state&&(!viewerName.trim()||!viewerRole.trim()))guidance();
+   status=el('div','','shareViewerStatus');header.after(status);restoreViewerSession();
+   root.LampyUpdates.watch(bridge.version,version=>{pendingRelease=version;updateViewerStatus()},{manifestPath:releaseManifest});
+   try{const identity=JSON.parse(sessionStorage.getItem('lampy-share-identity:'+viewer?.id)||'{}');viewerName=typeof identity.name==='string'?identity.name.slice(0,120):'';viewerRole=typeof identity.role==='string'?identity.role.slice(0,120):''}catch{}await refreshViewer();if(state&&(!viewerName.trim()||!viewerRole.trim()))guidance();
   }else{
    const recovery=button('Recover saved projects',()=>root.LampyLocalRecovery.show());document.getElementById('actionSidebar')?.append(recovery);
    await refresh().catch(()=>{});

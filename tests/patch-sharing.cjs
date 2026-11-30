@@ -112,10 +112,10 @@ ShareTestElement.prototype.querySelectorAll=function(selector){if(selector==='h1
  const body=new ShareTestElement('body'),sheet=new ShareTestElement('main');body.append(sheet);const existingHeader=new ShareTestElement('header');existingHeader.className='topHeader';body.append(existingHeader);let renders=0,headerRenders=0,loaded;
  const data=Core.snapshot({title:'Shared show',fixtures:[{id:'one',fixture:'Wash'}],logos:{tour:{name:'Tour',dataUrl:'data:image/png;base64,AAAA'},vendor:{name:'Vendor',dataUrl:'data:image/png;base64,AAAA'},secondary:{name:'Personal',dataUrl:'data:image/png;base64,AAAA'}},summaryNotes:['Keep clear'],control:{consoles:[],npus:[],parameters:0}});
  let publishedVersion=1;const publishedNotes=[];const events={},document={body,addEventListener:(name,fn,capture)=>{events[name]=fn;assert.equal(capture,true)},createElement:tag=>new ShareTestElement(tag),querySelector:s=>body.querySelector(s),querySelectorAll:s=>body.querySelectorAll(s),getElementById:id=>id==='sheet'?sheet:null};
- const scope={document,location:{href:'https://lampy.example/#patch-view=share.'+'b'.repeat(64),hash:'#patch-view=share.'+'b'.repeat(64)},URL,AbortSignal,crypto:globalThis.crypto,sessionStorage:{getItem:()=>JSON.stringify({name:'Crew',role:'Lighting'}),setItem(){}},localStorage:{getItem:()=> '1',setItem(){}},LampyShareCore:Core,setInterval(){},addEventListener:(name,fn)=>{events[name]=fn},fetch:async url=>Response.json(String(url).endsWith('patch-sharing-config.json')?{apiURL:'https://api.example/shares/'}:{version:publishedVersion,snapshot:data,notes:publishedNotes,more:false})};scope.window=scope;
+ const scope={document,location:{href:'https://lampy.example/#patch-view=share.'+'b'.repeat(64),hash:'#patch-view=share.'+'b'.repeat(64)},URL,AbortSignal,crypto:globalThis.crypto,sessionStorage:{getItem:()=>JSON.stringify({name:'Crew',role:'Lighting'}),setItem(){}},localStorage:{getItem:()=> '1',setItem(){}},LampyShareCore:Core,LampyUpdates:{watch(){},publishedVersion:async()=>'1.0',newerVersion:()=>false},setInterval(){},addEventListener:(name,fn)=>{events[name]=fn},fetch:async url=>Response.json(String(url).endsWith('patch-sharing-config.json')?{apiURL:'https://api.example/shares/'}:{version:publishedVersion,snapshot:data,notes:publishedNotes,more:false})};scope.window=scope;
  vm.runInNewContext(sharingSource,scope);
  const make=(cls)=>{const node=new ShareTestElement('div');node.className=cls;return node};
- await scope.LampyPatchShare.setup({load:value=>loaded=value,renderHeader:()=>{headerRenders++},renderPatch:()=>{renders++;const patch=make('fixturePatchView'),toolbar=make('fixturePatchToolbar');toolbar.append(make('fixturePatchToolbarLeft'),make('fixturePatchStats'),make('fixturePatchToolbarRight'));patch.append(toolbar,make('fixturePatchControlBody'),make('fixturePatchPage'));sheet.append(patch)},fixtureSummary:()=>'<div>Fixture summary</div>',positionSummary:()=>'<div>Position summary</div>',controlMarkup:()=>'<table>Console Info</table>',exportPatch(){}});
+ await scope.LampyPatchShare.setup({version:"1.0",capturePosition:()=>null,capturePreferences:()=>null,load:value=>loaded=value,renderHeader:()=>{headerRenders++},renderPatch:()=>{renders++;const patch=make('fixturePatchView'),toolbar=make('fixturePatchToolbar');toolbar.append(make('fixturePatchToolbarLeft'),make('fixturePatchStats'),make('fixturePatchToolbarRight'));patch.append(toolbar,make('fixturePatchControlBody'),make('fixturePatchPage'));sheet.append(patch)},fixtureSummary:()=>'<div>Fixture summary</div>',positionSummary:()=>'<div>Position summary</div>',controlMarkup:()=>'<table>Console Info</table>',exportPatch(){}});
  assert.equal(document.title,'Shared show ~ Fixture Patch');assert.equal(loaded.title,'Shared show');assert.equal(renders,1);const patch=sheet.querySelector('.fixturePatchView');assert(patch.querySelector('.fixturePatchControlBody'));assert(patch.querySelector('.fixturePatchStats'));
  const buttons=patch.querySelector('.fixturePatchToolbarLeft').children;await buttons[0].onclick();assert.equal(renders,1);assert.equal(sheet.querySelector('.fixturePatchView'),patch);assert(body.querySelector('.shareSummaryPane').text.includes('Fixture Summary'));
  await buttons[1].onclick();assert.equal(renders,1);assert(body.querySelector('.shareSummaryPane').text.includes('Position Summary'));
@@ -132,8 +132,17 @@ ShareTestElement.prototype.querySelectorAll=function(selector){if(selector==='h1
  await scope.LampyPatchShare.refresh();
  const notice=body.querySelector('.sharePatchUpdateNotice');
  assert(!notice.hidden && notice.classList.contains('appUpdateNotice'));
- await notice.children[1].onclick();
- assert(notice.hidden);assert.equal(renders,2);
+ // Clicking during an in-flight background poll must still accept the new snapshot.
+ const originalFetch=scope.fetch;
+ let releasePoll,startedPoll;
+ const gate=new Promise(resolve=>{releasePoll=resolve});
+ const started=new Promise(resolve=>{startedPoll=resolve});
+ let reads=0;
+ scope.fetch=async(...args)=>{if(++reads===1){startedPoll();await gate}return originalFetch(...args)};
+ const background=scope.LampyPatchShare.refresh();await started;
+ const click=notice.children[1].onclick();
+ releasePoll();await Promise.all([background,click]);scope.fetch=originalFetch;
+ assert.equal(reads,2);assert(notice.hidden);assert.equal(renders,2);
  let reloads=0;scope.location.reload=()=>reloads++;
  events.hashchange();assert.equal(reloads,0);
  scope.location.hash='#patch-view=another.'+'a'.repeat(64);events.hashchange();assert.equal(reloads,1,'Switching viewer links in the same tab must load the new project');

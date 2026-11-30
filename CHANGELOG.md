@@ -1,3 +1,7 @@
+## V62.10 — Shared viewer patch and release updates
+
+- Load updated patch checks the published viewer version and restores your place, filters, visible columns and note drafts when the viewer needs a newer release. Clicks during a background patch check now wait for the check and load the update.
+
 ## V62.9 — Fixture Patch table grouping
 
 - The patch sheet and shared viewer now group fixtures by manufacturer, full fixture name, visible mode and channel count. Hidden GDTF mode differences no longer split a table.
