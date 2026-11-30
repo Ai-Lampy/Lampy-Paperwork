@@ -1,3 +1,7 @@
+## V62.15 — Fixture Patch control layout
+
+- Keep the five patch filters and their actions together on desktop in the main app and shared viewer, including when a fixture type is selected.
+
 ## V62.14 — Individual viewer link management
 
 - Name or delete individual viewer links in Share Fixture Patch. Existing links keep their URLs, notes and expiry dates.
