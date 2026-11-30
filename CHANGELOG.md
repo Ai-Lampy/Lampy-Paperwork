@@ -1,3 +1,9 @@
+## V62.7 — Fixture Patch portrait export and viewer summary
+
+- Choose full or short fixture names in the export. Main and sub header sizes also set the fixture group title and quantity line.
+- Portrait uses full-width cover tables, a single totals row above notes and smaller table text.
+- The patch viewer uses the PDF Fixture Summary table and supports clicking outside How it works to dismiss it.
+
 ## V62.6 — Inline shared note actions and viewer tab titles
 
 - Edit and reply directly on shared notes. Owner deletion takes one click, and action labels stay on one line.

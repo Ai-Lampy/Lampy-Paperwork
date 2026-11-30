@@ -25,23 +25,23 @@ function patchPdfNotesEditor(pdf){
   if($('patchPdfNoteStyle'))$('patchPdfNoteStyle').value=pdf.summaryNoteStyle==='numbered'?'numbered':'bullet';
 }
 function addPatchPdfNoteField(value='',focus=false){const host=$('patchPdfSummaryNotes');if(!host)return;const label=document.createElement('label'),input=document.createElement('textarea');label.textContent='Note '+(host.children.length+1);input.rows=2;input.value=value;input.setAttribute('aria-label',label.textContent);label.appendChild(input);host.appendChild(label);if(focus)input.focus()}
-function patchPdfNotesColumns(items,style,width,measure){
-  const columns=4,columnWidth=Math.max(1,(width-72)/columns);
+function patchPdfNotesColumns(items,style,width,measure,columns=4){
+  const columnWidth=Math.max(1,(width-24*(columns-1))/columns);
   const chunks=items.map(value=>value.trim()).filter(Boolean).map((text,index)=>{const prefix=style==='numbered'?`${index+1}. `:'• ',indent=' '.repeat(prefix.length);return patchSummaryNoteLines(text,Math.max(1,columnWidth-measure(prefix)),measure).map((line,i)=>(i?indent:prefix)+line)});
   return {columns,chunks};
 }
 function layoutPatchPdfNotes(front){
   const notes=front.querySelector('.patchPdfSummaryNotes');if(!notes)return;
   const body=notes.querySelector('.patchPdfNotesBody'),items=JSON.parse(notes.dataset.items),style=getComputedStyle(body),font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`,measure=text=>patchTextWidth(text,font);
-  const layout=patchPdfNotesColumns(items,notes.dataset.listStyle,Math.max(1,notes.clientWidth-27),measure);
-  body.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';body.replaceChildren();
+  const layout=patchPdfNotesColumns(items,notes.dataset.listStyle,Math.max(1,notes.clientWidth-27),measure,front.dataset.portrait==='true'?2:4);
+  body.style.gridTemplateColumns='repeat('+layout.columns+',minmax(0,1fr))';body.replaceChildren();
   layout.chunks.forEach(lines=>{const item=document.createElement('div');lines.forEach(text=>{const line=document.createElement('div');line.className='patchPdfSummaryNoteLine';line.textContent=text;item.appendChild(line)});body.appendChild(item)});
 }
-function appendPatchPdfFrontPage(pages,d,groups,pdf){
-  const state=appendPatchPdfPage(pages,d),front=document.createElement('section'),tables=document.createElement('div'),details=document.createElement('aside');front.className='patchPdfFront';front.dataset.control=String(pdf.showControl===true);tables.className='patchPdfFrontTables';details.className='patchPdfFrontDetails';front.append(tables,details);state.page.appendChild(front);
+function appendPatchPdfFrontPage(pages,d,groups,pdf,nameMode='full'){
+  const state=appendPatchPdfPage(pages,d),front=document.createElement('section'),tables=document.createElement('div'),details=document.createElement('aside');front.className='patchPdfFront';front.dataset.control=String(pdf.showControl===true);front.dataset.portrait=String(d.orient==='portrait');tables.className='patchPdfFrontTables';details.className='patchPdfFrontDetails';front.append(tables,details);state.page.appendChild(front);
   const totals=document.createElement('div');totals.className='patchPdfSummaryTotals';
   const parameter=document.createElement('div');parameter.className='patchPdfParameterTotal';parameter.textContent='Parameter Count - '+fixtureParametersRequired().toLocaleString();totals.appendChild(parameter);
-  if(pdf.showSummary!==false){const rows=patchPdfSummaryRows(groups),summary=patchPdfSupplementElement('summary',rows);tables.appendChild(summary);const fixtureTotal=document.createElement('div');fixtureTotal.className='patchPdfFixtureTotal';fixtureTotal.textContent='Total Number of Fixtures = '+rows.reduce((sum,row)=>sum+row.quantity,0);totals.appendChild(fixtureTotal)}
+  if(pdf.showSummary!==false){const rows=patchPdfSummaryRows(groups,nameMode),summary=patchPdfSupplementElement('summary',rows);tables.appendChild(summary);const fixtureTotal=document.createElement('div');fixtureTotal.className='patchPdfFixtureTotal';fixtureTotal.textContent='Total Number of Fixtures = '+rows.reduce((sum,row)=>sum+row.quantity,0);totals.appendChild(fixtureTotal)}
   if(pdf.showUniverseTotal!==false){const universeTotal=document.createElement('div');universeTotal.className='patchPdfUniverseTotal';universeTotal.textContent='Patched Universes: '+patchPdfPatchedUniverses(groups);totals.appendChild(universeTotal)}
   details.appendChild(totals);
   if(pdf.showControl===true)tables.insertAdjacentHTML('beforeend',patchPdfControlMarkup());
@@ -49,8 +49,8 @@ function appendPatchPdfFrontPage(pages,d,groups,pdf){
   if(pdf.showSummaryNotes!==false&&items.length){const notes=patchSummaryNotesBlock();notes.dataset.items=JSON.stringify(items);notes.dataset.listStyle=pdf.summaryNoteStyle==='numbered'?'numbered':'bullet';const body=document.createElement('div');body.className='patchPdfNotesBody';notes.appendChild(body);front.appendChild(notes)}
   fitPatchPdfFrontPage(front);state.page.querySelectorAll('img').forEach(image=>{if(!image.complete){const refit=()=>{if(front.isConnected)fitPatchPdfFrontPage(front)};image.addEventListener('load',refit,{once:true});image.addEventListener('error',refit,{once:true})}});return state;
 }
-function patchPdfConsoleTypeSize(text,width,measure){let size=10;while(size>7&&measure(text,size)>width)size=Math.max(7,size-.25);return size}
-function fitPatchPdfConsoleTypes(front){front.querySelectorAll('[data-console-type]').forEach(cell=>{cell.style.fontSize='10pt';const style=getComputedStyle(cell),width=cell.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);cell.style.fontSize=patchPdfConsoleTypeSize(cell.textContent,width,(text,size)=>patchTextWidth(text,`${style.fontStyle} ${style.fontWeight} ${size}pt ${style.fontFamily}`))+'pt'})}
+function patchPdfConsoleTypeSize(text,width,measure,base=10){let size=base;while(size>base-3&&measure(text,size)>width)size=Math.max(base-3,size-.25);return size}
+function fitPatchPdfConsoleTypes(front){front.querySelectorAll('[data-console-type]').forEach(cell=>{const base=front.dataset.portrait==='true'?8:10;cell.style.fontSize=base+'pt';const style=getComputedStyle(cell),width=cell.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);cell.style.fontSize=patchPdfConsoleTypeSize(cell.textContent,width,(text,size)=>patchTextWidth(text,`${style.fontStyle} ${style.fontWeight} ${size}pt ${style.fontFamily}`),base)+'pt'})}
 function patchPdfFrontSpace(front){const page=front.closest('.exportPage'),footer=page.querySelector('.pdfPageFooter'),factor=page.getBoundingClientRect().width/Math.max(1,page.offsetWidth);return (footer.getBoundingClientRect().top-front.getBoundingClientRect().top)/Math.max(.0001,factor)-8}
 function fitPatchPdfFixtureTotal(details){
   const total=details.querySelector('.patchPdfFixtureTotal');if(!total)return;
@@ -69,6 +69,23 @@ function fitPatchPdfFrontPage(front){
   front.style.height=space+'px';
   let notesHeight=0;
   if(notes){notes.style.width='100%';layoutPatchPdfNotes(front);const height=Math.max(1,notes.scrollHeight),scale=Math.min(1,space*.45/height);notesHeight=height*scale;notes.style.top=(space-notesHeight)+'px';notes.style.transform=`scale(${scale})`;notes.dataset.frontScale=String(scale)}
+  if(front.dataset.portrait==='true'){
+    const width=front.clientWidth,available=Math.max(1,space-notesHeight-(notes?12:0));
+    // Reflow at each candidate width so even a tall cover scales to both margins.
+    const fit=scale=>{
+      tables.style.width=details.style.width=width/scale+'px';
+      fitPatchPdfConsoleTypes(front);fitPatchPdfFixtureTotal(details);
+      return (tables.scrollHeight+details.scrollHeight+12)*scale<=available;
+    };
+    let scale=1;
+    if(!fit(1)){
+      let low=Math.min(1,available/(tables.scrollHeight+details.scrollHeight+12)),high=1;
+      for(let i=0;i<8;i++){const mid=(low+high)/2;if(fit(mid))low=mid;else high=mid}
+      scale=low;fit(scale);
+    }
+    for(const part of [tables,details]){part.style.transform='scale('+scale+')';part.dataset.frontScale=String(scale)}
+    details.style.top=(notes?available-details.scrollHeight*scale:(tables.scrollHeight+12)*scale)+'px';return;
+  }
   const available=Math.max(1,space-notesHeight-(notes?16:0)),reserve=control?Math.min(230,front.clientWidth*.3):0,gap=control?24:0;
   tables.style.width=(front.clientWidth-reserve-gap)+'px';details.style.width=(control?reserve:front.clientWidth)+'px';
   fitPatchPdfConsoleTypes(front);fitPatchPdfFixtureTotal(details);

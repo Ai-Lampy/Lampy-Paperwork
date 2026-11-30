@@ -298,7 +298,7 @@
   decorate(sheet);if(summaryPane&&summaryKind!=='notes')openSummary(summaryKind);
  }
  function guidance(onContinue){
-  const d=dialog('Using the shared Fixture Patch'),list=el('ol'),form=el('form'),identity=el('div','','shareIdentity');
+  const d=dialog('Using the shared Fixture Patch',true),list=el('ol'),form=el('form'),identity=el('div','','shareIdentity');
   for(const text of ['Use the patch toolbar to sort, filter and choose columns. Fixture Summary and Position Summary open beside the patch.','Choose Export to download a PDF. Fixture details are read-only.','Enter your name and job role below to add notes. Click a fixture’s Notes cell and type. Press Enter or leave the cell to send; Shift+Enter adds a new line. Hover over an existing note to reply. Use + Note for general patch notes. Your name and job role appear with each note.'])list.append(el('li',text));
   const fields={};for(const [key,label,value] of [['name','Name',viewerName],['role','Job Role',viewerRole]]){const wrapper=el('label',label),input=el('input');input.name=key;input.value=value;input.maxLength=120;input.required=true;input.autocomplete=key==='name'?'name':'organization-title';wrapper.append(input);identity.append(wrapper);fields[key]=input}
   const submit=el('button','Continue','btn primary');submit.type='submit';form.append(identity,submit);form.onsubmit=event=>{event.preventDefault();for(const input of Object.values(fields)){input.value=input.value.trim();if(!input.value){input.reportValidity();input.focus();return}}viewerName=fields.name.value;viewerRole=fields.role.value;try{sessionStorage.setItem('lampy-share-identity:'+viewer?.id,JSON.stringify({name:viewerName,role:viewerRole}))}catch{}d.close();if(typeof onContinue==='function')onContinue()};
