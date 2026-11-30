@@ -68,7 +68,7 @@
   function setTab(value){cancelDrag();closeDialog();tab=value==='cases'?'cases':'pack';selected='';selectedGroup=[];message=''}
   function mount(element,options){host?.removeEventListener?.('wheel',wheel);host=element;callbacks=options;host.addEventListener?.('wheel',wheel,{passive:false});if(state().layout===2&&state().views[0].mode==='top'&&state().views[1].mode==='sides')[state().views[0],state().views[1]]=[state().views[1],state().views[0]];if(state().layout===2)state().views.slice(0,2).forEach((v,i)=>{if(v.mode==='plan'){const mode=i===0?'sides':'top';state().views[i]=T.view({...v,mode,yaw:T.cameras[mode][0],pitch:T.cameras[mode][1]},i)}});if(state().layout===1&&state().views[0].mode!=='plan')state().views[0]=T.view({...state().views[0],mode:'plan',yaw:0,pitch:90,tool:'select'});state().views.forEach(v=>{if(['left','right'].includes(v.mode))Object.assign(v,T.view({...v,mode:'sides',yaw:-90,pitch:0}))});root.document?.removeEventListener('pointerdown',outsidePointer,true);root.document?.addEventListener('pointerdown',outsidePointer,true);render()}
   function reset(){cancelDrag();closeDialog();selected='';selectedGroup=[];tab='pack';message='';sceneMaps=[];undoStack=[];redoStack=[];showMeasurements=true;inventoryQuery='';manualDimensionUnit=''}
-  function destroy(){host?.removeEventListener?.('wheel',wheel);inspectorObserver?.disconnect();inspectorObserver=null;cancelDrag();closeDialog();root.document?.removeEventListener('pointerdown',outsidePointer,true);selected='';selectedGroup=[];host=null}
+  function destroy(){cancelScenePaint();host?.removeEventListener?.('wheel',wheel);inspectorObserver?.disconnect();inspectorObserver=null;cancelDrag();closeDialog();root.document?.removeEventListener('pointerdown',outsidePointer,true);selected='';selectedGroup=[];host=null}
   function render(){
     if(!host)return;cancelDrag();const data=state(),active=truck();selectedGroup=selectionIds().filter(id=>active?.items.some(item=>item.id===id));selected=selectedGroup[0]||'';
     host.className='truckPackView';host.tabIndex=0;host.innerHTML=`<div class="tpToolbar"><div class="tpTabs">${button('pack','Pack',`aria-pressed="${tab==='pack'}"`)}${button('cases','Cases',`aria-pressed="${tab==='cases'}"`)}</div>${tab==='pack'?`<div class="tpTruckTabs" role="group" aria-label="Trucks">${data.trucks.map(t=>button('truck',esc(t.name),`data-truck-id="${t.id}" aria-pressed="${t.id===active?.id}"`)).join('')}</div>`:''}<div class="tpActions">${tab==='cases'?button('new-case','+ Case / Truss')+button('import','Import Cases')+button('delete-all-cases','Delete all',data.cases.length?'':'disabled'):button('new-truck','+ Truck')+(active?button('add-case','Add case')+button('snap-grid','Snap to grid',`aria-pressed="${active.snapToGrid}" title="Four columns; new cases fill from the front"`)+button('measurements','Measurements',`aria-pressed="${showMeasurements}"`)+button('edit-truck','Truck Details')+button('delete-truck','Delete Truck'):'')}${tab==='pack'&&active?`${field('Views',`<select data-tp-layout>${[1,2,4].map(n=>`<option value="${n}" ${n===data.layout?'selected':''}>${n===1?'2D Top/Plan':n===2?'3D View':n+' views'}</option>`).join('')}</select>`)}`:''}</div></div><div class="tpMessage${message?' hasMessage':''}" role="status" aria-live="polite">${esc(message)}</div>${tab==='cases'?inventoryMarkup():packMarkup(data,active)}`;
@@ -188,7 +188,7 @@
     const wrap=event.target.closest?.('.tpSceneWrap'),svg=wrap?.querySelector('[data-tp-scene]');if(!svg||!host.contains(wrap))return;
     const v=sceneCamera(Number(svg.dataset.tpScene));if(!v)return;
     event.preventDefault();const pixels=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?Math.max(1,wrap.clientHeight):1),next=Math.max(.25,Math.min(8,v.zoom*Math.pow(1.25,-Math.max(-100,Math.min(100,pixels))/100)));
-    if(next===v.zoom)return;v.zoom=next;save();renderScenes();
+    if(next===v.zoom)return;v.zoom=next;save();scheduleScenePaint();
   }
   function change(event){
     const el=event.target;
@@ -504,7 +504,16 @@
       return `<g data-tp-cube-face="${names[i]||'top'}" role="button" tabindex="0" aria-label="${names[i]||'top'} view"><polygon points="${ps.map(p=>p.x+','+p.y).join(' ')}" fill="${i===5?'#dbeafe':'#e5e9ef'}" stroke="#43536a"/>${label}</g>`;
     }).join('')}</svg><span>Drag to rotate</span>`;
   }
-  function renderScenes(){if(!host||tab!=='pack'||!truck())return;sceneMaps=[];host.querySelectorAll('[data-tp-scene]').forEach(svg=>{const index=Number(svg.dataset.tpScene),data=scene(index);sceneMaps[index]=data;svg.setAttribute('viewBox',`0 0 ${data.viewport.width} ${data.viewport.height}`);svg.innerHTML=data.markup;const viewport=svg.closest('.tpViewport'),cubes=viewport.querySelectorAll?viewport.querySelectorAll('.tpCube'):[viewport.querySelector('.tpCube')];for(const cube of cubes){const panel=cube.dataset?.panel===undefined?null:Number(cube.dataset.panel),v=sceneCamera(index,panel);cube.hidden=v.mode==='plan';cube.innerHTML=cubeMarkup(v)}})}
+  let sceneFrame=null;
+  function cancelScenePaint(){
+    if(sceneFrame!==null)root.cancelAnimationFrame(sceneFrame);
+    sceneFrame=null;
+  }
+  function scheduleScenePaint(){
+    if(sceneFrame!==null)return;
+    sceneFrame=root.requestAnimationFrame(()=>{sceneFrame=null;renderScenes()});
+  }
+  function renderScenes(){cancelScenePaint();if(!host||tab!=='pack'||!truck())return;sceneMaps=[];host.querySelectorAll('[data-tp-scene]').forEach(svg=>{const index=Number(svg.dataset.tpScene),data=scene(index);sceneMaps[index]=data;svg.setAttribute('viewBox',`0 0 ${data.viewport.width} ${data.viewport.height}`);svg.innerHTML=data.markup;const viewport=svg.closest('.tpViewport'),cubes=viewport.querySelectorAll?viewport.querySelectorAll('.tpCube'):[viewport.querySelector('.tpCube')];for(const cube of cubes){const panel=cube.dataset?.panel===undefined?null:Number(cube.dataset.panel),v=sceneCamera(index,panel);cube.hidden=v.mode==='plan';cube.innerHTML=cubeMarkup(v)}})}
   function selectionRect(a,b){return {left:Math.min(a.x,b.x),right:Math.max(a.x,b.x),top:Math.min(a.y,b.y),bottom:Math.max(a.y,b.y)}}
   function casesInSelection(boxes,rect){return boxes.filter(box=>box.left<=rect.right&&box.right>=rect.left&&box.top<=rect.bottom&&box.bottom>=rect.top).map(box=>box.id)}
   function svgPoint(event,svg){const rect=svg.getBoundingClientRect(),box=svg.viewBox?.baseVal,width=box?.width||900,height=box?.height||600,ratio=Math.min(rect.width/width,rect.height/height),left=rect.left+(rect.width-width*ratio)/2,top=rect.top+(rect.height-height*ratio)/2;return {x:(event.clientX-left)/ratio,y:(event.clientY-top)/ratio}}
@@ -517,9 +526,9 @@
   }
   function pointerMove(event){
     if(!drag)return;if(drag.type==='inventory-fill'){if(event.pointerId!==drag.pointerId)return;drag.clientY=event.clientY;updateInventoryFill();if(drag.frame===null)inventoryFillScroll();event.preventDefault();return}
-    if(drag.type==='marquee'){drag.current=svgPoint(event,host.querySelector(`[data-tp-scene="${drag.index}"]`));if(Math.abs(drag.current.x-drag.start.x)+Math.abs(drag.current.y-drag.start.y)>3)drag.moved=true;drag.ids=[...new Set([...drag.base,...casesInSelection(drag.boxes,selectionRect(drag.start,drag.current))])];renderScenes();return}
-    if(drag.type==='pan'){const svg=host.querySelector(`[data-tp-scene="${drag.index}"]`),p=svgPoint(event,svg),v=sceneCamera(drag.index,drag.panel);v.panX=Math.max(-100000,Math.min(100000,(drag.original.panX||0)+p.x-drag.start.x));v.panY=Math.max(-100000,Math.min(100000,(drag.original.panY||0)+p.y-drag.start.y));const limits=sceneMaps[drag.index]?.panels?.[drag.panel]?.panLimits||sceneMaps[drag.index]?.panLimits;if(limits){v.panX=boundedPan(v.panX,limits.minX,limits.maxX);v.panY=boundedPan(v.panY,limits.minY,limits.maxY)}drag.moved=true;renderScenes();return}
-    if(drag.type==='orbit'){const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;const v=sceneCamera(drag.index,drag.panel);v.mode='orbit';if(!v.orbitScale)v.orbitScale=fit3DView(truck(),{...v,yaw:drag.yaw,pitch:drag.pitch},panelViewport(drag.index,drag.panel)).scale/Math.min(panelViewport(drag.index,drag.panel).width,panelViewport(drag.index,drag.panel).height);v.yaw=drag.yaw+dx*.65;v.pitch=T.orbitPitch(drag.pitch-dy*.65);renderScenes();return}
+    if(drag.type==='marquee'){drag.current=svgPoint(event,host.querySelector(`[data-tp-scene="${drag.index}"]`));if(Math.abs(drag.current.x-drag.start.x)+Math.abs(drag.current.y-drag.start.y)>3)drag.moved=true;drag.ids=[...new Set([...drag.base,...casesInSelection(drag.boxes,selectionRect(drag.start,drag.current))])];scheduleScenePaint();return}
+    if(drag.type==='pan'){const svg=host.querySelector(`[data-tp-scene="${drag.index}"]`),p=svgPoint(event,svg),v=sceneCamera(drag.index,drag.panel);v.panX=Math.max(-100000,Math.min(100000,(drag.original.panX||0)+p.x-drag.start.x));v.panY=Math.max(-100000,Math.min(100000,(drag.original.panY||0)+p.y-drag.start.y));const limits=sceneMaps[drag.index]?.panels?.[drag.panel]?.panLimits||sceneMaps[drag.index]?.panLimits;if(limits){v.panX=boundedPan(v.panX,limits.minX,limits.maxX);v.panY=boundedPan(v.panY,limits.minY,limits.maxY)}drag.moved=true;scheduleScenePaint();return}
+    if(drag.type==='orbit'){const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;const v=sceneCamera(drag.index,drag.panel);v.mode='orbit';if(!v.orbitScale)v.orbitScale=fit3DView(truck(),{...v,yaw:drag.yaw,pitch:drag.pitch},panelViewport(drag.index,drag.panel)).scale/Math.min(panelViewport(drag.index,drag.panel).width,panelViewport(drag.index,drag.panel).height);v.yaw=drag.yaw+dx*.65;v.pitch=T.orbitPitch(drag.pitch-dy*.65);scheduleScenePaint();return}
     const svg=host.querySelector(`[data-tp-scene="${drag.index}"]`),p=svgPoint(event,svg),dx=(p.x-drag.start.x)/drag.projection.scale,dy=(p.y-drag.start.y)/drag.projection.scale,delta=T.unprojectDelta(dx,dy,drag.projection.camera,drag.plane);if(!delta)return;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;
     const proposed={x:drag.origin.x+delta.x,y:drag.origin.y+delta.y,z:Math.max(0,drag.origin.z+delta.z)},active=truck();
     if(drag.items){
@@ -527,11 +536,11 @@
       drag.unpacked=moved.every(item=>item.x>=active.width+100||item.y>=active.length+100||item.x+T.dimensions(state(),item).width<-100);
       if(drag.unpacked){const ids=new Set(drag.items.map(i=>i.id));drag.previewItems=moved.map(item=>({...item,packed:false}));drag.error=T.truckError(state(),{...active,items:active.items.filter(i=>!ids.has(i.id))})}
       else{const result=T.groupPlacement(state(),active,drag.items,drag.id,proposed,drag.plane==='xy');drag.previewItems=result.items||moved;drag.error=result.error}
-      notify(drag.error||(drag.unpacked?'Release to move selection to Waiting.':'Release to place selected cases.'),!!drag.error);renderScenes();return;
+      notify(drag.error||(drag.unpacked?'Release to move selection to Waiting.':'Release to place selected cases.'),!!drag.error);scheduleScenePaint();return;
     }
     if(proposed.x>=active.width+100||proposed.y>=active.length+100||proposed.x+T.dimensions(state(),drag.item).width<-100){drag.preview={...proposed,packed:false};drag.error='';drag.unpacked=true}
     else{drag.unpacked=false;const position=active.snapToGrid?T.snapPosition(state(),active,drag.item,proposed):proposed,result=T.placement(state(),active,drag.item,position,drag.plane==='xy');drag.preview=result.item||position;drag.error=result.error}
-    notify(drag.error|| (drag.unpacked?'Release to move to Waiting.':'Release to place case.'),!!drag.error);renderScenes();
+    notify(drag.error|| (drag.unpacked?'Release to move to Waiting.':'Release to place case.'),!!drag.error);scheduleScenePaint();
   }
   function pointerUp(event){
     if(drag?.type==='inventory-fill'){finishInventoryFill(event);return}if(!drag)return;const current=drag;drag=null;try{host.releasePointerCapture(event.pointerId)}catch{}

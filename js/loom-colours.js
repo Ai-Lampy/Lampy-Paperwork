@@ -8,8 +8,19 @@ function stripeGeometry(cell,group=cell.closest('table')){
   if(!origin.width||!origin.height)return null;
   return {width:origin.width/sx,height:origin.height/sy,x:(box.left-origin.left)/sx,y:(box.top-origin.top)/sy};
 }
+function applyAlignedStripeGeometry(fields,groupFor,prefix){
+  const measured=[];
+  for(const field of fields){
+    const box=stripeGeometry(field,groupFor(field));
+    if(box)measured.push({field,box});
+  }
+  for(const {field,box} of measured){
+    field.style.setProperty(prefix+'-size',box.width+'px '+box.height+'px');
+    field.style.setProperty(prefix+'-position',-box.x+'px '+(-box.y)+'px');
+  }
+}
 function syncLoomCableStripeGeometry(root=document){
-  root.querySelectorAll('.loomCableColouredRow>td').forEach(cell=>{const box=stripeGeometry(cell);if(!box)return;cell.style.setProperty('--loom-stripe-size',`${box.width}px ${box.height}px`);cell.style.setProperty('--loom-stripe-position',`${-box.x}px ${-box.y}px`)});
+  applyAlignedStripeGeometry(root.querySelectorAll('.loomCableColouredRow>td'),cell=>cell.closest('table'),'--loom-stripe');
 }
 function observeLoomCableStripes(view){
   loomCableStripeObserver?.disconnect();let frame=null;

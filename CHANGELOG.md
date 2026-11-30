@@ -1,3 +1,7 @@
+## V63.2 — Faster paperwork views
+
+- Reuse circuit calculations, reduce repeated Fixture Patch measurements and viewer refresh work, and combine Truck Pack redraws during camera movement.
+
 ## V63.1 — Continuous colour stripes
 
 - Align the diagonals in Power Calcs and Fan Outs position cells and across each six-way strip of front RCBO labels, including PDF output.

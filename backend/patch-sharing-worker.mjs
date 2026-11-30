@@ -101,7 +101,7 @@ export default {async fetch(request,env){
    const after=reset?0:Math.max(0,Number(url.searchParams.get('after'))||0);
    const notes=await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND deleted=0 AND seq>? ORDER BY seq LIMIT 251').bind(id,after).all();
    if(!owner)checkViewerAccess(share,link.expiresAt);
-   return new Response(JSON.stringify({id,expiresAt:link.expiresAt,...(owner?{links:await ownerLinks(links,owner,id),linkRevision:share.link_revision,extensions:Object.values(pending)}:{extensionPending:!!pending[slot]}),serverNow:Date.now(),noteEpoch:share.note_epoch,reset,version:share.version,revoked:!!share.revoked,readSeq:owner?share.read_seq:undefined,snapshot:JSON.parse(share.snapshot),more:notes.results.length>250,notes:notes.results.slice(0,250).map(row=>publicNote(row,authorHash))}),{headers});
+   return new Response(JSON.stringify({id,expiresAt:link.expiresAt,...(owner?{links:await ownerLinks(links,owner,id),linkRevision:share.link_revision,extensions:Object.values(pending)}:{extensionPending:!!pending[slot]}),serverNow:Date.now(),noteEpoch:share.note_epoch,reset,version:share.version,revoked:!!share.revoked,readSeq:owner?share.read_seq:undefined,...(url.searchParams.get('snapshotVersion')===String(share.version)?{}:{snapshot:JSON.parse(share.snapshot)}),more:notes.results.length>250,notes:notes.results.slice(0,250).map(row=>publicNote(row,authorHash))}),{headers});
   }
   if(request.method==='POST'&&parts[1]==='notes'){
    const input=Core.note(await body(request));

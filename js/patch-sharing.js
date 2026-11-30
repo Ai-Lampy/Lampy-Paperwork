@@ -48,11 +48,23 @@
   return value;
  }
  async function readState(target,previous=[]){
-  const merged=new Map(previous.map(note=>[note.seq,note]));let after=Math.max(0,...merged.keys()),result,epoch=state?.noteEpoch;
+  let cached=state?.id===target.id&&state.snapshot?state:null;
+  let merged=null,after=previous.reduce((max,n)=>Math.max(max,n.seq),0),epoch=state?.noteEpoch;
   for(let page=0;page<41;page++){
-   result=await request(target,'?after='+after+(epoch==null?'':'&epoch='+epoch));if(result.reset){merged.clear();after=0}epoch=result.noteEpoch;for(const note of result.notes)merged.set(note.seq,note);
-   if(!result.more)return {...result,notes:[...merged.values()].sort((a,b)=>a.seq-b.seq)};
-   after=Math.max(after,...result.notes.map(note=>note.seq));
+   const query=new URLSearchParams({after:String(after)});
+   if(epoch!=null)query.set('epoch',String(epoch));
+   if(cached)query.set('snapshotVersion',String(cached.version));
+   const result=await request(target,'?'+query);
+   if(result.snapshot)cached=result;
+   else if(cached?.version===result.version)result.snapshot=cached.snapshot;
+   else if(isViewer)throw Error('Published patch snapshot is unavailable.');
+   if(result.reset){merged=new Map();after=0}
+   epoch=result.noteEpoch;
+   if(result.notes.length){
+    merged||=new Map(previous.map(note=>[note.seq,note]));
+    for(const note of result.notes){merged.set(note.seq,note);after=Math.max(after,note.seq)}
+   }
+   if(!result.more)return {...result,notes:merged?[...merged.values()].sort((a,b)=>a.seq-b.seq):previous};
   }
   throw Error('Too many notes to load. Please try again.');
  }
@@ -245,7 +257,8 @@
 
  async function refresh(){
   if(isViewer)return refreshViewer();const current=connection,key=projectKey;if(!current||polling)return;polling=true;
-  try{const result=await readState(current,notes);if(key!==projectKey||current!==connection)return;state=result;notes=result.notes;decorate();document.querySelector('dialog.shareDialog[open]')?.syncLinkApprovals?.(result);showExtensionApproval()}finally{polling=false}
+  try{const result=await readState(current,notes);if(key!==projectKey||current!==connection)return;const repaint=result.notes!==notes||result.readSeq!==state?.readSeq||result.revoked!==state?.revoked;
+   state=result;notes=result.notes;if(repaint)decorate();document.querySelector('dialog.shareDialog[open]')?.syncLinkApprovals?.(result);showExtensionApproval()}finally{polling=false}
  }
  function dateFieldValue(date){
   return [String(date.getFullYear()).padStart(4,'0'),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
@@ -491,7 +504,7 @@
  }
  async function readViewer(force){
   polling=true;
-  try{if(!viewer)throw Error('This viewer link is incomplete or invalid. Ask the owner for a new link.');const started=Date.now(),result=await readState(viewer,notes);scheduleViewerExpiry(result,started);if(result.expiresAt!=null&&viewerDeadline===null)return;viewerError='';if(loadedVersion&&loadedVersion!==result.version&&!force){viewerPending=true;notes=result.notes;state.noteEpoch=result.noteEpoch;decorate(document);updateViewerStatus();return}
+  try{if(!viewer)throw Error('This viewer link is incomplete or invalid. Ask the owner for a new link.');const started=Date.now(),result=await readState(viewer,notes);scheduleViewerExpiry(result,started);if(result.expiresAt!=null&&viewerDeadline===null)return;viewerError='';if(loadedVersion&&loadedVersion!==result.version&&!force){viewerPending=true;const repaint=result.notes!==notes;notes=result.notes;state.noteEpoch=result.noteEpoch;if(repaint)decorate(document);updateViewerStatus();return}
    const updating=loadedVersion!==0&&loadedVersion!==result.version;
    function applySnapshot(){
     const preferences=resume?.preferences||(updating?bridge.capturePreferences():null);
@@ -512,7 +525,7 @@
     if(position)bridge.restorePosition(position);
    }
    if(!loadedVersion||updating){if(force)checkUpdateEditors();applySnapshot()}
-   else{state=result;notes=result.notes;decorate(document)}
+   else{const repaint=result.notes!==notes||result.revoked!==state?.revoked;state=result;notes=result.notes;if(repaint)decorate(document)}
    updateViewerStatus();
   }catch(error){viewerError=error.message;if(error.status===404||error.status===410){closeViewerAccess(error.message);return}updateViewerStatus();if(!state)renderViewer()}finally{polling=false}
  }
@@ -523,7 +536,7 @@
   const resize=()=>{field.dataset.draft=String(!!draft.body)},sync=()=>{field.value=draft.body;field.readOnly=draft.sending;message.textContent=draft.sending?'Sending…':draft.error;message.hidden=!message.textContent;resize()};
   draft.sync=sync;
   field.onfocus=()=>{if(!viewerName.trim()||!viewerRole.trim()){guidance()}};
-  field.oninput=()=>{draft.body=field.value;draft.error='';message.hidden=true;bridge.resizePatch?.();resize()};
+  field.oninput=()=>{draft.body=field.value;draft.error='';message.hidden=true;resize();bridge.resizePatch?.(cell.closest?.('.fixturePatchTable'))};
   const send=async()=>{
    if(draft.sending||!draft.body.trim())return;
    try{const payload=core.note({requestId:draft.requestId,fixtureId:id,name:viewerName,jobRole:viewerRole,body:draft.body,version:draft.version});

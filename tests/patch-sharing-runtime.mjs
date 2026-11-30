@@ -14,6 +14,8 @@ try{
  assert.equal((await send('','GET',Core.token())).status,404);
  assert.equal((await send('','GET',viewer,null,true,{Origin:'https://evil.test'})).status,403);
  let shared=await value('','GET',viewer,null,true);assert.equal(shared.snapshot.fixtures.length,1);assert.equal(shared.snapshot.schema,2);assert.equal(shared.snapshot.patchName,'Tour Patch');assert.deepEqual(shared.snapshot.logoVisibility,snapshot.logoVisibility);assert.deepEqual(shared.snapshot.logos,snapshot.logos);assert.deepEqual(shared.snapshot.control,snapshot.control);assert.deepEqual(shared.snapshot.summaryNotes,snapshot.summaryNotes);assert.deepEqual(shared.snapshot.revisionNotes,snapshot.revisionNotes);assert.equal(shared.snapshot.presentation.columns.mode,false);assert.deepEqual(shared.snapshot.pdfExport,Core.snapshot(snapshot).pdfExport);assert.equal(shared.snapshot.pdfExport.options.showControl,false);assert(!('readSeq'in shared));
+ const freshPoll=await value('?snapshotVersion=1','GET',viewer,null,true);
+ assert.equal(freshPoll.version,1);assert(!('snapshot' in freshPoll));assert.deepEqual(freshPoll.notes,shared.notes);
  assert.equal((await send('/snapshot','PUT',viewer,{version:1,snapshot},true)).status,403);
  assert.equal((await send('/revoke','POST',viewer,{},true)).status,403);
  const note={requestId:'note-1',fixtureId:'fixture-1',name:'Crew A',jobRole:'Lighting',body:'Check cable',version:1};
@@ -49,7 +51,7 @@ try{
  await value('/read','POST',owner,{seq:first.seq});assert.equal((await value()).readSeq,first.seq);
  assert.equal((await send('/snapshot','PUT',owner,{version:99,snapshot})).status,409);
  await value('/snapshot','PUT',owner,{version:1,snapshot:{...snapshot,title:'New publication'}});
- shared=await value('','GET',viewer,null,true);assert.equal(shared.version,2);assert.equal(shared.snapshot.title,'New publication');assert.equal(shared.notes.length,7);
+ shared=await value('?snapshotVersion=1','GET',viewer,null,true);assert.equal(shared.version,2);assert.equal(shared.snapshot.title,'New publication');assert.equal(shared.notes.length,7);
  assert.equal((await send('/notes','POST',viewer,{...note,requestId:'stale'},true)).status,409);
  assert.equal((await send('/notes','POST',owner,{...note,requestId:'owner-note',version:2})).status,403);
  assert.equal((await send('/notes','POST',viewer,{...note,requestId:'stale-general',scope:'patch',fixtureId:''},true)).status,409);

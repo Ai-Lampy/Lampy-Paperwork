@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const T=require('../js/truck-pack.js'),root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8'),ui=fs.readFileSync(path.join(root,'js/truck-pack-view.js'),'utf8');
 function fn(text,name){const start=text.search(new RegExp('(?:async )?function '+name+'\\('));assert(start>=0,name);for(let end=text.indexOf('}',start);end>=0;end=text.indexOf('}',end+1)){const value=text.slice(start,end+1);try{new Function('return ('+value+')');return value}catch{}}throw Error(name)}
 const sharedColourContext=vm.createContext({colourTextToHex:value=>String(value||'').trim().toLowerCase(),normaliseHex:value=>String(value||'').toLowerCase()});vm.runInContext(fn(html,'colourSetPresentation'),sharedColourContext);
-function testContext(values){if(values.host&&!values.host.querySelector)values.host.querySelector=()=>null;const context=vm.createContext({root:{},host:null,notify(){},renderInspector(){},renderScenes(){},callbacks:{colourPresentation:values=>sharedColourContext.colourSetPresentation(values),stripeWidth:()=>4*96/25.4},selectedGroup:[],inspectorObserver:null,undoStack:[],redoStack:[],showMeasurements:true,inventoryQuery:'',manualDimensionUnit:'',length:T.formatLength,unit:()=>({measurement:'metric',weight:'kg'}),state:()=>({layout:2,trucks:[]}),truck:()=>values.state?.().trucks.find(t=>t.id===values.state().activeTruckId),...values});for(const name of ['inventoryCell','inventoryFieldValue','refreshInventoryCell','startInventoryFill','updateInventoryFill','inventoryFillScroll','finishInventoryFill','caseMetrics','commitPendingDetails','bindDetailsForm','loadSummaryMarkup','detailsTransaction','boundedPan','panelViewport','corners','prepareOrbit','groupedScene','trailerRulers','trailerCaptions','trailerCaptionMarkup','fit3DBounds','fit3DView','historyButtons','inventoryMatches','filterInventory','trailerRuler','syncHistoryButtons','orientationControl','syncOrientationForm','editActions','measurementMarkup','sceneCamera','viewportMarkup','sceneViewport','gridMarkup','caseFaceFrame','caseFaceShade','orderCaseSurfaces','caseColourMarkup','caseTextWidth','fitCaseLabel','caseLabelMarkup','selectionIds','selectionRect','casesInSelection','syncInspectorHeight','observeInspector'])vm.runInContext(fn(ui,name),context);return context}
+function testContext(values){if(values.host&&!values.host.querySelector)values.host.querySelector=()=>null;const context=vm.createContext({root:{},host:null,cancelScenePaint(){},scheduleScenePaint:values.renderScenes||(()=>{}),notify(){},renderInspector(){},renderScenes(){},callbacks:{colourPresentation:values=>sharedColourContext.colourSetPresentation(values),stripeWidth:()=>4*96/25.4},selectedGroup:[],inspectorObserver:null,undoStack:[],redoStack:[],showMeasurements:true,inventoryQuery:'',manualDimensionUnit:'',length:T.formatLength,unit:()=>({measurement:'metric',weight:'kg'}),state:()=>({layout:2,trucks:[]}),truck:()=>values.state?.().trucks.find(t=>t.id===values.state().activeTruckId),...values});for(const name of ['inventoryCell','inventoryFieldValue','refreshInventoryCell','startInventoryFill','updateInventoryFill','inventoryFillScroll','finishInventoryFill','caseMetrics','commitPendingDetails','bindDetailsForm','loadSummaryMarkup','detailsTransaction','boundedPan','panelViewport','corners','prepareOrbit','groupedScene','trailerRulers','trailerCaptions','trailerCaptionMarkup','fit3DBounds','fit3DView','historyButtons','inventoryMatches','filterInventory','trailerRuler','syncHistoryButtons','orientationControl','syncOrientationForm','editActions','measurementMarkup','sceneCamera','viewportMarkup','sceneViewport','gridMarkup','caseFaceFrame','caseFaceShade','orderCaseSurfaces','caseColourMarkup','caseTextWidth','fitCaseLabel','caseLabelMarkup','selectionIds','selectionRect','casesInSelection','syncInspectorHeight','observeInspector'])vm.runInContext(fn(ui,name),context);return context}
 const close=(a,b)=>assert(Math.abs(a-b)<.01,`${a} != ${b}`);
 for(const [input,expected] of [['1 m',1000],['12.5 cm',125],['600 mm',600],[`5' 6"`,1676.4],['12"',304.8],[`1' 2 1/2"`,368.3],['½ m',null],['1/2"',12.7]])if(expected===null)assert.throws(()=>T.parseLength(input));else close(T.parseLength(input),expected);
 for(const invalid of ['600','-1 m','NaN mm','1/0"','0 mm','10 yards','2 m garbage'])assert.throws(()=>T.parseLength(invalid));
@@ -968,7 +968,7 @@ console.log('PASS: editable-cell drag fill, visible-row filtering, typed values,
   for(const ruler of panel.markup.matchAll(/<g data-tp-ruler="([xyz])" data-internal-size="([^"]+)">([\s\S]*?)<\/g>/g)){const size=Number(ruler[2]),ticks=Array.from(ruler[3].matchAll(/data-tp-tick="([^"]+)"/g),m=>Number(m[1])),step=measurement==='imperial'?2438.4:2500,expected=[0];for(let i=1;i*step<size-T.EPS;i++)expected.push(i*step);expected.push(size);assert.equal(ticks.length,expected.length);ticks.forEach((tick,i)=>close(tick,expected[i]));assert(ruler[3].includes(T.formatLength(size,measurement)))}
  }}
  assert(fs.readFileSync(path.join(root,'js/truck-pack.css'),'utf8').includes('.tpSideDivider{stroke:#b9b9b9;stroke-width:1;opacity:.6;'));
- assert.equal(html.match(/const VERSION='([^']+)'/)[1],'63.1');
+ assert.equal(html.match(/const VERSION='([^']+)'/)[1],'63.2');
 }
 console.log('PASS: all-inventory W/L/H swaps, preview/Undo, atomic invalid-pack rejection, rear-facing tipped wheels, fixed ruler intervals, Front/Rear labels and side divider.');
 
@@ -1060,5 +1060,18 @@ console.log('PASS: above-floor saved cameras, independent side views, tool/cube 
  data.views[0].zoom=8;const count=saves;fire();assert.equal(data.views[0].zoom,8);assert.equal(saves,count);data.views[0].zoom=.25;fire({deltaY:100});assert.equal(data.views[0].zoom,.25);
  index=4;data.views[0].zoom=1;fire();close(data.views[0].zoom,1.25,'upper plan viewer uses the shared plan camera');assert.equal(JSON.stringify(data.views[1]),other);
  for(const key of ['pitch','yaw','panX','panY','mode'])assert.equal(data.views[0][key],camera[key]);assert.equal(JSON.stringify([data.cases,data.trucks]),original);assert.equal(saves,draws);assert(prevented>saves,'wheel scrolling stays contained even at zoom limits');
+}
+// The browser may deliver multiple wheel events in a single paint interval.
+{
+ let callback=null,requests=0,paints=0;
+ const ctx=vm.createContext({sceneFrame:null,renderScenes(){paints++},root:{
+  requestAnimationFrame(fn){callback=fn;return ++requests},
+  cancelAnimationFrame(){callback=null}
+ }});
+ for(const name of ['scheduleScenePaint','cancelScenePaint'])vm.runInContext(fn(ui,name),ctx);
+ ctx.scheduleScenePaint();ctx.scheduleScenePaint();ctx.scheduleScenePaint();
+ assert.equal(requests,1);assert.equal(paints,0);callback();assert.equal(paints,1);
+ ctx.scheduleScenePaint();ctx.cancelScenePaint();assert.equal(callback,null);
+ ctx.scheduleScenePaint();callback();assert.equal(paints,2);
 }
 console.log('PASS: wheel zoom direction, pixel/line/page deltas, camera bounds, viewer isolation, shared plan camera and unchanged cases.');
