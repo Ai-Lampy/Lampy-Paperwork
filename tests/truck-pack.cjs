@@ -87,9 +87,9 @@ assert(fn(html,'appPayload').includes('truckPack:app.truckPack'));assert(fn(html
  p.persist=()=>p.persisted++;
  for(const name of ['updateProjectTabTitle','normaliseTruckPack','loadProjectPayload'])vm.runInContext(fn(html,name),p);
  const payload={app:{labels:[],distros:[],fixturePatch:[],looms:[],patchSheets:[],projectInfo:{file:{projectName:'Imported tour'},projectSettings:{}},controlNetwork:{},gdtfFiles:{},gdtfMatches:{},truckPack:JSON.parse(JSON.stringify(model))}};
- p.loadProjectPayload(payload);assert.equal(p.document.title,'Imported tour');assert.deepEqual(JSON.parse(JSON.stringify(p.app.truckPack)),T.normalise(model));assert.equal(p.persisted,1);
+ p.loadProjectPayload(payload);assert.equal(p.document.title,'Editor ~ Imported tour');assert.deepEqual(JSON.parse(JSON.stringify(p.app.truckPack)),T.normalise(model));assert.equal(p.persisted,1);
  const validApp=p.app.truckPack,malformed=JSON.parse(JSON.stringify(payload));malformed.app.truckPack.trucks[0].items[0].x=-100;assert.throws(()=>p.loadProjectPayload(malformed));assert.equal(p.app.truckPack,validApp,'invalid packs cannot partially replace the project');assert.equal(p.persisted,1);
- delete payload.app.truckPack;p.loadProjectPayload(payload);assert.equal(p.document.title,'Imported tour');assert.deepEqual(JSON.parse(JSON.stringify(p.app.truckPack)),T.empty(),'older projects load with an empty Truck Pack');
+ delete payload.app.truckPack;p.loadProjectPayload(payload);assert.equal(p.document.title,'Editor ~ Imported tour');assert.deepEqual(JSON.parse(JSON.stringify(p.app.truckPack)),T.empty(),'older projects load with an empty Truck Pack');
 }
 
 // Render actual inventory and multi-view controls, and submit both creation forms.
@@ -968,7 +968,7 @@ console.log('PASS: editable-cell drag fill, visible-row filtering, typed values,
   for(const ruler of panel.markup.matchAll(/<g data-tp-ruler="([xyz])" data-internal-size="([^"]+)">([\s\S]*?)<\/g>/g)){const size=Number(ruler[2]),ticks=Array.from(ruler[3].matchAll(/data-tp-tick="([^"]+)"/g),m=>Number(m[1])),step=measurement==='imperial'?2438.4:2500,expected=[0];for(let i=1;i*step<size-T.EPS;i++)expected.push(i*step);expected.push(size);assert.equal(ticks.length,expected.length);ticks.forEach((tick,i)=>close(tick,expected[i]));assert(ruler[3].includes(T.formatLength(size,measurement)))}
  }}
  assert(fs.readFileSync(path.join(root,'js/truck-pack.css'),'utf8').includes('.tpSideDivider{stroke:#b9b9b9;stroke-width:1;opacity:.6;'));
- assert.equal(html.match(/const VERSION='([^']+)'/)[1],'62.10');
+ assert.equal(html.match(/const VERSION='([^']+)'/)[1],'62.11');
 }
 console.log('PASS: all-inventory W/L/H swaps, preview/Undo, atomic invalid-pack rejection, rear-facing tipped wheels, fixed ruler intervals, Front/Rear labels and side divider.');
 

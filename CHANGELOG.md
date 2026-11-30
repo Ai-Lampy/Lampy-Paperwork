@@ -1,3 +1,7 @@
+## V62.11 — Distinct editor and shared viewer tab titles
+
+- Named editor tabs show “Editor ~ Project Name” so Safari can keep “Project Name ~ Fixture Patch” visible when the same project is open in the viewer.
+
 ## V62.10 — Shared viewer patch and release updates
 
 - Load updated patch checks the published viewer version and restores your place, filters, visible columns and note drafts when the viewer needs a newer release. Clicks during a background patch check now wait for the check and load the update.
