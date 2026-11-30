@@ -58,6 +58,23 @@ try{
  await test.db.batch(Array.from({length:251},(_,n)=>test.db.prepare('INSERT INTO patch_notes(share_id,request_id,fixture_id,fixture_label,name,job_role,body,version,created_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,'page-'+n,'fixture-1','1 · Wash','Crew','Lighting','Paged note',2,Date.now())));
  const firstPage=await value();assert.equal(firstPage.notes.length,250);assert.equal(firstPage.more,true);
  const next=await value('?after='+firstPage.notes.at(-1).seq);assert.equal(next.notes.length,8);assert.equal(next.more,false);
+ // An expiry is independent of the snapshot version; it affects every viewer of this link.
+ const later=Math.floor(Date.now()/1000)*1000+86400000;
+ assert.equal((await value()).expiresAt,null);
+ assert.equal((await send('/expiry','PUT',viewer,{expiresAt:later},true)).status,403);
+ for(const invalid of [0,'tomorrow',false])assert.equal((await send('/expiry','PUT',owner,{expiresAt:invalid})).status,400);
+ await value('/expiry','PUT',owner,{expiresAt:later,previousExpiresAt:null});
+ assert.equal((await value('','GET',viewer,null,true)).expiresAt,later);
+ assert.equal((await send('/expiry','PUT',owner,{expiresAt:null,previousExpiresAt:null})).status,409);
+ await test.db.prepare('UPDATE patch_shares SET expires_at=? WHERE id=?').bind(1000,id).run();
+ for(const [route,method,payload] of [['','GET',null],['/notes','POST',note],['/notes','PUT',{seq:first.seq,revision:1,body:'Edit'}],['/notes','DELETE',{seq:first.seq,revision:1}]]){
+  const response=await send(route,method,viewer,payload,true);
+  assert.equal(response.status,410);assert.deepEqual(await response.json(),{error:'This sharing link has expired.'});
+ }
+ assert.equal((await value()).expiresAt,1000);
+ await value('/expiry','PUT',owner,{expiresAt:null,previousExpiresAt:1000});
+ assert.equal((await value('','GET',viewer,null,true)).expiresAt,null);
+ console.log('PASS: owner-only expiry, concurrent date changes, expired reads and note mutations, owner access and clearing expiry.');
  await value('/revoke','POST',owner,{});assert.equal((await send('','GET',viewer,null,true)).status,410);assert.equal((await send('/notes','POST',viewer,{...note,version:2},true)).status,410);assert.equal((await value()).revoked,true);
  // Previous account tables/objects have no route in the replacement Worker.
  assert.equal((await test.mf.dispatchFetch(origin+'/paperwork/account-api/projects/private')).status,410);

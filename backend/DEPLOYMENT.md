@@ -2,6 +2,15 @@
 
 Upload the release files to `main`. In **Actions → Deploy Lampy Paperwork**, open **Run workflow**, leave `main` selected and click **Run workflow**. The workflow verifies the release version against `index.html` and records it in the run summary.
 
+## V62.12 viewer link expiry
+
+Run these commands from the project folder before publishing the frontend.
+
+1. Run `node_modules/.bin/wrangler d1 migrations list AUTH_DB --remote`. On V62.11 the expected pending migration is `0005-patch-link-expiry.sql` for `lampy-paperwork-accounts`.
+2. Run `node_modules/.bin/wrangler d1 migrations apply AUTH_DB --remote`, then repeat the list command to check that it completed. Existing links start with no expiry.
+3. Run `node_modules/.bin/wrangler deploy` to update the existing sharing Worker. This uses the current Workers Free resources.
+4. Publish the frontend using the manual Pages workflow above. Open **Fixture Patch → Share patch** to set or clear a link's expiry.
+
 ## V62.5 shared note management
 
 **Production status, 29 November 2026.** Migration `0004-patch-note-management.sql` was applied to `lampy-paperwork-accounts`. The migration ledger, four new columns and `patch_note_mutated` trigger were verified. Worker version `1d9bcec7-d908-4fe1-b793-17645b579fd7` reached 100% of traffic at 02:07 UTC in deployment `84412bcf-2a1b-4a9a-9665-d2dedbdb4048`.

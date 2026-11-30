@@ -85,3 +85,8 @@ body.shareViewerMode{padding-left:0!important}
 .shareInlineEditor button{width:auto;white-space:nowrap;margin-right:4px}
 .shareInlineEditor .shareIdentity input{box-sizing:border-box;width:100%;min-width:0}
 .shareInlineEditor .shareError:empty{display:none}
+
+.shareExpiry{display:grid;gap:4px;margin:12px 0}
+.shareExpiry label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.shareExpiry input{width:auto}
+#shareViewHeader[hidden]{display:none}

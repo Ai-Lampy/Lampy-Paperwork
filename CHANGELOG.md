@@ -1,3 +1,8 @@
+## V62.12 — Shared patch link expiry and project tab names
+
+- Owners can set or clear a shared patch link’s expiry date. Viewer access ends at the start of the selected date in the time zone used to set it.
+- The main app tab shows the project name. The shared viewer keeps its full project and Fixture Patch title in Safari.
+
 ## V62.11 — Distinct editor and shared viewer tab titles
 
 - Named editor tabs show “Editor ~ Project Name” so Safari can keep “Project Name ~ Fixture Patch” visible when the same project is open in the viewer.
