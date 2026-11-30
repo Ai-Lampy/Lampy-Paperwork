@@ -1,3 +1,8 @@
+## V63.1 — Continuous colour stripes
+
+- Align the diagonals in Power Calcs and Fan Outs position cells and across each six-way strip of front RCBO labels, including PDF output.
+- Use 12 px text and a 12 px top margin for the Universes Patched, Parameters Required and Parameters Available labels on Home.
+
 ## V63 — Three Fixture Patch colours
 
 - Assign a third colour to patched fixtures. Each fixture table shows only the colour columns used by its rows. The shared viewer, PDF and spreadsheet use the same per-group visibility.

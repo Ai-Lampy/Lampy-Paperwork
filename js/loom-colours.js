@@ -3,13 +3,13 @@ let loomCableColourEdit=null,loomCableStripeObserver=null;
 function loomCableColours(cable){return ['colour1','colour2','colour3'].map(key=>colourTextToHex(cable?.[key]||'','')).filter(Boolean)}
 function loomCableRowStyle(cable){const colours=loomCableColours(cable),p=colourSetPresentation(colours);return `--loom-row-background:${powerMultiColourBackground(colours)};--loom-row-text:${p.text};--loom-row-stroke:${p.outline==='transparent'?'0':'.5mm'}`}
 function loomBoxItRowMarkup(loom,colspan=5){return String(loom.boxIt||'').trim()?`<tr class="loomEndsTogetherRow loomBoxItRow"><td colspan="${colspan}">Box It: ${escapeHtml(loom.boxIt)}</td></tr>`:''}
-function loomCableStripeGeometry(cell){
-  const table=cell.closest('table');if(!table)return null;const origin=table.getBoundingClientRect(),box=cell.getBoundingClientRect(),sx=origin.width/(table.offsetWidth||origin.width||1),sy=origin.height/(table.offsetHeight||origin.height||1);
+function stripeGeometry(cell,group=cell.closest('table')){
+  if(!group)return null;const origin=group.getBoundingClientRect(),box=cell.getBoundingClientRect(),sx=origin.width/(group.offsetWidth||origin.width||1),sy=origin.height/(group.offsetHeight||origin.height||1);
   if(!origin.width||!origin.height)return null;
   return {width:origin.width/sx,height:origin.height/sy,x:(box.left-origin.left)/sx,y:(box.top-origin.top)/sy};
 }
 function syncLoomCableStripeGeometry(root=document){
-  root.querySelectorAll('.loomCableColouredRow>td').forEach(cell=>{const box=loomCableStripeGeometry(cell);if(!box)return;cell.style.setProperty('--loom-stripe-size',`${box.width}px ${box.height}px`);cell.style.setProperty('--loom-stripe-position',`${-box.x}px ${-box.y}px`)});
+  root.querySelectorAll('.loomCableColouredRow>td').forEach(cell=>{const box=stripeGeometry(cell);if(!box)return;cell.style.setProperty('--loom-stripe-size',`${box.width}px ${box.height}px`);cell.style.setProperty('--loom-stripe-position',`${-box.x}px ${-box.y}px`)});
 }
 function observeLoomCableStripes(view){
   loomCableStripeObserver?.disconnect();let frame=null;
@@ -18,7 +18,7 @@ function observeLoomCableStripes(view){
   update();document.fonts?.ready.then(update);
 }
 // CSS's 135-degree gradient advances along (x+y)/sqrt(2), from the table origin.
-function drawLoomCableStripeCanvas(canvas,colours,scale=1,geometry={x:0,y:0}){
+function drawAlignedStripeCanvas(canvas,colours,scale=1,geometry={x:0,y:0}){
   const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,hexes=[...new Set(colours.map(colour=>colour.toLowerCase()))];ctx.fillStyle=hexes[0]||'#fff';ctx.fillRect(0,0,w,h);if(hexes.length<2)return;
   const band=Math.max(.5,parseFloat($('stripe')?.value||4)||4)*96/25.4*scale*Math.SQRT2,edge=.3*96/25.4*scale*Math.SQRT2,offset=(geometry.x+geometry.y)*scale;
   const paint=(a,b,colour)=>{ctx.fillStyle=colour;ctx.beginPath();ctx.moveTo(a,0);ctx.lineTo(b,0);ctx.lineTo(b-h,h);ctx.lineTo(a-h,h);ctx.closePath();ctx.fill()};

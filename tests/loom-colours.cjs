@@ -41,15 +41,23 @@ assert.equal(context.loomBoxItRowMarkup({}),'');assert(context.loomBoxItRowMarku
 assert(source('loomCardMarkup').includes('${endsRow}${loomBoxItRowMarkup(loom)}'));assert(source('saveLoomEditor').includes('loom.boxIt=String(draft.boxIt'));assert(html.includes('if(!loomCableColourEdit&&loomEditorPane'));
 context.loomLengthText=()=>'';vm.runInContext(fs.readFileSync(path.join(root,'js/loom-pdf.js'),'utf8'),context);
 const pdf=context.loomPdfRowGroups(loom).join('');assert(pdf.indexOf('Box It:')>pdf.indexOf('Male Ends Together'));assert(pdf.includes('data-loom-cable-pdf-colours'));assert(!pdf.includes('<input'));assert(!pdf.includes('onclick'));
+// The front RCBO origin is the six-way strip. Its border and inter-label gap count toward the stripe offset.
+const strip={offsetWidth:450,offsetHeight:135,getBoundingClientRect:()=>({left:20,top:40,width:225,height:67.5})};
+for(let way=0;way<6;way++){
+ const background={getBoundingClientRect:()=>({left:20+(way*75+3)/2,top:41.5})};
+ const geometry=context.stripeGeometry(background,strip);
+ assert.equal(geometry.x,way*75+3);
+ assert.equal(geometry.y,3);
+}
 // A single table coordinate space remains correct after uniform responsive scaling.
 context.syncLoomCableStripeGeometry(table);assert.equal(cells[0].style['--loom-stripe-size'],'300px 150px');assert.equal(cells[0].style['--loom-stripe-position'],'0px -30px');assert.equal(cells[3].style['--loom-stripe-position'],'-150px -60px');
-const scaledCell={closest:()=>({offsetWidth:300,offsetHeight:150,getBoundingClientRect:()=>({left:50,top:20,width:150,height:75})}),getBoundingClientRect:()=>({left:125,top:50})};assert.deepEqual(JSON.parse(JSON.stringify(context.loomCableStripeGeometry(scaledCell))),{width:300,height:150,x:150,y:60});
+const scaledCell={closest:()=>({offsetWidth:300,offsetHeight:150,getBoundingClientRect:()=>({left:50,top:20,width:150,height:75})}),getBoundingClientRect:()=>({left:125,top:50})};assert.deepEqual(JSON.parse(JSON.stringify(context.stripeGeometry(scaledCell))),{width:300,height:150,x:150,y:60});
 assert(!html.includes('.loomCableColourFields'));assert(!code.includes("cell.appendChild(fields)"));assert(!html.includes('body:has(.loomColourEditing) .loomsView{padding-right'));assert(!html.includes('.loomTable:has(.loomCableColourFields)'));
-assert(html.includes('background-origin:border-box;background-size:var(--loom-stripe-size,auto);background-position:var(--loom-stripe-position,0 0)'));assert(source('preparePdfSocaColourLayers').includes('drawLoomCableStripeCanvas(canvas,colours,scale,geometry'));
+assert(html.includes('background-origin:border-box;background-size:var(--loom-stripe-size,auto);background-position:var(--loom-stripe-position,0 0)'));assert(source('preparePdfSocaColourLayers').includes('drawAlignedStripeCanvas(canvas,colours,scale,geometry'));
 // Inspect canvas fills against the CSS gradient equation at interior pixel samples.
 function raster(width,height){const paints=[];let poly=[];const ctx={fillStyle:'',fillRect(x,y,w,h){paints.push({colour:this.fillStyle,poly:[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]})},beginPath(){poly=[]},moveTo(x,y){poly.push([x,y])},lineTo(x,y){poly.push([x,y])},closePath(){},fill(){paints.push({colour:this.fillStyle,poly:poly.slice()})}};return {width,height,getContext:()=>ctx,at(x,y){let result;for(const paint of paints){let inside=false;for(let i=0,j=paint.poly.length-1;i<paint.poly.length;j=i++){const a=paint.poly[i],b=paint.poly[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside}if(inside)result=paint.colour}return result}}}
 for(const scale of [1,2,4.6875])for(const colours of [['#00bb00','#ff8800'],['#ff0000','#ffffff','#0000ff']])for(const origin of [{x:0,y:30},{x:150,y:30},{x:0,y:60},{x:150,y:60}]){
- const canvas=raster(150*scale,30*scale);context.drawLoomCableStripeCanvas(canvas,colours,scale,origin);
+ const canvas=raster(150*scale,30*scale);context.drawAlignedStripeCanvas(canvas,colours,scale,origin);
  for(const x of [1.2,19.4,80.6,147.3])for(const y of [1.1,14.6,28.1]){const band=4*96/25.4,t=(origin.x+origin.y+x+y)/Math.SQRT2,index=Math.floor(t/band),within=t-index*band,colour=colours[index%colours.length],expected=colour==='#ffffff'&&(within<.3*96/25.4||within>band-.3*96/25.4)?'#000':colour;assert.equal(canvas.at(x*scale,y*scale),expected)}
 }
 console.log('PASS: floating three-colour drafts, unchanged table structure, Shift-click/drag/release, cancel/save once, stable IDs, shared stripe origins and CSS/captured PDF pixel parity.');
