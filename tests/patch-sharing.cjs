@@ -7,7 +7,7 @@ assert(Core.TOKEN.test(Core.token()));assert.notEqual(Core.colour(1),Core.colour
 const html=fs.readFileSync('index.html','utf8'),sidebar=fs.readFileSync('js/app-sidebar.js','utf8');assert(!html.includes('LampyAccounts'));assert(!sidebar.includes('LampyAccounts'));assert(!html.includes('js/account-'));assert(html.includes('projectShareId:globalThis.LampyPatchShare?.projectKey'));
 console.log('PASS: snapshot privacy allowlist, IDs, required note identity, highlight colours and removal of account UI hooks.');
 
-// Snapshot data must preserve the owner's effective parameters and separate internal modes.
+// Snapshot data must preserve the owner's effective parameters and each row's internal mode.
 const vm=require('node:vm'),context={LampyPatchShare:{isViewer:false},ensureProjectInfo:()=>({file:{projectName:'Show'},positions:[],projectSettings:{units:{measurement:'metric'}},fixtureNameDisplay:{patch:'full'}}),activePatchSheet:()=>({name:'Tour Patch'}),activePatchRows:()=>[{id:'a',fixture:'Fixture',mode:'Same display name',gdtfMode:'mode-a',channels:16},{id:'b',fixture:'Fixture',mode:'Same display name',gdtfMode:'mode-b',channels:16}],fixtureModeParameters:()=>12,fixturePatchViewOptions:{pdf:{}},projectLogo:()=>({}),selectedVendorLogo:()=>null,secondaryLogo:()=>({}),patchPdfControlData:()=>({}),patchPdfNoteItems:()=>[],patchPdfRevisionRows:()=>[],fixturePatchSharePdfSettings:()=>null};
 vm.createContext(context);vm.runInContext(html.match(/function fixturePatchShareSnapshot\(\)\{[^\n]+/)[0],context);
 const shared=Core.snapshot(context.fixturePatchShareSnapshot());
@@ -17,7 +17,18 @@ context.LampyPatchShare.isViewer=true;vm.runInContext(html.match(/function fixtu
 assert.equal(context.fixtureModeParameters(shared.fixtures[0]),12);
 assert.equal(context.fixtureModeParameters({...shared.fixtures[0],parameters:0}),0);
 vm.runInContext(html.match(/function patchGroupKey\(row\)\{[^\n]+/)[0],context);
-assert.notEqual(context.patchGroupKey(shared.fixtures[0]),context.patchGroupKey(shared.fixtures[1]));
+vm.runInContext(html.match(/function patchGroups\(\)\{[^\n]+/)[0],context);
+for(const rows of [context.activePatchRows(),shared.fixtures]){
+ const sample=rows[0];
+ context.visiblePatchRows=()=>[...rows,{...sample,id:'blank',gdtfMode:''}];
+ const groups=context.patchGroups();
+ assert.equal(groups.length,1);
+ assert.deepEqual(Array.from(groups[0].items,row=>row.id),['a','b','blank']);
+ for(const change of [{manufacturer:'Other maker'},{fixture:'Other full name'},{mode:'Other visible mode'},{channels:17}]){
+  assert.notEqual(context.patchGroupKey(sample),context.patchGroupKey({...sample,...change}));
+ }
+}
+assert.notEqual(context.patchGroupKey({manufacturer:'A||B',fixture:'C'}),context.patchGroupKey({manufacturer:'A',fixture:'B||C'}));
 console.log('PASS: shared fixture groups, effective parameter totals and unknown measurements match the owner.');
 
 // Exercise the actual async dialog flow without a browser or network.

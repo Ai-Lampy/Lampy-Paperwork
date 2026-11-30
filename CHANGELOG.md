@@ -1,3 +1,7 @@
+## V62.9 — Fixture Patch table grouping
+
+- The patch sheet and shared viewer now group fixtures by manufacturer, full fixture name, visible mode and channel count. Hidden GDTF mode differences no longer split a table.
+
 ## V62.8 — Fixture names, portrait logos and viewer filtering
 
 - Fixture group titles and summaries always show full fixture names. The export name selector controls the Type column.
