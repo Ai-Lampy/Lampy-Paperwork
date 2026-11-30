@@ -1,18 +1,8 @@
 name: Deploy Lampy Paperwork
-run-name: Deploy Lampy Paperwork V${{ inputs.release_version }}
+run-name: Deploy Lampy Paperwork from ${{ github.ref_name }}
 
 on:
   workflow_dispatch:
-    inputs:
-      release_version:
-        description: Lampy version number to deploy (without the V)
-        required: true
-        type: string
-      confirm_deploy:
-        description: Publish the selected Lampy Paperwork release to GitHub Pages
-        required: true
-        default: false
-        type: boolean
 
 permissions:
   contents: read
@@ -25,7 +15,6 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ inputs.confirm_deploy == true }}
     runs-on: ubuntu-latest
     outputs:
       # Stored with the successful build, including on a deploy-only retry.
@@ -34,22 +23,6 @@ jobs:
     steps:
       - name: Checkout selected branch
         uses: actions/checkout@v6
-
-      - name: Verify release version
-        shell: bash
-        env:
-          RELEASE_VERSION: ${{ inputs.release_version }}
-        run: |
-          APP_VERSION="$(sed -n "s/^const VERSION='\([^']*\)';$/\1/p" index.html | head -n 1)"
-          if [[ -z "$APP_VERSION" ]]; then
-            echo "Could not read the Lampy version from index.html." >&2
-            exit 1
-          fi
-          if [[ "$APP_VERSION" != "$RELEASE_VERSION" ]]; then
-            echo "Release version V$RELEASE_VERSION does not match index.html V$APP_VERSION." >&2
-            exit 1
-          fi
-          echo "Verified Lampy Paperwork V$APP_VERSION."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -66,6 +39,8 @@ jobs:
           node tests/display-regressions.cjs
           node tests/release-regressions.cjs
           node scripts/validate-release.cjs
+          # The release validator checks this manifest against VERSION in index.html.
+          node -p "'Verified Lampy Paperwork V' + require('./js/app-version.json').version" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build and verify deployment artifact
         run: python3 scripts/build_site.py "${{ runner.temp }}/lampy-pages"
