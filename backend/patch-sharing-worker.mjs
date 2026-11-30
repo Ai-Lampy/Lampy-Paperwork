@@ -8,9 +8,17 @@ function expiryTime(value){
  if(!Number.isSafeInteger(value)||value<=Date.now()||value>253402300799000||value%1000!==0)fail(400,'Choose a future expiry date.');
  return value;
 }
-function checkViewerAccess(share){
+function checkViewerAccess(share,expiresAt){
  if(share.revoked)fail(410,'This sharing link has been revoked.');
- if(share.expires_at!==null&&share.expires_at<=Date.now())fail(410,'This sharing link has expired.');
+ if(expiresAt!==null&&expiresAt<=Date.now())fail(410,'This sharing link has expired.');
+}
+// Only the owner credential can reproduce the additional viewer tokens.
+const extraToken=(owner,id,slot)=>hash('lampy-viewer-link:'+id+':'+slot+':'+owner);
+async function ownerLinks(links,owner,id){
+ return Promise.all(links.map(async(link,index)=>({slot:index+1,expiresAt:link.expiresAt,...(index?{token:await extraToken(owner,id,index+1)}:{})})));
+}
+function publishExpiry(value,existing){
+ return value===existing?existing:expiryTime(value);
 }
 async function body(request){
  const reader=request.body?.getReader();if(!reader)fail(400,'Missing request.');let length=0,chunks=[];
@@ -53,8 +61,28 @@ export default {async fetch(request,env){
    const created=await db.prepare('INSERT OR IGNORE INTO patch_shares(id,owner_hash,viewer_hash,snapshot,created_at,updated_at,expires_at) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM patch_shares)<200').bind(id,digest,await hash(input.viewerToken),encoded,now,now,expiresAt).run();
    if(!created.meta.changes){share=await db.prepare('SELECT * FROM patch_shares WHERE id=?').bind(id).first();if(!share||share.owner_hash!==digest)fail(409,'Sharing capacity reached or link identity already exists.')}else share=await db.prepare('SELECT * FROM patch_shares WHERE id=?').bind(id).first();
   }
-  if(!share||digest!==(owner?share.owner_hash:share.viewer_hash))fail(404,'Shared patch not found.');
-  if(!owner)checkViewerAccess(share);
+  if(!share)fail(404,'Shared patch not found.');
+  const links=[{hash:share.viewer_hash,expiresAt:share.expires_at},...JSON.parse(share.extra_links)];
+  const slot=owner?1:links.findIndex(link=>link.hash===digest)+1;
+  if(owner?digest!==share.owner_hash:!slot)fail(404,'Shared patch not found.');
+  const link=links[slot-1],pending=JSON.parse(share.extension_requests);
+  if(!owner)checkViewerAccess(share,link.expiresAt);
+  async function saveLinks(){
+   const result=await db.prepare('UPDATE patch_shares SET expires_at=?,extra_links=?,extension_requests=?,link_revision=link_revision+1 WHERE id=? AND link_revision=? AND revoked=0').bind(links[0].expiresAt,JSON.stringify(links.slice(1)),JSON.stringify(pending),id,share.link_revision).run();
+   if(!result.meta.changes)fail(409,'Link settings changed. Refresh and try again.');
+  }
+  const ok=data=>new Response(JSON.stringify(data),{headers});
+  if(parts[1]==='extensions'&&request.method==='POST'){
+   if(owner)fail(403,'Use a viewer link to request an extension.');
+   const input=await body(request),requested=expiryTime(input.expiresAt);
+   if(!link.expiresAt||!requested||requested<=link.expiresAt)fail(400,'Choose a date later than the current expiry.');
+   if(pending[slot])return ok({pending:true});
+   const name=typeof input.name==='string'?input.name.trim():'',role=typeof input.role==='string'?input.role.trim():'';
+   if(!name||!role||name.length>120||role.length>120)fail(400,'Enter your name and job role.');
+   await rate(db,'extensions:'+id,12);
+   pending[slot]={id:crypto.randomUUID(),slot,name,role,expiresAt:requested};
+   checkViewerAccess(share,link.expiresAt);await saveLinks();return ok({pending:true});
+  }
   const authorKey=request.headers.get('X-Lampy-Author');
   if(authorKey&&!Core.TOKEN.test(authorKey))fail(403,'Invalid note author credential.');
   const authorHash=!owner&&authorKey?await hash(id+':'+authorKey):null;
@@ -62,8 +90,8 @@ export default {async fetch(request,env){
    const reset=url.searchParams.has('epoch')&&Number(url.searchParams.get('epoch'))!==share.note_epoch;
    const after=reset?0:Math.max(0,Number(url.searchParams.get('after'))||0);
    const notes=await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND deleted=0 AND seq>? ORDER BY seq LIMIT 251').bind(id,after).all();
-   if(!owner)checkViewerAccess(share);
-   return new Response(JSON.stringify({id,expiresAt:share.expires_at,serverNow:Date.now(),noteEpoch:share.note_epoch,reset,version:share.version,revoked:!!share.revoked,readSeq:owner?share.read_seq:undefined,snapshot:JSON.parse(share.snapshot),more:notes.results.length>250,notes:notes.results.slice(0,250).map(row=>publicNote(row,authorHash))}),{headers});
+   if(!owner)checkViewerAccess(share,link.expiresAt);
+   return new Response(JSON.stringify({id,expiresAt:link.expiresAt,...(owner?{links:await ownerLinks(links,owner,id),linkRevision:share.link_revision,extensions:Object.values(pending)}:{extensionPending:!!pending[slot]}),serverNow:Date.now(),noteEpoch:share.note_epoch,reset,version:share.version,revoked:!!share.revoked,readSeq:owner?share.read_seq:undefined,snapshot:JSON.parse(share.snapshot),more:notes.results.length>250,notes:notes.results.slice(0,250).map(row=>publicNote(row,authorHash))}),{headers});
   }
   if(request.method==='POST'&&parts[1]==='notes'){
    const input=Core.note(await body(request));
@@ -78,7 +106,7 @@ export default {async fetch(request,env){
    const fixture=input.scope==='patch'?null:JSON.parse(share.snapshot).fixtures.find(row=>row.id===input.fixtureId);if(!parent&&input.scope!=='patch'&&!fixture)fail(400,'Fixture is not in this shared patch.');
    const label=parent?.fixture_label||(input.scope==='patch'?'General patch note':fixture.fixId+' · '+fixture.fixture);
    await rate(db,'notes:'+id,30);
-   const result=await db.prepare('INSERT OR IGNORE INTO patch_notes(share_id,request_id,fixture_id,fixture_label,name,job_role,body,version,created_at,parent_seq,author_type,author_hash) SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE (? IS NULL OR EXISTS(SELECT 1 FROM patch_notes WHERE share_id=? AND seq=? AND deleted=0)) AND EXISTS(SELECT 1 FROM patch_shares WHERE id=? AND version=? AND revoked=0 AND (?=1 OR expires_at IS NULL OR expires_at>unixepoch()*1000)) AND (SELECT COUNT(*) FROM patch_notes WHERE share_id=?)<10000 AND (SELECT COUNT(*) FROM patch_notes)<50000').bind(id,input.requestId,input.fixtureId,label,input.name,input.jobRole,input.body,input.version,now,input.parentSeq??null,authorType,authorHash,input.parentSeq??null,id,input.parentSeq??null,id,input.version,owner?1:0,id).run();
+   const result=await db.prepare('INSERT OR IGNORE INTO patch_notes(share_id,request_id,fixture_id,fixture_label,name,job_role,body,version,created_at,parent_seq,author_type,author_hash) SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE (? IS NULL OR EXISTS(SELECT 1 FROM patch_notes WHERE share_id=? AND seq=? AND deleted=0)) AND EXISTS(SELECT 1 FROM patch_shares WHERE id=? AND version=? AND revoked=0 AND (?=1 OR (link_revision=? AND (? IS NULL OR ?>unixepoch()*1000)))) AND (SELECT COUNT(*) FROM patch_notes WHERE share_id=?)<10000 AND (SELECT COUNT(*) FROM patch_notes)<50000').bind(id,input.requestId,input.fixtureId,label,input.name,input.jobRole,input.body,input.version,now,input.parentSeq??null,authorType,authorHash,input.parentSeq??null,id,input.parentSeq??null,id,input.version,owner?1:0,share.link_revision,link.expiresAt,link.expiresAt,id).run();
    if(!result.meta.changes)fail(409,'Patch changed or the note limit was reached. Refresh and try again.');
    const saved=await db.prepare('SELECT * FROM patch_notes WHERE share_id=? AND request_id=?').bind(id,input.requestId).first();return new Response(JSON.stringify(publicNote(saved,authorHash)),{status:201,headers});
   }
@@ -91,20 +119,44 @@ export default {async fetch(request,env){
    const text=remove?'':input.body;
    if(typeof text!=='string'||(!remove&&!text.trim())||text.length>2000)fail(400,'Enter a note of up to 2,000 characters.');
    await rate(db,'notes:'+id,30);
-   const result=await db.prepare('UPDATE patch_notes SET body=?,deleted=?,revision=revision+1 WHERE share_id=? AND seq=? AND revision=? AND deleted=0 AND EXISTS(SELECT 1 FROM patch_shares WHERE id=? AND (?=1 OR (revoked=0 AND (expires_at IS NULL OR expires_at>unixepoch()*1000))))').bind(text.trim(),remove?1:0,id,input.seq,input.revision,id,owner?1:0).run();
+   const result=await db.prepare('UPDATE patch_notes SET body=?,deleted=?,revision=revision+1 WHERE share_id=? AND seq=? AND revision=? AND deleted=0 AND EXISTS(SELECT 1 FROM patch_shares WHERE id=? AND (?=1 OR (revoked=0 AND link_revision=? AND (? IS NULL OR ?>unixepoch()*1000))))').bind(text.trim(),remove?1:0,id,input.seq,input.revision,id,owner?1:0,share.link_revision,link.expiresAt,link.expiresAt).run();
    if(!result.meta.changes)fail(409,'This note changed. Refresh before trying again.');
    return new Response(JSON.stringify({ok:true}),{headers});
   }
   if(!owner)fail(403,'Only the project owner can manage this patch.');
   const input=await body(request);
-  if(request.method==='PUT'&&parts[1]==='expiry'){
+  if(request.method==='POST'&&parts[1]==='links'){
+   if(share.revoked)fail(410,'This share was revoked.');
+   const next=input.slot;
+   if(!Number.isInteger(next)||next<2||next>3||next>links.length+1)fail(400,'Choose the next viewer link, up to three.');
+   const adding=next>links.length;
+   if(!adding&&(next!==links.length||input.linkRevision!==share.link_revision-1))fail(409,'Link settings changed. Reopen sharing.');
+   if(adding){
+    if(input.linkRevision!==share.link_revision)fail(409,'Link settings changed. Reopen sharing.');
+    links.push({hash:await hash(await extraToken(owner,id,next)),expiresAt:null});await saveLinks();
+   }
+   return ok({links:await ownerLinks(links,owner,id),linkRevision:share.link_revision+Number(adding)});
+  }else if(request.method==='PUT'&&parts[1]==='extensions'){
+   if(!Number.isInteger(input.slot)||input.slot<1||input.slot>links.length||typeof input.requestId!=='string')fail(400,'Choose a pending request.');
+   const item=pending[input.slot];
+   if(!item||item.id!==input.requestId||!['approve','decline'].includes(input.decision))fail(409,'This request is no longer pending.');
+   if(input.decision==='approve')links[item.slot-1].expiresAt=expiryTime(item.expiresAt);
+   delete pending[item.slot];await saveLinks();
+  }else if(request.method==='PUT'&&parts[1]==='expiry'){
    const expiresAt=expiryTime(input.expiresAt);
-   const result=await db.prepare('UPDATE patch_shares SET expires_at=?,updated_at=? WHERE id=? AND revoked=0 AND expires_at IS ?').bind(expiresAt,now,id,input.previousExpiresAt??null).run();
-   if(!result.meta.changes)fail(409,'Link settings changed. Reopen sharing to see the current expiry.');
+   if((input.previousExpiresAt??null)!==link.expiresAt)fail(409,'Link settings changed. Reopen sharing to see the current expiry.');
+   link.expiresAt=expiresAt;if(pending[1]&&(expiresAt===null||expiresAt>=pending[1].expiresAt))delete pending[1];await saveLinks();
   }else if(request.method==='PUT'&&parts[1]==='snapshot'){
    if(share.revoked)fail(410,'Create a new share after revoking a link.');
    const snapshot=JSON.stringify(Core.snapshot(input.snapshot));if(new TextEncoder().encode(snapshot).length>800000)fail(413,'This patch is too large to share.');
-   const result=await db.prepare('UPDATE patch_shares SET snapshot=?,version=version+1,updated_at=? WHERE id=? AND version=? AND revoked=0').bind(snapshot,now,id,Number(input.version)||0).run();
+   if(input.expiries!==undefined){
+    if(input.linkRevision!==share.link_revision||!Array.isArray(input.expiries)||input.expiries.length!==links.length)fail(409,'Link settings changed. Reopen sharing before publishing.');
+    links.forEach((entry,i)=>{
+     entry.expiresAt=publishExpiry(input.expiries[i],entry.expiresAt);
+     if(pending[i+1]&&(entry.expiresAt===null||entry.expiresAt>=pending[i+1].expiresAt))delete pending[i+1];
+    });
+   }
+   const result=await db.prepare('UPDATE patch_shares SET snapshot=?,version=version+1,expires_at=?,extra_links=?,extension_requests=?,link_revision=link_revision+1,updated_at=? WHERE id=? AND version=? AND link_revision=? AND revoked=0').bind(snapshot,links[0].expiresAt,JSON.stringify(links.slice(1)),JSON.stringify(pending),now,id,Number(input.version)||0,share.link_revision).run();
    if(!result.meta.changes)fail(409,'Another owner window changed this patch. Refresh and try again.');
   }else if(request.method==='POST'&&parts[1]==='revoke')await db.prepare('UPDATE patch_shares SET revoked=1,updated_at=? WHERE id=?').bind(now,id).run();
   else if(request.method==='POST'&&parts[1]==='read')await db.prepare('UPDATE patch_shares SET read_seq=MAX(read_seq,MIN(?,COALESCE((SELECT MAX(seq) FROM patch_notes WHERE share_id=?),0))) WHERE id=?').bind(Math.max(0,Number(input.seq)||0),id,id).run();

@@ -90,3 +90,12 @@ body.shareViewerMode{padding-left:0!important}
 .shareExpiry label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .shareExpiry input{width:auto}
 #shareViewHeader[hidden]{display:none}
+
+.shareDialog h2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-right:0}
+.shareCopyActions,.shareExpiry{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.shareCopyActions .shareExpiry{margin:0}.shareCopyStatus:empty{display:none}
+.shareDialog .shareLinkBlock{margin:12px 0}.shareDialog form>label{display:grid;gap:4px;margin:8px 0}
+.shareExpiryBadge{font-variant-numeric:tabular-nums}.shareExpiryBadge.shareCountdown{color:#ad001c;font-weight:700}
+#sheet .fixturePatchToolbar .shareExpiryBadge[hidden]{display:none!important}
+.shareApprovalDialog{width:min(430px,90vw);border:2px solid #111;border-radius:10px;padding:20px;font-family:var(--app-font)}
+.shareApprovalDialog::backdrop{background:#0005}.shareApprovalDialog button+button{margin-left:8px}

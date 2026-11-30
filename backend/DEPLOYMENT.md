@@ -2,6 +2,15 @@
 
 Upload the release files to `main`. In **Actions → Deploy Lampy Paperwork**, open **Run workflow**, leave `main` selected and click **Run workflow**. The workflow verifies the release version against `index.html` and records it in the run summary.
 
+## V62.13 shared links and extension requests
+
+Before publishing Pages, run these commands from the project folder.
+
+1. Run `node_modules/.bin/wrangler d1 migrations list AUTH_DB --remote`. On V62.12 the pending migration should be `0006-patch-viewer-links.sql` for `lampy-paperwork-accounts`.
+2. Run `node_modules/.bin/wrangler d1 migrations apply AUTH_DB --remote`. Repeat the list command to verify completion. Existing shares keep their original viewer link and expiry.
+3. Run `node_modules/.bin/wrangler deploy` to update the sharing Worker on the existing plan.
+4. Publish the frontend with the manual Pages workflow.
+
 ## V62.12 viewer link expiry
 
 Run these commands from the project folder before publishing the frontend.

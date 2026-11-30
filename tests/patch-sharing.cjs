@@ -57,7 +57,7 @@ function shareDialogHarness(respond){
  assert(d.text.includes('Cloudflare sharing Worker needs updating'));assert(d.text.includes('You do not need to sign in'));assert(!d.text.includes('You must sign in.'));assert(!d.text.includes('Loading shared patch'));
  reply=Promise.resolve(new Response(JSON.stringify({version:1,revoked:false,notes:[],readSeq:0,more:false})));
  await d.children.find(x=>x.textContent==='Try again').onclick();
- const recovered=h.body.querySelector('dialog.shareDialog[open]');assert(recovered.text.includes('Copy viewer link'));assert(!recovered.text.includes('Published snapshot'));assert(!recovered.children.some(child=>child.textContent==='Close'));assert.equal(recovered.attributes.closedby,'any');assert(!recovered.text.includes('Cloudflare sharing Worker needs updating'));
+ const recovered=h.body.querySelector('dialog.shareDialog[open]');assert.equal(recovered.querySelectorAll('.shareLink').length,1);assert(recovered.text.includes('Create another link'));assert(recovered.text.includes('Copy viewer link'));assert(!recovered.text.includes('Published snapshot'));assert(!recovered.children.some(child=>child.textContent==='Close'));assert.equal(recovered.attributes.closedby,'any');assert(!recovered.text.includes('Cloudflare sharing Worker needs updating'));
  const bad=shareDialogHarness(()=>Promise.resolve(new Response('<html>Sign in</html>',{status:200})));await bad.api.ownerDialog();assert(bad.body.querySelector('dialog.shareDialog[open]').text.includes('unexpected response'));
  let finish;const closing=shareDialogHarness(()=>new Promise(r=>finish=r));const closed=closing.api.ownerDialog();while(!closing.requests)await new Promise(r=>setImmediate(r));closing.body.querySelector('dialog.shareDialog[open]').close();finish(new Response(JSON.stringify({version:1,notes:[],more:false})));await closed;assert.equal(closing.body.querySelector('dialog.shareDialog[open]'),null);
  const missing=shareDialogHarness(()=>Promise.resolve(new Response(JSON.stringify({error:'Not found'}),{status:404})));await missing.api.ownerDialog();assert(missing.body.querySelector('dialog.shareDialog[open]').text.includes('Create viewer link'));
@@ -105,7 +105,7 @@ ShareTestElement.prototype.prepend=function(...items){for(const item of items){i
 ShareTestElement.prototype.after=function(item){this.parent?.append(item)};
 ShareTestElement.prototype.contains=function(target){return this===target||this.children.some(child=>child.contains?.(target))};
 ShareTestElement.prototype.removeAttribute=function(key){delete this.attributes[key]};
-Object.defineProperty(ShareTestElement.prototype,'classList',{get(){return {add:(name)=>{if(!this.className.split(' ').includes(name))this.className+=' '+name},contains:name=>this.className.split(' ').includes(name)}}});
+Object.defineProperty(ShareTestElement.prototype,'classList',{get(){return {toggle:(name,enabled)=>{const classes=new Set(this.className.split(' '));if(enabled)classes.add(name);else classes.delete(name);this.className=[...classes].join(' ')},add:(name)=>{if(!this.className.split(' ').includes(name))this.className+=' '+name},contains:name=>this.className.split(' ').includes(name)}}});
 const originalQuery=ShareTestElement.prototype.querySelectorAll;
 ShareTestElement.prototype.querySelectorAll=function(selector){if(selector==='h1'){const found=[];const walk=n=>{for(const child of n.children){if(child.tagName==='h1')found.push(child);walk(child)}};walk(this);return found}return originalQuery.call(this,selector)};
 (async()=>{
@@ -207,7 +207,7 @@ console.log('PASS: 1–4 digit Fix IDs remain 16 pt with no per-cell font fittin
 
 (async()=>{
  assert(!sharingSource.includes('patch-owner=')&&!sharingSource.includes('isOwnerLink'));
- assert.equal((sharingSource.match(/linkField\(d,'/g)||[]).length,1,'Share Fixture Patch offers one viewer link');
+ 
  const writes=[],scope={navigator:{clipboard:{writeText:async value=>writes.push(value)}},document:{execCommand:()=>false},el:(tag,text='',cls='')=>{const n=new ShareTestElement(tag);n.textContent=text;n.className=cls;n.select=()=>{n.selected=true};return n},button:(label,run)=>{const n=new ShareTestElement('button');n.textContent=label;n.onclick=run;return n}};
  vm.createContext(scope);vm.runInContext(sharingSource.slice(sharingSource.indexOf(' function linkField('),sharingSource.indexOf(' async function refresh(')),scope);
  const d=new ShareTestElement('dialog');scope.linkField(d,'Viewer link','https://example.test/#viewer','Copy viewer link');

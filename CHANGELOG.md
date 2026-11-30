@@ -1,3 +1,9 @@
+## V62.13 — Viewer links and expiry extensions
+
+- Create up to three links to the same patch, each with its own expiry. Publish edited dates with Make current patch live.
+- Viewers see a countdown during the last 12 hours and can request an extension for the owner to approve.
+- The merged address control now shows Un-Merge Universe & Address.
+
 ## V62.12 — Shared patch link expiry and project tab names
 
 - Owners can set or clear a shared patch link’s expiry date. Viewer access ends at the start of the selected date in the time zone used to set it.

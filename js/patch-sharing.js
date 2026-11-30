@@ -4,7 +4,7 @@
  const API=new URL('./js/patch-sharing-config.json',location.href),KEY='lampy-patch-share-owners-v1';
  let bridge,base,projectKey='',connection=null,state=null,polling=false,loadedVersion=0,notes=[],viewerError='',viewerPending=false,header,status,viewerName='',viewerRole='';
  const collapsedNotes=new Set();
- let expiryTimer=null,viewerDeadline=null;
+ let expiryTimer=null,viewerDeadline=null,viewerExpiry=null,extensionPending=false,approvalDialog=null;
  let patchUpdateNotice,updateMessage,inlineEditor=null,viewerRead=null,pendingRelease='',resume=null;
  const releaseManifest=new URL('./js/app-version.json',location.href).href;
  const resumeKey=match?'lampy-patch-view-resume:'+match[1]:null;
@@ -15,8 +15,8 @@
  function button(label,run,className='btn'){const node=el('button',label,className);node.type='button';node.onclick=async()=>{node.disabled=true;try{await run()}catch(error){showError(error.name==='TimeoutError'||error.name==='AbortError'?Error('The sharing service took too long to respond. Try again.'):error instanceof TypeError?Error('Could not reach the sharing service. Check your connection and try again.'):error)}finally{node.disabled=false}};return node}
  function showError(error){const hostDialog=document.querySelector('dialog.shareDialog[open]'),container=hostDialog||status||dialog('Patch sharing');let host=container.querySelector('.shareError');if(!host){host=el('p','','shareError');container.append(host)}host.textContent=error.message||String(error);host.setAttribute('role','alert')}
  function saveRegistry(){localStorage.setItem(KEY,JSON.stringify(registry))}
- function useProject(key){if(isViewer)return;if(key!==projectKey){closeInlineEditor();collapsedNotes.clear();closeSummary();replyDrafts.clear()}projectKey=core.ID.test(key||'')?key:crypto.randomUUID();connection=registry[projectKey]||null;state=null;notes=[];if(bridge)refresh().catch(()=>{})}
- function viewerLink(connection){const url=new URL(location.href);url.search='';url.hash='patch-view='+connection.id+'.'+connection.viewer;return url.href}
+ function useProject(key){if(isViewer)return;if(key!==projectKey){approvalDialog?.close();closeInlineEditor();collapsedNotes.clear();closeSummary();replyDrafts.clear()}projectKey=core.ID.test(key||'')?key:crypto.randomUUID();connection=registry[projectKey]||null;state=null;notes=[];if(bridge)refresh().catch(()=>{})}
+ function viewerLink(connection,token=connection.viewer){const url=new URL(location.href);url.search='';url.hash='patch-view='+connection.id+'.'+token;return url.href}
  let authorKey;
  function viewerAuthorKey(){
   if(authorKey)return authorKey;
@@ -214,7 +214,9 @@
   restoreInlineEditor();bridge?.resizePatch?.();
   const nav=document.querySelector('[data-sheet-tab="fixturePatch"]');if(nav){nav.querySelector('.shareBadge')?.remove();nav.removeAttribute('aria-description');const count=notes.filter(note=>note.authorType!=='owner'&&note.seq>(state?.readSeq||0)).length;if(count){const badge=el('span',String(count),'shareBadge');badge.title=count+' unread viewer notes';nav.setAttribute('aria-description',badge.title);(nav.querySelector('.appNavigationIcon')||nav).append(badge)}}
  }
- function dialog(title,dismissOutside=false){document.querySelector('dialog.shareDialog')?.close();const d=el('dialog','','shareDialog');d.append(el('h2',title));if(dismissOutside){
+ function dialog(title,dismissOutside=false){document.querySelector('dialog.shareDialog')?.close();const d=el('dialog','','shareDialog');const heading=el('h2',title);d.append(heading);
+  if(isViewer&&state&&title!=='Request an extension')heading.append(expiryBadge('dialog'));
+  if(dismissOutside){
    d.setAttribute('closedby','any');
    if(!('closedBy' in d)){
     const outside=event=>{const box=d.getBoundingClientRect();return event.target===d&&(event.clientX<box.left||event.clientX>=box.right||event.clientY<box.top||event.clientY>=box.bottom)};
@@ -227,12 +229,12 @@
  function linkField(d,label,value,copyLabel){
   const block=el('div','','shareLinkBlock'),wrapper=el('label',label),input=el('input','','shareLink'),status=el('span','','shareCopyStatus');input.readOnly=true;input.value=value;input.onclick=()=>input.select();wrapper.append(input);status.setAttribute('role','status');
   const copy=button(copyLabel,async()=>{status.textContent='';try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(value)}catch{input.focus();input.select();if(!document.execCommand?.('copy'))throw Error('Automatic copying was blocked. The link is selected; use Copy to copy it.')}status.textContent='Copied';});
-  const actions=el('div','','shareCopyActions');actions.append(copy,status);block.append(wrapper,actions);d.append(block);
+  const actions=el('div','','shareCopyActions');actions.append(copy,status);block.append(wrapper,actions);d.append(block);return actions;
  }
 
  async function refresh(){
   if(isViewer)return refreshViewer();const current=connection,key=projectKey;if(!current||polling)return;polling=true;
-  try{const result=await readState(current,notes);if(key!==projectKey||current!==connection)return;state=result;notes=result.notes;decorate()}finally{polling=false}
+  try{const result=await readState(current,notes);if(key!==projectKey||current!==connection)return;state=result;notes=result.notes;decorate();showExtensionApproval()}finally{polling=false}
  }
  function dateFieldValue(date){
   return [String(date.getFullYear()).padStart(4,'0'),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
@@ -240,12 +242,15 @@
  function expiryControl(dialog,expiresAt){
   const section=el('div','','shareExpiry'),label=el('label','Link expiry date (optional)'),date=el('input');date.type='date';
   const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);date.min=dateFieldValue(tomorrow);
-  if(expiresAt)date.value=dateFieldValue(new Date(expiresAt));
-  label.append(date);section.append(label,el('small','Access ends at 00:00 on the selected date ('+Intl.DateTimeFormat().resolvedOptions().timeZone+'). Leave blank for no expiry.'));dialog.append(section);
+  const original=expiresAt?dateFieldValue(new Date(expiresAt)):'';
+  date.value=original;
+  const clear=button('❌',()=>{date.value='';date.focus()});clear.setAttribute('aria-label','Clear expiry date');
+  label.append(date);section.append(label,clear);dialog.append(section);
   return ()=>{
+   if(date.value===original&&!date.validity?.badInput)return expiresAt;
    if(!date.value&&!date.validity?.badInput)return null;
    if(!date.reportValidity())throw Error('Choose a future date or clear the expiry.');
-   return date.value?new Date(date.value+'T00:00:00').getTime():null;
+   return new Date(date.value+'T00:00:00').getTime();
   };
  }
  async function create(expiresAt=null){
@@ -268,24 +273,88 @@
   }
   if(key!==projectKey||current!==connection||!d.open){if(d.open)d.close();return}
   d.append(el('p','Viewers can filter the patch, export a PDF, view summaries and add notes. Project logos, Console Info and patch notes are included. Fixture data stays read-only. Ordinary project edits do not change the shared snapshot.'));
+  d.append(el('small','Access ends at 00:00 on the selected date ('+Intl.DateTimeFormat().resolvedOptions().timeZone+').'));
   const expiresAt=state?.expiresAt??null;
   if(!connection||!state||state.revoked){
    if(state?.revoked)d.append(el('p','This viewer link is revoked.'));
    const selected=expiryControl(d,null);d.append(button(state?.revoked?'Create new viewer link':'Create viewer link',()=>create(selected()),'btn primary'));return;
   }
-  linkField(d,'Viewer link — send this to your crew',viewerLink(connection),'Copy viewer link');
-  if(expiresAt)d.append(el('p',(expiresAt<=Date.now()?'Expired on ':'Access ends on ')+new Date(expiresAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'long'})));
-  const selected=expiryControl(d,expiresAt);
-  async function saveExpiry(value){
-   await request(current,'expiry','PUT',{expiresAt:value,previousExpiresAt:expiresAt});
-   if(connection===current&&d.open)await ownerDialog();
+  const rows=el('div'),editors=[],version=state.version;
+  let revision=state.linkRevision;
+  function appendLink(link){
+   const actions=linkField(rows,'Viewer link '+link.slot,viewerLink(current,link.token||current.viewer),'Copy viewer link');
+   editors.push(expiryControl(actions,link.expiresAt));
   }
-  d.append(button('Save expiry',()=>saveExpiry(selected())));
-  if(expiresAt!==null)d.append(button('Remove expiry',()=>saveExpiry(null)));
-  const actions=el('div','','shareActions');actions.append(button('Make current patch live',async()=>{
-   if(!confirm('Replace the shared snapshot with the current Fixture Patch? Existing viewer notes will be retained.'))return;
-   await request(connection,'snapshot','PUT',{version:state.version,snapshot:await prepareSnapshot()});await refresh();await ownerDialog();
-  },'btn primary'),button('Viewer notes',ownerNotes),button('Revoke viewer link',async()=>{if(!confirm('Revoke this viewer link? Anyone using it will lose access.'))return;await request(connection,'revoke','POST',{});await refresh();await ownerDialog()}));d.append(actions);
+  d.append(rows);
+  (state.links||[{slot:1,expiresAt}]).forEach(appendLink);
+  d.append(el('small','Press Make current patch live to apply date changes. A blank date gives the link no expiry.'));
+  const actions=el('div','','shareActions');
+  const add=button('Create another link',async()=>{
+   const slot=editors.length+1,result=await request(current,'links','POST',{slot,linkRevision:revision});
+   if(!d.open||current!==connection)return;
+   const link=result.links.find(item=>item.slot===slot);appendLink(link);revision=result.linkRevision;
+   if(editors.length===3)add.remove();
+  });
+  if(editors.length<3)actions.append(add);
+  actions.append(button('Make current patch live',async()=>{
+   if(revision===undefined)throw Error('Update the sharing Worker before publishing link expiry dates.');
+   const expiries=editors.map(read=>read());
+   if(!confirm('Publish the current Fixture Patch and these link expiry dates?'))return;
+   await request(current,'snapshot','PUT',{version,snapshot:await prepareSnapshot(),expiries,linkRevision:revision});
+   if(current===connection&&d.open)await ownerDialog();
+  },'btn primary'),button('Viewer notes',ownerNotes),button('Revoke viewer links',async()=>{
+   if(!confirm('Revoke all viewer links for this shared patch?'))return;
+   await request(current,'revoke','POST',{});if(current===connection&&d.open)await ownerDialog();
+  }));d.append(actions);
+ }
+ function showExtensionApproval(){
+  const item=state?.extensions?.[0],current=connection;
+  if(approvalDialog&&approvalDialog.dataset.request!==item?.id)approvalDialog.close();
+  if(!item||approvalDialog?.open||state.revoked)return;
+  const d=el('dialog','','shareApprovalDialog');approvalDialog=d;d.dataset.request=item.id;
+  d.append(el('h2','Link extension request'),el('p',item.name+' · '+item.role+' requests access to viewer link '+item.slot+' until '+new Date(item.expiresAt).toLocaleString()+'.'));
+  async function resolve(decision){
+   try{
+    await request(current,'extensions','PUT',{slot:item.slot,requestId:item.id,decision});
+    d.close();if(current===connection)await refresh();
+   }catch(error){message.textContent=error.message}
+  }
+  const message=el('p','','shareError');message.setAttribute('role','status');
+  d.append(button('Approve extension',()=>resolve('approve'),'btn primary'),button('Decline',()=>resolve('decline')),message);
+  d.addEventListener('close',()=>{d.remove();if(approvalDialog===d)approvalDialog=null});
+  document.body.append(d);d.showModal();
+ }
+ function expiryBadge(placement){
+  const badge=button('',requestExtension,'btn shareExpiryBadge');
+  badge.dataset.expiryPlacement=placement;paintExpiry(badge);return badge;
+ }
+ function paintExpiry(badge){
+  const remaining=viewerDeadline===null?0:Math.max(0,viewerDeadline-Date.now());
+  const urgent=remaining>0&&remaining<=12*3600000;
+  badge.hidden=badge.dataset.expiryPlacement==='toolbar'&&!urgent;
+  badge.classList.toggle('shareCountdown',urgent);badge.disabled=!viewerExpiry;
+  const seconds=Math.ceil(remaining/1000),pad=n=>String(n).padStart(2,'0');
+  badge.textContent=urgent?'◷ '+pad(Math.floor(seconds/3600))+':'+pad(Math.floor(seconds/60)%60)+':'+pad(seconds%60):viewerExpiry?'Expires '+new Date(viewerExpiry).toLocaleString():'No expiry';
+  badge.title=viewerExpiry?'Link expires '+new Date(viewerExpiry).toLocaleString()+' · Request an extension':'This link has no expiry date.';
+ }
+ function requestExtension(){
+  if(!viewerExpiry)return;
+  const d=dialog('Request an extension',true);
+  if(extensionPending){d.append(el('p','An extension request is waiting for the owner.'));return}
+  const form=el('form'),fields={};
+  for(const [key,label,value] of [['name','Name',viewerName],['role','Job role',viewerRole],['date','Requested expiry date','']]){
+   const wrap=el('label',label),field=el('input');field.name=key;field.required=true;field.value=value;
+   if(key==='date'){
+    field.type='date';const next=new Date(viewerExpiry);next.setDate(next.getDate()+1);field.min=dateFieldValue(next);field.value=field.min;
+   }else field.maxLength=120;
+   wrap.append(field);form.append(wrap);fields[key]=field;
+  }
+  const submit=el('button','Send request','btn primary');submit.type='submit';form.append(submit);d.append(form);
+  form.onsubmit=async event=>{
+   event.preventDefault();if(submit.disabled)return;submit.disabled=true;
+   try{await request(viewer,'extensions','POST',{name:fields.name.value,role:fields.role.value,expiresAt:new Date(fields.date.value+'T00:00:00').getTime()});extensionPending=true;form.replaceWith(el('p','Request sent to the patch owner.'))}
+   catch(error){showError(error)}finally{submit.disabled=false}
+  };
  }
  async function ownerNotes(){
   if(!connection)throw Error('Create a shared patch first.');
@@ -325,7 +394,7 @@
   if(!state){if(generalDock)generalDock.hidden=true;closeGeneralNote();sheet.append(el('p',viewerError||'Loading shared patch…'));summaryPane?.remove();summaryPane=null;return}
   bridge.renderPatch();const patch=sheet.querySelector('.fixturePatchView');if(patch){
    patch.querySelector('.fixturePatchToolbarLeft')?.replaceChildren(button('Fixture Summary',()=>openSummary('fixtures')),button('Position Summary',()=>openSummary('positions')));
-   const actions=el('div','','fixturePatchToolbarActions sheetToolbarActions');const help=el('div','','shareActions');help.append(button('How it works',guidance));const noteAnchor=el('span','','shareGeneralNoteAnchor');actions.append(button('Export',bridge.exportPatch,'btn primary'),help,noteAnchor);patch.querySelector('.fixturePatchToolbarRight')?.replaceChildren(actions);mountGeneralNote(noteAnchor);
+   const actions=el('div','','fixturePatchToolbarActions sheetToolbarActions');const help=el('div','','shareActions');help.append(button('How it works',guidance));const noteAnchor=el('span','','shareGeneralNoteAnchor');actions.append(expiryBadge('toolbar'),button('Export',bridge.exportPatch,'btn primary'),help,noteAnchor);patch.querySelector('.fixturePatchToolbarRight')?.replaceChildren(actions);mountGeneralNote(noteAnchor);
    patch.querySelectorAll('.fixturePatchGroupGear,.fixturePatchLock').forEach(n=>{n.disabled=true;n.setAttribute('tabindex','-1');n.setAttribute('aria-hidden','true');n.removeAttribute('onclick')});patch.querySelectorAll('.fixturePatchTable input,.fixturePatchTable select').forEach(n=>n.disabled=true);
    const details=el('details','','sharePatchDetails'),body=el('div','','sharePatchDetailsBody');details.append(el('summary','Console Info & Notes'));body.innerHTML=bridge.controlMarkup(state.snapshot.control);const items=state.snapshot.summaryNotes||[];if(items.some(note=>note.trim())){body.append(el('h3','Notes'));const list=el(state.snapshot.summaryNoteStyle==='numbered'?'ol':'ul');items.filter(note=>note.trim()).forEach(note=>list.append(el('li',note)));body.append(list)}patch.append(details);details.append(body);
   }
@@ -356,20 +425,22 @@
  }
  function closeViewerAccess(message){
   if(expiryTimer!==null)clearTimeout(expiryTimer);
-  expiryTimer=null;viewerDeadline=null;viewerError=message;loadedVersion=0;state=null;notes=[];viewerPending=false;
+  expiryTimer=null;viewerDeadline=null;viewerExpiry=null;extensionPending=false;viewerError=message;loadedVersion=0;state=null;notes=[];viewerPending=false;
   closeInlineEditor();closeSummary();closeGeneralNote();document.querySelector('dialog.shareDialog[open]')?.close();
   bridge?.closeViewerTools?.();renderViewer();updateViewerStatus();
  }
  function checkViewerDeadline(){
+  document.querySelectorAll('.shareExpiryBadge').forEach(paintExpiry);
   if(viewerDeadline===null)return;
   if(expiryTimer!==null)clearTimeout(expiryTimer);
   const remaining=viewerDeadline-Date.now();
   if(remaining<=0){closeViewerAccess('This sharing link has expired.');return}
-  expiryTimer=setTimeout(checkViewerDeadline,Math.min(remaining,2147483647));
+  expiryTimer=setTimeout(checkViewerDeadline,remaining<=12*3600000?Math.min(remaining,1000):Math.min(remaining-12*3600000,2147483647));
  }
  function scheduleViewerExpiry(result,started){
   if(expiryTimer!==null)clearTimeout(expiryTimer);
   expiryTimer=null;
+  viewerExpiry=result.expiresAt??null;extensionPending=!!result.extensionPending;
   const received=Date.now();
   const clocksAgree=result.serverNow>=started&&result.serverNow<=received;
   viewerDeadline=result.expiresAt==null?null:clocksAgree?result.expiresAt:received+(result.expiresAt-result.serverNow);
