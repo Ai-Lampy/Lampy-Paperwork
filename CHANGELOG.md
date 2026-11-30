@@ -1,3 +1,10 @@
+## V62.14 — Individual viewer link management
+
+- Name or delete individual viewer links in Share Fixture Patch. Existing links keep their URLs, notes and expiry dates.
+- Expired and deleted links show distinct messages directing viewers to the project owner.
+- The latest approved extension appears beneath its link’s expiry with the approval date and time.
+- Expiry controls appear after link creation. Each link has its own section and a compact clear-date button.
+
 ## V62.13 — Viewer links and expiry extensions
 
 - Create up to three links to the same patch, each with its own expiry. Publish edited dates with Make current patch live.

@@ -93,7 +93,9 @@ try{
  const waiting=await value();assert.equal(waiting.extensions.length,1);const item=waiting.extensions[0];assert.equal(item.slot,2);assert.equal((await value('','GET',second,null,true)).extensionPending,true);
  const decision={slot:2,requestId:item.id,decision:'approve'};
  assert.equal((await send('/extensions','PUT',viewer,decision,true)).status,403);
- await value('/extensions','PUT',owner,decision);assert.equal((await value('','GET',second,null,true)).expiresAt,asked);
+ const beforeApproval=Date.now();await value('/extensions','PUT',owner,decision);
+ const approved=(await value()).links[1].latestApproval;assert(approved.approvedAt>=beforeApproval&&approved.approvedAt<=Date.now());assert.equal(approved.expiresAt,asked);
+ assert(!('latestApproval' in await value('','GET',second,null,true)));assert.equal((await value('','GET',second,null,true)).expiresAt,asked);
  assert.equal((await value('','GET',viewer,null,true)).expiresAt,later);assert.equal((await value()).extensions.length,0);
  assert.equal((await send('/snapshot','PUT',owner,{snapshot,version:waiting.version,expiries:[null,null,null],linkRevision:waiting.linkRevision})).status,409);
  await test.db.prepare("UPDATE patch_shares SET extra_links=json_set(extra_links,'$[0].expiresAt',1000) WHERE id=?").bind(id).run();
@@ -101,7 +103,23 @@ try{
  assert.equal((await send('/notes','POST',second,{...note,version:waiting.version},true)).status,410);
  assert.equal((await send('','GET',third,null,true)).status,200);
  console.log('PASS: one default viewer link, explicit second and third links, shared snapshot, independent expiry, owner approval, stale publication and expired-link isolation.');
- await value('/revoke','POST',owner,{});assert.equal((await send('','GET',viewer,null,true)).status,410);assert.equal((await send('/notes','POST',viewer,{...note,version:2},true)).status,410);assert.equal((await value()).revoked,true);
+ const before=await value(),names=['Followspots','Tech crew','Tour manager'];
+ await value('/snapshot','PUT',owner,{snapshot,version:before.version,linkRevision:before.linkRevision,names,expiries:[later,null,null]});
+ const named=await value();assert.deepEqual(named.links.map(link=>link.name),names);assert.deepEqual(named.links[1].latestApproval,approved);
+ assert(!(JSON.stringify(await value('','GET',third,null,true))).includes('Tour manager'));
+ const remove=(slot,linkRevision)=>value('/links','DELETE',owner,{slot,linkRevision});
+ const payload={slot:1,linkRevision:named.linkRevision};assert.equal((await send('/links','DELETE',third,payload,true)).status,403);
+ await remove(1,named.linkRevision);assert.equal((await send('','GET',viewer,null,true)).status,404);
+ const survivors=await value();assert.deepEqual(survivors.links.map(link=>link.slot),[2,3]);assert.equal(survivors.links[1].token,third);assert.equal((await value('','GET',third,null,true)).notes.length,before.notes.length);
+ assert.equal((await send('/links','DELETE',owner,{slot:2,linkRevision:named.linkRevision})).status,409);
+ await remove(2,survivors.linkRevision);assert.equal((await send('','GET',second,null,true)).status,404);
+ await remove(3,(await value()).linkRevision);const empty=await value();assert.equal(empty.links.length,0);
+ const renewed=await add(1,empty.linkRevision),fresh=renewed.links[0].token;assert.notEqual(fresh,viewer);assert.equal(renewed.links[0].name,'');assert.equal(renewed.links[0].latestApproval,null);
+ const replacement=await add(2,renewed.linkRevision);assert.notEqual(replacement.links[1].token,second);assert.equal(replacement.links[1].latestApproval,null);
+ assert.equal((await send('','GET',viewer,null,true)).status,404);assert.equal((await send('','GET',second,null,true)).status,404);
+ assert.equal((await value('','GET',fresh,null,true)).notes.length,before.notes.length);
+ await value('/revoke','POST',owner,{});assert.equal((await send('','GET',fresh,null,true)).status,410);assert.equal((await send('/notes','POST',fresh,{...note,version:2},true)).status,410);assert.equal((await value()).revoked,true);
+ console.log('PASS: private per-link names and approval receipts, individual deletion, stale-delete rejection, preserved notes and permanently retired URLs.');
  // Previous account tables/objects have no route in the replacement Worker.
  assert.equal((await test.mf.dispatchFetch(origin+'/paperwork/account-api/projects/private')).status,410);
  const options=await send('','OPTIONS',null);assert(options.headers.get('Access-Control-Allow-Headers').includes('X-Lampy-Share'));

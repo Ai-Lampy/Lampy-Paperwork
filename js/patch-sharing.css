@@ -99,3 +99,13 @@ body.shareViewerMode{padding-left:0!important}
 #sheet .fixturePatchToolbar .shareExpiryBadge[hidden]{display:none!important}
 .shareApprovalDialog{width:min(430px,90vw);border:2px solid #111;border-radius:10px;padding:20px;font-family:var(--app-font)}
 .shareApprovalDialog::backdrop{background:#0005}.shareApprovalDialog button+button{margin-left:8px}
+
+.shareDialog .shareLinkBlock+.shareLinkBlock{border-top:1px solid #b9b9b9;padding-top:14px}
+.shareDialog .shareLinkHeading{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.shareDialog .shareLinkName{width:16em;max-width:100%;padding:4px 7px}
+.shareDialog .shareClearExpiry{display:inline-grid;place-items:center;box-sizing:border-box;width:24px;height:24px;padding:0;border:1px solid #888;border-radius:50%;background:#fff;font-size:11px;line-height:1;cursor:pointer}
+.shareDialog .shareActions button[hidden]{display:none!important}
+
+.shareCopyActions .shareExpiry{display:grid;gap:3px}
+.shareExpiryControls{display:flex;align-items:center;gap:6px}
+.shareExpiryApproval{color:#295c39}
