@@ -1,3 +1,8 @@
+## V63 — Three Fixture Patch colours
+
+- Assign a third colour to patched fixtures. Each fixture table shows only the colour columns used by its rows. The shared viewer, PDF and spreadsheet use the same per-group visibility.
+- Col 3 carries through fixture imports, saved projects, linked labels, positions and Power Calcs.
+
 ## V62.16 — Fixture Patch empty Notes column sizing
 
 - When a fixture group has no notes, Type, Mode, Position and Notes share the available width. Longer values get room to stay on one line when space permits.
