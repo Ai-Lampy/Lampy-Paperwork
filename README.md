@@ -56,15 +56,12 @@ GitHub contains runtime source, assets, the account Worker, this README and the 
 
 Supporting plans, deployment notes, maintenance-only tools, editable workbooks, backups and delivery ZIPs stay local. Their removal from GitHub does not remove your local copies.
 
-## Deploy V60
+## Deploy to GitHub Pages
 
-1. Update the existing Cloudflare Worker using `backend/accounts-worker.mjs` if its code has changed.
-2. In that Worker's **Settings → Variables and Secrets**, set `APP_URL` to `https://ailampy.com/paperwork/` and deploy the setting. Keep its existing R2 binding, Access policy, approved email and compatibility date. Keep the existing account resources to preserve stored projects.
-3. Upload the current source files to `main`.
-4. In GitHub Actions, open **Deploy Lampy Paperwork**, select **main**, enter release version **60**, enable confirmation and run the workflow.
-5. Check that the public app reports V60, Account opens a page, sign-in returns to `/paperwork/`, and saved account details and projects reopen.
+1. Upload the release files to `main`.
+2. In **Actions → Deploy Lampy Paperwork**, open **Run workflow**, leave `main` selected and click **Run workflow**.
 
-The workflow builds one public app, checks the release, creates a uniquely named Pages artifact and deploys it. It runs only when manually requested. Uploading backend code to GitHub does not deploy the Cloudflare Worker.
+The workflow reads the release version from the selected commit. It checks that the version in `index.html` matches `js/app-version.json` and records the verified version in the run summary. After the checks pass, it builds and publishes the site. Cloudflare Worker updates are a separate deployment.
 
 The build must remain below **900 MB**. Never upload a generated `_site/` directory. Keep existing project storage and backups when changing releases.
 

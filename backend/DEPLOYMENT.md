@@ -1,10 +1,14 @@
+## Publish the Pages frontend
+
+Upload the release files to `main`. In **Actions → Deploy Lampy Paperwork**, open **Run workflow**, leave `main` selected and click **Run workflow**. The workflow verifies the release version against `index.html` and records it in the run summary.
+
 ## V62.5 shared note management
 
 **Production status, 29 November 2026.** Migration `0004-patch-note-management.sql` was applied to `lampy-paperwork-accounts`. The migration ledger, four new columns and `patch_note_mutated` trigger were verified. Worker version `1d9bcec7-d908-4fe1-b793-17645b579fd7` reached 100% of traffic at 02:07 UTC in deployment `84412bcf-2a1b-4a9a-9665-d2dedbdb4048`.
 
 The public API returned 204 for the V62.5 note-author preflight, 403 for a share request without a credential and 410 for the retired session endpoint. Note writes and deletion passed against an isolated Worker and D1 database. The deployed version retained all six bindings and the previous usage model. Billing was unchanged. The connection lacks subscription-read access.
 
-**Remaining release step:** Upload the V62.5 files to GitHub and run the manual Pages workflow with release version `62.5`.
+**Remaining release step:** Upload the V62.5 files to GitHub and run the manual Pages workflow.
 
 Steps 1–4 below record the Cloudflare deployment procedure for reference.
 
@@ -146,7 +150,7 @@ Deployed with approval on 2026-11-28. No database migration, billing change, new
    ```
 
    Do not paste either source file separately into the dashboard. Save the deployed version ID printed by Wrangler for rollback. The previous sharing Worker version is `91af953e-ee3a-403f-8af8-5734cb4dcbba`.
-4. Upload the V61.2 release files, then start a fresh manual Pages workflow with release version `61.2` and confirm deployment.
+4. Upload the V61.2 release files, then start a fresh manual Pages workflow.
 5. Open the owner project and choose **Share patch → Make current patch live**. Existing snapshots remain frozen until this is pressed. New shares include the new fields immediately.
 6. Open the viewer link. Confirm the project logos, Console Info and Notes, both summary side panes, inline notes and PDF preview. The patch remains read-only; Name and Job Role are required for notes.
 
@@ -189,7 +193,7 @@ npx --yes pnpm@11.25.0 exec wrangler deploy
 
 Do not paste the unbundled source into the dashboard. Keep Worker `lampy-paperwork-v59-accounts`, the existing D1/R2 resources and the current Access rules. The rollback version is `fc267352-bc0e-4793-89d4-e05d480eada1` (V61.2).
 
-Upload V61.3 and manually deploy Pages with release version `61.3`. Use **Share patch → Make current patch live** for existing links. The viewer will use the owner's PDF options and the same preview/export pipeline. Only values used in the published header/footer or filename are included; unrelated contact fields are not shared.
+Upload V61.3 and run the manual Pages workflow. Use **Share patch → Make current patch live** for existing links. The viewer will use the owner's PDF options and the same preview/export pipeline. Only values used in the published header/footer or filename are included; unrelated contact fields are not shared.
 
 Deployment record:
 
@@ -245,7 +249,7 @@ Steps 1–4 below record the completed Cloudflare procedure. To publish the fron
 
    Keep `wrangler.jsonc` unchanged. Retain the existing API-path Access bypass. Neither passwords nor account registration return in this update.
 
-5. Run the read-only HTTP checks under “Verify before publishing the frontend” above: missing capability **403**, retired account route **410**, CORS preflight **204**. To publish V61.4, open **Deploy Lampy Paperwork → Run workflow**, select `main`, enter `61.4`, tick **Publish the selected Lampy Paperwork release to GitHub Pages**, and run the workflow.
+5. Run the read-only HTTP checks under “Verify before publishing the frontend” above: missing capability **403**, retired account route **410**, CORS preflight **204**. To publish V61.4, open **Deploy Lampy Paperwork → Run workflow**, select `main` and click **Run workflow**.
 
 6. For existing viewer links, use **Share patch → Make current patch live** to include the patch name, logo visibility and current display settings. Existing notes are retained. Verify + Note, a fixture note, a viewer reply, an owner reply, and the owner unread count using a disposable share. Revoke that test share after checking.
 
