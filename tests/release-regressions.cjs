@@ -5,8 +5,8 @@ const documentationMajor=html.match(/const VERSION='([^']+)'/)[1].split('.')[0];
 require('./release-documentation.cjs');
 require('./global-interface.cjs');
 const LampyCore=require('../js/project-core.js'),LampyArchive=require('../js/archive.js');
-assert(html.includes('<title>Lampy Paperwork V63.2</title>'));
-assert(html.includes("const VERSION='63.2';"));
+assert(html.includes('<title>Lampy Paperwork V63.3</title>'));
+assert(html.includes("const VERSION='63.3';"));
 const v472WidthLimits={colour:[30,40],socapex:[75,180],way:[20,30],fixId:[50,80],fixType:[60,190],position:[85,180],watts:[40,45],amps:[66,75]};
 const v475WidthCurrent={colour:30,socapex:112,way:26,fixId:59,fixType:117,position:115,watts:45,amps:72};
 const v472WidthSource=html.slice(html.indexOf('const POWER_COLUMN_WIDTH_DEFAULTS='),html.indexOf('let powerColumnWidthSettings=',html.indexOf('const POWER_COLUMN_WIDTH_DEFAULTS=')));
@@ -39,12 +39,8 @@ assert(html.includes('.pdfUnifiedHeader .lightingVendorLogo{margin:0 10px}'));
 assert(html.includes('.pdfUnifiedHeader .pdfTourLogo{margin-top:0;margin-right:10px}'));
 assert(html.includes('.exportPage.pdfLaterPage{padding-top:35px!important}'));
 const v478HideSource=html.slice(html.indexOf('function hideEmptyPowerPdfColumns('),html.indexOf('function fitPowerSheetHeaders(',html.indexOf('function hideEmptyPowerPdfColumns(')));
-const v478WidthDistributionSource=html.slice(html.indexOf('function powerPdfExpandedColumnWidths('),html.indexOf('function powerPdfSetColumnWidth(',html.indexOf('function powerPdfExpandedColumnWidths(')));
-const v478ExpandSource=html.slice(html.indexOf('function expandSparsePowerPdfColumns('),html.indexOf('function powerPdfContentLayout(',html.indexOf('function expandSparsePowerPdfColumns(')));
 const v478BoundsSource=html.slice(html.indexOf('function powerPdfContentLayout('),html.indexOf('function fitPowerPdfContent(',html.indexOf('function powerPdfContentLayout(')));
 assert(v478HideSource.includes("column.style.setProperty('display','none','important')"));
-assert(v478ExpandSource.includes("if(content.querySelector('.fanOutView'))return false"));
-assert(v478WidthDistributionSource.includes("['fixId','fixType','position'].includes"));
 assert(v478BoundsSource.includes("page.querySelector('.pdfPageFooter')"));
 assert(v478BoundsSource.includes('footerTop-8'));
 assert(html.includes('id="distroSettingsModal" class="frontEditorPane hidden"'));
@@ -236,8 +232,8 @@ function zip(name,data,compressed=false){const filename=Buffer.from(name),conten
  console.log('PASS: stored/deflated ZIP, CRC corruption, unsafe paths, extraction bounds and 10,000-fixture round trip');
 })().catch(error=>{console.error(error);process.exitCode=1});
 
-assert(html.includes('<title>Lampy Paperwork V63.2</title>'));
-assert(html.includes("const VERSION='63.2';"));
+assert(html.includes('<title>Lampy Paperwork V63.3</title>'));
+assert(html.includes("const VERSION='63.3';"));
 assert(!html.includes('function controlSubTabsMarkup('));
 assert(!html.includes('function setControlNetworkTab('));
 assert(source('renderConsolesTab').includes("controlUnifiedSectionMarkup('console')"));
@@ -250,8 +246,8 @@ assert(JSON.parse(fs.readFileSync(path.join(root,'info_txt/welcome_message.json'
 console.log('PASS: V49.2 Control Location text styling and release metadata.');
 
 const changelog=fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8');
-assert(changelog.startsWith('## V63.2 — Faster paperwork views'));
-assert(html.includes("const VERSION='63.2';"));
+assert(changelog.startsWith('## V63.3 — Power and Fan Out PDF layout'));
+assert(html.includes("const VERSION='63.3';"));
 assert(!html.includes('function projectYellowTextPresentation('));
 assert(!html.includes('function positionSummaryColourPresentation('));
 assert(!html.includes('function powerWhiteTextOutline('));
@@ -259,31 +255,31 @@ assert(html.includes("[data-front-label-colours]:not(.spareAuto)"));
 assert(html.includes("[data-rear-label-colours]:not(.spareAuto)"));
 console.log('PASS: V49.2 release metadata and unified Position rendering paths.');
 
-assert(html.includes('<title>Lampy Paperwork V63.2</title>'));
-assert(html.includes("const VERSION='63.2';"));
+assert(html.includes('<title>Lampy Paperwork V63.3</title>'));
+assert(html.includes("const VERSION='63.3';"));
 assert(html.includes('[data-colour-input]{-webkit-text-stroke:var(--colour-text-stroke-width,0) var(--colour-text-outline,transparent)!important'));
-assert(fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').startsWith('## V63.2 — Faster paperwork views'));
+assert(fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').startsWith('## V63.3 — Power and Fan Out PDF layout'));
 console.log('PASS: V49.3 editable colour-field outline release metadata.');
 
-assert(html.includes('<title>Lampy Paperwork V63.2</title>'));
-assert(html.includes("const VERSION='63.2';"));
+assert(html.includes('<title>Lampy Paperwork V63.3</title>'));
+assert(html.includes("const VERSION='63.3';"));
 assert(source('positionPdfItemMarkup').includes('data-position-summary-colours'));
 assert(source('preparePdfSocaColourLayers').includes('drawPdfPositionSummaryStripeCanvas'));
-assert(fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').startsWith('## V63.2 — Faster paperwork views'));
+assert(fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').startsWith('## V63.3 — Power and Fan Out PDF layout'));
 console.log('PASS: V49.4 Position Summary PDF colour release metadata.');
 
-assert(html.includes('<title>Lampy Paperwork V63.2</title>'));
-assert(html.includes("const VERSION='63.2';"));
+assert(html.includes('<title>Lampy Paperwork V63.3</title>'));
+assert(html.includes("const VERSION='63.3';"));
 assert(source('powerSheetRowMarkup').includes('powerSocaMultiColourBackground'));
 assert(source('fanOutRowMarkup').includes('powerSocaMultiColourBackground'));
 assert(source('preparePdfSocaColourLayers').includes('drawPdfSocaNameStripeCanvas'));
 assert(source('powerPdfDomPdfBytes').includes('drawPowerSocaStripeFill'));
-assert(fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').startsWith('## V63.2 — Faster paperwork views'));
+assert(fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').startsWith('## V63.3 — Power and Fan Out PDF layout'));
 console.log('PASS: V50 Socapex two-colour pattern release metadata.');
 
-assert(html.includes('<title>Lampy Paperwork V63.2</title>'));
-assert(html.includes("const VERSION='63.2';"));
-assert(fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').startsWith('## V63.2 — Faster paperwork views'));
+assert(html.includes('<title>Lampy Paperwork V63.3</title>'));
+assert(html.includes("const VERSION='63.3';"));
+assert(fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').startsWith('## V63.3 — Power and Fan Out PDF layout'));
 assert(JSON.parse(fs.readFileSync(path.join(root,'info_txt/welcome_message.json'),'utf8')).title.includes('V'+documentationMajor));
 assert(fs.readFileSync(path.join(root,'tests/BROWSER-CHECKLIST.md'),'utf8').startsWith('# V'+documentationMajor+' browser release checks'));
 assert(source('networkSubTabsMarkup').includes('Port Configuration'));
@@ -304,8 +300,8 @@ for(const reader of ['mvrPatchRows','parseCsvRows','xlsxWorkbookSheets','xmlWork
 console.log('PASS: PDF patch import removed; CSV/Excel and MVR imports retained.');
 
 assert(html.includes('js/patch-address-review.js'));
-assert(html.includes("const VERSION='63.2';"));
-assert(changelog.startsWith('## V63.2 — Faster paperwork views'));
+assert(html.includes("const VERSION='63.3';"));
+assert(changelog.startsWith('## V63.3 — Power and Fan Out PDF layout'));
 assert(source('confirmPatchGroupEdit').includes('LampyPatchAddress.grouped'));
 assert(source('confirmPatchAddressReview').includes("recordFixturePatchUndo(draft.padlockSession?'Save fixture group edits':draft.universeDestination?"));
 assert(source('confirmPatchAddressReview').includes('draft.snapshot!==patchAddressSnapshot()'));

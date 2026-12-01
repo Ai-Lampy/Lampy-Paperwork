@@ -230,7 +230,7 @@ assert(source('powerPdfDomPdfBytes').includes(".powerAuxGroupBlock>h3,.powerOutp
   distroRanges:()=>ranges,powerPdfPaperDimensions:()=>({}),
   ensureProjectInfo:()=>({powerSupplies:supplies}),
   powerPdfSourceViews:()=>ranges.map(range=>({range,view:{cloneNode:()=>({})}})),
-  powerPdfActiveSocaIndexes:range=>range.active,
+  powerPdfActiveSocaIndexes:range=>range.active, powerPdfContentWouldOverflow:()=>false,fitPowerPdfContent:()=>{},
   powerHasActiveAuxRows:range=>range.aux,outputGroupCount:d=>d.outputs||0,
   preparePowerPdfView:(view,range,group,count,showTotals,rowMode='soca')=>{
    assert.equal(showTotals,false);return {kind:rowMode,id:range.d.id,group:Array.from(group)};
@@ -245,7 +245,7 @@ assert(source('powerPdfDomPdfBytes').includes(".powerAuxGroupBlock>h3,.powerOutp
  });
  // Also load the old predicate when present so this regression demonstrates the former single-supply omission.
  if(html.includes('function powerPdfNeedsTotalsPage('))vm.runInContext(source('powerPdfNeedsTotalsPage'),pdfContext);
- for(const name of ['preparePowerPdfTotals','renderPowerPdfPreview'])vm.runInContext(source(name),pdfContext);
+ for(const name of ['preparePowerPdfTotals','appendSocaPdfPages','renderPowerPdfPreview'])vm.runInContext(source(name),pdfContext);
  for(const supplyCount of [0,1,2])for(const showUnused of [false,true]){
   supplies=Array.from({length:supplyCount},()=>({}));pdfContext.powerPdfShowUnusedSocas=showUnused;
   ranges=[{idx:0,d:{id:'A',outputs:1},count:9,active:[0,1,2,3,4,8],aux:true},{idx:1,d:{id:'B'},count:2,active:[],aux:true},{idx:2,d:{id:'C'},count:0,active:[],aux:false}];

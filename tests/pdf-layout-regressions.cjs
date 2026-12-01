@@ -10,7 +10,7 @@ for(const mode of ['power','fanOut']){
  const table={mode,rows:[1,2,3]},content={childNodes:[table],style:{transform:'scale(.2)',position:'absolute'}},host={style:{height:'3000px'},querySelector:()=>content,replaceWith(...nodes){this.replacement=nodes}},view={querySelectorAll:selector=>selector==='.liveResponsiveScaleHost'?[host]:[]};
  assert.equal(c.stripPowerPdfLiveLayout(view),view);assert.deepEqual(host.replacement,[table]);assert.equal(table.rows.length,3);
 }
-assert(source('lockPowerPdfColumnWidth').includes('sample?.offsetWidth'));
+assert(source('sizePowerPdfTable').includes('powerPdfFixtureWidths('));
 // Complete fixture groups may share available space. Tall groups continue at the
 // same scale, repeat the group heading, and retain all rows in their order.
 const pages=[],preparedLayouts=[];

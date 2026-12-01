@@ -1,3 +1,8 @@
+## V63.3 — Power and Fan Out PDF layout
+
+- Align Socapex columns throughout Power Calculations and Fan Outs exports, give fixture names room before wrapping, and keep single-fixture tables compact.
+- Keep Fixture Patch export buttons in the preview header above the options.
+
 ## V63.2 — Faster paperwork views
 
 - Reuse circuit calculations, reduce repeated Fixture Patch measurements and viewer refresh work, and combine Truck Pack redraws during camera movement.
