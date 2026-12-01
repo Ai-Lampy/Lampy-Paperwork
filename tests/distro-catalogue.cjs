@@ -230,10 +230,11 @@ assert(source('powerPdfDomPdfBytes').includes(".powerAuxGroupBlock>h3,.powerOutp
   distroRanges:()=>ranges,powerPdfPaperDimensions:()=>({}),
   ensureProjectInfo:()=>({powerSupplies:supplies}),
   powerPdfSourceViews:()=>ranges.map(range=>({range,view:{cloneNode:()=>({})}})),
+  trimSocaPageColumns:()=>{},
   powerSheetRowsForRange:range=>Array.from({length:range.count*6},()=>({fixIds:["1"]})),powerPdfActiveSocaIndexes:range=>range.active, powerPdfContentWouldOverflow:()=>false,fitPowerPdfContent:()=>{},
   powerHasActiveAuxRows:range=>range.aux,outputGroupCount:d=>d.outputs||0,
   preparePowerPdfView:(view,range,group,count,showTotals,rowMode='soca')=>{
-   assert.equal(showTotals,false);return {kind:rowMode,id:range.d.id,group:Array.from(group)};
+   assert.equal(showTotals,false);return {kind:rowMode,id:range.d.id,group:Array.from(group),querySelector:()=>({})};
   },
   appendPowerPdfPreviewPage:(host,d,view,options)=>{
    const record={kind:options.totals?'totals':view.kind,view,options};records.push(record);return record;
@@ -260,16 +261,34 @@ assert(source('powerPdfDomPdfBytes').includes(".powerAuxGroupBlock>h3,.powerOutp
   assert.equal(aRows.length,showUnused?3:2);assert.equal(aRows[0].options.fullHeader,true);assert(aRows.slice(1).every(record=>!record.options.fullHeader));
   assert.deepEqual(aRows.flatMap(record=>record.view.group),showUnused?[0,1,2,3,4,5,6,7,8]:[0,1,2,3,4,8]);
  }
- // Different fixture counts share the document grid and never force a page break.
- pdfContext.powerSheetRowsForRange=()=>Array.from({length:30},(_,i)=>({fixIds:i<6?['1','2','3']:i<18?['4']:i<24?['5','6']:['','','7']}));
- pdfContext.normalisePowerSheetRow=vm.runInContext('('+source('normalisePowerSheetRow')+')',pdfContext);
- vm.runInContext(source('powerPdfUsedSlots'),pdfContext);
+ // A change in load does not split the selected Socapexes into separate tables.
  ranges=[{idx:0,d:{id:'mixed'},count:5,active:[0,1,2,3,4]}];
- assert.deepEqual(Array.from(pdfContext.powerPdfUsedSlots(ranges)),[0,1,2]);
  pdfContext.renderPowerPdfPreview();
  assert.deepEqual(records.filter(r=>r.kind==='soca').map(r=>r.view.group),[[0,1,2,3],[4]]);
  ranges=[];pdfContext.renderPowerPdfPreview();assert.deepEqual(records.map(record=>record.kind),['empty']);
  const before=records;pdfContext.powerPdfMode='fanOut';pdfContext.renderPowerPdfPreview();assert.equal(fanOutCalls,1);assert.equal(records,before);assert.equal(finished,8);
+}
+// Dropping the last, denser Socapex during pagination must narrow the same table again.
+{
+ const ctx=vm.createContext({});
+ vm.runInContext(source('trimSocaPageColumns'),ctx);
+ function fields(selector){
+  const roles=['fixId','fixType','position','watts'];
+  const groups=Object.fromEntries(roles.map(role=>[selector(role),Array.from({length:4},()=>({remove(){this.removed=true}}))]));
+  return {querySelectorAll:key=>(groups[key]||[]).filter(cell=>!cell.removed)};
+ }
+ const body=[1,2,1,3].flatMap(count=>Array.from({length:6},()=>({...fields(role=>'.'+role+'Col'),dataset:{pdfFixtureCount:String(count)}})));
+ const table={...fields(role=>'col[data-power-width-column="'+role+'"]'),tHead:fields(role=>'.'+role+'Col'),tBodies:[{rows:body}],dataset:{pdfSlots:'4'},pdfSizedWidth:1024};
+ for(const count of [3,2,1]){
+  ctx.trimSocaPageColumns(table);
+  assert.equal(table.dataset.pdfSlots,String(count));assert.equal(table.pdfSizedWidth,undefined);
+  for(const role of ['fixId','fixType','position','watts']){
+   assert.equal(table.querySelectorAll('col[data-power-width-column="'+role+'"]').length,count);
+   assert.equal(table.tHead.querySelectorAll('.'+role+'Col').length,count);
+   assert(body.every(row=>row.querySelectorAll('.'+role+'Col').length===count));
+  }
+  body.splice(count===3?18:6);
+ }
 }
 console.log('PASS: distro-only phase cards and one final supply overview for zero, one or multiple supplies, paginated Socapex, extras and empty exports.');
 console.log('PASS: V51.8 three-outlet batches, inline adaptor guidance, quiet draft types, connector headings and final Supply PDF totals.');

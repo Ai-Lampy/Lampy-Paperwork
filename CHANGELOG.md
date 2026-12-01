@@ -1,3 +1,7 @@
+## V63.6 — Page-specific fixture columns in Power and Fan Out PDFs
+
+- Size each printed page to the most fixture groups used on any one of its ways. Single-fixture pages use the compact table, even when another page has several fixtures per way.
+
 ## V63.5 — Aligned Power Calcs and Fan Out PDF pages
 
 - Print up to four complete Socapexes per page under one set of column headings. Keep column positions consistent throughout each export.
