@@ -229,8 +229,8 @@ assert(source('powerPdfDomPdfBytes').includes(".powerAuxGroupBlock>h3,.powerOutp
   $:id=>id==='powerPdfPages'?pages:{},syncPowerPdfUnusedSocaControl:()=>{},
   distroRanges:()=>ranges,powerPdfPaperDimensions:()=>({}),
   ensureProjectInfo:()=>({powerSupplies:supplies}),
-  powerPdfSourceViews:()=>ranges.map(range=>({range,view:{cloneNode:()=>({})}})),
-  powerPdfActiveSocaIndexes:range=>range.active, powerPdfContentWouldOverflow:()=>false,fitPowerPdfContent:()=>{},
+  powerPdfSourceViews:()=>ranges.map(range=>({range,view:{cloneNode:()=>({}),querySelector:()=>({dataset:{pdfUnitSlots:"0"}})}})),
+  powerSheetRowsForRange:range=>Array.from({length:range.count*6},()=>({fixIds:["1"]})),selectSocaPdfColumns:()=>{},powerPdfActiveSocaIndexes:range=>range.active, powerPdfContentWouldOverflow:()=>false,fitPowerPdfContent:()=>{},
   powerHasActiveAuxRows:range=>range.aux,outputGroupCount:d=>d.outputs||0,
   preparePowerPdfView:(view,range,group,count,showTotals,rowMode='soca')=>{
    assert.equal(showTotals,false);return {kind:rowMode,id:range.d.id,group:Array.from(group)};
@@ -245,7 +245,7 @@ assert(source('powerPdfDomPdfBytes').includes(".powerAuxGroupBlock>h3,.powerOutp
  });
  // Also load the old predicate when present so this regression demonstrates the former single-supply omission.
  if(html.includes('function powerPdfNeedsTotalsPage('))vm.runInContext(source('powerPdfNeedsTotalsPage'),pdfContext);
- for(const name of ['preparePowerPdfTotals','appendSocaPdfPages','renderPowerPdfPreview'])vm.runInContext(source(name),pdfContext);
+ for(const name of ['preparePowerPdfTotals','powerPdfSocaSlots','appendSocaPdfPages','renderPowerPdfPreview'])vm.runInContext(source(name),pdfContext);
  for(const supplyCount of [0,1,2])for(const showUnused of [false,true]){
   supplies=Array.from({length:supplyCount},()=>({}));pdfContext.powerPdfShowUnusedSocas=showUnused;
   ranges=[{idx:0,d:{id:'A',outputs:1},count:9,active:[0,1,2,3,4,8],aux:true},{idx:1,d:{id:'B'},count:2,active:[],aux:true},{idx:2,d:{id:'C'},count:0,active:[],aux:false}];
@@ -260,8 +260,15 @@ assert(source('powerPdfDomPdfBytes').includes(".powerAuxGroupBlock>h3,.powerOutp
   assert.equal(aRows.length,showUnused?3:2);assert.equal(aRows[0].options.fullHeader,true);assert(aRows.slice(1).every(record=>!record.options.fullHeader));
   assert.deepEqual(aRows.flatMap(record=>record.view.group),showUnused?[0,1,2,3,4,5,6,7,8]:[0,1,2,3,4,8]);
  }
+ // In the same distro, HP 11/12 have one fixture per way even if a truss has three.
+ const layoutChecks=[];
+ pdfContext.selectSocaPdfColumns=(view,slots)=>layoutChecks.push([Array.from(view.group),Array.from(slots)]);
+ pdfContext.powerSheetRowsForRange=()=>Array.from({length:30},(_,i)=>({fixIds:i<6?['1','2','3']:i<18?['4']:i<24?['5','6']:['','','7']}));
+ ranges=[{idx:0,d:{id:'mixed'},count:5,active:[0,1,2,3,4]}];
+ pdfContext.renderPowerPdfPreview();
+ assert.deepEqual(layoutChecks,[[[0],[0,1,2]],[[1,2],[0]],[[3],[0,1]],[[4],[2]]]);
  ranges=[];pdfContext.renderPowerPdfPreview();assert.deepEqual(records.map(record=>record.kind),['empty']);
- const before=records;pdfContext.powerPdfMode='fanOut';pdfContext.renderPowerPdfPreview();assert.equal(fanOutCalls,1);assert.equal(records,before);assert.equal(finished,7);
+ const before=records;pdfContext.powerPdfMode='fanOut';pdfContext.renderPowerPdfPreview();assert.equal(fanOutCalls,1);assert.equal(records,before);assert.equal(finished,8);
 }
 console.log('PASS: distro-only phase cards and one final supply overview for zero, one or multiple supplies, paginated Socapex, extras and empty exports.');
 console.log('PASS: V51.8 three-outlet batches, inline adaptor guidance, quiet draft types, connector headings and final Supply PDF totals.');

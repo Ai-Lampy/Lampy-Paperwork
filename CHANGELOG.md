@@ -1,3 +1,8 @@
+## V63.4 — Socapex print layouts
+
+- Choose the compact, two- or multi-fixture table from the fixtures on each Socapex. Keep matching layouts aligned in Power Calcs and Fan Outs PDFs.
+- Match printed row and label proportions to the approved examples, keep Socapex codes and amp values intact, and reserve room for position names.
+
 ## V63.3 — Power and Fan Out PDF layout
 
 - Align Socapex columns throughout Power Calculations and Fan Outs exports, give fixture names room before wrapping, and keep single-fixture tables compact.
