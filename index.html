@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Lampy Paperwork — browser-based lighting paperwork, fixture patch, power, network, rack and MVR tools." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Cpath d='M21 9h22v8l-5 9v9h-4v20h-4V35h-4v-9l-5-9z' fill='%23fff'/%3E%3C/svg%3E" />
-<title>Lampy Paperwork V63.4</title>
+<title>Lampy Paperwork V63.5</title>
 <style>
 :root{--label-w:18mm;--label-h:34mm;--label-gap:0.5mm;--gap-y:2mm;--radius:3mm;--border:1mm;--border-col:#ffffff;--front-aux-w:18mm;--front-aux-h:34mm;--front-output-w:72mm;--front-output-h:34mm;--rear-soca-w:70mm;--rear-soca-h:50mm;--rear-aux-w:85mm;--rear-aux-h:30mm;--rear-aux-gap:5mm;--rear-output-w:90mm;--rear-output-h:60mm;--top-size:18pt;--bottom-size:14pt;--top-align:center;--bottom-align:center;--top-v-align:center;--bottom-v-align:center;--top-font:Cochin,'Times New Roman',Times,serif;--bottom-font:Cochin,'Times New Roman',Times,serif;--top-weight:700;--bottom-weight:700;--top-transform:none;--bottom-transform:none;--top-text-align:center;--bottom-text-align:center;--app-font:Arial,Helvetica,sans-serif;--project-header-font:Arial,Helvetica,sans-serif;--project-subheader-font:Arial,Helvetica,sans-serif;--project-body-font:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}body{margin:0;font-family:var(--project-body-font);background:#f6f7f9;color:#111}h1{margin:0;font-size:28px;font-family:var(--project-header-font)}h2{font-family:var(--project-header-font)}h3,h4{font-family:var(--project-subheader-font)}h2,h3{margin:0 0 12px}button,input,select,textarea{font-style:inherit;font-variant-caps:inherit;font-weight:inherit;font-width:inherit;font-size:inherit;line-height:inherit;font-family:inherit;font-size-adjust:inherit;font-kerning:inherit;font-variant-alternates:inherit;font-variant-ligatures:inherit;font-variant-numeric:inherit;font-variant-east-asian:inherit;font-variant-position:inherit;font-variant-emoji:inherit;font-feature-settings:inherit;font-optical-sizing:inherit;font-variation-settings:inherit}.reportIssueBtn{border:2px solid #111;background:#fff;color:#111;border-radius:60px;padding:8px 8px;font-weight:900;text-decoration:none;white-space:nowrap}.reportIssueBtn:hover{background:#111;color:#fff}.btn{border:2px solid #000;background:rgb(217, 217, 217);border-radius:7px;padding:10px 12px;cursor:pointer}.btn:hover{background:#f7f9fc}.btn.primary{background:#00a61d;color:#fff;border:2px solid #000;font-weight:700}.btn.danger{color:#b42318}.btn.add{font-weight:800;font-size:14px;line-height:1;padding:8px;background:#00a61d;color:#fff;border:2px solid #000}.gear{font-size:24px;border:1px solid #d9dee7;background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer}.gear:hover{background:#f7f9fc}.tourLogoSlot{display:flex;align-items:center;justify-content:center;width:165px;min-width:0;max-width:100%}.tourLogo{display:block;max-width:160px;max-height:54px;object-fit:contain}.tourLogoExport{position:absolute;top:5mm;right:5mm;z-index:3}.tourLogoUploadPreview{border:1px dashed #cfd6e1;border-radius:8px;background:#fff;min-height:130px;display:flex;align-items:center;justify-content:center;padding:14px}.tourLogoUploadPreview img{max-width:260px;max-height:120px;object-fit:contain}.logoActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.menuButton{position:fixed;right:18px;top:18px;z-index:18;border:1px solid #d9dee7;background:#111;color:#fff;border-radius:999px;width:46px;height:46px;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(16,24,40,.18)}.menuButton:hover{background:#2a2a2a}.actionSidebar{position:fixed;right:18px;top:74px;width:min(260px,calc(100vw - 36px));z-index:17;border:1px solid #dfe3ea;border-radius:10px;background:#fff;box-shadow:0 18px 48px rgba(16,24,40,.22);padding:12px;transform:translateX(calc(100% + 28px));transition:transform .18s ease}.actionMenuOpen .actionSidebar{transform:translateX(0)}.actionSidebar h2{font-size:15px;margin:0 0 10px}.actionSidebar .btn{width:100%;margin:0 0 8px;text-align:left;font-weight:800}
@@ -1070,6 +1070,14 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .patchPdfPortrait .patchPdfFrontTables table{width:100%;table-layout:fixed}
 .patchPdfPortrait .patchPdfFront .patchPdfSummaryTable :is(th,td):nth-child(n+3){width:13%}
 .patchPdfPortrait .patchPdfFront .patchPdfControlTable :is(td,th){overflow-wrap:anywhere}
+.powerPdfPreviewPage .pdfUnifiedHeader.hasLogos{container-type:inline-size;grid-template-columns:auto minmax(0,1fr) auto;column-gap:2mm}
+.powerPdfPreviewPage .pdfUnifiedHeaderCenter{width:100%}
+.powerPdfPreviewPage .pdfUnifiedHeaderLeft .exportLogoStackLeft{zoom:.85;gap:6px}
+.powerPdfPreviewPage .pdfUnifiedHeaderLeft .tourLogoExport{margin-inline:0}
+.powerPdfPreviewPage .pdfVendorLogoDivider{padding-right:6px}
+.powerPdfPreviewPage .pdfUnifiedHeaderRight:has(.exportLogoStack){width:auto;min-height:0;justify-content:end}
+.powerPdfPreviewPage .pdfUnifiedHeaderRight .exportLogoStack{width:max-content;justify-self:end;scale:none;zoom:1.445} /* 85% of the tour logo's usual 1.7 scale */
+.powerPdfPreviewPage .pdfUnifiedHeaderRight .pdfTourLogo{max-width:min(34mm,12.5cqw)}
 .patchPdfPortrait .pdfUnifiedHeader.hasLogos{grid-template-columns:minmax(0,max-content) minmax(0,1fr) minmax(0,max-content);gap:2mm}
 .patchPdfPortrait .pdfUnifiedHeader .tourLogoExport{max-width:19mm;max-height:10mm;margin-inline:0}
 .patchPdfPortrait .pdfVendorLogoDivider{padding-right:1.5mm}
@@ -1187,11 +1195,11 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 
 </style>
 <style id="dynamicPrintPageStyle">@page{size:A4 landscape;margin:5mm}</style>
-<link rel="stylesheet" href="js/app-sidebar.css?v=63.4">
-<script src="js/patch-pdf-front-page.js?v=63.4"></script>
-<script src="js/loom-pdf.js?v=63.4"></script>
-<script src="js/loom-colours.js?v=63.4"></script>
-<script src="js/app-sidebar.js?v=63.4"></script>
+<link rel="stylesheet" href="js/app-sidebar.css?v=63.5">
+<script src="js/patch-pdf-front-page.js?v=63.5"></script>
+<script src="js/loom-pdf.js?v=63.5"></script>
+<script src="js/loom-colours.js?v=63.5"></script>
+<script src="js/app-sidebar.js?v=63.5"></script>
 </head>
 <body>
 <header class="topHeader"><div class="top"><div id="projectHeaderLogoSlot" class="topLogoGroup"></div><div class="topTitle"><h1 id="appTitle">Untitled Project</h1><div id="viewerRevision" hidden></div></div><div class="topActions"><div id="tourLogoSlot" class="tourLogoSlot"></div><div class="projectErrorsControl" id="projectErrorsControl" hidden><button type="button" class="reportIssueBtn" id="projectErrorsButton" aria-haspopup="menu" aria-expanded="false" aria-controls="projectErrorsMenu" onclick="toggleProjectErrorsMenu()">Errors<span id="projectErrorsBadge" class="projectErrorsBadge" hidden></span></button><div id="projectErrorsMenu" class="projectErrorsMenu" role="menu" hidden></div></div></div></div>
@@ -1270,26 +1278,26 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <div id="positionPdfModal" class="modal hidden"><div class="modalCard" style="width:min(1200px,100%);"><div class="modalHead"><h2>Position Summary Export</h2><button class="close" onclick="closePositionSummaryPreview()">×</button></div><div class="exportControls"><div class="ctl"><label>Paper Size</label><select id="positionPdfPaperSize"><option value="A4">A4</option><option value="A3">A3</option><option value="A2">A2</option><option value="A1">A1</option><option value="A0">A0</option></select></div><div class="ctl"><label>Orientation</label><select id="positionPdfOrientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></div><div class="ctl" data-pdf-preview-dpi-control><label>Export DPI</label><select data-pdf-preview-dpi onchange="updatePdfPreviewDpi(this)"><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="450">450 DPI</option></select></div><div class="ctl"><label>Zoom</label><div class="zoomControls"><button class="btn" type="button" data-position-pdf-zoom="fit">Fit</button><button class="btn" type="button" data-position-pdf-zoom="0.5">50%</button><button class="btn" type="button" data-position-pdf-zoom="0.75">75%</button><button class="btn" type="button" data-position-pdf-zoom="1">100%</button><button class="btn" type="button" data-position-pdf-zoom="1.25">125%</button></div></div><div class="ctl"><label>Layout</label><select id="positionPdfLayout" onchange="updatePositionSummaryLayout(this.value)"><option value="rectangles">Rectangles</option><option value="boxes">Boxes</option></select></div><div class="ctl"><label>Columns</label><input id="positionPdfColumns" type="number" min="1" max="8" value="2" onchange="updatePositionSummaryGrid()"></div><div class="ctl"><label>Rows</label><input id="positionPdfRows" type="number" min="1" max="12" value="6" onchange="updatePositionSummaryGrid()"></div><div class="ctl"><button class="btn primary" type="button" onclick="downloadPositionSummary()">Export to PDF</button></div><div class="ctl" data-pdf-logo-preview-controls></div><div class="hint" id="positionPdfInfo"></div></div><div class="pdfPageStage"><div id="positionPdfPages"></div></div></div></div>
 <aside id="distroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2>Add Distro</h2><button class="close" type="button" onclick="closeDistroSettings()">×</button></div><div class="frontEditorBody"><div id="distroCards"></div></div></aside>
 <aside id="singleDistroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2 id="singleDistroSettingsTitle">Distro Settings</h2><button class="close" onclick="closeSingleDistroSettings()">×</button></div><div id="singleDistroSettingsBody" class="frontEditorBody"></div></aside>
-<script src="js/distro-catalogue.js?v=63.4"></script>
-<script src="js/cable-catalogue.js?v=63.4"></script>
-<script src="js/truck-pack.js?v=63.4"></script>
-<script src="js/truck-pack-view.js?v=63.4"></script>
-<link rel="stylesheet" href="js/truck-pack.css?v=63.4">
-<script src="js/project-core.js?v=63.4"></script>
-<script src="js/patch-sharing-core.js?v=63.4"></script>
-<script src="js/local-project-recovery.js?v=63.4"></script>
-<script src="js/patch-sharing.js?v=63.4"></script>
-<link rel="stylesheet" href="js/patch-sharing.css?v=63.4">
+<script src="js/distro-catalogue.js?v=63.5"></script>
+<script src="js/cable-catalogue.js?v=63.5"></script>
+<script src="js/truck-pack.js?v=63.5"></script>
+<script src="js/truck-pack-view.js?v=63.5"></script>
+<link rel="stylesheet" href="js/truck-pack.css?v=63.5">
+<script src="js/project-core.js?v=63.5"></script>
+<script src="js/patch-sharing-core.js?v=63.5"></script>
+<script src="js/local-project-recovery.js?v=63.5"></script>
+<script src="js/patch-sharing.js?v=63.5"></script>
+<link rel="stylesheet" href="js/patch-sharing.css?v=63.5">
 
-<script src="js/archive.js?v=63.4"></script>
-<script src="js/ui-support.js?v=63.4" defer></script>
-<script src="js/patch-address-review.js?v=63.4" defer></script>
-<script src="js/patch-history.js?v=63.4"></script>
-<script src="js/pdf-filenames.js?v=63.4"></script>
-<script src="js/app-updates.js?v=63.4"></script>
+<script src="js/archive.js?v=63.5"></script>
+<script src="js/ui-support.js?v=63.5" defer></script>
+<script src="js/patch-address-review.js?v=63.5" defer></script>
+<script src="js/patch-history.js?v=63.5"></script>
+<script src="js/pdf-filenames.js?v=63.5"></script>
+<script src="js/app-updates.js?v=63.5"></script>
 <script>
 'use strict';
-const VERSION='63.4';
+const VERSION='63.5';
 const AUTOSAVE_DELAY=700;
 const BACKGROUND_VALIDATION_DELAY=180;
 const DEFAULT_FONT="Cochin,'Times New Roman',Times,serif";
@@ -5462,7 +5470,7 @@ async function patchPdfPageToJpegNative(page,scale=pdfPageCaptureScale(page)){co
 
 </style></head><body>${svgSafeForeignObjectHtml(clone.outerHTML)}</body></html>`,svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">${html}</foreignObject></svg>`,img=await imageFromUrl(pdfSvgDataUrl(svg)),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=Math.ceil(w*scale);canvas.height=Math.ceil(h*scale);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.scale(scale,scale);ctx.drawImage(img,0,0,w,h);drawPatchPdfFanOutHeaders(ctx,fanOutHeaders);await drawPatchPdfLogo(ctx,logo);return pdfCaptureBytes(canvas)}
 function preparePdfCaptureLogoScale(cloneDocument,page){
-  cloneDocument.querySelectorAll('.exportLogoStack').forEach(stack=>{stack.style.setProperty('scale','none','important');stack.style.setProperty('transform',stack.closest('.patchPdfPortrait')?'none':'scale(1.7)','important')});
+  cloneDocument.querySelectorAll('.exportLogoStack').forEach(stack=>{stack.style.setProperty('scale','none','important');stack.style.setProperty('transform',stack.closest('.patchPdfPortrait,.powerPdfPreviewPage')?'none':'scale(1.7)','important')});
   if(page?.classList.contains('powerPdfPreviewPage')){
     // Capture a complete sheet outside the preview's scrolling and shadow effects.
     const host=page.closest('#powerPdfPages');
@@ -5917,7 +5925,7 @@ function powerPdfUsedSlots(ranges){
 }
 function powerPdfSourceViews(ranges,fanOut=false){
   const prevTab=activeSheetTab,prevDistro=activePowerDistro,prevSubTab=activePowerSubTab;
-  const slots=powerPdfUsedSlots(ranges),views=[],metricsByCount={};
+  const slots=powerPdfUsedSlots(ranges),views=[],metrics={fixId:0,fixType:0,position:0,amps:0};
   try{
     activeSheetTab='powerSheet';activePowerSubTab=fanOut?'fanOuts':'calcs';
     for(const range of ranges){
@@ -5933,18 +5941,12 @@ function powerPdfSourceViews(ranges,fanOut=false){
       }else{fitPowerSocaColourText(view);fitPowerSheetHeaders(view);fitPowerExtraLabelText(view)}
       fitPowerSocaNames(view);fitPowerFixTypeText(view);
       const source=view.querySelector(fanOut?'.fanOutTable':'.powerSheetTable:not(.powerExtraSheet)');
-      const rows=powerSheetRowsForRange(range),metricsBySoca=[];
-      for(let i=0;i<range.count;i++){
-        const count=powerPdfSocaSlots(rows,i).length||1;
-        metricsBySoca.push(metricsByCount[count]??={fixId:0,fixType:0,position:0,amps:0});
-      }
       for(const key of ['fixId','fixType','position','amps']){
         const cells=source.querySelectorAll('tbody .'+key+'Col');
         if(!cells.length)continue;
         const sample=cells[0].querySelector('span,input')||cells[0],style=getComputedStyle(sample),cache=new Map();
         for(const cell of cells){
           const el=cell.querySelector('input,.powerMultiValueText,.powerAmpsValue')||cell;
-          const metrics=metricsBySoca[Math.floor(cell.parentElement.sectionRowIndex/6)];
           for(const line of (el.value??el.textContent).split(/\r?\n/)){
             if(!line.trim())continue;
             if(!cache.has(line))cache.set(line,powerSheetTextWidth(line,style,100)/100);
@@ -5959,8 +5961,7 @@ function powerPdfSourceViews(ranges,fanOut=false){
     const table=view.querySelector(fanOut?'.fanOutTable':'.powerSheetTable:not(.powerExtraSheet)');
     table.querySelectorAll('tbody .powerFixTypeText,tbody .fixIdCol,tbody .fixTypeCol,tbody .positionCol,tbody .wayCol,tbody .fixIdCol input').forEach(el=>el.style.removeProperty('font-size'));
     table.dataset.pdfSlots=String(slots.length);
-    table.dataset.pdfUnitSlots=slots.join(',');
-    table.dataset.pdfMeasurements=JSON.stringify(metricsByCount);
+    table.dataset.pdfMeasurements=JSON.stringify(metrics);
     if(fanOut){
       const group=document.createElement('colgroup');
       for(const key of ['socapex','way',...slots.flatMap(()=>['fixId','fixType','position'])]){
@@ -6074,7 +6075,7 @@ function sizePowerPdfTable(content,maxWidth){
   const target=maxWidth-3,slots=Number(table.dataset.pdfSlots),compact=slots<=2;
   const unit=Math.min(1.5,Math.max(.60,target/(compact?1588:1597)));
   const typeSize=(compact?19:18)*unit,padding=4*unit;
-  const metrics=JSON.parse(table.dataset.pdfMeasurements)[slots]||{};
+  const metrics=JSON.parse(table.dataset.pdfMeasurements);
   const required={};
   for(const key of ['fixId','fixType','position','amps'])required[key]=Math.ceil((metrics[key]||0)*typeSize+2*padding+3);
   const widths=powerPdfFixtureWidths(target,slots,cols.some(col=>col.dataset.powerWidthColumn==='watts'),table.classList.contains('fanOutTable'),required);
@@ -6139,36 +6140,11 @@ function fitPowerPdfDocument(pages){
 }
 function finishPowerPdfPreview(pages,info,d){finalisePdfPageChrome(pages.querySelectorAll('.exportPage'));pages.querySelectorAll('[data-power-full-header="true"]').forEach(page=>applyPdfProjectSettings(page,true));if(info){info.textContent=d.paper+' '+d.orient+' • '+pages.querySelectorAll('.exportPage').length+' page'+(pages.querySelectorAll('.exportPage').length===1?'':'s')+' • '+powerPdfExportDpi()+' DPI';info.dataset.base=info.textContent}runAfterProjectFontsReady(()=>requestAnimationFrame(()=>{fitPowerPdfDocument(pages);syncPaperworkStripeGeometry(pages);updatePowerPdfZoom()}))}
 function appendEmptyPowerPdfPage(pages,d,message){const view=document.createElement('div');view.className='powerSheetView';view.innerHTML=`<div class="hint">${escapeHtml(message)}</div>`;appendPowerPdfPreviewPage(pages,d,view,{fullHeader:true,header:powerPdfHeaderMarkup(null,powerPdfMode,false),documentName:powerPdfDocumentName()})}
-function powerPdfSocaSlots(rows,soca){
-  const ways=rows.slice(soca*6,soca*6+6);
-  return [0,1,2,3].filter(slot=>ways.some(row=>String(row.fixIds[slot]??'').trim()));
-}
-function selectSocaPdfColumns(section,slots,fanOut){
-  const table=section.querySelector('table[data-pdf-slots]'),original=table.dataset.pdfUnitSlots.split(',').map(Number);
-  table.dataset.pdfSlots=String(slots.length);
-  if(slots.length===original.length)return;
-  const cols=[...table.querySelectorAll(':scope>colgroup>col')],body=powerSheetBodyColumns(table),counts={};
-  const headers=[...table.tHead.rows[0].cells],subheaders=fanOut?[...table.tHead.rows[1].cells]:[];
-  cols.forEach((col,i)=>{
-    const key=col.dataset.powerWidthColumn;
-    if(!['fixId','fixType','position','watts'].includes(key))return;
-    const n=counts[key]||0;counts[key]=n+1;
-    if(slots.includes(original[n]))return;
-    col.remove();body[i].forEach(cell=>cell.remove());
-    if(fanOut){subheaders[i-2].remove();if(key==='fixId')headers[n+1].remove()}
-    else headers[i].remove();
-  });
-}
 function appendSocaPdfPages(pages,d,view,range,socas,fanOut){
   let lastPage=null;
-  const rows=powerSheetRowsForRange(range),fallback=Number(view.querySelector('table[data-pdf-slots]').dataset.pdfUnitSlots.split(',')[0]);
-  const profiles=socas.map(soca=>{const used=powerPdfSocaSlots(rows,soca);return used.length?used:[fallback]});
   for(let start=0;start<socas.length;){
-    const slots=profiles[start],group=[socas[start]];
-    while(group.length<4&&start+group.length<socas.length&&profiles[start+group.length].join()===slots.join())group.push(socas[start+group.length]);
-
+    const group=socas.slice(start,start+4);
     const section=fanOut?prepareFanOutPdfView(view.cloneNode(true),range,group):preparePowerPdfView(view.cloneNode(true),range,group,group.length,false);
-    selectSocaPdfColumns(section,slots,fanOut);
     lastPage=appendPowerPdfPreviewPage(pages,d,section,{fullHeader:start===0,range,documentName:fanOut?'Fan Outs':'Power Calculations'});
     while(group.length>1&&powerPdfContentWouldOverflow(lastPage)){
       const body=section.querySelector('table[data-pdf-slots]').tBodies[0];

@@ -1,3 +1,8 @@
+## V63.5 — Aligned Power Calcs and Fan Out PDF pages
+
+- Print up to four complete Socapexes per page under one set of column headings. Keep column positions consistent throughout each export.
+- Scale header logos to 85% of their previous size and align them to the outer print margins to give the title more room.
+
 ## V63.4 — Socapex print layouts
 
 - Choose the compact, two- or multi-fixture table from the fixtures on each Socapex. Keep matching layouts aligned in Power Calcs and Fan Outs PDFs.
