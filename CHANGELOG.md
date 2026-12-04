@@ -1,3 +1,9 @@
+## V63.7 — Loom-only cable catalogue compatibility
+
+- Accept catalogue cable types that have only loom-specific lengths, while requiring at least one valid length overall.
+- Hide exclusively loom-stocked cable types and empty stock categories from individual cable selection; retain pre-made loom templates and manual entry.
+- Preserve existing vendor stock data and validation of invalid, duplicate, overlapping and missing loom lengths.
+
 ## V63.6 — Page-specific fixture columns in Power and Fan Out PDFs
 
 - Size each printed page to the most fixture groups used on any one of its ways. Single-fixture pages use the compact table, even when another page has several fixtures per way.

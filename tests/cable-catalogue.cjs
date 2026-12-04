@@ -35,6 +35,22 @@ const same=clone(raw);same.cables.Data[0].aliases=['XLR-3','xlr-3','Three pin','
 const unknownAlias=clone(aliasRaw);unknownAlias.cables['FOH Snake'][0].cables[0].cableType='undeclared alias';assert.throws(()=>Cable.normalise(unknownAlias),/unknown cable/);
 const badAliasLength=clone(aliasRaw);badAliasLength.cables.Mains[0].lengths=[24];assert.throws(()=>Cable.normalise(badAliasLength),/does not list/);
 console.log('PASS: alias lookup, canonical metadata, legacy looms, invalid aliases and order-independent ambiguity rejection.');
+// A cable type may exist exclusively in pre-made looms, without individual stock.
+const loomOnlyRaw=clone(raw),loomOnlyCable=loomOnlyRaw.cables.Data.find(c=>c.name==='Whirlwind 12-Pair');
+loomOnlyCable.lengths=[];loomOnlyCable.loomOnlyLengths=[304,504];
+const loomOnlyCatalogue=Cable.normalise(loomOnlyRaw);
+assert.deepEqual(loomOnlyCatalogue.categories.flatMap(c=>c.cables).find(c=>c.name===loomOnlyCable.name).lengths,[]);
+assert.deepEqual(loomOnlyCatalogue.looms,catalogue.looms);
+for(const loom of catalogue.looms)for(const length of loom.lengths)assert.deepEqual(Cable.templateRows(loomOnlyCatalogue,loom.id,length),Cable.templateRows(catalogue,loom.id,length));
+for(const edit of [c=>c.loomOnlyLengths=[],c=>delete c.loomOnlyLengths,c=>delete c.lengths,c=>c.lengths=null,c=>c.loomOnlyLengths=null,c=>c.loomOnlyLengths.push(-1),c=>c.loomOnlyLengths.push(504),c=>c.lengths=[304],c=>c.loomOnlyLengths=[504]]){const d=clone(loomOnlyRaw);edit(d.cables.Data.find(c=>c.name===loomOnlyCable.name));assert.throws(()=>Cable.normalise(d))}
+const exclusiveCategory={name:'Only Looms',cables:[{name:'Exclusive',lengths:[],loomOnlyLengths:['5']}]};
+const pickerCatalogue={...loomOnlyCatalogue,categories:[...loomOnlyCatalogue.categories,exclusiveCategory]},pickerMenu={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[],classList:{remove(){}}};
+const pickerContext=vm.createContext({currentCableCatalogue:()=>pickerCatalogue,activeLoomCableInput:null,loomCableMenu:()=>pickerMenu,loomCableTarget:input=>({value:input.value,category:input.category}),escapeAttr:String,escapeHtml:String,positionLoomCableMenu(){}});
+for(const n of ['showLoomCableMenu','cableCategoryForType','cableLengthsForType'])vm.runInContext(source(n),pickerContext);
+const pickerInput={value:'',category:'',getBoundingClientRect:()=>({})};
+pickerContext.showLoomCableMenu(pickerInput,'');assert(!pickerMenu.innerHTML.includes('Only Looms'));assert(pickerMenu.innerHTML.includes('Data'));
+pickerContext.showLoomCableMenu(pickerInput,'Data');assert(!pickerMenu.innerHTML.includes('Whirlwind 12-Pair'));assert(pickerMenu.innerHTML.includes('XLR-5'));assert.equal(pickerContext.cableLengthsForType(loomOnlyCable.name).length,0);
+console.log('PASS: exclusive loom stock, all templates, invalid lengths and individual stock picker filtering.');
 const entries=Cable.manifest(manifest);assert.equal(entries.length,15);assert.equal(entries.filter(e=>e.optional).length,14);
 assert.throws(()=>Cable.manifest({catalogues:[{vendor:'x',file:'../secret.json'}]}));assert.throws(()=>Cable.manifest({catalogues:[...manifest.catalogues,manifest.catalogues[0]]}));
 let saves=0,renders=0,ids=0,confirmation=true,alerts=[];
