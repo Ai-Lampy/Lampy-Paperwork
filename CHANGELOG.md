@@ -1,3 +1,7 @@
+## V63.9 — Consistent PDF export windows
+
+- Use the Fixture Patch header actions, compact zoom controls, Output Options panel and side buttons throughout PDF previews.
+
 ## V63.8 — Complete project saves
 
 - Warn before Open Project replaces truck, network or loom work.

@@ -45,12 +45,6 @@ body.shareViewerMode{padding-left:0!important}
 
 .shareViewerMode .sharePatchUpdateNotice{position:fixed;inset:0 0 auto;margin:0;width:100%;max-width:none;height:auto;border:0;border-bottom:2px solid #000;z-index:30}
 .shareViewerMode:has(.shareSummaryPane.open,#patchColumnsPane.open,#fixturePatchPdfModal:not(.hidden)) .shareGeneralNoteDock{display:none}
-#fixturePatchPdfModal .pdfPreviewSidePane>.zoomControls{display:inline-flex;align-self:flex-start;gap:2px}
-#fixturePatchPdfModal [data-patch-pdf-zoom]{width:auto;min-width:28px;min-height:26px;height:26px;padding:1px 6px;border:1px solid #999;border-radius:4px;font:600 13px var(--app-font)}
-#fixturePatchPdfModal .pdfPreviewFormatting{display:block;border:1px solid #d9dee7;padding:10px;border-radius:8px;background:#fff}
-#fixturePatchPdfModal .pdfPreviewFormatting>summary{background:none;padding:0}
-#fixturePatchPdfModal .pdfPreviewFormatting[open]>summary{border-bottom:1.5px solid #969393;padding-bottom:5px}
-#fixturePatchPdfModal .pdfPreviewFormattingGrid{padding:8px 0 0;gap:8px}
 #fixturePatchPdfModal [data-patch-pdf-hidden-columns]{display:block}
 #fixturePatchPdfModal [data-patch-pdf-hidden-columns]>summary{cursor:pointer;font-size:14px;font-weight:700}
 #fixturePatchPdfModal .patchPdfColumnList{display:grid;gap:4px;margin-top:8px}
@@ -66,10 +60,10 @@ body.shareViewerMode{padding-left:0!important}
 .patchPdfGeneralNotes .shareReplies{margin-top:3px;padding-left:6px}
 .patchPdfGeneralNotes .shareNoteBody{display:block}
 #fixturePatchPdfModal .patchPdfNotesOptions{display:block}
-#fixturePatchPdfModal .patchPdfNotesOptions>summary,#fixturePatchPdfModal .pdfPreviewFormatting>summary{font-size:14px;font-weight:700;cursor:pointer}
+#fixturePatchPdfModal .patchPdfNotesOptions>summary{font-size:14px;font-weight:700;cursor:pointer}
 #fixturePatchPdfModal .patchPdfNotesOptions[open]>summary{margin-bottom:8px}
-#fixturePatchPdfModal .patchPdfNameOptions select,#fixturePatchPdfModal .pdfPreviewFormattingGrid :is(label,select,input),#fixturePatchPdfModal .patchPdfSharedOptions label{font-size:13px}
-#fixturePatchPdfModal .patchPdfNameOptions select,#fixturePatchPdfModal .pdfPreviewFormattingGrid select{padding:8px;min-height:0;height:39px}
+#fixturePatchPdfModal .patchPdfNameOptions select,#fixturePatchPdfModal .patchPdfSharedOptions label{font-size:13px}
+#fixturePatchPdfModal .patchPdfNameOptions select{padding:8px;min-height:0;height:39px}
 .patchPdfGroup td.notes .shareNote{box-sizing:border-box;width:fit-content;max-width:100%;margin:3px auto;padding:4px 6px;white-space:pre-wrap}
 .patchPdfGroup td.notes .shareNoteBody{display:block}
 
