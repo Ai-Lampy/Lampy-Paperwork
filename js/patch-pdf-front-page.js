@@ -24,7 +24,20 @@ function patchPdfNotesEditor(pdf){
   const host=$('patchPdfSummaryNotes');if(!host)return;host.replaceChildren();const items=patchPdfNoteItems(pdf);while(items.length<3)items.push('');items.forEach(value=>addPatchPdfNoteField(value));
   if($('patchPdfNoteStyle'))$('patchPdfNoteStyle').value=pdf.summaryNoteStyle==='numbered'?'numbered':'bullet';
 }
-function addPatchPdfNoteField(value='',focus=false){const host=$('patchPdfSummaryNotes');if(!host)return;const label=document.createElement('label'),input=document.createElement('textarea');label.textContent='Note '+(host.children.length+1);input.rows=2;input.value=value;input.setAttribute('aria-label',label.textContent);label.appendChild(input);host.appendChild(label);if(focus)input.focus()}
+function addPatchPdfNoteField(value='',focus=false){
+  const host=$('patchPdfSummaryNotes');
+  if(!host)return;
+  const field=document.createElement('div'),input=document.createElement('textarea'),measure=document.createElement('span');
+  field.className='patchPdfNoteField';
+  input.setAttribute('aria-label','Note '+(host.children.length+1));
+  input.rows=1;input.cols=1;input.value=value;
+  // The invisible text measures the longest line, even when the Notes section starts collapsed.
+  measure.setAttribute('aria-hidden','true');
+  measure.textContent=input.value;
+  input.oninput=()=>{measure.textContent=input.value};
+  field.append(input,measure);host.appendChild(field);
+  if(focus)input.focus();
+}
 function patchPdfNotesColumns(items,style,width,measure,columns=4){
   const columnWidth=Math.max(1,(width-24*(columns-1))/columns);
   const chunks=items.map(value=>value.trim()).filter(Boolean).map((text,index)=>{const prefix=style==='numbered'?`${index+1}. `:'• ',indent=' '.repeat(prefix.length);return patchSummaryNoteLines(text,Math.max(1,columnWidth-measure(prefix)),measure).map((line,i)=>(i?indent:prefix)+line)});

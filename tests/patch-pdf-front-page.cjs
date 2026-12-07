@@ -20,6 +20,10 @@ controls.patchPdfShowControl={checked:true};controls.patchPdfShowUniverseTotal={
 
 function node(){return {children:[],style:{},dataset:{},classList:{toggle(){}},appendChild(child){this.children.push(child);return child},append(...children){children.forEach(child=>this.appendChild(child))},replaceChildren(...children){this.children=children},setAttribute(){},focus(){this.focused=true},querySelectorAll:()=>[]}}
 const host=node();controls.patchPdfSummaryNotes=host;Object.assign(c,{document:{createElement:node}});c.patchPdfNotesEditor({summaryNotes:''});assert.equal(host.children.length,3);c.addPatchPdfNoteField('',true);assert.equal(host.children.length,4);assert(host.children[3].children[0].focused);assert.equal(saves,3);
+const added=host.children[3],entry=added.children[0],measure=added.children[1];
+assert.equal(entry.rows,1);assert.equal(measure.textContent,'');
+entry.value='Updated draft';entry.oninput();assert.equal(measure.textContent,entry.value);assert.equal(saves,3);
+c.patchPdfNotesEditor({summaryNoteItems:['Saved note']});assert.equal(host.children[0].children[1].textContent,'Saved note');
 // Single-page assembly and relocation: totals outside the tables, notes after totals.
 let pageCount=0;Object.assign(c,{appendPatchPdfPage:()=>{pageCount++;return {page:node()}},patchPdfSummaryRows:()=>[{quantity:2},{quantity:3}],fixtureParametersRequired:()=>15200,patchPdfPatchedUniverses:()=>4,patchPdfSupplementElement:(kind,rows,options)=>({...node(),kind,options,querySelector:()=>({kind:'totals'})}),patchSummaryNotesBlock:()=>({...node(),kind:'notes'}),fitPatchPdfFrontPage:()=>{}});
 // Use the real fitting functions separately below, with measured bounds.

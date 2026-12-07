@@ -1,3 +1,8 @@
+## V63.13 — PDF header controls and Fixture Patch note fields
+
+- Place Main and Sub Header Size side by side in every PDF preview.
+- Start Fixture Patch note fields at 60% width and expand them with their text. Remove the visible numbered labels and use a 30px minimum height with 4px padding.
+
 ## V63.12 — PDF preview print settings and sidebar layout
 
 - Rename Output Options to Print Settings and move header sizes into Front Page for Fixture Patch and Header Sizes for the other previews.
