@@ -21,32 +21,46 @@ function patchPdfControlMarkup(data=patchPdfControlData()){
 }
 function patchPdfNoteItems(pdf){return Array.isArray(pdf.summaryNoteItems)?pdf.summaryNoteItems.filter(value=>typeof value==='string'):String(pdf.summaryNotes||'').split(/\r?\n/)}
 function patchPdfNotesEditor(pdf){
-  const host=$('patchPdfSummaryNotes');if(!host)return;host.replaceChildren();const items=patchPdfNoteItems(pdf);while(items.length<3)items.push('');items.forEach(value=>addPatchPdfNoteField(value));
-  if($('patchPdfNoteStyle'))$('patchPdfNoteStyle').value=pdf.summaryNoteStyle==='numbered'?'numbered':'bullet';
+  const host=$('patchPdfSummaryNotes');if(!host)return;
+  host.replaceChildren();
+  const items=patchPdfNoteItems(pdf);
+  if(!Array.isArray(pdf.summaryNoteItems)&&!items.some(Boolean))while(items.length<3)items.push('');
+  items.forEach(value=>addPatchPdfNoteField(value));
 }
 function addPatchPdfNoteField(value='',focus=false){
   const host=$('patchPdfSummaryNotes');
   if(!host)return;
-  const field=document.createElement('div'),input=document.createElement('textarea'),measure=document.createElement('span');
-  field.className='patchPdfNoteField';
-  input.setAttribute('aria-label','Note '+(host.children.length+1));
-  input.rows=1;input.cols=1;input.value=value;
-  // The invisible text measures the longest line, even when the Notes section starts collapsed.
-  measure.setAttribute('aria-hidden','true');
-  measure.textContent=input.value;
+  const row=document.createElement('div'),input=document.createElement('textarea'),measure=document.createElement('span'),remove=document.createElement('button');
+  row.className='patchPdfNoteRow';input.className='patchPdfNoteField';
+  const number=host.children.length+1;
+  input.setAttribute('aria-label','Note '+number);
+  input.rows=1;input.value=value;
+  // Match the textarea's wrapping so the row also fits saved text when a collapsed pane opens.
+  measure.setAttribute('aria-hidden','true');measure.textContent=input.value;
   input.oninput=()=>{measure.textContent=input.value};
-  field.append(input,measure);host.appendChild(field);
+  remove.type='button';remove.className='patchPdfDeleteNote';remove.textContent='❌';
+  remove.setAttribute('aria-label','Delete note '+number);remove.title='Delete note';
+  remove.onclick=()=>{
+    const next=row.nextElementSibling||row.previousElementSibling;
+    row.remove();
+    Array.from(host.children).forEach((field,index)=>{
+      field.querySelector('textarea').setAttribute('aria-label','Note '+(index+1));
+      field.querySelector('button').setAttribute('aria-label','Delete note '+(index+1));
+    });
+    (next?.querySelector('textarea')||host.parentElement.querySelector('.patchPdfNoteActions button'))?.focus();
+  };
+  row.append(input,measure,remove);host.appendChild(row);
   if(focus)input.focus();
 }
-function patchPdfNotesColumns(items,style,width,measure,columns=4){
+function patchPdfNotesColumns(items,width,measure,columns=4){
   const columnWidth=Math.max(1,(width-24*(columns-1))/columns);
-  const chunks=items.map(value=>value.trim()).filter(Boolean).map((text,index)=>{const prefix=style==='numbered'?`${index+1}. `:'• ',indent=' '.repeat(prefix.length);return patchSummaryNoteLines(text,Math.max(1,columnWidth-measure(prefix)),measure).map((line,i)=>(i?indent:prefix)+line)});
+  const chunks=items.map(value=>value.trim()).filter(Boolean).map(text=>patchSummaryNoteLines(text,Math.max(1,columnWidth-measure('• ')),measure).map((line,i)=>(i?'  ':'• ')+line));
   return {columns,chunks};
 }
 function layoutPatchPdfNotes(front){
   const notes=front.querySelector('.patchPdfSummaryNotes');if(!notes)return;
   const body=notes.querySelector('.patchPdfNotesBody'),items=JSON.parse(notes.dataset.items),style=getComputedStyle(body),font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`,measure=text=>patchTextWidth(text,font);
-  const layout=patchPdfNotesColumns(items,notes.dataset.listStyle,Math.max(1,notes.clientWidth-27),measure,front.dataset.portrait==='true'?2:4);
+  const layout=patchPdfNotesColumns(items,Math.max(1,notes.clientWidth-27),measure,front.dataset.portrait==='true'?2:4);
   body.style.gridTemplateColumns='repeat('+layout.columns+',minmax(0,1fr))';body.replaceChildren();
   layout.chunks.forEach(lines=>{const item=document.createElement('div');lines.forEach(text=>{const line=document.createElement('div');line.className='patchPdfSummaryNoteLine';line.textContent=text;item.appendChild(line)});body.appendChild(item)});
 }
@@ -59,7 +73,7 @@ function appendPatchPdfFrontPage(pages,d,groups,pdf){
   details.appendChild(totals);
   if(pdf.showControl===true)tables.insertAdjacentHTML('beforeend',patchPdfControlMarkup());
   const items=patchPdfNoteItems(pdf).map(value=>value.trim()).filter(Boolean);
-  if(pdf.showSummaryNotes!==false&&items.length){const notes=patchSummaryNotesBlock();notes.dataset.items=JSON.stringify(items);notes.dataset.listStyle=pdf.summaryNoteStyle==='numbered'?'numbered':'bullet';const body=document.createElement('div');body.className='patchPdfNotesBody';notes.appendChild(body);front.appendChild(notes)}
+  if(pdf.showSummaryNotes!==false&&items.length){const notes=patchSummaryNotesBlock();notes.dataset.items=JSON.stringify(items);const body=document.createElement('div');body.className='patchPdfNotesBody';notes.appendChild(body);front.appendChild(notes)}
   fitPatchPdfFrontPage(front);state.page.querySelectorAll('img').forEach(image=>{if(!image.complete){const refit=()=>{if(front.isConnected)fitPatchPdfFrontPage(front)};image.addEventListener('load',refit,{once:true});image.addEventListener('error',refit,{once:true})}});return state;
 }
 function patchPdfConsoleTypeSize(text,width,measure,base=10){let size=base;while(size>base-3&&measure(text,size)>width)size=Math.max(base-3,size-.25);return size}

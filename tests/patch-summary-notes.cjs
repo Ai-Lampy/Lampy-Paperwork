@@ -11,7 +11,7 @@ const saved=c.normalisePatchViewOptions({pdf:{summaryNotes:'First\r\nSecond',sho
 assert.equal(c.normalisePatchViewOptions({pdf:{summaryNotes:{bad:true}}}).pdf.summaryNotes,'');
 assert.equal(c.normalisePatchViewOptions({}).pdf.showUniverseTotal,true);
 const frontSettings={showUniverseTotal:false,showSummary:false,showControl:true,showSummaryNotes:true,summaryNoteItems:['One','Two'],summaryNoteStyle:'numbered'};
-const restored=c.normalisePatchViewOptions(plain(c.normalisePatchViewOptions({pdf:frontSettings}))).pdf;for(const [key,value] of Object.entries(frontSettings))assert.deepEqual(plain(restored[key]),value);
+const restored=c.normalisePatchViewOptions(plain(c.normalisePatchViewOptions({pdf:frontSettings}))).pdf;for(const [key,value] of Object.entries({...frontSettings,summaryNoteStyle:'bullet'}))assert.deepEqual(plain(restored[key]),value);
 
 for(const width of [20,35]){const text='First line\n\nSecond with many words and AVeryLongWordThatMustWrapWithoutDroppingCharacters';const lines=plain(c.patchSummaryNoteLines(text,width,s=>s.length));assert(lines.every(l=>l.length<=width));assert(lines.includes(''));assert.equal(lines.join(''),text.replaceAll('\n',''));}
 assert.deepEqual(plain(c.patchSummaryNoteLines('a\r\nb\rc',50,s=>s.length)),['a','b','c']);

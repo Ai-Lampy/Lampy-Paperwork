@@ -1,3 +1,7 @@
+## V63.14 — Wrapping and deleting Fixture Patch PDF notes
+
+- Give each Fixture Patch PDF note 90% of its row, wrap long entries and add a delete button beside each field. Front-page notes use bullet points.
+
 ## V63.13 — PDF header controls and Fixture Patch note fields
 
 - Place Main and Sub Header Size side by side in every PDF preview.
