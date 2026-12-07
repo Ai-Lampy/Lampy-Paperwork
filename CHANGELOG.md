@@ -1,3 +1,8 @@
+## V63.10 — Compact PDF preview controls
+
+- Show the generated PDF filename at 12px with a smaller Change button and a single section heading in every export preview.
+- Size all preview sidebar buttons to match Change, including zoom, logo and sheet controls.
+
 ## V63.9 — Consistent PDF export windows
 
 - Use the Fixture Patch header actions, compact zoom controls, Output Options panel and side buttons throughout PDF previews.

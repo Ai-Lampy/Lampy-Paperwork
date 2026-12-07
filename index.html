@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Lampy Paperwork — browser-based lighting paperwork, fixture patch, power, network, rack and MVR tools." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Cpath d='M21 9h22v8l-5 9v9h-4v20h-4V35h-4v-9l-5-9z' fill='%23fff'/%3E%3C/svg%3E" />
-<title>Lampy Paperwork V63.9</title>
+<title>Lampy Paperwork V63.10</title>
 <style>
 :root{--label-w:18mm;--label-h:34mm;--label-gap:0.5mm;--gap-y:2mm;--radius:3mm;--border:1mm;--border-col:#ffffff;--front-aux-w:18mm;--front-aux-h:34mm;--front-output-w:72mm;--front-output-h:34mm;--rear-soca-w:70mm;--rear-soca-h:50mm;--rear-aux-w:85mm;--rear-aux-h:30mm;--rear-aux-gap:5mm;--rear-output-w:90mm;--rear-output-h:60mm;--top-size:18pt;--bottom-size:14pt;--top-align:center;--bottom-align:center;--top-v-align:center;--bottom-v-align:center;--top-font:Cochin,'Times New Roman',Times,serif;--bottom-font:Cochin,'Times New Roman',Times,serif;--top-weight:700;--bottom-weight:700;--top-transform:none;--bottom-transform:none;--top-text-align:center;--bottom-text-align:center;--app-font:Arial,Helvetica,sans-serif;--project-header-font:Arial,Helvetica,sans-serif;--project-subheader-font:Arial,Helvetica,sans-serif;--project-body-font:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}body{margin:0;font-family:var(--project-body-font);background:#f6f7f9;color:#111}h1{margin:0;font-size:28px;font-family:var(--project-header-font)}h2{font-family:var(--project-header-font)}h3,h4{font-family:var(--project-subheader-font)}h2,h3{margin:0 0 12px}button,input,select,textarea{font-style:inherit;font-variant-caps:inherit;font-weight:inherit;font-width:inherit;font-size:inherit;line-height:inherit;font-family:inherit;font-size-adjust:inherit;font-kerning:inherit;font-variant-alternates:inherit;font-variant-ligatures:inherit;font-variant-numeric:inherit;font-variant-east-asian:inherit;font-variant-position:inherit;font-variant-emoji:inherit;font-feature-settings:inherit;font-optical-sizing:inherit;font-variation-settings:inherit}.reportIssueBtn{border:2px solid #111;background:#fff;color:#111;border-radius:60px;padding:8px 8px;font-weight:900;text-decoration:none;white-space:nowrap}.reportIssueBtn:hover{background:#111;color:#fff}.btn{border:2px solid #000;background:rgb(217, 217, 217);border-radius:7px;padding:10px 12px;cursor:pointer}.btn:hover{background:#f7f9fc}.btn.primary{background:#00a61d;color:#fff;border:2px solid #000;font-weight:700}.btn.danger{color:#b42318}.btn.add{font-weight:800;font-size:14px;line-height:1;padding:8px;background:#00a61d;color:#fff;border:2px solid #000}.gear{font-size:24px;border:1px solid #d9dee7;background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer}.gear:hover{background:#f7f9fc}.tourLogoSlot{display:flex;align-items:center;justify-content:center;width:165px;min-width:0;max-width:100%}.tourLogo{display:block;max-width:160px;max-height:54px;object-fit:contain}.tourLogoExport{position:absolute;top:5mm;right:5mm;z-index:3}.tourLogoUploadPreview{border:1px dashed #cfd6e1;border-radius:8px;background:#fff;min-height:130px;display:flex;align-items:center;justify-content:center;padding:14px}.tourLogoUploadPreview img{max-width:260px;max-height:120px;object-fit:contain}.logoActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.menuButton{position:fixed;right:18px;top:18px;z-index:18;border:1px solid #d9dee7;background:#111;color:#fff;border-radius:999px;width:46px;height:46px;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(16,24,40,.18)}.menuButton:hover{background:#2a2a2a}.actionSidebar{position:fixed;right:18px;top:74px;width:min(260px,calc(100vw - 36px));z-index:17;border:1px solid #dfe3ea;border-radius:10px;background:#fff;box-shadow:0 18px 48px rgba(16,24,40,.22);padding:12px;transform:translateX(calc(100% + 28px));transition:transform .18s ease}.actionMenuOpen .actionSidebar{transform:translateX(0)}.actionSidebar h2{font-size:15px;margin:0 0 10px}.actionSidebar .btn{width:100%;margin:0 0 8px;text-align:left;font-weight:800}
@@ -618,7 +618,6 @@ textarea{min-height:45px}
 .vendorLogoControls{display:flex;gap:8px;flex-wrap:wrap}
 .globalSubnetToggle[aria-pressed="true"]{background:#17a957;color:#fff;border-color:#118a46}
 .pdfLogoPreviewControls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pdfLogoPreviewControls .logoToggleButton{padding:7px 9px}
 .pdfPreviewFormatting{margin:10px 0 12px;border:2px solid #b9b9b9;border-radius:8px;background:#fff;overflow:hidden}
 .pdfPreviewFormatting>summary{cursor:pointer;padding:10px 12px;background:#f7f9fc;font-size:15px;font-weight:900}
 .pdfPreviewFormattingGrid{display:flex;gap:12px;align-items:end;flex-wrap:wrap;padding:12px}
@@ -627,8 +626,6 @@ textarea{min-height:45px}
 .pdfPreviewFormattingGrid select{height:39px}
 #fixturePatchPdfModal .exportControls>.ctl{display:flex;flex-direction:column;align-self:stretch;justify-content:flex-end}
 #fixturePatchPdfModal .exportControls>.ctl>label{display:flex;align-items:flex-end;min-height:24px;margin:0 0 4px!important}
-#fixturePatchPdfModal .pdfLogoPreviewControls{scale:.89;transform-origin:left center}
-#fixturePatchPdfModal .pdfLogoPreviewControls .logoToggleButton{width:128px!important;padding:6px 4px;font-size:14px}
 .modal>.modalCard.pdfPreviewModalCard{width:96vw!important;min-height:0!important;height:94vh!important;max-height:94vh!important;overflow:hidden!important;padding:8px!important;display:flex;flex-direction:column}
 .pdfPreviewModalCard>.modalHead{flex:0 0 auto;margin:0 0 8px!important;padding:0 4px}
 .pdfPreviewWorkspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;min-height:0;flex:1 1 auto}
@@ -641,7 +638,7 @@ textarea{min-height:45px}
 .pdfPreviewSidePane .pdfPreviewFormattingGrid .ctl{min-width:0;width:100%}
 .pdfPreviewSidePane>.pdfPreviewZoomLabel{padding:4px;font-weight:700;color:#111}
 .pdfPreviewModalCard .pdfPreviewSidePane>.zoomControls{display:inline-flex;align-self:flex-start;gap:2px}
-.pdfPreviewModalCard .zoomControls .btn{width:auto;min-width:28px;min-height:26px;height:26px;padding:1px 6px;border:1px solid #999;border-radius:4px;font:600 13px var(--app-font)}
+.pdfPreviewModalCard .zoomControls .btn{border:1px solid #999;border-radius:4px;font:600 13px var(--app-font)}
 .pdfPreviewModalCard .pdfPreviewFormatting{display:block;border:1px solid #d9dee7;padding:10px;border-radius:8px;background:#fff}
 .pdfPreviewModalCard .pdfPreviewFormatting>summary{background:none;padding:0}
 .pdfPreviewModalCard .pdfPreviewFormatting[open]>summary{border-bottom:1.5px solid #969393;padding-bottom:5px}
@@ -654,10 +651,6 @@ textarea{min-height:45px}
 .pdfPreviewSideSection{border:1px solid #d9dee7;border-radius:8px;background:#fff;padding:10px;display:grid;gap:8px}
 .pdfPreviewSideSection>h3{font-size:14px;margin:0;border-bottom:1.5px solid #969393;padding-bottom:5px}
 .pdfPreviewSideSection .ctl>label{min-height:0!important;margin:0 0 4px!important}
-.pdfPreviewSideSection .pdfLogoPreviewControls{scale:.89;transform-origin:left center}
-.pdfPreviewSideSection .btn,.pdfPreviewSideSection .logoToggleButton{max-width:100%}
-.pdfPreviewSideSection .pdfLogoPreviewControls .logoToggleButton{width:128px!important;padding:6px 4px;font-size:14px}
-.pdfPreviewSideSection .pdfLogoPreviewControls{display:grid;grid-template-columns:105px 110px 105px;justify-items:start}
 #fixturePatchPdfModal .pdfPreviewSheetOptions>h3{display:none}
 #fixturePatchPdfModal .pdfPreviewSheetOptions>[data-patch-pdf-hidden-columns]{order:1}
 #fixturePatchPdfModal .pdfPreviewSheetOptions>.ctl:not([data-patch-pdf-hidden-columns]){order:2}
@@ -897,6 +890,11 @@ button.homeStat:hover,button.homeStat:focus-visible{background:#fff;outline:3px 
 #patchPdfSummaryNotes{display:grid;gap:8px}#patchPdfSummaryNotes textarea{min-height:48px}#patchPdfSummaryNotes label{border:0}.patchPdfNoteActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 
 /* V55 PDF settings and filename controls. */
+.pdfPreviewFilenameOptions .pdfFilenameOutput{font-size:12px}
+/* The Change button measures 76 × 34 CSS pixels before its 0.8 scale. */
+.pdfPreviewSidePane button{box-sizing:border-box;width:76px;height:34px;flex:none;scale:0.8;padding:0 2px;font-size:14px;line-height:14px;white-space:normal;text-wrap:balance}
+.pdfPreviewSidePane #powerPdfUnusedSocaButton{padding:0;font-size:11px;line-height:13px}
+.pdfPreviewFilenameOptions .pdfFilenameControl>.btn{padding:6px 8px;font-size:16px;line-height:normal}
 .pdfFilenameParts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pdfFilenameParts select,.pdfFilenameParts input{width:100%;min-width:0}.pdfFilenameParts input{margin-top:6px}.pdfFilenameSeparate{display:flex;align-items:center;gap:8px;margin:12px 0}.pdfFilenameSeparate input{width:auto}.pdfFilenameStructure{border:1px solid #9b9b9b;border-radius:8px;padding:12px;margin:10px 0}.pdfFilenameDocument{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}.pdfFilenameDocument label{flex:1;min-width:0}.pdfFilenameDocument select{width:100%}.pdfFilenameOutput{display:block;overflow-wrap:anywhere;white-space:normal;margin:6px 0 10px;font-weight:800}.pdfFilenameControl select{width:100%;min-width:0}.projectFirstHeaderPreview{margin-top:16px}.pdfUnifiedHeaderRight:has(.exportLogoStack){grid-template-columns:minmax(0,1fr);width:100%;min-height:24mm}.pdfUnifiedHeader .exportLogoStack{width:50%;max-width:34mm;justify-self:center;transform-origin:center}.pdfUnifiedHeader .exportLogoStack .pdfTourLogo{max-width:100%;margin-right:0}
 @media(max-width:700px){.pdfFilenameParts{grid-template-columns:1fr}.pdfFilenameDocument{flex-wrap:wrap}}
 
@@ -1195,11 +1193,11 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 
 </style>
 <style id="dynamicPrintPageStyle">@page{size:A4 landscape;margin:5mm}</style>
-<link rel="stylesheet" href="js/app-sidebar.css?v=63.9">
-<script src="js/patch-pdf-front-page.js?v=63.9"></script>
-<script src="js/loom-pdf.js?v=63.9"></script>
-<script src="js/loom-colours.js?v=63.9"></script>
-<script src="js/app-sidebar.js?v=63.9"></script>
+<link rel="stylesheet" href="js/app-sidebar.css?v=63.10">
+<script src="js/patch-pdf-front-page.js?v=63.10"></script>
+<script src="js/loom-pdf.js?v=63.10"></script>
+<script src="js/loom-colours.js?v=63.10"></script>
+<script src="js/app-sidebar.js?v=63.10"></script>
 </head>
 <body>
 <header class="topHeader"><div class="top"><div id="projectHeaderLogoSlot" class="topLogoGroup"></div><div class="topTitle"><h1 id="appTitle">Untitled Project</h1><div id="viewerRevision" hidden></div></div><div class="topActions"><div id="tourLogoSlot" class="tourLogoSlot"></div><div class="projectErrorsControl" id="projectErrorsControl" hidden><button type="button" class="reportIssueBtn" id="projectErrorsButton" aria-haspopup="menu" aria-expanded="false" aria-controls="projectErrorsMenu" onclick="toggleProjectErrorsMenu()">Errors<span id="projectErrorsBadge" class="projectErrorsBadge" hidden></span></button><div id="projectErrorsMenu" class="projectErrorsMenu" role="menu" hidden></div></div></div></div>
@@ -1278,27 +1276,27 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <div id="positionPdfModal" class="modal hidden"><div class="modalCard" style="width:min(1200px,100%);"><div class="modalHead fixturePatchPDFModalHead"><h2>Position Summary Export</h2><div class="fixturePatchExportActions"><button class="btn primary" type="button" onclick="downloadPositionSummary()">Export to PDF</button></div><button class="close" onclick="closePositionSummaryPreview()">×</button></div><div class="exportControls"><div class="ctl"><label>Paper Size</label><select id="positionPdfPaperSize"><option value="A4">A4</option><option value="A3">A3</option><option value="A2">A2</option><option value="A1">A1</option><option value="A0">A0</option></select></div><div class="ctl"><label>Orientation</label><select id="positionPdfOrientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></div><div class="ctl" data-pdf-preview-dpi-control><label>Export DPI</label><select data-pdf-preview-dpi onchange="updatePdfPreviewDpi(this)"><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="450">450 DPI</option></select></div><div class="ctl"><label>Zoom</label><div class="zoomControls"><button class="btn" type="button" aria-label="Zoom out" data-position-pdf-zoom="out">−</button><button class="btn" type="button" aria-label="Fit page" data-position-pdf-zoom="fit">Fit</button><button class="btn" type="button" aria-label="Zoom in" data-position-pdf-zoom="in">+</button></div></div><div class="ctl"><label>Layout</label><select id="positionPdfLayout" onchange="updatePositionSummaryLayout(this.value)"><option value="rectangles">Rectangles</option><option value="boxes">Boxes</option></select></div><div class="ctl"><label>Columns</label><input id="positionPdfColumns" type="number" min="1" max="8" value="2" onchange="updatePositionSummaryGrid()"></div><div class="ctl"><label>Rows</label><input id="positionPdfRows" type="number" min="1" max="12" value="6" onchange="updatePositionSummaryGrid()"></div><div class="ctl" data-pdf-logo-preview-controls></div><div class="hint" id="positionPdfInfo"></div></div><div class="pdfPageStage"><div id="positionPdfPages"></div></div></div></div>
 <aside id="distroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2>Add Distro</h2><button class="close" type="button" onclick="closeDistroSettings()">×</button></div><div class="frontEditorBody"><div id="distroCards"></div></div></aside>
 <aside id="singleDistroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2 id="singleDistroSettingsTitle">Distro Settings</h2><button class="close" onclick="closeSingleDistroSettings()">×</button></div><div id="singleDistroSettingsBody" class="frontEditorBody"></div></aside>
-<script src="js/distro-catalogue.js?v=63.9"></script>
-<script src="js/cable-catalogue.js?v=63.9"></script>
-<script src="js/truck-pack.js?v=63.9"></script>
-<script src="js/truck-pack-view.js?v=63.9"></script>
-<link rel="stylesheet" href="js/truck-pack.css?v=63.9">
-<script src="js/project-core.js?v=63.9"></script>
-<script src="js/project-storage.js?v=63.9"></script>
-<script src="js/patch-sharing-core.js?v=63.9"></script>
-<script src="js/local-project-recovery.js?v=63.9"></script>
-<script src="js/patch-sharing.js?v=63.9"></script>
-<link rel="stylesheet" href="js/patch-sharing.css?v=63.9">
+<script src="js/distro-catalogue.js?v=63.10"></script>
+<script src="js/cable-catalogue.js?v=63.10"></script>
+<script src="js/truck-pack.js?v=63.10"></script>
+<script src="js/truck-pack-view.js?v=63.10"></script>
+<link rel="stylesheet" href="js/truck-pack.css?v=63.10">
+<script src="js/project-core.js?v=63.10"></script>
+<script src="js/project-storage.js?v=63.10"></script>
+<script src="js/patch-sharing-core.js?v=63.10"></script>
+<script src="js/local-project-recovery.js?v=63.10"></script>
+<script src="js/patch-sharing.js?v=63.10"></script>
+<link rel="stylesheet" href="js/patch-sharing.css?v=63.10">
 
-<script src="js/archive.js?v=63.9"></script>
-<script src="js/ui-support.js?v=63.9" defer></script>
-<script src="js/patch-address-review.js?v=63.9" defer></script>
-<script src="js/patch-history.js?v=63.9"></script>
-<script src="js/pdf-filenames.js?v=63.9"></script>
-<script src="js/app-updates.js?v=63.9"></script>
+<script src="js/archive.js?v=63.10"></script>
+<script src="js/ui-support.js?v=63.10" defer></script>
+<script src="js/patch-address-review.js?v=63.10" defer></script>
+<script src="js/patch-history.js?v=63.10"></script>
+<script src="js/pdf-filenames.js?v=63.10"></script>
+<script src="js/app-updates.js?v=63.10"></script>
 <script>
 'use strict';
-const VERSION='63.9';
+const VERSION='63.10';
 const AUTOSAVE_DELAY=700;
 const BACKGROUND_VALIDATION_DELAY=180;
 const DEFAULT_FONT="Cochin,'Times New Roman',Times,serif";
@@ -1738,7 +1736,7 @@ let pdfPreviewLogoState=null;
 function exportLogoAvailability(){const project=ensureProjectInfo();return {tour:!!logoSource(project.logo),vendor:!!selectedVendorLogo(),secondary:!!logoSource(project.secondaryLogo)}}
 function activeExportLogoSettings(){const logos=pdfPreviewLogoState?.logos||ensureProjectInfo().exportLogos||{};return {...logos,tour:true}}
 function pdfPreviewLogoControlHost(modalId){const modal=$(modalId),controls=modal?.querySelector('.exportControls');if(!controls)return null;let host=modal.querySelector('[data-pdf-logo-preview-controls]');if(!host){host=document.createElement('div');host.className='ctl';host.dataset.pdfLogoPreviewControls='';controls.appendChild(host)}return host}
-function syncPdfPreviewLogoControls(){if(!pdfPreviewLogoState)return;const host=pdfPreviewLogoControlHost(pdfPreviewLogoState.modalId);if(!host)return;const available=exportLogoAvailability(),logos=pdfPreviewLogoState.logos,items=[['vendor','Vendor Logo'],['secondary','Personal Logo']];host.innerHTML=`<label>PDF Logos</label><div class="pdfLogoPreviewControls" style="scale:.89">${items.map(([key,label])=>`<button class="logoToggleButton" type="button" data-pdf-preview-logo="${key}" aria-pressed="${logos[key]?'true':'false'}" style="padding:6px 4px;width:128px!important;font-size:14px" ${available[key]?'':'disabled'}>${label}</button>`).join('')}</div>`;host.querySelectorAll('[data-pdf-preview-logo]').forEach(button=>button.addEventListener('click',()=>togglePdfPreviewLogo(button.dataset.pdfPreviewLogo)))}
+function syncPdfPreviewLogoControls(){if(!pdfPreviewLogoState)return;const host=pdfPreviewLogoControlHost(pdfPreviewLogoState.modalId);if(!host)return;const available=exportLogoAvailability(),logos=pdfPreviewLogoState.logos,items=[['vendor','Vendor Logo'],['secondary','Personal Logo']];host.innerHTML=`<label>PDF Logos</label><div class="pdfLogoPreviewControls">${items.map(([key,label])=>`<button class="logoToggleButton" type="button" data-pdf-preview-logo="${key}" aria-pressed="${logos[key]?'true':'false'}" ${available[key]?'':'disabled'}>${label}</button>`).join('')}</div>`;host.querySelectorAll('[data-pdf-preview-logo]').forEach(button=>button.addEventListener('click',()=>togglePdfPreviewLogo(button.dataset.pdfPreviewLogo)))}
 function pdfPreviewDpi(){return Math.max(96,Math.min(450,parseInt(pdfPreviewLogoState?.dpi||ensureProjectInfo().projectSettings?.pdf?.dpi||450,10)||450))}
 function pdfPreviewDpiControl(mode,modalId){const modal=$(modalId),controls=modal?.querySelector('.exportControls');if(!modal||!controls)return null;let select=modal.querySelector('[data-pdf-preview-dpi]');if(!select&&(mode==='power'||mode==='fanOut'))select=$('powerPdfDpi');if(select){select.dataset.pdfPreviewDpi='';select.onchange=()=>updatePdfPreviewDpi(select);return select.closest('.ctl')}const host=document.createElement('div');host.className='ctl';host.dataset.pdfPreviewDpiControl='';host.innerHTML=`<label>Export DPI</label><select data-pdf-preview-dpi onchange="updatePdfPreviewDpi(this)"><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="450">450 DPI</option></select>`;controls.insertBefore(host,controls.firstElementChild);return host}
 function pdfPreviewControlFor(modal,selector){return modal.querySelector(selector)?.closest('.ctl')||null}
