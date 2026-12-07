@@ -1,3 +1,8 @@
+## V63.15 — PDF preview section order and note spacing
+
+- Place Add Note and Update Notes on one row in Fixture Patch, with 4px above the buttons and the revision-notes toggle.
+- Place Header Sizes directly after Print Settings in the other six PDF previews.
+
 ## V63.14 — Wrapping and deleting Fixture Patch PDF notes
 
 - Give each Fixture Patch PDF note 90% of its row, wrap long entries and add a delete button beside each field. Front-page notes use bullet points.
