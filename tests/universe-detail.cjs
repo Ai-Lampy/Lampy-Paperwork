@@ -59,12 +59,20 @@ class Node{
  replaceChildren(...nodes){this.children.forEach(node=>node.parent=null);this.children=[];nodes.forEach(node=>this.appendChild(node))}
  hasAttribute(attr){return this.attrs.has(attr)}
  closest(){return null}
- querySelector(){return null}
+ querySelector(query){return this.querySelectorAll('.ctl').find(node=>node.hasAttribute(query.slice(1,-1)))||null}
  querySelectorAll(query){return this.children.flatMap(node=>[...(query==='.ctl'&&node.className==='ctl'?[node]:[]),...node.querySelectorAll(query)])}
 }
-const controls=new Node(),hidden=new Node('ctl',['data-patch-pdf-hidden-columns']),pages=new Node('ctl',['data-patch-pdf-page-options']),logos=new Node('ctl',['data-pdf-logo-preview-controls']);[hidden,pages,logos].forEach(node=>controls.appendChild(node));
-const organising=vm.createContext({buildPatchPdfSharedControls(){},ensurePdfPreviewWorkspace:()=>({modal:{querySelector:()=>null,querySelectorAll:()=>[]},side:{},controls}),pdfPreviewSideSection:(title,cls)=>{const node=new Node(cls);node.appendChild(new Node('heading'));return node},$:()=>null});load(organising,'organisePdfPreviewSidePane');
-for(let i=0;i<2;i++){organising.organisePdfPreviewSidePane('patch','fixturePatchPdfModal');assert.deepEqual(controls.children.map(node=>node.className),['pdfPreviewSheetOptions','patchPdfPageOptions','pdfPreviewLogoOptions']);assert.equal(pages.parent.className,'patchPdfPageOptions');assert.equal(hidden.parent.className,'pdfPreviewSheetOptions')}
+const controls=new Node(),fixtureControls={};
+for(const attr of ['data-patch-pdf-hidden-columns','data-patch-pdf-page-options','data-pdf-logo-preview-controls','data-pdf-header-size-control','data-patch-pdf-name','data-pdf-filename-control']){
+ fixtureControls[attr]=controls.appendChild(new Node('ctl',[attr]));
+}
+const organising=vm.createContext({buildPatchPdfSharedControls(){const node=new Node('patchPdfSharedOptions');node.appendChild(new Node());node.appendChild(new Node());return node},ensurePdfPreviewWorkspace:()=>({modal:{querySelector:()=>null,querySelectorAll:()=>[]},side:{},controls}),pdfPreviewSideSection:(title,cls)=>{const node=new Node(cls);node.appendChild(new Node('heading'));return node},$:()=>null});load(organising,'organisePdfPreviewSidePane');
+for(let i=0;i<2;i++){
+ organising.organisePdfPreviewSidePane('patch','fixturePatchPdfModal');
+ assert.deepEqual(controls.children.map(node=>node.className),['patchPdfFrontOptions','patchPdfNotesOptions','pdfPreviewLogoOptions','patchPdfNameOptions','ctl','patchPdfSharedOptions','pdfPreviewFilenameOptions']);
+ assert.equal(fixtureControls['data-patch-pdf-hidden-columns'].parent,controls);
+ assert.equal(fixtureControls['data-patch-pdf-page-options'].parent.className,'patchPdfNotesOptions');
+}
 // Selection rendering must include every occupied channel, and never paint an unaddressed fixture.
 const drawRows=[{id:'a',address:'3',channels:4},{id:'blank',address:'',channels:10}],drawCells=Array.from({length:12},(_,index)=>({dataset:{universeAddress:String(index+1)},classList:{toggle:(_,value)=>drawCells[index].selected=value}}));
 const drawing=vm.createContext({activeUniverseDetail:'1',universeSelectedIds:new Set(['a','blank']),universeRows:()=>drawRows,document:{querySelectorAll:selector=>selector==='[data-universe-address]'?drawCells:[]}});load(drawing,'refreshUniverseSelection');drawing.refreshUniverseSelection();assert.deepEqual(drawCells.map((cell,index)=>cell.selected?index+1:0).filter(Boolean),[3,4,5,6]);

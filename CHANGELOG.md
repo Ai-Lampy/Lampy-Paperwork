@@ -1,3 +1,8 @@
+## V63.12 — PDF preview print settings and sidebar layout
+
+- Rename Output Options to Print Settings and move header sizes into Front Page for Fixture Patch and Header Sizes for the other previews.
+- Reorder the Fixture Patch sidebar and size sidebar buttons to match PDF Logos, with room for longer labels. Add 10px below export action buttons.
+
 ## V63.11 — Restore PDF zoom and logo controls
 
 - Restore the compact zoom controls and the previous Vendor Logo and Personal Logo button sizes in PDF previews.

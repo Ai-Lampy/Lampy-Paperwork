@@ -131,7 +131,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(invalidDefaults.power)),{});assert.eq
 const laterCard=renderHost.innerHTML.split('data-export-settings-card="later"')[1].split('</details>')[0];assert(laterCard.includes('id="projectSettingsLaterPdfPreview"'));
 
 // Exercise every actual preview initializer, control value and per-document header handler.
-const controls={},grid={rows:[],querySelectorAll(){return this.rows.map(row=>({remove:()=>{this.rows=this.rows.filter(item=>item!==row)}}))}},modal={querySelector:selector=>selector==='.pdfPreviewFormattingGrid'?grid:selector==='.pdfPreviewFormatting'?{}:null};
+const controls={},grid={rows:[],querySelectorAll(){return this.rows.map(row=>({remove:()=>{this.rows=this.rows.filter(item=>item!==row)}}))}},modal={querySelector:selector=>selector==='.exportControls'?grid:selector==='.pdfPreviewFormatting'?{}:null};
 grid.appendChild=row=>grid.rows.push(row);
 Object.assign(ctx,{$:id=>id==='testModal'?modal:(controls[id]||=( {value:''})),document:{querySelector:()=>null,createElement(){const select={addEventListener(event,fn){this.change=fn}};return {dataset:{},querySelector:()=>select,select,innerHTML:''}}},ensurePdfPreviewWorkspace(){},exportLogoAvailability:()=>({tour:false,vendor:false,secondary:false}),syncPdfPreviewLogoControls(){},syncPdfFilenamePreview(){},preparePdfPreviewFormatting(){},organisePdfPreviewSidePane(){}});
 for(const name of ['beginPdfLogoPreview','applyProjectPdfDefaultsToPreview','syncPdfHeaderSizeControls','updatePdfHeaderSize'])vm.runInContext(source(name),ctx);
@@ -145,7 +145,7 @@ for(const [mode] of names.documents){
  const page={style:{setProperty:(key,value)=>applied[key]=value},dataset:{}};ctx.applyPdfProjectSettings(page,true);assert.equal(applied['--pdf-title-size'],'24pt');assert.equal(applied['--pdf-subtitle-size'],'12pt');
  ctx.beginPdfLogoPreview(mode,'testModal');assert.equal(ctx.pdfPreviewLogoState.headerMainSize,24);assert.equal(ctx.pdfPreviewLogoState.headerSubSize,12);
 }
-assert(source('preparePdfPreviewFormatting').includes('[data-pdf-header-size-control]'));
+assert(!source('preparePdfPreviewFormatting').includes('[data-pdf-header-size-control]'));
 assert(source('beginPdfLogoPreview').includes('syncPdfHeaderSizeControls(mode,modalId)'));
 console.log('PASS: seven independent PDF page defaults, standard inheritance, saved header sizes, actual control handlers, CSS size propagation and nested Remaining-page Preview.');
 
