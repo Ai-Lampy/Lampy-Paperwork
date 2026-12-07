@@ -1,3 +1,8 @@
+## V64 — Power Schematic
+
+- Trace supplies and downstream distros, review RCBO ways and additional outlets, and print the plan with a cable key.
+- Apply the approved internal borders to the Power Calcs and Fan Out fixture columns.
+
 ## V63.15 — PDF preview section order and note spacing
 
 - Place Add Note and Update Notes on one row in Fixture Patch, with 4px above the buttons and the revision-notes toggle.
