@@ -1,3 +1,7 @@
+## V63.11 — Restore PDF zoom and logo controls
+
+- Restore the compact zoom controls and the previous Vendor Logo and Personal Logo button sizes in PDF previews.
+
 ## V63.10 — Compact PDF preview controls
 
 - Show the generated PDF filename at 12px with a smaller Change button and a single section heading in every export preview.
