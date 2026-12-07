@@ -13,7 +13,7 @@ status.setSaveStatus('saved');status.setSaveStatus('pending');assert.equal(nodes
 status.setSaveStatus('error');assert.equal(nodes.get('projectSaveStatus').hidden,true);assert.equal(nodes.get('projectSaveWarning').hidden,false);nodes.get('projectSaveWarning').children[1].click();assert.equal(recoveries,1);
 status.setSaveStatus('saved');assert.equal(nodes.get('projectSaveWarning').hidden,true);assert.equal(nodes.get('projectSaveStatus').hidden,false);
 status.projectStorageConflict=true;status.setSaveStatus('saved');assert.equal(nodes.get('projectSaveStatus').hidden,true);assert.equal(nodes.get('projectSaveWarning').hidden,false);
-status.projectStorageConflict=false;status.setSaveStatus('saved-light');assert.match(nodes.get('projectSaveStatus').textContent,/GDTF files were omitted/);
+status.projectStorageConflict=false;
 let now=0,saves=0,blocked='',fails=false,intervals=[],states=[],events={};
 const autosave=vm.createContext({Date:{now:()=>now},PROJECT_AUTOSAVE_INTERVAL:900000,projectAutoSaveTimer:null,projectAutoSaveLastAt:0,applicationUpdateBlockedReason:()=>blocked,saveApplicationForUpdate(){if(fails)throw Error('quota');saves++},setSaveStatus:value=>states.push(value),setInterval:(f,ms)=>{intervals.push({f,ms});return 1},setTimeout:f=>f(),window:{addEventListener:(key,f)=>events[key]=f},document:{hidden:false,addEventListener:(key,f)=>events[key]=f},console:{warn(){}}});
 for(const name of ['runProjectAutoSave','initialiseProjectAutoSave'])vm.runInContext(source(name),autosave);

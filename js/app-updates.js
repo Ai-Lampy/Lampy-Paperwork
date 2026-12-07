@@ -27,6 +27,6 @@
   const timer=win.setInterval(check,interval);doc.addEventListener('visibilitychange',check);win.addEventListener('focus',check);check();
   return ()=>{stopped=true;win.clearInterval(timer);doc.removeEventListener('visibilitychange',check);win.removeEventListener('focus',check);};
  }
- function saveAndReload({blocked,save,reload}){const reason=blocked();if(reason)throw new Error(reason);save();const after=blocked();if(after)throw new Error(after);reload();}
+ async function saveAndReload({blocked,save,reload}){const reason=blocked();if(reason)throw new Error(reason);await save();const after=blocked();if(after)throw new Error(after);reload();}
  return {newerVersion,freshURL,publishedVersion,watch,saveAndReload};
 });

@@ -1,3 +1,8 @@
+## V63.8 — Complete project saves
+
+- Warn before Open Project replaces truck, network or loom work.
+- Keep embedded GDTFs available after browser saves, project downloads and reopening, including when they exceed localStorage capacity.
+
 ## V63.7 — Loom-only cable catalogue compatibility
 
 - Accept catalogue cable types that have only loom-specific lengths, while requiring at least one valid length overall.

@@ -34,6 +34,15 @@ c.mvrSafeGeometryXml=()=>'';c.fixtureInfoDefinitionCache=new Map();c.fixtureInfo
  const button={dataset:{gdtfModeButton:'0'},expanded:'false',getAttribute(){return this.expanded},setAttribute(name,value){this.expanded=value}},panel={dataset:{},innerHTML:'',classList:{add(){},remove(){}}};
  host.querySelector=selector=>selector.includes('aria-expanded')?null:selector.includes('mode-button')?button:panel;host.querySelectorAll=selector=>selector.includes('mode-button')?[button]:[panel];
  let builds=0;const contents=c.gdtfModePanelContents;c.gdtfModePanelContents=mode=>{builds++;return contents(mode)};c.toggleGdtfModeDetails(0);assert(panel.innerHTML.includes('<table'));assert.equal((panel.innerHTML.match(/<tr>/g)||[]).length,info.detail.modes[0].channelList.length+1);c.toggleGdtfModeDetails(0);c.toggleGdtfModeDetails(0);assert.equal(builds,1,'reopening a mode reuses its table');
- vm.runInContext(source('readProjectFile'),c);let validations=0,loads=0;const project={app:{labels:[],distros:[],fixturePatch:[]}};c.LampyCore={MAX_PROJECT_BYTES:1024,validateProject:data=>{validations++;return data.app}};c.readBoundedFileText=async()=>JSON.stringify(project);c.app={labels:[],distros:[],fixturePatch:[]};c.loadProjectPayload=(data,save,validated)=>{assert.equal(validated,data.app);loads++};for(const key of ['selectedPatchRows','duplicatePatchRows','duplicateAddressRows','confirmedDuplicateAddressKeys'])c[key]=new Set();c.render=()=>{};c.alert=()=>{};await c.readProjectFile({target:{files:[{size:10}],value:'selected'}});assert.equal(validations,1);assert.equal(loads,1);
+ vm.runInContext(source('projectHasReplaceableWork'),c);vm.runInContext(source('readProjectFile'),c);let validations=0,loads=0;const project={app:{labels:[],distros:[],fixturePatch:[]}};c.LampyCore={MAX_PROJECT_BYTES:1024,validateProject:data=>{validations++;return data.app}};c.readBoundedFileText=async()=>JSON.stringify(project);c.app={labels:[],distros:[],fixturePatch:[]};c.loadProjectPayload=(data,save,validated)=>{assert.equal(validated,data.app);loads++};for(const key of ['selectedPatchRows','duplicatePatchRows','duplicateAddressRows','confirmedDuplicateAddressKeys'])c[key]=new Set();c.render=()=>{};c.alert=()=>{};await c.readProjectFile({target:{files:[{size:10}],value:'selected'}});assert.equal(validations,1);assert.equal(loads,1);
+ for(const work of [{truckPack:{trucks:[{}]}},{truckPack:{cases:[{}]}},{controlNetwork:{networkDevices:[{}]}},{controlNetwork:{racks:[{}]}},{looms:[{}]},{fixturePatch:[row]}]){
+  c.app={labels:[],distros:[],fixturePatch:[],...work};
+  const before=loads;let warnings=0;
+  for(const accept of [false,true]){
+   c.confirm=()=>{warnings++;return accept};await c.readProjectFile({target:{files:[{size:10}]}});
+   assert.equal(loads,before+Number(accept));
+  }
+  assert.equal(warnings,2);
+ }
  console.log('PASS: archive-free library exports, retained imported bytes, save/load provenance, collision isolation, changed footprints and stored Fixture Information.');
 })().catch(error=>{console.error(error);process.exitCode=1});
