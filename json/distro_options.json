@@ -175,7 +175,16 @@
 			"phases": 3,
 			"feedSupply": true,
 			"optional": true
-		}
+		},
+        {
+        	"connector": "PowerLock 3P + N + E - LOOPED",
+            "quantity": 1,
+            "circuitsPerConnector": null,
+            "totalCircuits": 1,
+            "phases": 3,
+            "feedSupply": true,
+            "optional": false
+        }
       ],
       "inputConnector": "PowerLock 3P + N + E",
       "dimensions": {
