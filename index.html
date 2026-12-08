@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Lampy Paperwork — browser-based lighting paperwork, fixture patch, power, network, rack and MVR tools." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Cpath d='M21 9h22v8l-5 9v9h-4v20h-4V35h-4v-9l-5-9z' fill='%23fff'/%3E%3C/svg%3E" />
-<title>Lampy Paperwork V64</title>
+<title>Lampy Paperwork V64.2</title>
 <style>
 :root{--label-w:18mm;--label-h:34mm;--label-gap:0.5mm;--gap-y:2mm;--radius:3mm;--border:1mm;--border-col:#ffffff;--front-aux-w:18mm;--front-aux-h:34mm;--front-output-w:72mm;--front-output-h:34mm;--rear-soca-w:70mm;--rear-soca-h:50mm;--rear-aux-w:85mm;--rear-aux-h:30mm;--rear-aux-gap:5mm;--rear-output-w:90mm;--rear-output-h:60mm;--top-size:18pt;--bottom-size:14pt;--top-align:center;--bottom-align:center;--top-v-align:center;--bottom-v-align:center;--top-font:Cochin,'Times New Roman',Times,serif;--bottom-font:Cochin,'Times New Roman',Times,serif;--top-weight:700;--bottom-weight:700;--top-transform:none;--bottom-transform:none;--top-text-align:center;--bottom-text-align:center;--app-font:Arial,Helvetica,sans-serif;--project-header-font:Arial,Helvetica,sans-serif;--project-subheader-font:Arial,Helvetica,sans-serif;--project-body-font:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}body{margin:0;font-family:var(--project-body-font);background:#f6f7f9;color:#111}h1{margin:0;font-size:28px;font-family:var(--project-header-font)}h2{font-family:var(--project-header-font)}h3,h4{font-family:var(--project-subheader-font)}h2,h3{margin:0 0 12px}button,input,select,textarea{font-style:inherit;font-variant-caps:inherit;font-weight:inherit;font-width:inherit;font-size:inherit;line-height:inherit;font-family:inherit;font-size-adjust:inherit;font-kerning:inherit;font-variant-alternates:inherit;font-variant-ligatures:inherit;font-variant-numeric:inherit;font-variant-east-asian:inherit;font-variant-position:inherit;font-variant-emoji:inherit;font-feature-settings:inherit;font-optical-sizing:inherit;font-variation-settings:inherit}.reportIssueBtn{border:2px solid #111;background:#fff;color:#111;border-radius:60px;padding:8px 8px;font-weight:900;text-decoration:none;white-space:nowrap}.reportIssueBtn:hover{background:#111;color:#fff}.btn{border:2px solid #000;background:rgb(217, 217, 217);border-radius:7px;padding:10px 12px;cursor:pointer}.btn:hover{background:#f7f9fc}.btn.primary{background:#00a61d;color:#fff;border:2px solid #000;font-weight:700}.btn.danger{color:#b42318}.btn.add{font-weight:800;font-size:14px;line-height:1;padding:8px;background:#00a61d;color:#fff;border:2px solid #000}.gear{font-size:24px;border:1px solid #d9dee7;background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer}.gear:hover{background:#f7f9fc}.tourLogoSlot{display:flex;align-items:center;justify-content:center;width:165px;min-width:0;max-width:100%}.tourLogo{display:block;max-width:160px;max-height:54px;object-fit:contain}.tourLogoExport{position:absolute;top:5mm;right:5mm;z-index:3}.tourLogoUploadPreview{border:1px dashed #cfd6e1;border-radius:8px;background:#fff;min-height:130px;display:flex;align-items:center;justify-content:center;padding:14px}.tourLogoUploadPreview img{max-width:260px;max-height:120px;object-fit:contain}.logoActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.menuButton{position:fixed;right:18px;top:18px;z-index:18;border:1px solid #d9dee7;background:#111;color:#fff;border-radius:999px;width:46px;height:46px;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(16,24,40,.18)}.menuButton:hover{background:#2a2a2a}.actionSidebar{position:fixed;right:18px;top:74px;width:min(260px,calc(100vw - 36px));z-index:17;border:1px solid #dfe3ea;border-radius:10px;background:#fff;box-shadow:0 18px 48px rgba(16,24,40,.22);padding:12px;transform:translateX(calc(100% + 28px));transition:transform .18s ease}.actionMenuOpen .actionSidebar{transform:translateX(0)}.actionSidebar h2{font-size:15px;margin:0 0 10px}.actionSidebar .btn{width:100%;margin:0 0 8px;text-align:left;font-weight:800}
@@ -1200,11 +1200,11 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 
 </style>
 <style id="dynamicPrintPageStyle">@page{size:A4 landscape;margin:5mm}</style>
-<link rel="stylesheet" href="js/app-sidebar.css?v=64">
-<script src="js/patch-pdf-front-page.js?v=64"></script>
-<script src="js/loom-pdf.js?v=64"></script>
-<script src="js/loom-colours.js?v=64"></script>
-<script src="js/app-sidebar.js?v=64"></script>
+<link rel="stylesheet" href="js/app-sidebar.css?v=64.2">
+<script src="js/patch-pdf-front-page.js?v=64.2"></script>
+<script src="js/loom-pdf.js?v=64.2"></script>
+<script src="js/loom-colours.js?v=64.2"></script>
+<script src="js/app-sidebar.js?v=64.2"></script>
 </head>
 <body>
 <header class="topHeader"><div class="top"><div id="projectHeaderLogoSlot" class="topLogoGroup"></div><div class="topTitle"><h1 id="appTitle">Untitled Project</h1><div id="viewerRevision" hidden></div></div><div class="topActions"><div id="tourLogoSlot" class="tourLogoSlot"></div><div class="projectErrorsControl" id="projectErrorsControl" hidden><button type="button" class="reportIssueBtn" id="projectErrorsButton" aria-haspopup="menu" aria-expanded="false" aria-controls="projectErrorsMenu" onclick="toggleProjectErrorsMenu()">Errors<span id="projectErrorsBadge" class="projectErrorsBadge" hidden></span></button><div id="projectErrorsMenu" class="projectErrorsMenu" role="menu" hidden></div></div></div></div>
@@ -1283,29 +1283,29 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <div id="positionPdfModal" class="modal hidden"><div class="modalCard" style="width:min(1200px,100%);"><div class="modalHead fixturePatchPDFModalHead"><h2>Position Summary Export</h2><div class="fixturePatchExportActions"><button class="btn primary" type="button" onclick="downloadPositionSummary()">Export to PDF</button></div><button class="close" onclick="closePositionSummaryPreview()">×</button></div><div class="exportControls"><div class="ctl"><label>Paper Size</label><select id="positionPdfPaperSize"><option value="A4">A4</option><option value="A3">A3</option><option value="A2">A2</option><option value="A1">A1</option><option value="A0">A0</option></select></div><div class="ctl"><label>Orientation</label><select id="positionPdfOrientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></div><div class="ctl" data-pdf-preview-dpi-control><label>Export DPI</label><select data-pdf-preview-dpi onchange="updatePdfPreviewDpi(this)"><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="450">450 DPI</option></select></div><div class="ctl"><label>Zoom</label><div class="zoomControls"><button class="btn" type="button" aria-label="Zoom out" data-position-pdf-zoom="out">−</button><button class="btn" type="button" aria-label="Fit page" data-position-pdf-zoom="fit">Fit</button><button class="btn" type="button" aria-label="Zoom in" data-position-pdf-zoom="in">+</button></div></div><div class="ctl"><label>Layout</label><select id="positionPdfLayout" onchange="updatePositionSummaryLayout(this.value)"><option value="rectangles">Rectangles</option><option value="boxes">Boxes</option></select></div><div class="ctl"><label>Columns</label><input id="positionPdfColumns" type="number" min="1" max="8" value="2" onchange="updatePositionSummaryGrid()"></div><div class="ctl"><label>Rows</label><input id="positionPdfRows" type="number" min="1" max="12" value="6" onchange="updatePositionSummaryGrid()"></div><div class="ctl" data-pdf-logo-preview-controls></div><div class="hint" id="positionPdfInfo"></div></div><div class="pdfPageStage"><div id="positionPdfPages"></div></div></div></div>
 <aside id="distroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2>Add Distro</h2><button class="close" type="button" onclick="closeDistroSettings()">×</button></div><div class="frontEditorBody"><div id="distroCards"></div></div></aside>
 <aside id="singleDistroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2 id="singleDistroSettingsTitle">Distro Settings</h2><button class="close" onclick="closeSingleDistroSettings()">×</button></div><div id="singleDistroSettingsBody" class="frontEditorBody"></div></aside>
-<link id="powerSchematicStyles" rel="stylesheet" href="js/power-schematic.css?v=64">
-<script src="js/power-schematic.js?v=64"></script>
-<script src="js/distro-catalogue.js?v=64"></script>
-<script src="js/cable-catalogue.js?v=64"></script>
-<script src="js/truck-pack.js?v=64"></script>
-<script src="js/truck-pack-view.js?v=64"></script>
-<link rel="stylesheet" href="js/truck-pack.css?v=64">
-<script src="js/project-core.js?v=64"></script>
-<script src="js/project-storage.js?v=64"></script>
-<script src="js/patch-sharing-core.js?v=64"></script>
-<script src="js/local-project-recovery.js?v=64"></script>
-<script src="js/patch-sharing.js?v=64"></script>
-<link rel="stylesheet" href="js/patch-sharing.css?v=64">
+<link id="powerSchematicStyles" rel="stylesheet" href="js/power-schematic.css?v=64.2">
+<script src="js/power-schematic.js?v=64.2"></script>
+<script src="js/distro-catalogue.js?v=64.2"></script>
+<script src="js/cable-catalogue.js?v=64.2"></script>
+<script src="js/truck-pack.js?v=64.2"></script>
+<script src="js/truck-pack-view.js?v=64.2"></script>
+<link rel="stylesheet" href="js/truck-pack.css?v=64.2">
+<script src="js/project-core.js?v=64.2"></script>
+<script src="js/project-storage.js?v=64.2"></script>
+<script src="js/patch-sharing-core.js?v=64.2"></script>
+<script src="js/local-project-recovery.js?v=64.2"></script>
+<script src="js/patch-sharing.js?v=64.2"></script>
+<link rel="stylesheet" href="js/patch-sharing.css?v=64.2">
 
-<script src="js/archive.js?v=64"></script>
-<script src="js/ui-support.js?v=64" defer></script>
-<script src="js/patch-address-review.js?v=64" defer></script>
-<script src="js/patch-history.js?v=64"></script>
-<script src="js/pdf-filenames.js?v=64"></script>
-<script src="js/app-updates.js?v=64"></script>
+<script src="js/archive.js?v=64.2"></script>
+<script src="js/ui-support.js?v=64.2" defer></script>
+<script src="js/patch-address-review.js?v=64.2" defer></script>
+<script src="js/patch-history.js?v=64.2"></script>
+<script src="js/pdf-filenames.js?v=64.2"></script>
+<script src="js/app-updates.js?v=64.2"></script>
 <script>
 'use strict';
-const VERSION='64';
+const VERSION='64.2';
 const AUTOSAVE_DELAY=700;
 const BACKGROUND_VALIDATION_DELAY=180;
 const DEFAULT_FONT="Cochin,'Times New Roman',Times,serif";
@@ -1904,7 +1904,7 @@ function normaliseDistro(d,idx){
   }
   const outputGroups=groupedOutputGroups(d.outputGroups);
   const count=Math.max(1,parseInt(d.count||1,10)||1);
-  return {...LampyDistro.savedFields(d),id:String(d.id||crypto.randomUUID()),name:d.name||'',type:d.type||distroTypeForCount(count),phasing:d.phasing||'',voltage:d.voltage||'',input:d.input||'',rcbo:normaliseRcbo(d.rcbo),count,plock:!!d.plock,auxGroups:groups,outputGroups,collapsed:!!d.collapsed,showTableC3:d.showTableC3===true};
+  return {...LampyDistro.savedFields(d),...(d.schematicFeed==='direct'?{schematicFeed:'direct'}:{}),...(typeof d.breakerList==='string'&&d.breakerList.trim()?{breakerList:d.breakerList}:{}),id:String(d.id||crypto.randomUUID()),name:d.name||'',type:d.type||distroTypeForCount(count),phasing:d.phasing||'',voltage:d.voltage||'',input:d.input||'',rcbo:normaliseRcbo(d.rcbo),count,plock:!!d.plock,auxGroups:groups,outputGroups,collapsed:!!d.collapsed,showTableC3:d.showTableC3===true};
 }
 function blankDmxPorts(count=6){return Array.from({length:Math.max(0,parseInt(count,10)||0)},()=>'')}
 function normaliseDmxPorts(ports,count=Math.max(6,Array.isArray(ports)?ports.length:0)){return blankDmxPorts(count).map((_,index)=>String(Array.isArray(ports)?ports[index]||'':ports?.['port'+(index+1)]||ports?.[String.fromCharCode(65+index)]||''))}
@@ -7197,6 +7197,8 @@ function distroSettingsMarkup(d,draft){
  ${select('Input Connector','inputConnector',inputs,d.inputConnector)}<button class="btn plockButton distroPlockControl" type="button" data-distro-plock aria-pressed="${!!d.plock}" aria-label="Include P/Lock Adaptor?" title="Include P/Lock Adaptor?">P/Lock Adaptor?</button>
  <div class="full"><label for="${prefix}-supply">Supply</label><select id="${prefix}-supply" data-distro-feed>${distroFeedOptions(d,source)}</select>${distroAdaptorNoteMarkup(d,source)}${draft&&distroDraftFeedNotice?`<div class="hint" role="status">${escapeHtml(distroDraftFeedNotice)}</div>`:''}</div>
  <div class="full"><label for="${prefix}-rcbo">RCBO</label><select id="${prefix}-rcbo" ${field('rcbo')}>${rcboOptionsMarkup(d.rcbo)}</select></div>
+ <div class="full"><label for="${prefix}-breakers">Schematic breaker list</label><textarea id="${prefix}-breakers" ${field('breakerList')} rows="2" placeholder="One breaker group per line. Leave blank to use the configured Socapex RCBOs.">${escapeHtml(d.breakerList||'')}</textarea></div>
+ ${source.startsWith('supply:')&&LampyPowerSchematic.isPowerlockInput(d)?select('Schematic feed','schematicFeed',[{value:'auto',label:'Powerlock loop in supply order'},{value:'direct',label:'Separate feed from supply'}],d.schematicFeed||'auto'):''}
  ${options.length?`<h3 class="full distroOutputsHeading">Additional Outputs</h3>
  ${aux.length?`<div class="distroOptionalOutput"><h4>Aux Out Type</h4>${aux.map(o=>`<select aria-label="Aux Out Type" data-distro-connector="${escapeAttr(o.catalogueKey)}" ${disabled}>${distroSelectOptions(o.connectorOptions||[o.connector],o.connectorOptions?.[0]||o.connector)}</select><button class="btn" type="button" data-distro-add="${escapeAttr(o.catalogueKey)}" ${disabled}>Add 3 Aux Outs</button>`).join('')}</div>`:''}
  ${outputs.length?`<div class="distroOptionalOutput"><h4>3ø Outs</h4>${outputs.map(o=>`<button class="btn" type="button" data-distro-add="${escapeAttr(o.catalogueKey)}" aria-label="Add ${o.quantity} × ${escapeAttr(o.connector)}" title="Add ${o.quantity} × ${escapeAttr(o.connector)}" ${disabled}>Add ${o.quantity} × ${escapeHtml(LampyDistro.connectorPresentation(o.connector)?.label||o.connector)}</button>`).join('')}</div>`:''}`:''}
@@ -7241,7 +7243,7 @@ function updateDistroDraftField(control){if(!distroDraft)return;const key=contro
 function saveDistroDraft(){if(!distroDraft||distroCatalogueError)return;const error=LampyDistro.connectionError(distroDraft,distroDraft.feed,app.distros);if(error){alert(error);return}if(distroDraftSupplyId.startsWith('supply:')&&!ensureProjectInfo().powerSupplies.some(s=>s.id===distroDraftSupplyId.slice(7))){alert('The selected Supply no longer exists.');return}ensureSocaData();const idx=app.distros.length,saved=normaliseDistro(distroDraft,idx);app.distros.push(saved);commitDistroFeed(saved,distroDraftSupplyId,saved.feed);syncDistroSocapexCounts(false,false);activePowerDistro=idx;closeDistroSettings();persist();render()}
 function renderDistroCards(){const host=$('distroCards');if(!host)return;if(!distroDraft){host.innerHTML='<p role="alert">'+escapeHtml(distroCatalogueError||'No Distro catalogue available.')+'</p>';return}host.innerHTML=distroSettingsMarkup(distroDraft,true)+'<div class="distroAddActions"><button class="btn" type="button" onclick="closeDistroSettings()">Cancel</button><button class="btn primary" type="button" onclick="saveDistroDraft()">Save Distro</button></div>';bindDistroSettings(host,distroDraft,true)}
 function removeDistro(idx){ensureSocaData();const d=app.distros[idx];if(!d)return;const children=LampyDistro.children(d,app.distros);if(!confirm('Remove '+(d.name||('Distro '+(idx+1)))+'?'+(children.length?' This disconnects: '+children.map(c=>c.name||'Distro').join(', ')+'. Their data will be retained.':'')))return;children.forEach(c=>c.feed=null);app.distros.splice(idx,1);cleanupPowerSupplyDistroIndexes(idx);activeDistroSettingsIndex=null;activeSingleDistro=null;syncDistroSocapexCounts(false,false);persist();closeSingleDistroSettings();render()}
-function updateDistroField(idx,el){const d=app.distros[idx];if(!d)return;const key=el.dataset.distro;if(key==='count'||distroCatalogueError&&key!=='name'&&key!=='rcbo'&&key!=='plock')return;ensureSocaData();if(key==='type'){if(!distroChangeType(d,el.value))return;const info=ensureProjectInfo();info.powerAuxSheets[String(idx)]=[];syncDistroSocapexCounts(false,false)}else{const proposed={...d,[key]:el.type==='checkbox'?el.checked:el.value};if(key==='inputConnector'&&proposed.feed)proposed.feed={...proposed.feed,adaptor:false};if(proposed.feed&&key==='inputConnector'){const feed=reviewedDistroFeed(proposed,distroFeedValue(d));if(feed===false)return;proposed.feed=feed}const errors=distroConnectionProblems(proposed);if(errors.length){alert(errors.join('\n'));return}if(key==='wayMapping'&&!proposed.catalogue){const type=distroCatalogueType(d);if(type)proposed.catalogue=JSON.parse(JSON.stringify({type,mappings:distroOptions.socapexWayMappings}))}Object.assign(d,proposed)}persist();render()}
+function updateDistroField(idx,el){const d=app.distros[idx];if(!d)return;const key=el.dataset.distro;if(key==='count'||distroCatalogueError&&!['name','rcbo','plock','breakerList','schematicFeed'].includes(key))return;ensureSocaData();if(key==='type'){if(!distroChangeType(d,el.value))return;const info=ensureProjectInfo();info.powerAuxSheets[String(idx)]=[];syncDistroSocapexCounts(false,false)}else{const proposed={...d,[key]:el.type==='checkbox'?el.checked:el.value};if(key==='inputConnector'&&proposed.feed)proposed.feed={...proposed.feed,adaptor:false};if(proposed.feed&&key==='inputConnector'){const feed=reviewedDistroFeed(proposed,distroFeedValue(d));if(feed===false)return;proposed.feed=feed}const errors=distroConnectionProblems(proposed);if(errors.length){alert(errors.join('\n'));return}if(key==='wayMapping'&&!proposed.catalogue){const type=distroCatalogueType(d);if(type)proposed.catalogue=JSON.parse(JSON.stringify({type,mappings:distroOptions.socapexWayMappings}))}Object.assign(d,proposed)}persist();render()}
 function normaliseDistroOptions(data){return LampyDistro.normalise(data)}
 async function loadDistroOptions(){try{distroOptions=normaliseDistroOptions(await fetchJSONWithFallback(DISTRO_OPTIONS_URL));distroCatalogueError=''}catch(e){distroOptions={distroType:[],socapexWayMappings:[],outputVoltage:[],inputSupply:[]};distroCatalogueError='Distro catalogue unavailable: '+e.message;console.warn(distroCatalogueError)}const projectVoltage=String(projectDefaultVoltage())+'V';if(!distroOptions.outputVoltage.some(o=>o.value===projectVoltage))distroOptions.outputVoltage.push({value:projectVoltage});const status=$('sheetStatus');if(status)status.textContent=distroCatalogueError||'✓ JSON References: '+distroOptions.distroType.length+' Distro Types | '+distroOptions.outputVoltage.length+' Voltages | '+distroOptions.inputSupply.length+' Inputs';if(distroDraft)renderDistroCards();if(activeSingleDistro!==null)renderSingleDistroSettings(activeSingleDistro)}
 function normaliseControlSoftwareModes(list){return (Array.isArray(list)?list:[]).map(m=>typeof m==='string'?{name:m}:m).map(m=>({name:String(m?.name||'').trim(),parameterCount:Math.max(0,parseInt(m?.parameterCount||m?.parameters||0,10)||0),...(normaliseUniverseLimits(m?.universes)?{universes:normaliseUniverseLimits(m.universes)}:{}),parameters:m?.parameters&&typeof m.parameters==='object'?m.parameters:{}})).filter(m=>m.name)}

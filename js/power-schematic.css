@@ -1,12 +1,12 @@
-/* Internal grid lines in the two live patching tables. */
-#sheet .powerSheetTable:not(.powerExtraSheet) tr > :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol) + :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol),
-#sheet .fanOutTable tr > :is(.fixTypeCol,.positionCol) { border-left: 1px dashed #888; }
-#sheet .powerSheetTable:not(.powerExtraSheet) tr > :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol):has(+ :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol)),
-#sheet .fanOutTable tr > :is(.fixIdCol,.fixTypeCol) { border-right: 1px dashed #888; }
-#sheet .powerSheetTable:not(.powerExtraSheet) tbody tr:not(.powerSocaStart) > :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol),
-#sheet .fanOutTable tbody tr:not(.fanOutSocaStart) > :is(.fixIdCol,.fixTypeCol,.positionCol) { border-top: 1px solid #cdd3dd; }
-#sheet .powerSheetTable:not(.powerExtraSheet) tbody tr:not(.powerSocaEnd) > :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol),
-#sheet .fanOutTable tbody tr:not(.fanOutSocaEnd) > :is(.fixIdCol,.fixTypeCol,.positionCol) { border-bottom: 1px solid #cdd3dd; }
+/* Internal grid lines in the live and exported patching tables. */
+:is(#sheet,#powerPdfPages) .powerSheetTable:not(.powerExtraSheet) tr > :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol) + :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol),
+:is(#sheet,#powerPdfPages) .fanOutTable tr > :is(.fixTypeCol,.positionCol) { border-left: 1px dashed #888; }
+:is(#sheet,#powerPdfPages) .powerSheetTable:not(.powerExtraSheet) tr > :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol):has(+ :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol)),
+:is(#sheet,#powerPdfPages) .fanOutTable tr > :is(.fixIdCol,.fixTypeCol) { border-right: 1px dashed #888; }
+:is(#sheet,#powerPdfPages) .powerSheetTable:not(.powerExtraSheet) tbody tr:not(.powerSocaStart) > :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol),
+:is(#sheet,#powerPdfPages) .fanOutTable tbody tr:not(.fanOutSocaStart) > :is(.fixIdCol,.fixTypeCol,.positionCol) { border-top: 1px solid #cdd3dd; }
+:is(#sheet,#powerPdfPages) .powerSheetTable:not(.powerExtraSheet) tbody tr:not(.powerSocaEnd) > :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol),
+:is(#sheet,#powerPdfPages) .fanOutTable tbody tr:not(.fanOutSocaEnd) > :is(.fixIdCol,.fixTypeCol,.positionCol) { border-bottom: 1px solid #cdd3dd; }
 
 .powerSheetView.psView { min-width: 0; }
 .psDocument { color: #172332; background: white; border: 1px solid #cdd3dd; padding: clamp(12px, 2vw, 30px); font: 15px/1.4 Arial, sans-serif; overflow-x: auto; }
@@ -15,40 +15,39 @@
 .psDocument h2 { font-size: 1.6em; }
 .psDocument h3 { font-size: 1.2em; }
 .psDocument small { display: block; font-size: .88em; }
-.psSource { display: flex; align-items: center; margin: 14px 0; }
-.psOrigin, .psNode { padding: 7px 12px; border: 1px solid #75869b; border-radius: 5px; background: white; }
-.psOrigin { border-left: 4px solid #25507a; background: #f1f5f9; max-width: 22em; }
-.psNode { display: inline-flex; gap: 8px; align-items: center; }
-.psBank { color: inherit; border-style: dashed; text-decoration: none; }
-.psBank:hover, .psBank:focus-visible { text-decoration: underline; }
-.psSource > p { padding-left: 12px; }
-.psTree, .psTree ul { list-style: none; padding: 0 0 0 18px; margin: 0; }
-.psTree li { position: relative; display: flex; align-items: center; padding: 3px 0 3px 18px; }
-.psTree li::before, .psTree li::after, .psTree, .psTree ul { background-repeat: no-repeat; }
-.psTree, .psTree ul { background-image: linear-gradient(#66798b,#66798b); background-position: left center; background-size: 18px 1px; }
-.psTree li::before { content: ''; position: absolute; left: 0; top: 50%; width: 18px; border-top: 1px solid #66798b; }
-.psTree li::after { content: ''; position: absolute; left: 0; inset-block: 0; border-left: 1px solid #66798b; }
-.psTree li:first-child::after { top: 50%; }
-.psTree li:last-child::after { bottom: 50%; }
+.psSource { margin: 16px 0; }
+.psRoute { --node-width: clamp(10em, 22%, 17em); --stem: 2.2em; margin: 12px 0; padding: 0; list-style: none; }
+.psOrigin, .psNode { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; padding: 6px 10px; border: 1px solid #75869b; border-radius: 4px; background: white; }
+.psOrigin { display: inline-block; min-width: calc(var(--stem) + 2em); background: #edf4fa; font-weight: bold; }
+.psHop, .psFeedLine, .psStage, .psBranch, .psLead { position: relative; }
+.psHop { list-style: none; }
+.psHop:not(:last-child)::before, .psFeedLine::before { content: ''; position: absolute; left: var(--stem); top: 0; bottom: 0; border-left: 2px solid #304f68; }
+.psFeedLine { display: flex; align-items: center; gap: .5em; min-height: 2.65em; padding-left: calc(var(--stem) - .68em); }
+.psFeedLine::after { content: ''; position: absolute; left: calc(var(--stem) - 3px); bottom: 0; border: 4px solid transparent; border-bottom: 0; border-top-color: #304f68; }
+.psStage { display: grid; grid-template-columns: var(--node-width) minmax(0,1fr); align-items: start; }
+.psNode { position: relative; }
+.psNode::after { content: ''; position: absolute; top: 1em; left: 100%; width: 1.4em; border-top: 1px solid #617487; }
+.psBranches { margin: 0; padding: 0 0 0 1.4em; list-style: none; }
+.psBranch { display: flex; align-items: flex-start; padding: 0 0 .35em; min-height: 2em; }
+.psBranch::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid #617487; }
+.psBranch:first-child::before { top: 1em; }
+.psBranch:last-child::before { bottom: auto; height: 1em; }
+.psBranch:only-child::before { display: none; }
+.psLead { width: 3.8em; height: 2em; flex: none; display: grid; place-items: center; }
+.psLead::before { content: ''; position: absolute; left: 0; right: 0; top: 1em; border-top: 1px solid #617487; }
+.psOutput .psLead::after { content: ''; position: absolute; right: 0; top: calc(1em - 3px); border: 3.5px solid transparent; border-right: 0; border-left-color: #617487; }
+.psTerminal { margin: 0; padding: .2em .6em; border: 1px solid #b6c2cd; border-radius: 3px; overflow-wrap: anywhere; }
+.psTerminal small, .psNode small { color: #445362; }
+.psBreakers { margin: .1em 0; padding-left: 1.25em; }
+.psProtection .psTerminal { border-style: dashed; }
+.psFeedLine .psCable, .psLead .psCable { position: relative; z-index: 1; flex: none; }
 .psCable { display: inline-block; min-width: 1.5em; border: 1px solid #304f68; border-radius: 3px; font: bold .85em/1.5 Arial,sans-serif; text-align: center; color: #173b58; background: #edf4fa; }
 .psKey { border-block: 1px solid #99a8b7; padding: 8px 0; }
 .psKey ul { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; padding: 0; margin: 5px 0 0; }
-.psSchedule { margin: 20px 0 0; }
-.psSchedule h3, .psSchedule h4 { margin-top: 12px; }
-.psSchedule table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font: inherit; }
-.psSchedule th, .psSchedule td { padding: 4px 7px; text-align: left; border: 1px solid #cdd3dd; overflow-wrap: anywhere; }
-.psSchedule thead th { background: #edf1f5; border-block: 2px solid #435567; }
-.psSchedule tbody + tbody tr:first-child > * { border-top: 2px solid #75869b; }
-.psPrintDistro { display: none; }
 .psPrint { margin: 0; }
 @media print {
-  .psPrintDistro { display: table-row; }
   .psPrint { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .psPrint .psDocument { padding: 0; border: 0; overflow: visible; font-size: 9pt; }
-  .psPrint .psNode, .psPrint .psOrigin { break-inside: avoid; }
-  .psPrint .psSource { flex-wrap: wrap; }
-  .psPrint .psTree li { flex-wrap: wrap; }
-  .psPrint .psKey, .psPrint .psSchedule tbody:has(th[scope="rowgroup"]), .psPrint tr { break-inside: avoid; }
-  .psPrint :is(h2,h3,h4), .psPrint .psSchedule > p { break-after: avoid; }
-  .psPrint .psSchedule th, .psPrint .psSchedule td { padding: 1mm 2mm; }
+  .psPrint .psDocument { padding: 0; border: 0; overflow: visible; font-size: 10pt; }
+  .psPrint :is(.psBranch,.psKey,.psNode) { break-inside: avoid; }
+  .psPrint :is(h2,h3,h4,.psFeedLine,.psOrigin) { break-after: avoid; }
 }

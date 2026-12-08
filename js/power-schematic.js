@@ -12,121 +12,121 @@ const LampyPowerSchematic = (() => {
     return code;
   }
 
+  function inputConnector(d) {
+    return d.inputConnector || distroCatalogueType(d)?.inputConnector || d.input || '';
+  }
+
+  function cableKey(connector) {
+    const key = LampyDistro.connectorKey(connector);
+    return /^(?:power\s*lock|p\/lock)$/i.test(String(connector).trim()) ? 'powerlock3pne' : key;
+  }
+
+  function isPowerlockInput(d) {
+    return cableKey(inputConnector(d)) === 'powerlock3pne';
+  }
+
   function markup(ranges) {
     const info = ensureProjectInfo();
-    const supplies = info.powerSupplies;
     const cables = new Map();
-    const duplicates = powerSheetDuplicateFixIds(ranges);
+    const rangeByDistro = new Map(ranges.map(range => [range.d, range]));
     const visited = new Set();
     function cable(connector) {
-      const name = String(connector || '').trim();
-      if (!name) return '';
-      if (!cables.has(name)) cables.set(name, cableLetter(cables.size));
-      return '<span class="psCable" title="' + escapeAttr(name) + '">' + cables.get(name) + '</span>';
+      const name = String(connector || '').trim() || 'Unspecified connector';
+      const key = cableKey(name);
+      if (!cables.has(key)) cables.set(key, {name, code: cableLetter(cables.size)});
+      return '<span class="psCable" title="' + escapeAttr(name) + '">' + cables.get(key).code + '</span>';
     }
-
-    const rangeByDistro = new Map(ranges.map(range => [range.d, range]));
-    const socaConnector = d => d.catalogue?.type?.outputs?.find(output => output.id === 'socapex')?.connector || 'Socapex';
-
-    function distroBranch(d) {
-      if (visited.has(d)) return '';
+    function hop(d, connector, label) {
       visited.add(d);
-      const parent = LampyDistro.parent(d, app.distros);
-      const outlet = parent && LampyDistro.outlets(parent).find(o => o.id === d.feed.outletId);
-      const feedBadge = cable(outlet?.connector || d.inputConnector);
-      const range = rangeByDistro.get(d);
-      const outputs = [];
-      if (range) {
-        const connector = socaConnector(d);
-        outputs.push('<li><a class="psNode psBank" href="#ps-distro-' + range.idx + '">' +
-          cable(connector) + '<div><b>' + range.count + ' × ' + h(connector) +
-          '</b><small>RCBO 1–' + range.count * 6 + '</small></div></a></li>');
-      }
-      const children = outputs.join('') + LampyDistro.children(d, app.distros).map(distroBranch).join('');
-      const details = [outlet?.label, d.inputConnector, d.feed?.adaptor && 'Feed adaptor', d.plock && 'P/Lock adaptor'].filter(Boolean);
-      return '<li><div class="psNode">' + feedBadge + '<div><b>' + h(nameOf(d)) +
-        '</b><small>' + h(details.join(' · ') || 'Input connector unspecified') +
-        '</small></div></div>' + (children ? '<ul>' + children + '</ul>' : '') + '</li>';
+      return '<li class="psHop"><div class="psFeedLine">' + cable(connector) +
+        (label ? '<small>' + h(label) + '</small>' : '') + '</div>' + distroStage(d) + '</li>';
     }
-
-    function source(name, detail, branches) {
-      return '<section class="psSource"><div class="psOrigin"><b>' + h(name) + '</b><small>' +
-        h(detail) + '</small></div>' + (branches ? '<ul class="psTree">' + branches + '</ul>' :
-        '<p>No distros assigned.</p>') + '</section>';
+    function route(origin, steps) {
+      return '<ol class="psRoute"><li class="psOrigin">' + h(origin) + '</li>' + steps.join('') + '</ol>';
     }
-
-    let overview = supplies.map(supply => {
-      const roots = (supply.distros || []).map(i => app.distros[i]).filter(d => d && !d.feed);
-      const totals = powerSupplyTotals(supply, ranges);
-      const phases = LampyCore.singlePhase(supply.input) ? ['p1'] : ['p1', 'p2', 'p3'];
-      const load = phases.map((key, i) => 'L' + (i + 1) + ' ' + formatPhaseAmps(totals[key])).join(' · ');
-      return source(supply.name || 'Supply', [supply.input || 'Supply unspecified', load].join(' · '), roots.map(distroBranch).join(''));
-    }).join('');
-    const unattached = app.distros.filter(d => !d.feed && !visited.has(d)).map(distroBranch).join('');
-    if (unattached) overview += source('Unassigned supply', 'Assign the feed in Power Calcs.', unattached);
-    const unresolved = app.distros.filter(d => !visited.has(d)).map(distroBranch).join('');
-    if (unresolved) overview += source('Unresolved feed', 'Check the saved distro connections.', unresolved);
-
-    function schedule(range) {
-      const d = range.d;
-      const rows = powerSheetRowsForRange(range);
-      const config = powerDistroConfiguration(range);
-      const branch = cable(socaConnector(d));
-      const phase = (index, aux = false) => 'L' + (LampyCore.phaseIndex(config, index, aux) + 1);
-      const bodies = [];
-      for (let s = 0; s < range.count; s++) {
-        const index = range.start + s;
-        const lines = rows.slice(s * 6, s * 6 + 6).map((row, way) => {
-          const circuit = s * 6 + way;
-          const load = powerSheetRowResults(row, distroVoltage(d), duplicates);
-          const destinations = load.slots.flatMap((slot, i) => row.fixIds[i] ?
-            [[row.fixIds[i], slot.type, slot.position].filter(Boolean).join(' · ')] : []);
-          const label = labelled(app.labels[index * 6 + way]);
-          return '<tr>' + (way === 0 ? '<th scope="rowgroup" rowspan="6">' + branch + ' ' +
-            h(cleanSocaName(app.socaNames[index], index)) + '</th>' : '') +
-            '<td>' + (circuit + 1) + ' / ' + (way + 1) + '</td><td>' + h(d.rcbo || '—') +
-            '</td><td>' + h(phase(circuit)) + '</td><td>' + h(label || '—') +
-            '</td><td>' + (destinations.map(h).join('<br>') || '—') + '</td><td>' +
-            h(load.incomplete ? 'Incomplete' : formatAmpsValue(load.amps) || '—') + '</td></tr>';
-        });
-        bodies.push('<tbody>' + lines.join('') + '</tbody>');
+    function savedBranches(parent) {
+      let html = '';
+      for (const child of LampyDistro.children(parent, app.distros)) {
+        if (visited.has(child)) continue;
+        const outlet = LampyDistro.outlets(parent).find(o => o.id === child.feed.outletId);
+        const label = [outlet?.label || 'Unresolved outlet', child.feed.adaptor && 'Feed adaptor'].filter(Boolean).join(' · ');
+        html += route(nameOf(parent), [hop(child, outlet?.connector, label)]) + savedBranches(child);
       }
-      const extra = [];
-      for (const [g, group] of d.auxGroups.entries()) {
-        for (const [i, label] of group.labels.entries()) {
-          extra.push([group.connector, 'Aux ' + ((group.startNumber || g * 3 + 1) + i), phase(g * 3 + i, true), labelled(label)]);
+      return html;
+    }
+    function supplyDiagram(supply) {
+      const roots = [...new Set(supply.distros || [])].map(i => app.distros[i]).filter(d => d && !d.feed);
+      const paths = [];
+      let loop = null;
+      for (const d of roots) {
+        if (visited.has(d)) continue;
+        const connector = inputConnector(d);
+        const isPowerlock = isPowerlockInput(d);
+        if (isPowerlock && loop && d.schematicFeed !== 'direct') {
+          const previous = loop.distros[loop.distros.length - 1];
+          loop.steps.push(hop(d, connector, nameOf(previous) + ' · Powerlock LOOPED out'));
+          loop.distros.push(d);
+        } else {
+          const path = {distros: [d], steps: [hop(d, connector || supply.input, '')]};
+          paths.push(path);
+          if (isPowerlock) loop = path;
         }
       }
-      for (const group of d.outputGroups) {
+      const title = supply.name || 'Supply';
+      const loopNote = paths.some(path => path.distros.length > 1) ? '<small>Planned Powerlock loops follow the supply assignment order.</small>' : '';
+      return '<section class="psSource"><h3>' + h(title) + '</h3><p>' + h(supply.input || 'Supply unspecified') + '</p>' + loopNote +
+        (paths.map(path => route(title, path.steps) + path.distros.map(savedBranches).join('')).join('') || '<p>No distros assigned.</p>') + '</section>';
+    }
+    let overview = info.powerSupplies.map(supplyDiagram).join('');
+    function remaining(d, title) {
+      if (visited.has(d)) return '';
+      return route(title, [hop(d, inputConnector(d), '')]) + savedBranches(d);
+    }
+    overview += app.distros.filter(d => !d.feed).map(d => remaining(d, 'Unassigned supply')).join('');
+    overview += app.distros.map(d => remaining(d, 'Unresolved feed')).join('');
+
+    function distroStage(d) {
+      const range = rangeByDistro.get(d);
+      const socapex = d.catalogue?.type?.outputs?.find(o => o.id === 'socapex')?.connector || 'Socapex';
+      const outputs = [];
+      function output(connector, name, detail, child) {
+        const destination = child ? '<a href="#ps-distro-' + app.distros.indexOf(child) + '">' + h(nameOf(child)) + '</a>' : '';
+        return '<li class="psBranch psOutput"><span class="psLead">' + cable(connector) +
+          '</span><div class="psTerminal"><b>' + h(name) + '</b>' +
+          (detail ? '<small>' + h(detail) + '</small>' : '') +
+          (destination ? '<small>Feeds ' + destination + '</small>' : '') + '</div></li>';
+      }
+      for (let i = 0; i < (range?.count || 0); i++) {
+        const index = range.start + i;
+        outputs.push(output(socapex, cleanSocaName(app.socaNames[index], index),
+          'Circuits ' + (6 * i + 1) + '–' + (6 * i + 6)));
+      }
+      (d.auxGroups || []).forEach((group, g) => group.labels.forEach((label, i) => {
+        outputs.push(output(group.connector, 'Aux ' + ((group.startNumber || 3 * g + 1) + i), labelled(label) || group.connector));
+      }));
+      for (const group of d.outputGroups || []) {
         for (const [i, label] of group.labels.slice(0, group.qty).entries()) {
           const outlet = label.outlet;
           const child = outlet && LampyDistro.children(d, app.distros).find(c => c.feed.outletId === outlet.id);
-          extra.push([outlet?.connector || group.connector, outlet?.name || group.type + ' ' + (i + 1),
-            outlet?.phases ? outlet.phases + 'φ' : '', [label.text, child && 'Feeds ' + nameOf(child)].filter(Boolean).join(' · ')]);
+          const name = outlet?.name || group.type + ' ' + (i + 1);
+          outputs.push(output(outlet?.connector || group.connector || group.type, name, label.text !== name && label.text, child));
         }
       }
-      const supply = distroAssignedSupply(d);
-      const parent = LampyDistro.parent(d, app.distros);
-      const feedOutlet = parent && LampyDistro.outlets(parent).find(o => o.id === d.feed.outletId);
-      const input = d.feed ? feedOutlet?.connector : supply?.input || d.input;
-      const upstream = parent ? nameOf(parent) : supply?.name || 'Unassigned';
-      const adaptor = distroAdaptorPresentation(d, distroFeedValue(d));
-      const specs = [d.type, d.inputConnector, d.voltage, d.phasing, adaptor?.note].filter(Boolean);
-      const continuation = '<tr class="psPrintDistro"><th colspan="7">' + h(nameOf(d)) + ' · RCBO outputs</th></tr>';
-      return '<section class="psSchedule" id="ps-distro-' + range.idx + '"><h3>' + h(nameOf(d)) + '</h3><p>Feed: ' + h(upstream) +
-        ' · Supply specification: ' + h(input || 'Unspecified') + '</p><p>' + h(specs.join(' · ')) +
-        '</p><table><thead>' + continuation + '<tr><th>Socapex</th><th>RCBO / Way</th><th>Protection</th><th>Phase</th><th>Label</th><th>Patched fixtures / position</th><th>Load</th></tr></thead>' +
-        bodies.join('') + '</table>' + (extra.length ? '<h4>Additional outputs</h4><table><thead><tr><th>Connection</th><th>Outlet</th><th>Phase</th><th>Label / destination</th></tr></thead><tbody>' +
-        extra.map(([connector, outlet, phaseText, destination]) => '<tr><td>' + cable(connector) + ' ' +
-          h(connector || 'Unspecified') + '</td><td>' + h(outlet) + '</td><td>' + h(phaseText || '—') +
-          '</td><td>' + h(destination || '—') + '</td></tr>').join('') + '</tbody></table>' : '') + '</section>';
+      const protection = String(d.breakerList || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      if (!protection.length && range && d.rcbo) protection.push((range.count * 6) + ' × ' + d.rcbo + ' · Socapex ways');
+      const details = [d.type, inputConnector(d), d.voltage, d.plock && 'P/Lock adaptor'].filter(Boolean).join(' · ');
+      const breakers = protection.length ? protection : ['Unspecified'];
+      const breakerBranch = '<li class="psBranch psProtection"><span class="psLead"></span><div class="psTerminal">' +
+        '<b>Breakers</b><ul class="psBreakers">' + breakers.map(line => '<li>' + h(line) + '</li>').join('') + '</ul></div></li>';
+      return '<div class="psStage"><div class="psNode" id="ps-distro-' + app.distros.indexOf(d) + '"><h4>' + h(nameOf(d)) +
+        '</h4><small>' + h(details) + '</small></div><ul class="psBranches" aria-label="Breakers and outputs for ' +
+        escapeAttr(nameOf(d)) + '">' + breakerBranch + outputs.join('') + '</ul></div>';
     }
 
-    const schedules = ranges.map(schedule).join('');
-    const key = [...cables].map(([connector, code]) => '<li><span class="psCable">' + code + '</span> ' + h(connector) + '</li>').join('');
+    const key = [...cables.values()].map(({name, code}) => '<li><span class="psCable">' + code + '</span> ' + h(name) + '</li>').join('');
     return '<article class="psDocument"><header><h2>Power Schematic</h2><p>' + h(info.file.projectName || 'Untitled Project') +
       '</p></header>' + (overview || '<p>Add a supply or distro in Power Calcs to start the schematic.</p>') +
-      (key ? '<section class="psKey"><h3>Cable key</h3><ul>' + key + '</ul></section>' : '') + schedules + '</article>';
+      (key ? '<section class="psKey"><h3>Cable key</h3><ul>' + key + '</ul></section>' : '') + '</article>';
   }
 
   function render(view, ranges) {
@@ -150,5 +150,5 @@ const LampyPowerSchematic = (() => {
     });
   }
 
-  return {render};
+  return {render, isPowerlockInput};
 })();

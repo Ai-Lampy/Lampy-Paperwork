@@ -43,10 +43,38 @@ let roundTrip=cxt.normaliseDistro(copy(a));assert.equal(roundTrip.outputGroups[0
 const legacy=cxt.normaliseDistro({count:8,type:'Saved Custom',phasing:'Single Phase',outputGroups:[{type:'Custom',qty:12,labels:Array.from({length:12},(_,i)=>({text:'Keep '+i}))}],auxGroups:[{labels:[{top:'Keep'},{},{}]}]});assert.equal(legacy.count,8);assert.equal(legacy.wayMapping,'soca_per_phase');assert.equal(legacy.catalogue,null);assert.equal(legacy.outputGroups[0].labels.length,12);assert.equal(legacy.auxGroups[0].labels[0].top,'Keep');
 assert.match(cxt.distroSelectOptions(['PowerLock 3P + N + E'],''),/^<option value="" selected>Select an option<\/option>/);
 const savedMeta=copy(a.catalogue);catalogue.distroType[0].weightKg=999;assert.deepEqual(copy(cxt.normaliseDistro(a).catalogue),savedMeta);catalogue.distroType[0].weightKg=149;
+vm.runInContext(fs.readFileSync(path.join(root,'js/power-schematic.js'),'utf8'),cxt);
+{
+ const distros = [configured(0,'D1'), configured(1,'D2'), configured(0,'D3')];
+ const settings = cxt.normaliseDistro({...distros[1], schematicFeed:'direct', breakerList:'12 × RCD 63 A'});
+ assert.equal(settings.schematicFeed,'direct');
+ assert.equal(settings.breakerList,'12 × RCD 63 A');
+ const sc = vm.createContext({app:{distros,socaNames:[]}, LampyDistro:D,
+   ensureProjectInfo:()=>({file:{projectName:'Example'},powerSupplies:[{name:'House',distros:[0,1,2]}]}),
+   cleanSocaName:(_,i)=>'Soca '+i, escapeAttr:cxt.escapeAttr, escapeHtml:cxt.escapeHtml});
+ vm.runInContext(fs.readFileSync(path.join(root,'js/power-schematic.js'),'utf8'),sc);
+ sc.view={classList:{add(){}},querySelector:()=>({addEventListener(){}})};
+ sc.ranges=distros.map((d,idx)=>({d,idx,start:idx,count:1}));
+ const draw=()=>{vm.runInContext('LampyPowerSchematic.render(view,ranges)',sc);return sc.view.innerHTML};
+ const original=copy(distros);
+ const linked=draw();
+ assert.match(linked,/D1 · Powerlock LOOPED out/);
+ assert.match(linked,/D2 · Powerlock LOOPED out/);
+ assert.equal((linked.match(/class="psRoute"/g)||[]).length,1);
+ assert.equal((linked.match(/class="psStage"/g)||[]).length,3);
+ assert.equal((linked.match(/class="psBranch psProtection"/g)||[]).length,3);
+ assert.equal((linked.match(/class="psBranch psOutput"><span class="psLead"><span class="psCable"/g)||[]).length,3);
+ assert(!linked.includes('<table'));assert.deepEqual(copy(distros),original);
+ Object.assign(distros[1],{schematicFeed:'direct',breakerList:'12 × RCD 63 A\nMCB <main>'});
+ const split=draw();
+ assert(!split.includes('D1 · Powerlock LOOPED out'));assert(split.includes('D2 · Powerlock LOOPED out'));
+ assert.match(split,/12 × RCD 63 A<\/li><li>MCB &lt;main&gt;/);
+ assert.equal((split.match(/class="psRoute"/g)||[]).length,2);
+}
 // Both panes expose only the approved configuration fields, with catalogue output actions.
 for(let i=0;i<5;i++)for(const draft of [false,true]){
  const d=configured(i),before=copy(d),markup=cxt.distroSettingsMarkup(d,draft),attribute=draft?'data-distro-draft':'data-single-distro';
- assert.deepEqual([...markup.matchAll(new RegExp(attribute+'="([^"]+)"','g'))].map(m=>m[1]),['name','type','wayMapping','inputConnector','rcbo']);
+ assert.deepEqual([...markup.matchAll(new RegExp(attribute+'="([^"]+)"','g'))].map(m=>m[1]),['name','type','wayMapping','inputConnector','rcbo','breakerList']);
  const labels=['Distro Name','Distro Type','Phase Mapping','Input Connector','Include P/Lock Adaptor?','>Supply</label>','>RCBO</label>','Additional Outputs','Aux Out Type','3ø Outs'];
  let previous=-1;for(const label of labels){const position=markup.indexOf(label);assert(position>previous,label);previous=position}
  for(const removed of ['Number of Socapexes','Input Supply','Feed Source','Circuit Voltage','Dimensions','Weight',' × Aux Outlets • ','readonly'])assert(!markup.includes(removed),removed);

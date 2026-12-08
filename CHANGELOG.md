@@ -1,3 +1,13 @@
+## V64.2 — Schematic branches and PDF table borders
+
+- Draw each distro’s breakers and outgoing cables directly on the feed diagram, with a cable-key letter on each cable line.
+- Use the approved Power Calcs and Fan Out internal borders in PDF previews and downloads.
+
+## V64.1 — Power Schematic feeds and breaker lists
+
+- Draw shared Powerlock feeds in supply order with labelled loop outputs. Distro settings support a separate feed and a custom breaker list.
+- Show protection and outlets on the schematic and printed plan. Load tables stay in Power Calcs.
+
 ## V64 — Power Schematic
 
 - Trace supplies and downstream distros, review RCBO ways and additional outlets, and print the plan with a cable key.
