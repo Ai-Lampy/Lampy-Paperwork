@@ -1,3 +1,7 @@
+## V64.3 — Socapex colour swatches
+
+- Show only the selected colour in Power Calcs Socapex swatches, including while the colour picker is open.
+
 ## V64.2 — Schematic branches and PDF table borders
 
 - Draw each distro’s breakers and outgoing cables directly on the feed diagram, with a cable-key letter on each cable line.
