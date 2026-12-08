@@ -1,3 +1,11 @@
+## V64.6 — Distro breaker specifications
+
+- Add editable input and output breaker specifications to every distro model. Show installed Socapex way protection at the selected 10A or 16A rating alongside manual breaker notes in the Power Schematic.
+
+## V64.5 — Active power schematic
+
+- Use a full-width supply-to-distro drawing with cable-keyed lines to active Socapexes, auxiliary loads and connected outputs on screen and in print.
+
 ## V64.4 — Colour-only Socapex fields
 
 - Paint each Power Calcs Socapex swatch separately from its editable colour name, including during selection and clearing.

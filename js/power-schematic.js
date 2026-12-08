@@ -1,7 +1,6 @@
 /* Read-only paperwork generated from the current Power configuration. */
 const LampyPowerSchematic = (() => {
   const h = value => escapeHtml(String(value ?? ''));
-  const labelled = label => [label?.top, label?.bottom].filter(Boolean).join(' / ');
   const nameOf = distro => distro.name || 'Distro ' + (app.distros.indexOf(distro) + 1);
 
   function cableLetter(index) {
@@ -25,6 +24,48 @@ const LampyPowerSchematic = (() => {
     return cableKey(inputConnector(d)) === 'powerlock3pne';
   }
 
+  function distroBreakers(d, activeConnectors) {
+    const saved = d.catalogue?.type;
+    const current = distroOptions.distroType.find(type => type.name === (saved?.name || d.type));
+    const outputs = saved?.outputs || current?.outputs || [];
+    const soca = outputs.find(output => output.id === 'socapex');
+    const installedWays = (saved && soca?.totalCircuits) || d.count * 6;
+    const selectedAmps = parseInt(normaliseRcbo(d.rcbo), 10);
+    const lines = new Set();
+
+    function add(section, entries, catalogueEntries) {
+      const filled = list => Array.isArray(list) ? list.filter(spec => typeof spec?.type === 'string' && spec.type.trim()) : [];
+      const savedEntries = filled(entries);
+      for (const spec of savedEntries.length ? savedEntries : filled(catalogueEntries)) {
+        const quantity = spec.quantity === 'installedWays' ? installedWays : spec.quantity;
+        const amps = spec.currentA === 'selectedRCBO' ? selectedAmps : spec.currentA;
+        const parts = [quantity && quantity + ' ×', spec.type.trim(), amps && amps + 'A',
+          spec.curve, spec.poles, spec.residualCurrentMa && spec.residualCurrentMa + 'mA'];
+        lines.add(section + ' — ' + parts.filter(Boolean).join(' '));
+      }
+    }
+
+    add('Input', saved?.inputBreakers, current?.inputBreakers);
+    for (const output of outputs) {
+      const connectors = output.connectorOptions || [output.connector];
+      const used = connectors.filter(name => activeConnectors.has(cableKey(name)));
+      if (output.optional && !used.length) continue;
+      // Match the hardware, since the order of optional outlets can change between catalogues.
+      const currentOutput = current?.outputs.find(item => output.id ? item.id === output.id :
+        connectors.length === (item.connectorOptions || [item.connector]).length &&
+        connectors.every(name => (item.connectorOptions || [item.connector]).some(other => cableKey(other) === cableKey(name))));
+      const section = output === soca ? 'Socapex ways' : (used.length ? used : connectors).join(' / ');
+      add(section, output.breakers, currentOutput?.breakers);
+    }
+    if (installedWays && ![...lines].some(line => line.startsWith('Socapex ways — '))) {
+      lines.add('Socapex ways — ' + installedWays + ' × RCBO ' + selectedAmps + 'A');
+    }
+    for (const line of String(d.breakerList || '').split(/\r?\n/)) {
+      if (line.trim()) lines.add(line.trim());
+    }
+    return [...lines];
+  }
+
   function markup(ranges) {
     const info = ensureProjectInfo();
     const cables = new Map();
@@ -36,13 +77,14 @@ const LampyPowerSchematic = (() => {
       if (!cables.has(key)) cables.set(key, {name, code: cableLetter(cables.size)});
       return '<span class="psCable" title="' + escapeAttr(name) + '">' + cables.get(key).code + '</span>';
     }
-    function hop(d, connector, label) {
+    function hop(d, connector, origin, detail = '') {
       visited.add(d);
-      return '<li class="psHop"><div class="psFeedLine">' + cable(connector) +
-        (label ? '<small>' + h(label) + '</small>' : '') + '</div>' + distroStage(d) + '</li>';
+      return '<li class="psHop"><div class="psOrigin"><b>' + h(origin) + '</b>' +
+        (detail ? '<small>' + h(detail) + '</small>' : '') + '</div><div class="psFeedLine">' +
+        cable(connector) + '</div>' + distroStage(d) + '</li>';
     }
-    function route(origin, steps) {
-      return '<ol class="psRoute"><li class="psOrigin">' + h(origin) + '</li>' + steps.join('') + '</ol>';
+    function route(steps) {
+      return '<ol class="psRoute">' + steps.join('') + '</ol>';
     }
     function savedBranches(parent) {
       let html = '';
@@ -50,7 +92,7 @@ const LampyPowerSchematic = (() => {
         if (visited.has(child)) continue;
         const outlet = LampyDistro.outlets(parent).find(o => o.id === child.feed.outletId);
         const label = [outlet?.label || 'Unresolved outlet', child.feed.adaptor && 'Feed adaptor'].filter(Boolean).join(' · ');
-        html += route(nameOf(parent), [hop(child, outlet?.connector, label)]) + savedBranches(child);
+        html += route([hop(child, outlet?.connector, nameOf(parent), label)]) + savedBranches(child);
       }
       return html;
     }
@@ -64,23 +106,23 @@ const LampyPowerSchematic = (() => {
         const isPowerlock = isPowerlockInput(d);
         if (isPowerlock && loop && d.schematicFeed !== 'direct') {
           const previous = loop.distros[loop.distros.length - 1];
-          loop.steps.push(hop(d, connector, nameOf(previous) + ' · Powerlock LOOPED out'));
+          loop.steps.push(hop(d, connector, nameOf(previous), 'Powerlock LOOPED out'));
           loop.distros.push(d);
         } else {
-          const path = {distros: [d], steps: [hop(d, connector || supply.input, '')]};
+          const path = {distros: [d], steps: [hop(d, connector || supply.input, supply.name || 'Supply', supply.input)]};
           paths.push(path);
           if (isPowerlock) loop = path;
         }
       }
       const title = supply.name || 'Supply';
       const loopNote = paths.some(path => path.distros.length > 1) ? '<small>Planned Powerlock loops follow the supply assignment order.</small>' : '';
-      return '<section class="psSource"><h3>' + h(title) + '</h3><p>' + h(supply.input || 'Supply unspecified') + '</p>' + loopNote +
-        (paths.map(path => route(title, path.steps) + path.distros.map(savedBranches).join('')).join('') || '<p>No distros assigned.</p>') + '</section>';
+      return '<section class="psSource" aria-label="' + escapeAttr(title) + '">' + loopNote +
+        (paths.map(path => route(path.steps) + path.distros.map(savedBranches).join('')).join('') || '<p>' + h(title) + ' · No distros assigned.</p>') + '</section>';
     }
     let overview = info.powerSupplies.map(supplyDiagram).join('');
     function remaining(d, title) {
       if (visited.has(d)) return '';
-      return route(title, [hop(d, inputConnector(d), '')]) + savedBranches(d);
+      return route([hop(d, inputConnector(d), title)]) + savedBranches(d);
     }
     overview += app.distros.filter(d => !d.feed).map(d => remaining(d, 'Unassigned supply')).join('');
     overview += app.distros.map(d => remaining(d, 'Unresolved feed')).join('');
@@ -89,38 +131,57 @@ const LampyPowerSchematic = (() => {
       const range = rangeByDistro.get(d);
       const socapex = d.catalogue?.type?.outputs?.find(o => o.id === 'socapex')?.connector || 'Socapex';
       const outputs = [];
+      const activeConnectors = new Set();
       function output(connector, name, detail, child) {
+        activeConnectors.add(cableKey(connector));
         const destination = child ? '<a href="#ps-distro-' + app.distros.indexOf(child) + '">' + h(nameOf(child)) + '</a>' : '';
         return '<li class="psBranch psOutput"><span class="psLead">' + cable(connector) +
           '</span><div class="psTerminal"><b>' + h(name) + '</b>' +
           (detail ? '<small>' + h(detail) + '</small>' : '') +
           (destination ? '<small>Feeds ' + destination + '</small>' : '') + '</div></li>';
       }
-      for (let i = 0; i < (range?.count || 0); i++) {
+      for (const i of range ? powerPdfActiveSocaIndexes(range) : []) {
         const index = range.start + i;
         outputs.push(output(socapex, cleanSocaName(app.socaNames[index], index),
           'Circuits ' + (6 * i + 1) + '–' + (6 * i + 6)));
       }
-      (d.auxGroups || []).forEach((group, g) => group.labels.forEach((label, i) => {
-        outputs.push(output(group.connector, 'Aux ' + ((group.startNumber || 3 * g + 1) + i), labelled(label) || group.connector));
-      }));
+      const definitions = d.catalogue?.type?.outputs || [];
+      const auxRows = range ? powerAuxRowsForRange(range) : [];
+      (d.auxGroups || []).forEach((group, g) => {
+        const definition = definitions.find(o => group.catalogueKey && o.catalogueKey === group.catalogueKey);
+        group.labels.forEach((label, i) => {
+          const number = (group.startNumber || 3 * g + 1) + i;
+          const defaultName = (definition?.outputNaming?.prefix || 'Aux Out') + ' ' + number;
+          const top = String(label.top || '').trim(), bottom = String(label.bottom || '').trim();
+          const destination = [top === defaultName ? '' : top, bottom].filter(Boolean).join(' / ');
+          const row = auxRows[3 * g + i];
+          if (destination || row?.include || row?.watts.some(w => Number(w) > 0)) {
+            outputs.push(output(group.connector, defaultName, destination));
+          }
+        });
+      });
+      const children = LampyDistro.children(d, app.distros);
       for (const group of d.outputGroups || []) {
         for (const [i, label] of group.labels.slice(0, group.qty).entries()) {
           const outlet = label.outlet;
-          const child = outlet && LampyDistro.children(d, app.distros).find(c => c.feed.outletId === outlet.id);
+          const child = outlet && children.find(c => c.feed.outletId === outlet.id);
           const name = outlet?.name || group.type + ' ' + (i + 1);
-          outputs.push(output(outlet?.connector || group.connector || group.type, name, label.text !== name && label.text, child));
+          const text = String(label.text || '').trim();
+          const destination = text !== name && text !== group.type ? text : '';
+          if (destination || child) {
+            outputs.push(output(outlet?.connector || group.connector || group.type, name, destination, child));
+          }
         }
       }
-      const protection = String(d.breakerList || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-      if (!protection.length && range && d.rcbo) protection.push((range.count * 6) + ' × ' + d.rcbo + ' · Socapex ways');
+      const protection = distroBreakers(d, activeConnectors);
       const details = [d.type, inputConnector(d), d.voltage, d.plock && 'P/Lock adaptor'].filter(Boolean).join(' · ');
       const breakers = protection.length ? protection : ['Unspecified'];
-      const breakerBranch = '<li class="psBranch psProtection"><span class="psLead"></span><div class="psTerminal">' +
-        '<b>Breakers</b><ul class="psBreakers">' + breakers.map(line => '<li>' + h(line) + '</li>').join('') + '</ul></div></li>';
-      return '<div class="psStage"><div class="psNode" id="ps-distro-' + app.distros.indexOf(d) + '"><h4>' + h(nameOf(d)) +
-        '</h4><small>' + h(details) + '</small></div><ul class="psBranches" aria-label="Breakers and outputs for ' +
-        escapeAttr(nameOf(d)) + '">' + breakerBranch + outputs.join('') + '</ul></div>';
+      return '<div class="psStage"><div class="psEquipment"><div class="psNode" id="ps-distro-' + app.distros.indexOf(d) +
+        '"><h4>' + h(nameOf(d)) + '</h4><small>' + h(details) + '</small></div><div class="psProtection">' +
+        '<b>Breakers</b><ul class="psBreakers">' + breakers.map(line => '<li>' + h(line) + '</li>').join('') +
+        '</ul></div></div><ul class="psBranches" aria-label="Active outputs for ' + escapeAttr(nameOf(d)) +
+        '">' + outputs.join('') + '</ul></div>';
+
     }
 
     const key = [...cables.values()].map(({name, code}) => '<li><span class="psCable">' + code + '</span> ' + h(name) + '</li>').join('');
@@ -143,7 +204,7 @@ const LampyPowerSchematic = (() => {
         styles = '<link rel="stylesheet" href="' + escapeAttr(link.href) + '">';
       }
       popup.document.open();
-      popup.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><style>@page {size: A4 landscape; margin: 12mm}</style><title>' +
+      popup.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><style>@page {size: A4 landscape; margin: 8mm}</style><title>' +
         h(ensureProjectInfo().file.projectName || 'Untitled Project') + ' — Power Schematic</title>' + styles + '</head><body class="psPrint">' + view.querySelector('.psDocument').outerHTML + '</body></html>');
       popup.addEventListener('load', () => { popup.focus(); popup.print(); }, {once: true});
       popup.document.close();

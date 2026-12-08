@@ -8,46 +8,48 @@
 :is(#sheet,#powerPdfPages) .powerSheetTable:not(.powerExtraSheet) tbody tr:not(.powerSocaEnd) > :is(.fixIdCol,.fixTypeCol,.positionCol,.wattsCol),
 :is(#sheet,#powerPdfPages) .fanOutTable tbody tr:not(.fanOutSocaEnd) > :is(.fixIdCol,.fixTypeCol,.positionCol) { border-bottom: 1px solid #cdd3dd; }
 
-.powerSheetView.psView { min-width: 0; }
-.psDocument { color: #172332; background: white; border: 1px solid #cdd3dd; padding: clamp(12px, 2vw, 30px); font: 15px/1.4 Arial, sans-serif; overflow-x: auto; }
-.psDocument h2, .psDocument h3, .psDocument h4, .psDocument p { margin: 0; }
-.psDocument > header { padding-bottom: 10px; border-bottom: 2px solid #172332; }
-.psDocument h2 { font-size: 1.6em; }
-.psDocument h3 { font-size: 1.2em; }
-.psDocument small { display: block; font-size: .88em; }
-.psSource { margin: 16px 0; }
-.psRoute { --node-width: clamp(10em, 22%, 17em); --stem: 2.2em; margin: 12px 0; padding: 0; list-style: none; }
-.psOrigin, .psNode { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; padding: 6px 10px; border: 1px solid #75869b; border-radius: 4px; background: white; }
-.psOrigin { display: inline-block; min-width: calc(var(--stem) + 2em); background: #edf4fa; font-weight: bold; }
-.psHop, .psFeedLine, .psStage, .psBranch, .psLead { position: relative; }
-.psHop { list-style: none; }
-.psHop:not(:last-child)::before, .psFeedLine::before { content: ''; position: absolute; left: var(--stem); top: 0; bottom: 0; border-left: 2px solid #304f68; }
-.psFeedLine { display: flex; align-items: center; gap: .5em; min-height: 2.65em; padding-left: calc(var(--stem) - .68em); }
-.psFeedLine::after { content: ''; position: absolute; left: calc(var(--stem) - 3px); bottom: 0; border: 4px solid transparent; border-bottom: 0; border-top-color: #304f68; }
-.psStage { display: grid; grid-template-columns: var(--node-width) minmax(0,1fr); align-items: start; }
-.psNode { position: relative; }
-.psNode::after { content: ''; position: absolute; top: 1em; left: 100%; width: 1.4em; border-top: 1px solid #617487; }
-.psBranches { margin: 0; padding: 0 0 0 1.4em; list-style: none; }
-.psBranch { display: flex; align-items: flex-start; padding: 0 0 .35em; min-height: 2em; }
-.psBranch::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid #617487; }
-.psBranch:first-child::before { top: 1em; }
-.psBranch:last-child::before { bottom: auto; height: 1em; }
+.powerSheetView.psView, .psView .powerSheetToolbar { width: 100%; max-width: none; }
+.psDocument { --wire: #334555; box-sizing: border-box; width: 100%; padding: clamp(10px,1.5vw,24px); color: #192734; background: #fff; border: 1px solid #cdd3dd; font: 15px/1.35 Arial,sans-serif; }
+.psDocument :is(h2,h3,h4,p,ol,ul) { margin: 0; }
+.psDocument > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4em 1em; border-bottom: 2px solid var(--wire); padding-bottom: .6em; }
+.psDocument h2 { font-size: 1.5em; }
+.psDocument :is(h3,h4) { font-size: 1.05em; }
+.psDocument small { display: block; font-size: .85em; }
+.psSource { margin-block: 1em; }
+.psRoute, .psBranches, .psKey ul { list-style: none; padding: 0; }
+.psHop { --axis: 1.6em; display: grid; grid-template-columns: minmax(0,16fr) minmax(2.4em,12fr) minmax(0,72fr); align-items: start; padding-block: .85em; }
+.psOrigin, .psNode { box-sizing: border-box; min-height: calc(2 * var(--axis)); border: 2px solid var(--wire); padding: .45em .65em; display: grid; align-content: center; overflow-wrap: anywhere; text-align: center; }
+.psOrigin { background: #f5f7f9; }
+.psStage { display: grid; grid-template-columns: minmax(0,30fr) minmax(0,70fr); }
+.psFeedLine, .psLead { position: relative; display: grid; place-items: center; height: calc(2 * var(--axis)); }
+.psFeedLine::before, .psLead::before { content: ''; position: absolute; width: 100%; top: var(--axis); border-top: 1px solid var(--wire); }
+.psFeedLine::after, .psLead::after { content: ''; position: absolute; right: 0; top: calc(var(--axis) - 3px); border: 3.5px solid transparent; border-right: 0; border-left-color: var(--wire); }
+.psCable { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 1.55em; height: 1.55em; padding-inline: .18em; border: 1px solid var(--wire); border-radius: 50%; background: white; color: #172d42; font: bold .88em/1 Arial,sans-serif; }
+.psFeedLine .psCable, .psLead .psCable { position: relative; }
+.psProtection { margin: 0 .35em; padding: .75em 0 0 .65em; border-left: 1px solid var(--wire); font-size: .88em; overflow-wrap: anywhere; }
+.psBreakers { padding-left: 1.1em; }
+.psBranches { min-width: 0; padding-top: .55em; }
+.psBranch { --axis: 1.05em; position: relative; display: grid; grid-template-columns: minmax(2em,1fr) minmax(0,34%); align-items: start; padding-left: 1.2em; }
+.psBranch::before { content: ''; position: absolute; left: 1.2em; top: 0; bottom: 0; border-left: 1px solid var(--wire); }
+.psBranch:first-child::before { top: var(--axis); }
+.psBranch:last-child::before { bottom: auto; height: var(--axis); }
 .psBranch:only-child::before { display: none; }
-.psLead { width: 3.8em; height: 2em; flex: none; display: grid; place-items: center; }
-.psLead::before { content: ''; position: absolute; left: 0; right: 0; top: 1em; border-top: 1px solid #617487; }
-.psOutput .psLead::after { content: ''; position: absolute; right: 0; top: calc(1em - 3px); border: 3.5px solid transparent; border-right: 0; border-left-color: #617487; }
-.psTerminal { margin: 0; padding: .2em .6em; border: 1px solid #b6c2cd; border-radius: 3px; overflow-wrap: anywhere; }
-.psTerminal small, .psNode small { color: #445362; }
-.psBreakers { margin: .1em 0; padding-left: 1.25em; }
-.psProtection .psTerminal { border-style: dashed; }
-.psFeedLine .psCable, .psLead .psCable { position: relative; z-index: 1; flex: none; }
-.psCable { display: inline-block; min-width: 1.5em; border: 1px solid #304f68; border-radius: 3px; font: bold .85em/1.5 Arial,sans-serif; text-align: center; color: #173b58; background: #edf4fa; }
-.psKey { border-block: 1px solid #99a8b7; padding: 8px 0; }
-.psKey ul { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; padding: 0; margin: 5px 0 0; }
+.psBranch:first-child::after { content: ''; position: absolute; left: 0; top: var(--axis); width: 1.2em; border-top: 1px solid var(--wire); }
+.psTerminal { box-sizing: border-box; display: grid; align-content: center; min-height: calc(2 * var(--axis)); padding: .25em 0 .25em .65em; overflow-wrap: anywhere; }
+.psTerminal a { color: inherit; }
+.psKey { display: inline-block; box-sizing: border-box; max-width: 100%; border: 1px solid var(--wire); border-radius: .5em; padding: .55em .9em; }
+.psKey ul { display: flex; flex-wrap: wrap; gap: .4em 1.5em; margin-top: .4em; }
+.psKey li { display: flex; align-items: center; gap: .45em; }
 .psPrint { margin: 0; }
+@media screen and (max-width: 640px) {
+  .psHop { grid-template-columns: minmax(0,1fr) 3em minmax(0,2fr); row-gap: .2em; }
+  .psStage { display: contents; }
+  .psBranches { grid-column: 3; }
+  .psBranch { grid-template-columns: 2.4em minmax(0,1fr); }
+}
 @media print {
   .psPrint { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .psPrint .psDocument { padding: 0; border: 0; overflow: visible; font-size: 10pt; }
-  .psPrint :is(.psBranch,.psKey,.psNode) { break-inside: avoid; }
-  .psPrint :is(h2,h3,h4,.psFeedLine,.psOrigin) { break-after: avoid; }
+  .psPrint .psDocument { padding: 0; border: 0; font-size: 10pt; }
+  .psPrint :is(.psHop,.psBranch,.psKey,.psEquipment) { break-inside: avoid; }
+  .psPrint :is(header,h2,h3,h4) { break-after: avoid; }
 }

@@ -49,27 +49,72 @@ vm.runInContext(fs.readFileSync(path.join(root,'js/power-schematic.js'),'utf8'),
  const settings = cxt.normaliseDistro({...distros[1], schematicFeed:'direct', breakerList:'12 × RCD 63 A'});
  assert.equal(settings.schematicFeed,'direct');
  assert.equal(settings.breakerList,'12 × RCD 63 A');
- const sc = vm.createContext({app:{distros,socaNames:[]}, LampyDistro:D,
+ const sc = vm.createContext({app:{distros,socaNames:[]}, LampyDistro:D, distroOptions:catalogue, normaliseRcbo:cxt.normaliseRcbo,
    ensureProjectInfo:()=>({file:{projectName:'Example'},powerSupplies:[{name:'House',distros:[0,1,2]}]}),
+   powerSheetRowsForRange:range=>Array.from({length:range.count*6},(_,i)=>({fixIds:[i===7?'101':'']})),
+   normalisePowerSheetRow:row=>row, powerAuxRowsForRange:()=>[],
    cleanSocaName:(_,i)=>'Soca '+i, escapeAttr:cxt.escapeAttr, escapeHtml:cxt.escapeHtml});
  vm.runInContext(fs.readFileSync(path.join(root,'js/power-schematic.js'),'utf8'),sc);
+ vm.runInContext(source('powerPdfActiveSocaIndexes'),sc);
  sc.view={classList:{add(){}},querySelector:()=>({addEventListener(){}})};
- sc.ranges=distros.map((d,idx)=>({d,idx,start:idx,count:1}));
+ sc.ranges=distros.map((d,idx)=>({d,idx,start:2*idx,count:2}));
  const draw=()=>{vm.runInContext('LampyPowerSchematic.render(view,ranges)',sc);return sc.view.innerHTML};
  const original=copy(distros);
  const linked=draw();
- assert.match(linked,/D1 · Powerlock LOOPED out/);
- assert.match(linked,/D2 · Powerlock LOOPED out/);
+ assert.match(linked,/D1<\/b><small>Powerlock LOOPED out/);
+ assert.match(linked,/D2<\/b><small>Powerlock LOOPED out/);
  assert.equal((linked.match(/class="psRoute"/g)||[]).length,1);
  assert.equal((linked.match(/class="psStage"/g)||[]).length,3);
- assert.equal((linked.match(/class="psBranch psProtection"/g)||[]).length,3);
+ assert.equal((linked.match(/class="psProtection"/g)||[]).length,3);
  assert.equal((linked.match(/class="psBranch psOutput"><span class="psLead"><span class="psCable"/g)||[]).length,3);
  assert(!linked.includes('<table'));assert.deepEqual(copy(distros),original);
  Object.assign(distros[1],{schematicFeed:'direct',breakerList:'12 × RCD 63 A\nMCB <main>'});
  const split=draw();
- assert(!split.includes('D1 · Powerlock LOOPED out'));assert(split.includes('D2 · Powerlock LOOPED out'));
+ assert(!split.includes('D1</b><small>Powerlock LOOPED out'));assert(split.includes('D2</b><small>Powerlock LOOPED out'));
  assert.match(split,/12 × RCD 63 A<\/li><li>MCB &lt;main&gt;/);
  assert.equal((split.match(/class="psRoute"/g)||[]).length,2);
+ assert(linked.includes('Soca 1</b>') && !linked.includes('Soca 0</b>'));
+ optional(distros[0],'True 1');optional(distros[0],'63A 3Ph CEE Form');
+ optional(distros[0],'63A 3Ph CEE Form');
+ sc.powerAuxRowsForRange=()=>[{watts:['200']},{include:true,watts:[]},{watts:[]}];
+ const aux=draw();assert(aux.includes('Aux Out 1</b>') && aux.includes('Aux Out 2</b>'));
+ assert(!aux.includes('Aux Out 3</b>') && !aux.includes('63/3ø Output 1</b>'));
+ distros[0].auxGroups[0].labels[2].bottom='Audio desk';
+ distros[0].outputGroups[0].labels[0].text='Video rack';
+ distros[2].feed={distroId:'D1',outletId:D.outlets(distros[0])[1].id};
+ const active=draw();assert(active.includes('Audio desk') && active.includes('Video rack'));
+ assert(active.includes('63/3ø Output 2</b>') && active.includes('Feeds <a href="#ps-distro-2">D3</a>'));
+
+ // The protection inventory uses installed hardware even when only one way is patched.
+ for (const [i,type] of catalogue.distroType.entries()) {
+   const model=configured(i,'Inventory check');
+   sc.app.distros=[model];sc.ranges=[{d:model,idx:0,start:0,count:1}];
+   assert(type.inputBreakers[0].type==='');
+   for(const output of type.outputs) assert(Array.isArray(output.breakers));
+   for(const amps of [10,16]){
+     model.rcbo=amps+' Amp RCBO';
+     model.breakerList='Existing note';
+     const rendered=draw();
+     assert(rendered.includes('Socapex ways — '+type.socapexes*6+' × RCBO '+amps+'A C 1P+N'));
+     assert(rendered.includes('Existing note') && !rendered.includes('class="psBranch psOutput"'));
+   }
+ }
+ // Older snapshots can read newly filled fields without modifying the saved project.
+ const archived=configured(0,'Archive');sc.app.distros=[archived];sc.ranges=[{d:archived,idx:0,start:0,count:1}];
+ const type=archived.catalogue.type;delete type.outputs[0].breakers;
+ const current=copy(catalogue);sc.distroOptions=current;
+ current.distroType[0].inputBreakers=[{type:'MCCB',currentA:400,poles:'3P'}];
+ const auxDefinition=current.distroType[0].outputs.find(o=>o.connectorOptions?.includes('True 1'));
+ auxDefinition.breakers=[{type:'RCBO',quantity:3,currentA:16,curve:'C',poles:'1P+N',residualCurrentMa:30}];
+ assert(!draw().includes('True 1 —'));
+ optional(archived,'True 1');
+ const before=copy(archived),filled=draw();
+ assert(filled.includes('Input — MCCB 400A 3P'));
+ assert(filled.includes('Socapex ways — 72 × RCBO 16A C 1P+N'));
+ assert(filled.includes('True 1 — 3 × RCBO 16A C 1P+N 30mA'));
+ assert.deepEqual(copy(archived),before);
+ type.inputBreakers=[{type:'RCD',currentA:63}];assert(draw().includes('Input — RCD 63A'));
+
 }
 // Both panes expose only the approved configuration fields, with catalogue output actions.
 for(let i=0;i<5;i++)for(const draft of [false,true]){
