@@ -24,6 +24,18 @@ const LampyPowerSchematic = (() => {
     return cableKey(inputConnector(d)) === 'powerlock3pne';
   }
 
+  function matchesStockBreaker(spec, latest, output) {
+    if (!latest) return false;
+    const type = spec.type === 'Variable RCB with key switch' ? 'Variable RCD with key switch' : spec.type;
+    const quantity = output.optional && spec.quantity === 'installedWays' ? output.quantity : spec.quantity;
+    const amps = spec.currentA === '32 Amp' ? 32 : spec.currentA;
+    const residual = spec.residualCurrentMa === '30mA' ? 30 : spec.residualCurrentMa;
+    return type === latest.type && quantity === latest.quantity && amps === latest.currentA &&
+      (spec.Type ?? spec.curve) === latest.Type && spec.poles === latest.poles &&
+      (residual == null || residual === latest.residualCurrentMa);
+
+  }
+
   function distroBreakers(d, activeConnectors) {
     const saved = d.catalogue?.type;
     const current = distroOptions.distroType.find(type => type.name === (saved?.name || d.type));
@@ -33,14 +45,21 @@ const LampyPowerSchematic = (() => {
     const selectedAmps = parseInt(normaliseRcbo(d.rcbo), 10);
     const lines = new Set();
 
-    function add(section, entries, catalogueEntries) {
+    function add(section, entries, catalogueEntries, output) {
       const filled = list => Array.isArray(list) ? list.filter(spec => typeof spec?.type === 'string' && spec.type.trim()) : [];
       const savedEntries = filled(entries);
-      for (const spec of savedEntries.length ? savedEntries : filled(catalogueEntries)) {
+      const currentEntries = filled(catalogueEntries);
+      let specs = savedEntries.length ? savedEntries : currentEntries;
+      // Only refresh recognised stock protection. A different saved rating is project data.
+      if (current?.name === '72 Way / 12 Socapex' && output && currentEntries.length &&
+          savedEntries.length && savedEntries.every((spec, index) => matchesStockBreaker(spec, currentEntries[index], output))) {
+        specs = currentEntries;
+      }
+      for (const spec of specs) {
         const quantity = spec.quantity === 'installedWays' ? installedWays : spec.quantity;
         const amps = spec.currentA === 'selectedRCBO' ? selectedAmps : spec.currentA;
         const parts = [quantity && quantity + ' ×', spec.type.trim(), amps && amps + 'A',
-          spec.curve, spec.poles, spec.residualCurrentMa && spec.residualCurrentMa + 'mA'];
+          spec.Type ?? spec.curve, spec.poles, spec.residualCurrentMa && spec.residualCurrentMa + 'mA'];
         lines.add(section + ' — ' + parts.filter(Boolean).join(' '));
       }
     }
@@ -55,7 +74,7 @@ const LampyPowerSchematic = (() => {
         connectors.length === (item.connectorOptions || [item.connector]).length &&
         connectors.every(name => (item.connectorOptions || [item.connector]).some(other => cableKey(other) === cableKey(name))));
       const section = output === soca ? 'Socapex ways' : (used.length ? used : connectors).join(' / ');
-      add(section, output.breakers, currentOutput?.breakers);
+      add(section, output.breakers, currentOutput?.breakers, currentOutput);
     }
     if (installedWays && ![...lines].some(line => line.startsWith('Socapex ways — '))) {
       lines.add('Socapex ways — ' + installedWays + ' × RCBO ' + selectedAmps + 'A');

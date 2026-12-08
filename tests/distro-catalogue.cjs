@@ -84,13 +84,59 @@ vm.runInContext(fs.readFileSync(path.join(root,'js/power-schematic.js'),'utf8'),
  distros[2].feed={distroId:'D1',outletId:D.outlets(distros[0])[1].id};
  const active=draw();assert(active.includes('Audio desk') && active.includes('Video rack'));
  assert(active.includes('63/3ø Output 2</b>') && active.includes('Feeds <a href="#ps-distro-2">D3</a>'));
+ for (const device of ['MCB 63A C 3P+N','Variable RCD with key switch']) {
+   const entry='<li>63A 3Ph CEE Form — 1 × '+device+'</li>';
+   assert(!aux.includes(entry),'Unused 63A output should hide '+device);
+   assert(active.includes(entry),'Active 63A output should show '+device);
+ }
+
+ const model72=configured(0,'72-way breaker check');
+ sc.app.distros=[model72];
+ sc.ranges=[{d:model72,idx:0,start:0,count:model72.count}];
+ const auxOutput=optional(model72,'16A CEE Form');
+ const threePhaseOutput=optional(model72,'32A 3Ph CEE Form');
+ model72.outputGroups[0].labels[0].text='Video rack';
+ const socapex=model72.catalogue.type.outputs.find(output=>output.id==='socapex');
+ for(const output of [socapex,auxOutput,threePhaseOutput]) assert.equal(output.breakers[0].residualCurrentMa,30);
+ assert.equal(threePhaseOutput.breakers[0].currentA,32);
+ for(const amps of [10,16]){
+   model72.rcbo=amps+' Amp RCBO';
+   const rendered=draw();
+   const auxRating=auxOutput.breakers[0].currentA;
+   const auxAmps=auxRating==='selectedRCBO'?amps:auxRating;
+   assert(rendered.includes('<li>Socapex ways — 72 × RCBO '+amps+'A C 1P+N 30mA</li>'));
+   assert(rendered.includes('<li>16A CEE Form — '+auxOutput.quantity+' × RCBO '+(auxAmps?auxAmps+'A ':'')+'C 1P+N 30mA</li>'));
+   assert(rendered.includes('<li>32A 3Ph CEE Form — '+threePhaseOutput.quantity+' × RCBO 32A C 3P+N 30mA</li>'));
+ }
+
+ // Reopen earlier stock snapshots with the current protection list; keep project overrides.
+ const output63=optional(model72,'63A 3Ph CEE Form');
+ model72.outputGroups.at(-1).labels[0].text='Tour feed';
+ const variable=output63.breakers.pop();
+ const mcb='<li>63A 3Ph CEE Form — 1 × MCB 63A C 3P+N</li>';
+ const rcd='<li>63A 3Ph CEE Form — 1 × Variable RCD with key switch</li>';
+ socapex.breakers[0].residualCurrentMa='30mA';
+ auxOutput.breakers[0].quantity='installedWays';
+ threePhaseOutput.breakers[0].quantity='installedWays';
+ threePhaseOutput.breakers[0].currentA='32 Amp';
+ const savedBefore=copy(model72);
+ const reopened=draw();
+ for (const line of [mcb,rcd,'32A 3Ph CEE Form — 1 × RCBO 32A','16A CEE Form — 6 × RCBO']) assert(reopened.includes(line));
+ assert(!reopened.includes('30mAmA'));
+ assert.deepEqual(copy(model72),savedBefore);
+ output63.breakers.push({...variable,type:'Variable RCB with key switch'});
+ assert(draw().includes(rcd));
+ output63.breakers[0].currentA=50;
+ assert(draw().includes('MCB 50A C 3P+N') && !draw().includes(mcb));
 
  // The protection inventory uses installed hardware even when only one way is patched.
  for (const [i,type] of catalogue.distroType.entries()) {
    const model=configured(i,'Inventory check');
    sc.app.distros=[model];sc.ranges=[{d:model,idx:0,start:0,count:1}];
-   assert(type.inputBreakers[0].type==='');
-   for(const output of type.outputs) assert(Array.isArray(output.breakers));
+   for(const group of [type.inputBreakers,...type.outputs.map(output=>output.breakers)]) {
+     assert(Array.isArray(group));
+     for(const spec of group) assert(Object.hasOwn(spec,'Type') && !Object.hasOwn(spec,'curve'));
+   }
    for(const amps of [10,16]){
      model.rcbo=amps+' Amp RCBO';
      model.breakerList='Existing note';
@@ -101,11 +147,12 @@ vm.runInContext(fs.readFileSync(path.join(root,'js/power-schematic.js'),'utf8'),
  }
  // Older snapshots can read newly filled fields without modifying the saved project.
  const archived=configured(0,'Archive');sc.app.distros=[archived];sc.ranges=[{d:archived,idx:0,start:0,count:1}];
- const type=archived.catalogue.type;delete type.outputs[0].breakers;
+ const type=archived.catalogue.type;delete type.inputBreakers;
+ for (const output of type.outputs) delete output.breakers;
  const current=copy(catalogue);sc.distroOptions=current;
  current.distroType[0].inputBreakers=[{type:'MCCB',currentA:400,poles:'3P'}];
  const auxDefinition=current.distroType[0].outputs.find(o=>o.connectorOptions?.includes('True 1'));
- auxDefinition.breakers=[{type:'RCBO',quantity:3,currentA:16,curve:'C',poles:'1P+N',residualCurrentMa:30}];
+ auxDefinition.breakers=[{type:'RCBO',quantity:3,currentA:16,Type:'C',poles:'1P+N',residualCurrentMa:30}];
  assert(!draw().includes('True 1 —'));
  optional(archived,'True 1');
  const before=copy(archived),filled=draw();
@@ -113,7 +160,9 @@ vm.runInContext(fs.readFileSync(path.join(root,'js/power-schematic.js'),'utf8'),
  assert(filled.includes('Socapex ways — 72 × RCBO 16A C 1P+N'));
  assert(filled.includes('True 1 — 3 × RCBO 16A C 1P+N 30mA'));
  assert.deepEqual(copy(archived),before);
- type.inputBreakers=[{type:'RCD',currentA:63}];assert(draw().includes('Input — RCD 63A'));
+ type.inputBreakers=[{type:'RCBO',currentA:10,curve:'B'}];
+ assert(draw().includes('Input — RCBO 10A B'));
+ type.inputBreakers[0].Type='D';assert(draw().includes('Input — RCBO 10A D'));
 
 }
 // Both panes expose only the approved configuration fields, with catalogue output actions.

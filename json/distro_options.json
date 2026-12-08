@@ -115,7 +115,7 @@
           "type": "",
           "quantity": null,
           "currentA": null,
-          "curve": "",
+          "Type": "",
           "poles": "",
           "residualCurrentMa": null
         }
@@ -132,9 +132,9 @@
               "type": "RCBO",
               "quantity": "installedWays",
               "currentA": "selectedRCBO",
-              "curve": "C",
+              "Type": "C",
               "poles": "1P+N",
-              "residualCurrentMa": null
+              "residualCurrentMa": 30
             }
           ],
           "feedSupply": false,
@@ -160,12 +160,12 @@
 			"totalCircuits": 6,
 			"breakers": [
 			  {
-			    "type": "",
-			    "quantity": null,
-			    "currentA": null,
-			    "curve": "",
-			    "poles": "",
-			    "residualCurrentMa": null
+			    "type": "RCBO",
+			    "quantity": 6,
+			    "currentA": "selectedRCBO",
+			    "Type": "C",
+			    "poles": "1P+N",
+			    "residualCurrentMa": 30
 			  }
 			],
 			"feedSupply": false,
@@ -186,12 +186,12 @@
           "totalCircuits": 1,
           "breakers": [
             {
-              "type": "",
-              "quantity": null,
-              "currentA": null,
-              "curve": "",
-              "poles": "",
-              "residualCurrentMa": null
+              "type": "RCBO",
+              "quantity": 1,
+              "currentA": 32,
+              "Type": "C",
+              "poles": "3P+N",
+              "residualCurrentMa": 30
             }
           ],
           "phases": 3,
@@ -205,10 +205,18 @@
 			"totalCircuits": 1,
 			"breakers": [
 			  {
-			    "type": "",
-			    "quantity": null,
+			    "type": "MCB",
+			    "quantity": 1,
+			    "currentA": 63,
+			    "Type": "C",
+			    "poles": "3P+N",
+			    "residualCurrentMa": null
+			  },
+			  {
+			    "type": "Variable RCD with key switch",
+			    "quantity": 1,
 			    "currentA": null,
-			    "curve": "",
+			    "Type": "",
 			    "poles": "",
 			    "residualCurrentMa": null
 			  }
@@ -227,7 +235,7 @@
 			    "type": "",
 			    "quantity": null,
 			    "currentA": null,
-			    "curve": "",
+			    "Type": "",
 			    "poles": "",
 			    "residualCurrentMa": null
 			  }
@@ -246,7 +254,7 @@
                 "type": "",
                 "quantity": null,
                 "currentA": null,
-                "curve": "",
+                "Type": "",
                 "poles": "",
                 "residualCurrentMa": null
               }
@@ -271,7 +279,7 @@
           "type": "",
           "quantity": null,
           "currentA": null,
-          "curve": "",
+          "Type": "",
           "poles": "",
           "residualCurrentMa": null
         }
@@ -288,7 +296,7 @@
 			      "type": "RCBO",
 			      "quantity": "installedWays",
 			      "currentA": "selectedRCBO",
-			      "curve": "C",
+			      "Type": "C",
 			      "poles": "1P+N",
 			      "residualCurrentMa": null
 			    }
@@ -319,7 +327,7 @@
 			      "type": "",
 			      "quantity": null,
 			      "currentA": null,
-			      "curve": "",
+			      "Type": "",
 			      "poles": "",
 			      "residualCurrentMa": null
 			    }
@@ -345,7 +353,7 @@
 			      "type": "",
 			      "quantity": null,
 			      "currentA": null,
-			      "curve": "",
+			      "Type": "",
 			      "poles": "",
 			      "residualCurrentMa": null
 			    }
@@ -364,7 +372,7 @@
 			      "type": "",
 			      "quantity": null,
 			      "currentA": null,
-			      "curve": "",
+			      "Type": "",
 			      "poles": "",
 			      "residualCurrentMa": null
 			    }
@@ -383,7 +391,7 @@
               "type": "",
               "quantity": null,
               "currentA": null,
-              "curve": "",
+              "Type": "",
               "poles": "",
               "residualCurrentMa": null
             }
@@ -408,7 +416,7 @@
 		    "type": "",
 		    "quantity": null,
 		    "currentA": null,
-		    "curve": "",
+		    "Type": "",
 		    "poles": "",
 		    "residualCurrentMa": null
 		  }
@@ -425,7 +433,7 @@
 				    "type": "RCBO",
 				    "quantity": "installedWays",
 				    "currentA": "selectedRCBO",
-				    "curve": "C",
+				    "Type": "C",
 				    "poles": "1P+N",
 				    "residualCurrentMa": null
 				  }
@@ -456,7 +464,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -482,7 +490,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -501,7 +509,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -520,7 +528,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -539,7 +547,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -568,7 +576,7 @@
 		    "type": "",
 		    "quantity": null,
 		    "currentA": null,
-		    "curve": "",
+		    "Type": "",
 		    "poles": "",
 		    "residualCurrentMa": null
 		  }
@@ -585,7 +593,7 @@
 				    "type": "RCBO",
 				    "quantity": "installedWays",
 				    "currentA": "selectedRCBO",
-				    "curve": "C",
+				    "Type": "C",
 				    "poles": "1P+N",
 				    "residualCurrentMa": null
 				  }
@@ -616,7 +624,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -642,7 +650,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -661,7 +669,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -680,7 +688,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -699,7 +707,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -728,7 +736,7 @@
 		    "type": "",
 		    "quantity": null,
 		    "currentA": null,
-		    "curve": "",
+		    "Type": "",
 		    "poles": "",
 		    "residualCurrentMa": null
 		  }
@@ -745,7 +753,7 @@
 				    "type": "RCBO",
 				    "quantity": "installedWays",
 				    "currentA": "selectedRCBO",
-				    "curve": "C",
+				    "Type": "C",
 				    "poles": "1P+N",
 				    "residualCurrentMa": null
 				  }
@@ -776,7 +784,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -802,7 +810,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }
@@ -821,7 +829,7 @@
 				    "type": "",
 				    "quantity": null,
 				    "currentA": null,
-				    "curve": "",
+				    "Type": "",
 				    "poles": "",
 				    "residualCurrentMa": null
 				  }

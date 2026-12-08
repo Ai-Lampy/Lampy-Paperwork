@@ -1,3 +1,19 @@
+## V64.10 — 72-way protection in saved projects
+
+- Show current catalogue protection for recognised older 72-way distro entries, including the 63A output’s variable RCD with key switch. Preserve custom breaker ratings in saved projects.
+
+## V64.9 — 72-way distro 63A output protection
+
+- List the variable RCB with key switch alongside the 63A Type C MCB (3P+N) for the active 63A three-phase output.
+
+## V64.8 — 72-way distro breaker data
+
+- Show the six auxiliary breakers and single 32A output breaker separately from the 72 Socapex ways, with each rating’s unit printed once.
+
+## V64.7 — Breaker Type field
+
+- Rename the breaker curve field to `Type` in the distro catalogue. The Power Schematic also reads the previous field in saved projects.
+
 ## V64.6 — Distro breaker specifications
 
 - Add editable input and output breaker specifications to every distro model. Show installed Socapex way protection at the selected 10A or 16A rating alongside manual breaker notes in the Power Schematic.
