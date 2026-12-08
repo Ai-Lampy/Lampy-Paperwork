@@ -110,6 +110,16 @@
   "distroType": [
     {
       "name": "72 Way / 12 Socapex",
+      "inputBreakers": [
+        {
+          "type": "",
+          "quantity": null,
+          "currentA": null,
+          "curve": "",
+          "poles": "",
+          "residualCurrentMa": null
+        }
+      ],
       "outputs": [
         {
           "connector": "Socapex 19-Pin",
@@ -117,6 +127,16 @@
           "quantity": 12,
           "circuitsPerConnector": 6,
           "totalCircuits": 72,
+          "breakers": [
+            {
+              "type": "RCBO",
+              "quantity": "installedWays",
+              "currentA": "selectedRCBO",
+              "curve": "C",
+              "poles": "1P+N",
+              "residualCurrentMa": null
+            }
+          ],
           "feedSupply": false,
           "optional": false,
 		  "outputNaming": {
@@ -138,6 +158,16 @@
 			"quantity": 6,
 			"circuitsPerConnector": 1,
 			"totalCircuits": 6,
+			"breakers": [
+			  {
+			    "type": "",
+			    "quantity": null,
+			    "currentA": null,
+			    "curve": "",
+			    "poles": "",
+			    "residualCurrentMa": null
+			  }
+			],
 			"feedSupply": false,
 			"optional": true,
 			"outputNaming": {
@@ -154,6 +184,16 @@
           "quantity": 1,
           "circuitsPerConnector": null,
           "totalCircuits": 1,
+          "breakers": [
+            {
+              "type": "",
+              "quantity": null,
+              "currentA": null,
+              "curve": "",
+              "poles": "",
+              "residualCurrentMa": null
+            }
+          ],
           "phases": 3,
           "feedSupply": true,
           "optional": true
@@ -163,6 +203,16 @@
 			"quantity": 1,
 			"circuitsPerConnector": null,
 			"totalCircuits": 1,
+			"breakers": [
+			  {
+			    "type": "",
+			    "quantity": null,
+			    "currentA": null,
+			    "curve": "",
+			    "poles": "",
+			    "residualCurrentMa": null
+			  }
+			],
 			"phases": 3,
 			"feedSupply": true,
 			"optional": true
@@ -172,6 +222,16 @@
 			"quantity": 1,
 			"circuitsPerConnector": null,
 			"totalCircuits": 1,
+			"breakers": [
+			  {
+			    "type": "",
+			    "quantity": null,
+			    "currentA": null,
+			    "curve": "",
+			    "poles": "",
+			    "residualCurrentMa": null
+			  }
+			],
 			"phases": 3,
 			"feedSupply": true,
 			"optional": true
@@ -181,6 +241,16 @@
             "quantity": 1,
             "circuitsPerConnector": null,
             "totalCircuits": 1,
+            "breakers": [
+              {
+                "type": "",
+                "quantity": null,
+                "currentA": null,
+                "curve": "",
+                "poles": "",
+                "residualCurrentMa": null
+              }
+            ],
             "phases": 3,
             "feedSupply": true,
             "optional": false
@@ -196,6 +266,16 @@
     },
     {
       "name": "48 Way / 8 Socapex",
+      "inputBreakers": [
+        {
+          "type": "",
+          "quantity": null,
+          "currentA": null,
+          "curve": "",
+          "poles": "",
+          "residualCurrentMa": null
+        }
+      ],
       "outputs": [
 		  {
 			  "connector": "Socapex 19-Pin",
@@ -203,6 +283,16 @@
 			  "quantity": 8,
 			  "circuitsPerConnector": 6,
 			  "totalCircuits": 48,
+			  "breakers": [
+			    {
+			      "type": "RCBO",
+			      "quantity": "installedWays",
+			      "currentA": "selectedRCBO",
+			      "curve": "C",
+			      "poles": "1P+N",
+			      "residualCurrentMa": null
+			    }
+			  ],
 			  "feedSupply": false,
 			  "optional": false,
 			  "outputNaming": {
@@ -224,6 +314,16 @@
 			  "quantity": 6,
 			  "circuitsPerConnector": 1,
 			  "totalCircuits": 6,
+			  "breakers": [
+			    {
+			      "type": "",
+			      "quantity": null,
+			      "currentA": null,
+			      "curve": "",
+			      "poles": "",
+			      "residualCurrentMa": null
+			    }
+			  ],
 			  "feedSupply": false,
 			  "optional": true,
 			  "outputNaming": {
@@ -240,6 +340,16 @@
 			  "quantity": 1,
 			  "circuitsPerConnector": null,
 			  "totalCircuits": 1,
+			  "breakers": [
+			    {
+			      "type": "",
+			      "quantity": null,
+			      "currentA": null,
+			      "curve": "",
+			      "poles": "",
+			      "residualCurrentMa": null
+			    }
+			  ],
 			  "phases": 3,
 			  "feedSupply": true,
 			  "optional": true
@@ -249,6 +359,16 @@
 			  "quantity": 1,
 			  "circuitsPerConnector": null,
 			  "totalCircuits": 1,
+			  "breakers": [
+			    {
+			      "type": "",
+			      "quantity": null,
+			      "currentA": null,
+			      "curve": "",
+			      "poles": "",
+			      "residualCurrentMa": null
+			    }
+			  ],
 			  "phases": 3,
 			  "feedSupply": true,
 			  "optional": true
@@ -258,6 +378,16 @@
           "quantity": 1,
           "circuitsPerConnector": null,
           "totalCircuits": 1,
+          "breakers": [
+            {
+              "type": "",
+              "quantity": null,
+              "currentA": null,
+              "curve": "",
+              "poles": "",
+              "residualCurrentMa": null
+            }
+          ],
           "phases": 3,
           "feedSupply": true,
           "optional": false
@@ -273,6 +403,16 @@
     },
 	{
 		"name": "36 Way / 6 Socapex",
+		"inputBreakers": [
+		  {
+		    "type": "",
+		    "quantity": null,
+		    "currentA": null,
+		    "curve": "",
+		    "poles": "",
+		    "residualCurrentMa": null
+		  }
+		],
 		"outputs": [
 			{
 				"connector": "Socapex 19-Pin",
@@ -280,6 +420,16 @@
 				"quantity": 6,
 				"circuitsPerConnector": 6,
 				"totalCircuits": 36,
+				"breakers": [
+				  {
+				    "type": "RCBO",
+				    "quantity": "installedWays",
+				    "currentA": "selectedRCBO",
+				    "curve": "C",
+				    "poles": "1P+N",
+				    "residualCurrentMa": null
+				  }
+				],
 				"feedSupply": false,
 				"optional": false,
 				"outputNaming": {
@@ -301,6 +451,16 @@
 				"quantity": 3,
 				"circuitsPerConnector": 1,
 				"totalCircuits": 3,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"feedSupply": false,
 				"optional": true,
 				"outputNaming": {
@@ -317,6 +477,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": true
@@ -326,6 +496,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": true
@@ -335,6 +515,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": true
@@ -344,6 +534,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": false
@@ -363,6 +563,16 @@
 	},
 	{
 		"name": "24 Way / 4 Socapex",
+		"inputBreakers": [
+		  {
+		    "type": "",
+		    "quantity": null,
+		    "currentA": null,
+		    "curve": "",
+		    "poles": "",
+		    "residualCurrentMa": null
+		  }
+		],
 		"outputs": [
 			{
 				"connector": "Socapex 19-Pin",
@@ -370,6 +580,16 @@
 				"quantity": 4,
 				"circuitsPerConnector": 6,
 				"totalCircuits": 24,
+				"breakers": [
+				  {
+				    "type": "RCBO",
+				    "quantity": "installedWays",
+				    "currentA": "selectedRCBO",
+				    "curve": "C",
+				    "poles": "1P+N",
+				    "residualCurrentMa": null
+				  }
+				],
 				"feedSupply": false,
 				"optional": false,
 				"outputNaming": {
@@ -391,6 +611,16 @@
 				"quantity": 3,
 				"circuitsPerConnector": 1,
 				"totalCircuits": 3,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"feedSupply": false,
 				"optional": true,
 				"outputNaming": {
@@ -407,6 +637,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": true
@@ -416,6 +656,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": true
@@ -425,6 +675,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": true
@@ -434,6 +694,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": false
@@ -453,6 +723,16 @@
 	},
 	{
 		"name": "12 Way / 2 Socapex",
+		"inputBreakers": [
+		  {
+		    "type": "",
+		    "quantity": null,
+		    "currentA": null,
+		    "curve": "",
+		    "poles": "",
+		    "residualCurrentMa": null
+		  }
+		],
 		"outputs": [
 			{
 				"connector": "Socapex 19-Pin",
@@ -460,6 +740,16 @@
 				"quantity": 2,
 				"circuitsPerConnector": 6,
 				"totalCircuits": 12,
+				"breakers": [
+				  {
+				    "type": "RCBO",
+				    "quantity": "installedWays",
+				    "currentA": "selectedRCBO",
+				    "curve": "C",
+				    "poles": "1P+N",
+				    "residualCurrentMa": null
+				  }
+				],
 				"feedSupply": false,
 				"optional": false,
 				"outputNaming": {
@@ -481,6 +771,16 @@
 				"quantity": 3,
 				"circuitsPerConnector": 1,
 				"totalCircuits": 3,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"feedSupply": false,
 				"optional": true,
 				"outputNaming": {
@@ -497,6 +797,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": true
@@ -506,6 +816,16 @@
 				"quantity": 1,
 				"circuitsPerConnector": null,
 				"totalCircuits": 1,
+				"breakers": [
+				  {
+				    "type": "",
+				    "quantity": null,
+				    "currentA": null,
+				    "curve": "",
+				    "poles": "",
+				    "residualCurrentMa": null
+				  }
+				],
 				"phases": 3,
 				"feedSupply": true,
 				"optional": true
