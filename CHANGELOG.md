@@ -1,3 +1,7 @@
+## V64.4 — Colour-only Socapex fields
+
+- Paint each Power Calcs Socapex swatch separately from its editable colour name, including during selection and clearing.
+
 ## V64.3 — Socapex colour swatches
 
 - Show only the selected colour in Power Calcs Socapex swatches, including while the colour picker is open.
