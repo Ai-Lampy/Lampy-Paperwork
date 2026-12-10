@@ -293,30 +293,6 @@
       ],
       "sourceSha256": "ff73a12c1e3ea44b37b712cd1a65e698c037856b9be450c41df7f627b2b5cc98"
     },
-    "images/fixtures/generic/2-lite-mole.png": {
-      "sha256": "4fd5654e7fa2f638fcfd2723aac9860db8659e3dcf1e7c68c10b310cc7b65d02",
-      "fixtures": [
-        {
-          "manufacturer": "Generic",
-          "fixture": "2-Lite Mole"
-        }
-      ],
-      "sourceSha256": "85f32c4364d0100fffe70321a61edfc55da234b34b45f0d22369146edc8e03e1"
-    },
-    "images/fixtures/generic/4-lite-mole--8-lite-mole.png": {
-      "sha256": "7c1259b1dd610acb27746dcd98fa76ff310bff2b7128ab4c74b435b7da909acd",
-      "fixtures": [
-        {
-          "manufacturer": "Generic",
-          "fixture": "4-Lite Mole"
-        },
-        {
-          "manufacturer": "Generic",
-          "fixture": "8-Lite Mole"
-        }
-      ],
-      "sourceSha256": "14bb1581d4a2b4ea74f073985e2c893800691d8ab0d81a4f6f2b5e67f880b0dd"
-    },
     "images/fixtures/generic/generic-rgb--rgbw.png": {
       "sha256": "f8a91cef335d697274d31273871dc3344cbb646811707f82e32096174ee9cb50",
       "fixtures": [
@@ -8343,6 +8319,48 @@
         }
       ],
       "productPage": "https://roxxlight.com/neo-mini/"
+    },
+    "https://richardmartinlighting.co.uk/wp-content/uploads/2lite7x8280x320.jpg": {
+      "sha256": "4fd5654e7fa2f638fcfd2723aac9860db8659e3dcf1e7c68c10b310cc7b65d02",
+      "sourceSha256": "85f32c4364d0100fffe70321a61edfc55da234b34b45f0d22369146edc8e03e1",
+      "fixtures": [
+        {
+          "manufacturer": "Generic",
+          "fixture": "2-Lite Mole"
+        }
+      ],
+      "productPage": "https://richardmartinlighting.co.uk/2-light-molefay/"
+    },
+    "https://static.wixstatic.com/media/cf9a35_378e4acfa54643aea8d834825c3be202~mv2.jpg/v1/fill/w_406,h_355,al_c,lg_1,q_80,enc_avif,quality_auto/4_lite_linear.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "Generic",
+          "fixture": "4-Lite Linear Mole"
+        }
+      ],
+      "productPage": "https://www.coloursound.com/4-lite-linear-molefay"
+    },
+    "https://enlx.co.uk/wptemp/wp-content/uploads/2024/05/Blinder_4lite.jpg": {
+      "sha256": "7c1259b1dd610acb27746dcd98fa76ff310bff2b7128ab4c74b435b7da909acd",
+      "sourceSha256": "14bb1581d4a2b4ea74f073985e2c893800691d8ab0d81a4f6f2b5e67f880b0dd",
+      "fixtures": [
+        {
+          "manufacturer": "Generic",
+          "fixture": "4-Lite Mole"
+        }
+      ],
+      "productPage": "https://enlx.co.uk/product/hire/b-lighting/effect-special/thomas-4-lite-molefay/"
+    },
+    "https://richardmartinlighting.co.uk/wp-content/uploads/8-light-molefay-b.jpg": {
+      "sha256": "7c1259b1dd610acb27746dcd98fa76ff310bff2b7128ab4c74b435b7da909acd",
+      "sourceSha256": "14bb1581d4a2b4ea74f073985e2c893800691d8ab0d81a4f6f2b5e67f880b0dd",
+      "fixtures": [
+        {
+          "manufacturer": "Generic",
+          "fixture": "8-Lite Mole"
+        }
+      ],
+      "productPage": "https://richardmartinlighting.co.uk/8-light-molefay-2/"
     }
   }
 }

@@ -38,7 +38,19 @@ c.mvrSafeGeometryXml=()=>'';c.fixtureInfoDefinitionCache=new Map();c.fixtureInfo
  c.fixtureInfoLibraryEntry=()=>fixture;
  let release;let fetches=0;c.fetchJSONWithFallback=()=>{fetches++;return new Promise(resolve=>{release=resolve})};const one=c.loadFixtureInfoDefinition('shared.json'),two=c.loadFixtureInfoDefinition('shared.json');assert.equal(fetches,1,'concurrent views share one request');release(info.detail);assert.equal(await one,await two);
  c.fetchJSONWithFallback=async()=>{throw Error('offline')};await assert.rejects(c.loadFixtureInfoDefinition('retry.json'),/offline/);assert(!c.fixtureInfoDefinitionCache.has('retry.json'),'a failed request can be retried');c.fetchJSONWithFallback=async()=>info.detail;assert.equal(await c.loadFixtureInfoDefinition('retry.json'),info.detail);
- const host={innerHTML:''};c.$=()=>host;c.escapeHtml=String;c.escapeAttr=String;c.fixtureProductPageUrl=()=>'';c.fixtureInfoHeroMarkup=(name,identity,source,media)=>media;c.gdtfModePanelMarkup=()=>'';vm.runInContext(source('renderGdtfFixtureInfo'),c);c.renderGdtfFixtureInfo(info.detail,info);assert(host.innerHTML.includes(info.image));assert(host.innerHTML.includes('20 Ch'));assert(!host.innerHTML.includes('Wheels'));assert(!host.innerHTML.includes('gdtfSlot'));
+ const host={innerHTML:''};c.$=()=>host;c.escapeHtml=String;c.escapeAttr=String;c.URL=URL;vm.runInContext(source('fixtureProductPageUrl'),c);c.fixtureInfoHeroMarkup=(name,identity,source,media)=>media;c.gdtfModePanelMarkup=()=>'';vm.runInContext(source('renderGdtfFixtureInfo'),c);c.renderGdtfFixtureInfo(info.detail,info);assert(host.innerHTML.includes(info.image));assert(host.innerHTML.includes('20 Ch'));assert(!host.innerHTML.includes('Wheels'));assert(!host.innerHTML.includes('gdtfSlot'));
+ const expectedPage='https://www.fineart-light.com/fine-407-wash';
+ for(const state of [preview,info]){
+  assert.equal(state.productPage,expectedPage);
+  c.renderGdtfFixtureInfo(state.detail,{...state,image:''});
+  assert(host.innerHTML.includes('href="'+expectedPage+'"'),'the Product Page works without a photo during both loads');
+ }
+ c.renderGdtfFixtureInfo(info.detail,{...info,productPage:''});
+ assert(host.innerHTML.includes('aria-disabled="true"'));
+ const roxx=JSON.parse(fs.readFileSync(path.join(root,'json/fixtures/roxx.json'))).fixtures;
+ for(const [model,slug] of [['Cluster B2 FC','cluster-b2-fc'],['CLUSTER B4-FC','cluster-b4-fc']]){
+  assert.equal(roxx.find(f=>f.fixture===model).productPage,'https://roxxlight.com/'+slug+'/');
+ }
  assert(!source('openFixtureInfoModal').includes('unzip'));assert(!source('downloadFixturePatchMvr').includes('loadRepository'));
  for(const name of ['gdtfModePanelMarkup','gdtfModePanelContents','toggleGdtfModeDetails'])vm.runInContext(source(name),c);
  c.renderGdtfFixtureInfo(info.detail,info);assert(!host.innerHTML.includes('<table'),'collapsed modes do not build channel tables');

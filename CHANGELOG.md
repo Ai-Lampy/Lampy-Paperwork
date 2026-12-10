@@ -1,3 +1,11 @@
+## V64.34 — Fixture Information product page links
+
+- Link Fixture Information to model-specific manufacturer and supplier pages, including fixtures with shared photos or no photo.
+
+## V64.33 — Generic Mole blinder photos
+
+- Add verified supplier photos for the 2-Lite, 4-Lite Linear, 4-Lite and 8-Lite Mole blinders.
+
 ## V64.32 — Approved fixture photo updates
 
 - Add 29 approved photos from the manufacturer and lighting supplier galleries for ARRI, ETC, GLP, Robe and Roxx, including Robe MolyPATT, onePATT, picklePATT, Scan 575XT and SilverScan.

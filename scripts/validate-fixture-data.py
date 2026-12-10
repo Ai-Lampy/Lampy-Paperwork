@@ -3,6 +3,7 @@ import argparse, hashlib, json, pathlib, re, zipfile, xml.etree.ElementTree as E
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Media hosts used by the reviewed manufacturer and supplier product galleries.
 PHOTO_CDNS = {
+    ('coloursound.com', 'static.wixstatic.com'): '/media/cf9a35_',
     ('gearsource.com', 'sharetribe.imgix.net'): '/653f6985-d80a-45ef-b0d6-9412d2305b81/',
     ('accled.fr', 'static.wixstatic.com'): '/media/178194_',
     ('hs-hire.co.uk', 'i0.wp.com'): '/www.hs-hire.co.uk/wp-content/uploads/',
