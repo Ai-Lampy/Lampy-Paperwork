@@ -195,13 +195,14 @@
         }
       },
       "shortName": "B-Eye K20",
-      "image": "images/fixtures/clay-paky/b-eye-k20.png",
+      "image": "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_Aleda_B-EYE_K20.jpg",
       "details": "json/fixture-details/clay-paky/b-eye-k20.json",
       "provenance": {
         "fileName": "Clay_Paky@Aleda_B-EYE_K20@ClayPaky_Official_File_Fw_Ver_2_26_002.gdtf",
         "sha256": "ff6d3467a82ac27096f46be6412519a0bccc0aa7bdd09eddf50db0a3b2229e41",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "clay-paky/b-eye-k20.png"
     },
     {
       "fixture": "B-Eye K25",
@@ -240,13 +241,14 @@
         }
       },
       "shortName": "B-Eye K25",
-      "image": "images/fixtures/clay-paky/b-eye-k25.png",
+      "image": "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_HY_B-EYE_K25.jpg",
       "details": "json/fixture-details/clay-paky/b-eye-k25.json",
       "provenance": {
         "fileName": "Clay_Paky@HY_B-EYE_K25@ClayPaky_Official_File_Fw_Ver_2_26_002.gdtf",
         "sha256": "eb91ef3aaab455afbd807a6cc083ac11c191e59182951edd0c6e7dfb4970411f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "clay-paky/b-eye-k25.png"
     },
     {
       "fixture": "CP Omnia L",
@@ -267,9 +269,10 @@
         }
       },
       "shortName": "CP Omnia L",
-      "image": "images/fixtures/clay-paky/cp-omnia-l.jpg",
+      "image": "https://www.claypaky.it/wp-content/uploads/2026/10/Claypaky_CP_Omnia_L.jpg",
       "details": "",
-      "productPage": "https://www.claypaky.it/products/cp-omnia-l/"
+      "productPage": "https://www.claypaky.it/products/cp-omnia-l/",
+      "previousImage": "clay-paky/cp-omnia-l.jpg"
     },
     {
       "fixture": "Cyclop L",
@@ -286,9 +289,10 @@
         }
       },
       "shortName": "Cyclop L",
-      "image": "images/fixtures/clay-paky/cyclop-l.jpg",
+      "image": "https://www.claypaky.it/wp-content/uploads/2026/10/Claypaky_Cyclop_L.jpg",
       "details": "",
-      "productPage": "https://www.claypaky.it/products/cyclop-l/"
+      "productPage": "https://www.claypaky.it/products/cyclop-l/",
+      "previousImage": "clay-paky/cyclop-l.jpg"
     },
     {
       "fixture": "HY B-Eye K15",
@@ -333,27 +337,27 @@
       "modes": {
         "106 DMX": {
           "channels": 37,
-          "parameters": null
+          "parameters": 36
         },
         "Shape Freq": {
           "channels": 36,
-          "parameters": null
+          "parameters": 29
         },
         "Shape": {
           "channels": 35,
-          "parameters": null
+          "parameters": 28
         },
         "Standard Freq": {
           "channels": 22,
-          "parameters": null
+          "parameters": 15
         },
         "Standard": {
           "channels": 21,
-          "parameters": null
+          "parameters": 14
         },
         "Pixel RGBW": {
           "channels": 76,
-          "parameters": null
+          "parameters": 76
         }
       },
       "shortName": "HY B-Eye K15 Aqua",
@@ -449,13 +453,14 @@
         }
       },
       "shortName": "Scenius Unico",
-      "image": "images/fixtures/clay-paky/scenius-unico.png",
+      "image": "https://niclen.de/wp-content/uploads/2026/03/10025-1024x1024.webp",
       "details": "json/fixture-details/clay-paky/scenius-unico.json",
       "provenance": {
         "fileName": "Clay_Paky@Scenius_Unico@fixed_shaper_rot_and_grandmaster_-_still_needs_colorwheelfix.gdtf",
         "sha256": "7d785e84c4540aa3222dbf085d391173d2e1a267bc75d7fbfb4b70b8db325a60",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "clay-paky/scenius-unico.png"
     },
     {
       "fixture": "Sharpy",
@@ -521,13 +526,14 @@
         }
       },
       "shortName": "Sharpy Wash",
-      "image": "images/fixtures/clay-paky/sharpy-wash.png",
+      "image": "https://niclen.de/wp-content/uploads/2026/03/10023.webp",
       "details": "json/fixture-details/clay-paky/sharpy-wash.json",
       "provenance": {
         "fileName": "Clay_Paky@Sharpy_Wash_330@ClayPaky_FW_2_25_006.gdtf",
         "sha256": "5c9ff65d21ed1e7ed367d9d9746d31b965363dff479f307b4556bcf3ed8807d8",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "clay-paky/sharpy-wash.png"
     },
     {
       "fixture": "Sharpy X Frame",
@@ -663,9 +669,10 @@
         }
       },
       "shortName": "Ultimo Smart",
-      "image": "images/fixtures/clay-paky/ultimo-smart.jpg",
+      "image": "https://www.claypaky.it/wp-content/uploads/2026/10/Claypaky_UltimoSmart.jpg",
       "details": "",
-      "productPage": "https://www.claypaky.it/products/ultimo-smart/"
+      "productPage": "https://www.claypaky.it/products/ultimo-smart/",
+      "previousImage": "clay-paky/ultimo-smart.jpg"
     },
     {
       "fixture": "Volero Cube",
@@ -817,13 +824,14 @@
         }
       },
       "shortName": "Xtylos",
-      "image": "images/fixtures/clay-paky/xtylos.png",
+      "image": "https://art-complex.ru/products_pictures/clay-paky-xtylos-10474-B.jpg",
       "details": "json/fixture-details/clay-paky/xtylos.json",
       "provenance": {
         "fileName": "Clay_Paky@XTYLOS@Power_in,_Defalt_Values_by_Gobo_1_and_Reset_changed.gdtf",
         "sha256": "0dd4bf1dc7505718663d68b1cf0a34efde8c5d0caee423b8cc6fc1835b349917",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "clay-paky/xtylos.png"
     }
   ]
 }

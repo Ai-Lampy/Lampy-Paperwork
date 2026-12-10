@@ -78,13 +78,14 @@
         }
       },
       "shortName": "P-6",
-      "image": "images/fixtures/sgm/p-6.png",
+      "image": "https://party-mieten.de/uploads/2019/06/0809_Scheinwerfer_outdoor_SGM_P6_1_Verleih.jpg",
       "details": "json/fixture-details/sgm/p-6.json",
       "provenance": {
         "fileName": "SGM_Light@P-6@Rev_C.gdtf",
         "sha256": "d2812e1f9399d67a79ab5c25ee5ddeef920fe1b6bf55b93ace1cf206753f6183",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "sgm/p-6.png"
     },
     {
       "fixture": "Q-8",
@@ -133,13 +134,14 @@
         }
       },
       "shortName": "Q-8",
-      "image": "images/fixtures/sgm/q-8.png",
+      "image": "https://magic-medientechnik.de/site/assets/files/2156/sgm-q8.700x0.jpg",
       "details": "json/fixture-details/sgm/q-8.json",
       "provenance": {
         "fileName": "SGM_Light@Q-8@Rev_D.gdtf",
         "sha256": "5a92629eaf15b5aa0439c44b0da7d46cb7d0653cf0d81036199865a4a5665e77",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "sgm/q-8.png"
     }
   ]
 }

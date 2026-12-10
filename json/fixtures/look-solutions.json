@@ -13,13 +13,14 @@
         }
       },
       "shortName": "Unique 2.1",
-      "image": "images/fixtures/look-solutions/look-solutions-unique-2-1.png",
+      "image": "https://www.looksolutions.com/uploads/produkte/Unique2-1-Side.jpg",
       "details": "json/fixture-details/look-solutions/look-solutions-unique-2-1.json",
       "provenance": {
         "fileName": "Look_Solutions@Look_Solutions_Unique_2_1@Adjusted_-_Added_Channel_Sets.gdtf",
         "sha256": "a6788d49c2a8b63f392da470406abfa24cc33d5a795b5ddc8911266f0bc75273",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "look-solutions/look-solutions-unique-2-1.png"
     },
     {
       "fixture": "Viper",

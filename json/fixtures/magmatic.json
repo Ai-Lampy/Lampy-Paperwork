@@ -28,13 +28,14 @@
         }
       },
       "shortName": "Par-50",
-      "image": "images/fixtures/magmatic/prisma-par-50.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/b59bb485c76f145e0cfb810a9db9ba5a2d057c73_PSP050__IMG__001__0a85addfb2d1.jpg?v=1776815302&width=1200",
       "details": "json/fixture-details/magmatic/prisma-par-50.json",
       "provenance": {
         "fileName": "Magmatic@Prisma_Par_50@2024-03-09_First_Release.gdtf",
         "sha256": "32525d5d13933ba546057f92b48a1b943469dcbb27cf95dcef13710b4e172143",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "magmatic/prisma-par-50.png"
     },
     {
       "fixture": "Sidewinder",
@@ -58,7 +59,7 @@
         }
       },
       "shortName": "Sidewinder",
-      "image": "",
+      "image": "https://www.elationlighting.com/cdn/shop/files/2c7bc06e9e928caf5a165723910a6c0eca7bf4b4_RSS160__IMG__001__c4325866ba09.jpg?v=1776815026&width=1200",
       "details": "json/fixture-details/magmatic/sidewinder.json",
       "provenance": {
         "fileName": "Magmatic@SIDEWINDER@25-27-06_First_Release.gdtf",

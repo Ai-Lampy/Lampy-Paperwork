@@ -168,13 +168,14 @@
       "shortName": "Cluster B2 FC",
       "watts": 600.0,
       "weight": 16.5,
-      "image": "images/fixtures/roxx/cluster-b2-fc.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2022/03/Cluster-B2FC-800x800-2.jpg",
       "details": "json/fixture-details/roxx/cluster-b2-fc.json",
       "provenance": {
         "fileName": "ROXX@CLUSTER_B2-FC@TW_B_08082023.gdtf",
         "sha256": "970489c84b1d78f70d360e60cd9b5d83eed33f6fe9c9a45cbe75b8782d063f90",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/cluster-b2-fc.png"
     },
     {
       "fixture": "CLUSTER B2-W",
@@ -218,13 +219,14 @@
         }
       },
       "shortName": "Cluster B2-W",
-      "image": "images/fixtures/roxx/cluster-b2-w.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2022/03/Cluster-B2W-800x800-1.jpg",
       "details": "json/fixture-details/roxx/cluster-b2-w.json",
       "provenance": {
         "fileName": "ROXX@CLUSTER_B2-W@TW_B_08082023.gdtf",
         "sha256": "762724b5db190868a6a33c029ed9bd7d486659cfa9943595a52a196b8a270101",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/cluster-b2-w.png"
     },
     {
       "fixture": "CLUSTER B4-FC",
@@ -323,13 +325,14 @@
         }
       },
       "shortName": "Cluster B4-FC",
-      "image": "images/fixtures/roxx/cluster-b4-fc.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2022/03/Cluster-B4FC-800x800-1.jpg",
       "details": "json/fixture-details/roxx/cluster-b4-fc.json",
       "provenance": {
         "fileName": "ROXX@CLUSTER_B4-FC@TW_A_07082023.gdtf",
         "sha256": "24850b8a944374aa33e20ecacbe26d0c926d982bf702d9ab0c423feb4c7788b3",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/cluster-b4-fc.png"
     },
     {
       "fixture": "CLUSTER B4-W",
@@ -378,13 +381,14 @@
         }
       },
       "shortName": "Cluster B4-W",
-      "image": "images/fixtures/roxx/cluster-b4-w.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2022/03/Cluster-B4W-800x800-1.jpg",
       "details": "json/fixture-details/roxx/cluster-b4-w.json",
       "provenance": {
         "fileName": "ROXX@CLUSTER_B4-W@TW_B_08082023.gdtf",
         "sha256": "51b3c7887f9bbe004950eae1bb531d144ca4c6a2477fe30e3c378c77146b1152",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/cluster-b4-w.png"
     },
     {
       "fixture": "Cluster S1",
@@ -816,13 +820,14 @@
         }
       },
       "shortName": "Key K36",
-      "image": "images/fixtures/roxx/key-k36.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2026/07/ROXX-K36.jpg",
       "details": "json/fixture-details/roxx/key-k36.json",
       "provenance": {
         "fileName": "ROXX@Key_K36@RX_A_29062026.gdtf",
         "sha256": "7aa441f82542e28d62734dc48306fbf87986b37952d3893fbb5a8cd6054e3c69",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/key-k36.png"
     },
     {
       "fixture": "Neo",
@@ -1153,24 +1158,34 @@
       "modes": {
         "1CH Mode 8bit": {
           "channels": 1,
-          "parameters": null
+          "parameters": 1,
+          "sourceMode": "1CH Mode 8bit"
         },
         "2CH Mode 16bit": {
           "channels": 2,
-          "parameters": null
+          "parameters": 1,
+          "sourceMode": "2CH Mode 16bit"
         },
         "3CH Strobe Mode 8bit": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3,
+          "sourceMode": "3CH Strobe Mode 8bit"
         },
         "4CH Mode 16bit": {
           "channels": 4,
-          "parameters": null
+          "parameters": 3,
+          "sourceMode": "4CH Mode 16bit"
         }
       },
       "shortName": "Show DL",
-      "image": "",
-      "details": ""
+      "image": "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png",
+      "details": "json/fixture-details/roxx/show-daylight.json",
+      "provenance": {
+        "fileName": "ROXX@Show_Daylight@RX_C_02022026.gdtf",
+        "sha256": "0cfa51de7d28ac22d9ded1433795422eb43f09cdb2b9a870e1962d4b5b644f16",
+        "extractedAt": "2026-12-10",
+        "shareRevisionId": 127037
+      }
     },
     {
       "fixture": "Show FC",
@@ -1179,56 +1194,78 @@
       "modes": {
         "3CH CCT": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3,
+          "sourceMode": "3CH CCT"
         },
         "3CH RGB": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3,
+          "sourceParameters": 4,
+          "sourceMode": "3CH RGB"
         },
         "6CH RGB": {
           "channels": 6,
-          "parameters": null
+          "parameters": 3,
+          "sourceParameters": 4,
+          "sourceMode": "6CH RGB"
         },
         "9CH RGB": {
           "channels": 9,
-          "parameters": null
+          "parameters": 9,
+          "sourceMode": "9CH RGB"
         },
         "11CH RGB": {
           "channels": 11,
-          "parameters": null
+          "parameters": 11,
+          "sourceMode": "11CH RGB"
         },
         "14CH RGB": {
           "channels": 14,
-          "parameters": null
+          "parameters": 10,
+          "sourceMode": "14CH RGB"
         },
         "4CH Direct": {
           "channels": 4,
-          "parameters": null
+          "parameters": 4,
+          "sourceParameters": 5,
+          "sourceMode": "4CH Direct"
         },
         "8CH Direct": {
           "channels": 8,
-          "parameters": null
+          "parameters": 4,
+          "sourceParameters": 5,
+          "sourceMode": "8CH Direct"
         },
         "11CH Direct": {
           "channels": 11,
-          "parameters": null
+          "parameters": 11,
+          "sourceMode": "11CH Direct"
         },
         "16CH Direct": {
           "channels": 16,
-          "parameters": null
+          "parameters": 11,
+          "sourceMode": "16CH Direct"
         },
         "3CH HSI": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3,
+          "sourceMode": "3CH HSI"
         },
         "10CH HSI": {
           "channels": 10,
-          "parameters": null
+          "parameters": 9,
+          "sourceMode": "10CH HSI"
         }
       },
       "shortName": "Show FC",
-      "image": "",
-      "details": ""
+      "image": "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png",
+      "details": "json/fixture-details/roxx/show-fc.json",
+      "provenance": {
+        "fileName": "ROXX@Show_FC@RX_D_02022026.gdtf",
+        "sha256": "f3fae36abdfb80196155fdffd49dbbc70145574b41465c56ca8fc3cc063a48cd",
+        "extractedAt": "2026-12-10",
+        "shareRevisionId": 127040
+      }
     },
     {
       "fixture": "Show MAXX TWplus Narrow",
@@ -1312,24 +1349,34 @@
       "modes": {
         "1CH Mode 8bit": {
           "channels": 1,
-          "parameters": null
+          "parameters": 1,
+          "sourceMode": "1CH Mode 8bit"
         },
         "2CH Mode 16bit": {
           "channels": 2,
-          "parameters": null
+          "parameters": 1,
+          "sourceMode": "2CH Mode 16bit"
         },
         "3CH Strobe Mode 8bit": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3,
+          "sourceMode": "3CH Strobe Mode 8bit"
         },
         "4CH Mode 16bit": {
           "channels": 4,
-          "parameters": null
+          "parameters": 3,
+          "sourceMode": "4CH Mode 16bit"
         }
       },
       "shortName": "Show Tungsten",
-      "image": "",
-      "details": ""
+      "image": "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png",
+      "details": "json/fixture-details/roxx/show-tungsten.json",
+      "provenance": {
+        "fileName": "ROXX@Show_Tungsten@RX_C_02022026.gdtf",
+        "sha256": "c21f0b309b81d5d941c80962db531ab99cc8ab3cd8ea429db6b810f06d935ede",
+        "extractedAt": "2026-12-10",
+        "shareRevisionId": 127398
+      }
     },
     {
       "fixture": "Show TWPlus",
@@ -1338,56 +1385,78 @@
       "modes": {
         "3CH CCT": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3,
+          "sourceMode": "3CH CCT"
         },
         "3CH RGB": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3,
+          "sourceParameters": 4,
+          "sourceMode": "3CH RGB"
         },
         "6CH RGB": {
           "channels": 6,
-          "parameters": null
+          "parameters": 3,
+          "sourceParameters": 4,
+          "sourceMode": "6CH RGB"
         },
         "9CH RGB": {
           "channels": 9,
-          "parameters": null
+          "parameters": 9,
+          "sourceMode": "9CH RGB"
         },
         "11CH RGB": {
           "channels": 11,
-          "parameters": null
+          "parameters": 11,
+          "sourceMode": "11CH RGB"
         },
         "14CH RGB": {
           "channels": 14,
-          "parameters": null
+          "parameters": 10,
+          "sourceMode": "14CH RGB"
         },
         "6CH Direct": {
           "channels": 6,
-          "parameters": null
+          "parameters": 6,
+          "sourceParameters": 7,
+          "sourceMode": "6CH Direct"
         },
         "12CH Direct": {
           "channels": 12,
-          "parameters": null
+          "parameters": 6,
+          "sourceParameters": 7,
+          "sourceMode": "12CH Direct"
         },
         "13CH Direct": {
           "channels": 13,
-          "parameters": null
+          "parameters": 13,
+          "sourceMode": "13CH Direct"
         },
         "20CH Direct": {
           "channels": 20,
-          "parameters": null
+          "parameters": 13,
+          "sourceMode": "20CH Direct"
         },
         "3CH HSI": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3,
+          "sourceMode": "3CH HSI"
         },
         "10CH HSI": {
           "channels": 10,
-          "parameters": null
+          "parameters": 9,
+          "sourceMode": "10CH HSI"
         }
       },
       "shortName": "Show TW+",
-      "image": "",
-      "details": ""
+      "image": "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png",
+      "details": "json/fixture-details/roxx/show-twplus.json",
+      "provenance": {
+        "fileName": "ROXX@Show_TWPlus@RX_D_02022026.gdtf",
+        "sha256": "adf82ecea5333aff4d7697cef09d48961fbb9d63109e5c19aac31deac280c563",
+        "extractedAt": "2026-12-10",
+        "shareRevisionId": 127042
+      }
     }
   ]
 }

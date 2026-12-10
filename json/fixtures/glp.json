@@ -13,13 +13,14 @@
         }
       },
       "shortName": "FR1",
-      "image": "images/fixtures/glp/impression-fr1.png",
+      "image": "https://glp.de/templates/yootheme/cache/fc/impression-FR1_Header-fc352e6e.webp",
       "details": "json/fixture-details/glp/impression-fr1.json",
       "provenance": {
         "fileName": "GLP@impression_FR1@20250326_FR1_byRG_prelimV2.gdtf",
         "sha256": "da8fb7ca7ac85b0b3b63a7b015d7611665ea42eea8f3a6fe7fc96147cb76a925",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-fr1.png"
     },
     {
       "fixture": "impression FR10 Bar",
@@ -52,13 +53,14 @@
         }
       },
       "shortName": "FR10 Bar",
-      "image": "images/fixtures/glp/impression-fr10-bar.png",
+      "image": "https://glp.de/templates/yootheme/cache/f6/impression-FR10-Bar_Header2-f63b9f13.webp",
       "details": "json/fixture-details/glp/impression-fr10-bar.json",
       "provenance": {
         "fileName": "GLP@impression_FR10_Bar@20260726_FR10Bar_byGLP_rework31.gdtf",
         "sha256": "e277f6a79d01f6e8b2c8ff05a4fb0edb28bc6251874537e0ff0cd017cf083a4e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-fr10-bar.png"
     },
     {
       "fixture": "impression FR2 Wash",
@@ -91,7 +93,7 @@
         }
       },
       "shortName": "FR2 Wash",
-      "image": "",
+      "image": "https://thumbs.static-thomann.de/thumb/padthumb600x600/pics/bdb/_66/660817/21920108_800.jpg",
       "details": ""
     },
     {
@@ -315,13 +317,14 @@
         }
       },
       "shortName": "X5",
-      "image": "images/fixtures/glp/impression-x5.png",
+      "image": "https://www1.glp.de/templates/yootheme/cache/73/impression-X5_Header-73aa5352.webp",
       "details": "json/fixture-details/glp/impression-x5.json",
       "provenance": {
         "fileName": "GLP@impression_X5@20260708_X5_byGLP_prelim04.gdtf",
         "sha256": "b5eaf86a3eda9cbfc0c55c92f0521721fc6830d092ec653c5dc7586ad8adf862",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-x5.png"
     },
     {
       "fixture": "impression X5 Bar 1000",
@@ -511,13 +514,14 @@
         }
       },
       "shortName": "X5 IP",
-      "image": "images/fixtures/glp/impression-x5-ip.png",
+      "image": "https://glp.de/templates/yootheme/cache/67/impressionX5IP_Header-6768055d.png",
       "details": "json/fixture-details/glp/impression-x5-ip.json",
       "provenance": {
         "fileName": "GLP@impression_X5_IP@20250325_X5IP_byRG_prelimV2.gdtf",
         "sha256": "a27e8e69f17817a98dc8d18b7366dade11812188366b948ced1973a7b080eea5",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-x5-ip.png"
     },
     {
       "fixture": "impression X5 IP Bar 1000",
@@ -720,13 +724,14 @@
         }
       },
       "shortName": "JDC Burst 1",
-      "image": "images/fixtures/glp/jdc-burst-1.png",
+      "image": "https://glp.de/templates/yootheme/cache/24/JDC-Burst-1_1_original-24014a4b.jpeg",
       "details": "json/fixture-details/glp/jdc-burst-1.json",
       "provenance": {
         "fileName": "GLP@JDC_Burst_1_New_DMX@20250807_JDCBurst1(NewDMX)_0-3-4-0_byRG_prelim01.gdtf",
         "sha256": "b556dfd9360c313635642a89148e77bf48864f1202d32fe8a2a0f02bafe75072",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/jdc-burst-1.png"
     },
     {
       "fixture": "JDC Line 1000",
@@ -873,13 +878,14 @@
         }
       },
       "shortName": "JDC-1",
-      "image": "images/fixtures/glp/jdc1.png",
+      "image": "https://lalightingrentals.com/images/t/glp-jdc1.webp?v=104cd71e",
       "details": "json/fixture-details/glp/jdc1.json",
       "provenance": {
         "fileName": "GLP@JDC_1@JDC_1.gdtf",
         "sha256": "1eb94870324291be4cd6f66bfbf247ef68f1e66f0ed6c9b599dba98c691e158d",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/jdc1.png"
     },
     {
       "fixture": "JDC2 IP",
@@ -913,13 +919,14 @@
         }
       },
       "shortName": "JDC2 IP",
-      "image": "images/fixtures/glp/jdc2-ip.png",
+      "image": "https://www1.glp.de/templates/yootheme/cache/0a/JDC2-IP_Header-0a89b4fa.webp",
       "details": "json/fixture-details/glp/jdc2-ip.json",
       "provenance": {
         "fileName": "GLP@JDC2_IP@JDC2_IP_(corrected_in_M4_mode_middle_beam_light_not_showing).gdtf",
         "sha256": "dd29a4794eca94200fad756ba60a0c59d1789c1f8bd65060c2d86fdf37ca9a58",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/jdc2-ip.png"
     },
     {
       "fixture": "MAD MAXX",
@@ -1003,13 +1010,14 @@
         }
       },
       "shortName": "Nexus Circle",
-      "image": "images/fixtures/glp/nexus-shapes-circle.png",
+      "image": "https://glp.de/images/products/galleries/Nexus-Circle_1_original.jpg",
       "details": "json/fixture-details/glp/nexus-shapes-circle.json",
       "provenance": {
         "fileName": "GLP@Nexus_Shapes_Circle@20260808_Circle_byGLP_sw6-0-50_02.gdtf",
         "sha256": "423bb7dfbbf8f2c3072f0a3fe42a6970be24070d53a1e16324da257bfb35e92e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/nexus-shapes-circle.png"
     },
     {
       "fixture": "Nexus Shapes Line",
@@ -1063,13 +1071,14 @@
         }
       },
       "shortName": "Nexus Line",
-      "image": "images/fixtures/glp/nexus-shapes-line.png",
+      "image": "https://glp.de/images/products/galleries/Nexus-Line_2_original.jpg",
       "details": "json/fixture-details/glp/nexus-shapes-line.json",
       "provenance": {
         "fileName": "GLP@Nexus_Shapes_Line@20260808_Line_byGLP_sw6-0-50_01.gdtf",
         "sha256": "5a2096d21a96737be530b9067524ff95b08bdd29e0cb6d5c68a42e3586d2a76a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/nexus-shapes-line.png"
     },
     {
       "fixture": "Nexus Shapes Square",
@@ -1123,13 +1132,14 @@
         }
       },
       "shortName": "Nexus Square",
-      "image": "images/fixtures/glp/nexus-shapes-square.png",
+      "image": "https://nexus-lights.com/templates/yootheme/cache/b7/Nexus-Square-6-b7b7c5b4.webp",
       "details": "json/fixture-details/glp/nexus-shapes-square.json",
       "provenance": {
         "fileName": "GLP@Nexus_Shapes_Square@20260808_Square_byGLP_sw6-0-50_02.gdtf",
         "sha256": "a7b4a73df61ed9446fc7735aacb6c96ea7c7210c1db3d402189ab1987581b716",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/nexus-shapes-square.png"
     },
     {
       "fixture": "Nexus Uplight",
@@ -1187,9 +1197,10 @@
         }
       },
       "shortName": "TW Dot Pinspot",
-      "image": "images/fixtures/glp/tw-dot-pinspot.png",
+      "image": "https://glp.de/templates/yootheme/cache/97/X5-Dot-Pinspot-TW_HEADER-new-97e31c03.png",
       "details": "",
-      "productPage": "https://glp.de/en/products/static-lights/tw-dot-pinspot"
+      "productPage": "https://glp.de/en/products/static-lights/tw-dot-pinspot",
+      "previousImage": "glp/tw-dot-pinspot.png"
     },
     {
       "fixture": "TW Dot Wash",
@@ -1206,9 +1217,10 @@
         }
       },
       "shortName": "TW Dot Wash",
-      "image": "images/fixtures/glp/tw-dot-wash.jpg",
+      "image": "https://glp.de/templates/yootheme/cache/0b/X5-Dot-TW_HEADER-new-0b6227c4.png",
       "details": "",
-      "productPage": "https://glp.de/en/products/static-lights/tw-dot-wash"
+      "productPage": "https://glp.de/en/products/static-lights/tw-dot-wash",
+      "previousImage": "glp/tw-dot-wash.jpg"
     },
     {
       "fixture": "TWYN",
@@ -1233,9 +1245,10 @@
         }
       },
       "shortName": "TWYN",
-      "image": "images/fixtures/glp/twyn.jpg",
+      "image": "https://glp.de/templates/yootheme/cache/3e/TWYN_1a_original-3e33f68b.webp",
       "details": "",
-      "productPage": "https://glp.de/en/products/entertainment-lighting/moving-lights/twyn-en"
+      "productPage": "https://glp.de/en/products/entertainment-lighting/moving-lights/twyn-en",
+      "previousImage": "glp/twyn.jpg"
     },
     {
       "fixture": "Wild Wash 12",
@@ -1284,13 +1297,14 @@
         }
       },
       "shortName": "WildWash12",
-      "image": "images/fixtures/glp/wild-wash-12.png",
+      "image": "https://saleswl.com/wp-content/uploads/2026/07/GLP-WildWash-12-Front.jpg",
       "details": "json/fixture-details/glp/wild-wash-12.json",
       "provenance": {
         "fileName": "GLP@Wild_Wash_12@20260805_WildWash12_V-0-4-2_byGLP_03.gdtf",
         "sha256": "282540a97e1f108298aa48de5ab903a77131e3977900ffe46d421dd88655851d",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/wild-wash-12.png"
     },
     {
       "fixture": "WildBar 16",

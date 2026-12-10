@@ -50,6 +50,8 @@ Signing out leaves saved copies on the device. Use account projects only on devi
 
 The app uses stored fixture data and images. Original library GDTF archives are not runtime dependencies and are not embedded in ordinary MVR exports. GDTFs attached to imported MVR files retain their bytes for export with the linked fixtures. Older project fixtures may need re-matching. The app displays fixture images, not gobo or colour-wheel galleries.
 
+[Powered by GDTF](https://gdtf-share.com/) ![GDTF logo](https://gdtf-share.com/help/developers/gdtf_share_dev/gdtf_share_api_1/media/gdtf.svg)
+
 ## Repository contents
 
 GitHub contains runtime source, assets, the account Worker, this README and the files required by the manual deployment checks. Build dependencies include tests, release metadata and validation tools; the website build excludes these from its runtime assets.

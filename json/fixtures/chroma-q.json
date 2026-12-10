@@ -56,123 +56,123 @@
         },
         "SparQle 8Bit": {
           "channels": 2,
-          "parameters": null
+          "parameters": 2
         },
         "SparQle 16Bit": {
           "channels": 4,
-          "parameters": null
+          "parameters": 2
         },
         "CONTROL": {
           "channels": 1,
-          "parameters": null
+          "parameters": 1
         },
         "RGB 8Bit Group By 1": {
           "channels": 12,
-          "parameters": null
+          "parameters": 12
         },
         "RGB 16Bit Group By 1": {
           "channels": 24,
-          "parameters": null
+          "parameters": 12
         },
         "RGBA 8Bit Group By 1": {
           "channels": 16,
-          "parameters": null
+          "parameters": 16
         },
         "RGBA 16Bit Group By 1": {
           "channels": 32,
-          "parameters": null
+          "parameters": 16
         },
         "RGB Compact 8Bit Group By 1": {
           "channels": 15,
-          "parameters": null
+          "parameters": 15
         },
         "RGB Compact 16Bit Group By 1": {
           "channels": 30,
-          "parameters": null
+          "parameters": 15
         },
         "RGBA Compact 8Bit Group By 1": {
           "channels": 19,
-          "parameters": null
+          "parameters": 19
         },
         "RGBA Compact 16Bit Group By 1": {
           "channels": 38,
-          "parameters": null
+          "parameters": 19
         },
         "RGB Extended 8Bit Group By 1": {
           "channels": 28,
-          "parameters": null
+          "parameters": 28
         },
         "RGB Extended 16Bit Group By 1": {
           "channels": 56,
-          "parameters": null
+          "parameters": 28
         },
         "RGBA Extended 8Bit Group By 1": {
           "channels": 32,
-          "parameters": null
+          "parameters": 32
         },
         "RGBA Extended 16Bit Group By 1": {
           "channels": 64,
-          "parameters": null
+          "parameters": 32
         },
         "SparQle 8Bit Group By 1": {
           "channels": 8,
-          "parameters": null
+          "parameters": 8
         },
         "SparQle 16Bit Group By 1": {
           "channels": 16,
-          "parameters": null
+          "parameters": 8
         },
         "Effects": {
           "channels": 10,
-          "parameters": null
+          "parameters": 10
         },
         "RGB 8Bit Group By All": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3
         },
         "RGB 16Bit  Group By All": {
           "channels": 6,
-          "parameters": null
+          "parameters": 3
         },
         "RGBA 8Bit Group By All": {
           "channels": 4,
-          "parameters": null
+          "parameters": 4
         },
         "RGBA 16Bit Group By All": {
           "channels": 8,
-          "parameters": null
+          "parameters": 4
         },
         "RGB Compact 8Bit Group By All ": {
           "channels": 6,
-          "parameters": null
+          "parameters": 6
         },
         "RGB Compact 16Bit Group By All": {
           "channels": 12,
-          "parameters": null
+          "parameters": 6
         },
         "RGBA Compact 8Bit Group By All": {
           "channels": 7,
-          "parameters": null
+          "parameters": 7
         },
         "RGBA Compact 16Bit Group By All": {
           "channels": 14,
-          "parameters": null
+          "parameters": 7
         },
         "RGB Extended 8Bit Group By All": {
           "channels": 7,
-          "parameters": null
+          "parameters": 7
         },
         "RGB Extended 16Bit Group By All": {
           "channels": 14,
-          "parameters": null
+          "parameters": 7
         },
         "RGBA Extended 8Bit Group By All": {
           "channels": 8,
-          "parameters": null
+          "parameters": 8
         },
         "RGBA Extended 16Bit Group By All": {
           "channels": 16,
-          "parameters": null
+          "parameters": 8
         },
         "RGB 8Bit Group By All Combined Mode": {
           "channels": 16,
@@ -330,187 +330,187 @@
         },
         "SparQle 8Bit": {
           "channels": 2,
-          "parameters": null
+          "parameters": 2
         },
         "SparQle 16Bit": {
           "channels": 4,
-          "parameters": null
+          "parameters": 2
         },
         "CONTROL": {
           "channels": 1,
-          "parameters": null
+          "parameters": 1
         },
         "Effects": {
           "channels": 10,
-          "parameters": null
+          "parameters": 10
         },
         "RGB 8Bit Group By 1": {
           "channels": 48,
-          "parameters": null
+          "parameters": 48
         },
         "RGB 16Bit Group By 1": {
           "channels": 96,
-          "parameters": null
+          "parameters": 48
         },
         "RGBA 8Bit Group By 1": {
           "channels": 64,
-          "parameters": null
+          "parameters": 64
         },
         "RGBA 16Bit Group By 1": {
           "channels": 128,
-          "parameters": null
+          "parameters": 64
         },
         "RGB Compact 8Bit Group By 1": {
           "channels": 51,
-          "parameters": null
+          "parameters": 51
         },
         "RGB Compact 16Bit Group By 1": {
           "channels": 102,
-          "parameters": null
+          "parameters": 51
         },
         "RGBA Compact 8Bit Group By 1": {
           "channels": 67,
-          "parameters": null
+          "parameters": 67
         },
         "RGBA Compact 16Bit Group By 1": {
           "channels": 134,
-          "parameters": null
+          "parameters": 67
         },
         "RGB Extended 8Bit Group By 1": {
           "channels": 112,
-          "parameters": null
+          "parameters": 112
         },
         "RGB Extended 16Bit Group By 1": {
           "channels": 224,
-          "parameters": null
+          "parameters": 112
         },
         "RGBA Extended 8Bit Group By 1": {
           "channels": 128,
-          "parameters": null
+          "parameters": 128
         },
         "RGBA Extended 16Bit Group By 1": {
           "channels": 256,
-          "parameters": null
+          "parameters": 128
         },
         "SparQle 8Bit Group By 1": {
           "channels": 32,
-          "parameters": null
+          "parameters": 32
         },
         "SparQle 16Bit Group By 1": {
           "channels": 64,
-          "parameters": null
+          "parameters": 32
         },
         "RGB 8Bit Group By 4": {
           "channels": 12,
-          "parameters": null
+          "parameters": 12
         },
         "RGB 16Bit Group By 4": {
           "channels": 24,
-          "parameters": null
+          "parameters": 12
         },
         "RGBA 8Bit Group By 4": {
           "channels": 16,
-          "parameters": null
+          "parameters": 16
         },
         "RGBA 16Bit Group By 4": {
           "channels": 32,
-          "parameters": null
+          "parameters": 16
         },
         "RGB Compact 8Bit Group By 4": {
           "channels": 15,
-          "parameters": null
+          "parameters": 15
         },
         "RGB Compact 16Bit Group By 4": {
           "channels": 30,
-          "parameters": null
+          "parameters": 15
         },
         "RGBA Compact 8Bit Group By 4": {
           "channels": 19,
-          "parameters": null
+          "parameters": 19
         },
         "RGBA Compact 16Bit Group By 4": {
           "channels": 38,
-          "parameters": null
+          "parameters": 19
         },
         "RGB Extended 8Bit Group By 4": {
           "channels": 28,
-          "parameters": null
+          "parameters": 28
         },
         "RGB Extended 16Bit Group By 4": {
           "channels": 56,
-          "parameters": null
+          "parameters": 28
         },
         "RGBA Extended 8Bit Group By 4": {
           "channels": 32,
-          "parameters": null
+          "parameters": 32
         },
         "RGBA Extended 16Bit Group By 4": {
           "channels": 64,
-          "parameters": null
+          "parameters": 32
         },
         "SparQle 8Bit Group By 4": {
           "channels": 8,
-          "parameters": null
+          "parameters": 8
         },
         "SparQle 16Bit Group By 4": {
           "channels": 16,
-          "parameters": null
+          "parameters": 8
         },
         "RGB 8Bit Group By All": {
           "channels": 3,
-          "parameters": null
+          "parameters": 3
         },
         "RGB 16Bit Group By All": {
           "channels": 6,
-          "parameters": null
+          "parameters": 3
         },
         "RGBA 8Bit Group By All": {
           "channels": 4,
-          "parameters": null
+          "parameters": 4
         },
         "RGBA 16Bit Group By All": {
           "channels": 8,
-          "parameters": null
+          "parameters": 4
         },
         "RGB Compact 8Bit Group By All": {
           "channels": 6,
-          "parameters": null
+          "parameters": 6
         },
         "RGB Compact 16Bit Group By All": {
           "channels": 12,
-          "parameters": null
+          "parameters": 6
         },
         "RGBA Compact 8Bit Group By All": {
           "channels": 7,
-          "parameters": null
+          "parameters": 7
         },
         "RGBA Compact 16Bit Group By All": {
           "channels": 14,
-          "parameters": null
+          "parameters": 7
         },
         "RGB Extended 8Bit Group By All": {
           "channels": 7,
-          "parameters": null
+          "parameters": 7
         },
         "RGB Extended 16Bit Group By All": {
           "channels": 14,
-          "parameters": null
+          "parameters": 7
         },
         "RGBA Extended 8Bit Group By All": {
           "channels": 8,
-          "parameters": null
+          "parameters": 8
         },
         "RGBA Extended 16Bit Group By All": {
           "channels": 16,
-          "parameters": null
+          "parameters": 8
         },
         "SparQle 8Bit Group By All": {
           "channels": 2,
-          "parameters": null
+          "parameters": 2
         },
         "SparQle 16Bit Group By All": {
           "channels": 4,
-          "parameters": null
+          "parameters": 2
         },
         "RGB 8Bit Combined Mode": {
           "channels": 16,

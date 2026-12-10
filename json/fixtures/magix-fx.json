@@ -18,13 +18,14 @@
         }
       },
       "shortName": "Swirlfan II",
-      "image": "images/fixtures/magicfx/swirlfan-ii.png",
+      "image": "https://magicfx.com/cdn/shop/files/SWIRLFAN-02.jpg?v=1773933519&width=3840",
       "details": "json/fixture-details/magicfx/swirlfan-ii.json",
       "provenance": {
         "fileName": "MagicFX@Swirlfan_II@2026-01-21.gdtf",
         "sha256": "0367fc89ca3a8833a4143f7e2f64ea1d2b03f9f27943331ba7c5fc7d3030010d",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "magicfx/swirlfan-ii.png"
     },
     {
       "fixture": "ECO2JET",
@@ -58,13 +59,14 @@
         }
       },
       "shortName": "ECO2JET",
-      "image": "images/fixtures/magicfx/eco2jet.png",
+      "image": "https://magicfx.com/cdn/shop/files/ECO2JET-02.jpg?v=1773145044&width=3820",
       "details": "json/fixture-details/magicfx/eco2jet.json",
       "provenance": {
         "fileName": "MagicFX@Eco2Jet@Dim=Output.gdtf",
         "sha256": "43df3c815ec979e19bd488760a3f2583de20ff94bd8938869c267946fdd4920b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "magicfx/eco2jet.png"
     },
     {
       "fixture": "Powershot II",
@@ -78,13 +80,14 @@
         }
       },
       "shortName": "Powershot II",
-      "image": "images/fixtures/magicfx/powershot-ii.png",
+      "image": "https://magicfx.com/cdn/shop/files/POWERSHOTII-1.jpg?v=1773934042&width=3840",
       "details": "json/fixture-details/magicfx/powershot-ii.json",
       "provenance": {
         "fileName": "MagicFX@Powershot_II@initial.gdtf",
         "sha256": "f86a9c5d147cf7da4a67aa824679afa61227c54702a80556f1cd219c2ce94abe",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "magicfx/powershot-ii.png"
     },
     {
       "fixture": "Smokebubble Blaster",
@@ -98,7 +101,7 @@
         }
       },
       "shortName": "Bubble Blaster",
-      "image": "",
+      "image": "https://magicfx.com/cdn/shop/files/SMOKEBUBBLEBLASTER-02.jpg?v=1773150452&width=3820",
       "details": "json/fixture-details/magicfx/smokebubble-blaster.json",
       "provenance": {
         "fileName": "MagicFX@Smokebubble_Blaster@1.0.0.0.gdtf",
@@ -118,7 +121,7 @@
         }
       },
       "shortName": "SMOKEJET",
-      "image": "",
+      "image": "https://magicfx.com/cdn/shop/files/SMOKEJET-01.jpg?v=1773150358&width=3820",
       "details": "json/fixture-details/magicfx/smokejet.json",
       "provenance": {
         "fileName": "MagicFX@SMOKEJET@1_2_Out_for_real_world_testing_-_changed_Manufacture_Name.gdtf",
@@ -138,7 +141,7 @@
         }
       },
       "shortName": "Stadiumblaster",
-      "image": "",
+      "image": "https://magicfx.com/cdn/shop/files/STADIUMBLASTER-05_deae45fa-a07f-408f-b5c0-b112442b92eb.jpg?v=1774941384&width=3840",
       "details": "json/fixture-details/magicfx/stadiumblaster.json",
       "provenance": {
         "fileName": "MagicFX@StadiumBlaster@Init.gdtf",
@@ -158,7 +161,7 @@
         }
       },
       "shortName": "FX-BLOWER",
-      "image": "",
+      "image": "https://magicfx.com/cdn/shop/files/FX-BLOWER-01.jpg?v=1773150744&width=3840",
       "details": "json/fixture-details/magicfx/fx-blower-via-fx-switchpack-ii.json",
       "provenance": {
         "fileName": "MagicFX@FX-BLOWER_via_FX-SWITCHPACK_II@Lampy_1.0.gdtf",

@@ -38,13 +38,14 @@
         }
       },
       "shortName": "AMULET",
-      "image": "images/fixtures/portman/amulet.png",
+      "image": "https://portmanlights.com/wp-content/uploads/2024/09/amulet_bg1.png",
       "details": "json/fixture-details/portman/amulet.json",
       "provenance": {
         "fileName": "Portman_Lights@AMULET@V1-01.gdtf",
         "sha256": "dedf98f58d17adb044a69661813e6b91db1272b607eb095b563dc2e8cd599148",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/amulet.png"
     },
     {
       "fixture": "EVO ELEMENT",
@@ -83,13 +84,14 @@
         }
       },
       "shortName": "EVO ELEMENT",
-      "image": "images/fixtures/portman/evo-element.png",
+      "image": "https://portmanlights.com/wp-content/uploads/2024/10/mainEE.png",
       "details": "json/fixture-details/portman/evo-element.json",
       "provenance": {
         "fileName": "Portman_Lights@EVO_ELEMENT@V102.gdtf",
         "sha256": "4d67a7100f3bb7fa055740c79b23da7d5d85f7702af3d83937812a1535638943",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/evo-element.png"
     },
     {
       "fixture": "MANTIS",
@@ -184,7 +186,7 @@
         }
       },
       "shortName": "OMNIRAY",
-      "image": "",
+      "image": "https://www.e-marbo.ro/images/detailed/5/Omniray__1_.png",
       "details": "json/fixture-details/portman/omniray.json",
       "provenance": {
         "fileName": "Portman_Lights@OMNIRAY@V1-00.gdtf",
@@ -229,13 +231,14 @@
         }
       },
       "shortName": "P1 EVO",
-      "image": "images/fixtures/portman/p1-evo--p1-mini.png",
+      "image": "https://images.prolighting.de/imagesshop/webpXL/LP4029409_1.jpg",
       "details": "json/fixture-details/portman/p1-evo.json",
       "provenance": {
         "fileName": "Portman_Lights@P1_EVO@V1_1.gdtf",
         "sha256": "e199b791b52d4e09e0b1125ad32dd6694f058fc473e2dd399ce58b9093110e29",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/p1-evo--p1-mini.png"
     },
     {
       "fixture": "P1 Mini",
@@ -269,13 +272,14 @@
         }
       },
       "shortName": "P1 Mini",
-      "image": "images/fixtures/portman/p1-evo--p1-mini.png",
+      "image": "https://menziebz.cstatic.com/media/38/84/0d/1686807665/Portman_P1miniLED_1.png?ts=1686807665",
       "details": "json/fixture-details/portman/p1-mini.json",
       "provenance": {
         "fileName": "Portman_Lights@P1_Mini@Untested.gdtf",
         "sha256": "02a914f0f38b3308d179a1468e9d19df49215b2cbc939e24d4f21ea73114295f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/p1-evo--p1-mini.png"
     },
     {
       "fixture": "P1 Retro Lamp",
@@ -289,13 +293,14 @@
         }
       },
       "shortName": "P1 Retro Lamp",
-      "image": "images/fixtures/portman/p1-retro-lamp.png",
+      "image": "https://portmanlights.com/wp-content/uploads/2020/07/P1RetroLamp-Packshot-523x1024.png",
       "details": "json/fixture-details/portman/p1-retro-lamp.json",
       "provenance": {
         "fileName": "Portman_Lights@P1_Retro@Created_Fixture_-_Not_tested_in_real_life.gdtf",
         "sha256": "7dd1df9255b71344ecebd5c412e0ee2ba074bc1ff227bbecd2b4b59d5de6e344",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/p1-retro-lamp.png"
     },
     {
       "fixture": "P2 EVO",
@@ -309,13 +314,14 @@
         }
       },
       "shortName": "P2 EVO",
-      "image": "images/fixtures/portman/p2-evo.png",
+      "image": "https://portmanlights.com/wp-content/uploads/2024/10/p2-evo-main.png",
       "details": "json/fixture-details/portman/p2-evo.json",
       "provenance": {
         "fileName": "Portman_Lights@P2_EVO@WithVirtualDimmer_V3.gdtf",
         "sha256": "63470a09073d8c5a7be739697a67e60cb49326413e1cd2b781685a8690ff2e4d",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/p2-evo.png"
     },
     {
       "fixture": "P2 Hexaline",
@@ -329,13 +335,14 @@
         }
       },
       "shortName": "P2 Hexaline",
-      "image": "images/fixtures/portman/p2-hexaline.png",
+      "image": "https://ra-staging-prod.mainlight.com/advantage/files/catalog-images/o/2597.jpg",
       "details": "json/fixture-details/portman/p2-hexaline.json",
       "provenance": {
         "fileName": "Portman_Lights@P2_Hexaline@V7_with_Mesh.gdtf",
         "sha256": "43ee391819182609ea97d70028bb09fc6e7fedb31e98e868f9988c9963056c57",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/p2-hexaline.png"
     },
     {
       "fixture": "P3 EVO",
@@ -374,13 +381,14 @@
         }
       },
       "shortName": "P3 EVO",
-      "image": "images/fixtures/portman/p3-evo.png",
+      "image": "https://www.e-marbo.ro/images/thumbnails/613/502/detailed/4/P3_evo_1_obs0-sj.png",
       "details": "json/fixture-details/portman/p3-evo.json",
       "provenance": {
         "fileName": "Portman_Lights@P3_EVO@0.92.gdtf",
         "sha256": "fb4bca55817a3ed5684ee99a0da587f87e2f514417df426c9a58e1e4eb558ea1",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/p3-evo.png"
     },
     {
       "fixture": "P3 PIX3L",
@@ -394,7 +402,7 @@
         }
       },
       "shortName": "P3 PIX3L",
-      "image": "",
+      "image": "https://www.audiovisions.nl/cdn/shop/products/imag1243_800x.png?v=1645651882",
       "details": "json/fixture-details/portman/p3-pix3l.json",
       "provenance": {
         "fileName": "Portman_Lights@P3_PIX3L@1.00.gdtf",

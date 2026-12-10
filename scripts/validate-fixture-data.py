@@ -1,6 +1,25 @@
 """Validate stored fixtures, including byte/definition comparison before source removal."""
 import argparse, hashlib, json, pathlib, re, zipfile, xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+# Media hosts used by the reviewed manufacturer and supplier product galleries.
+PHOTO_CDNS = {
+    ('gearsource.com', 'sharetribe.imgix.net'): '/653f6985-d80a-45ef-b0d6-9412d2305b81/',
+    ('accled.fr', 'static.wixstatic.com'): '/media/178194_',
+    ('hs-hire.co.uk', 'i0.wp.com'): '/www.hs-hire.co.uk/wp-content/uploads/',
+    ('stagelighting.ru', 'cdn.insales-shop.ru'): ('/images/products/1/549/324567589/', '/r/3PlReGF2MZU/rs:fit:570:570:1/q:80/plain/images/products/1/3032/324561880/'),
+    ('eventprogear.com', 'static.wixstatic.com'): '/media/fa6a0a_',
+    ('goknight.com', 'cdn11.bigcommerce.com'): '/s-dd19b/',
+    ('menziebz.ch', 'menziebz.cstatic.com'): '/media/',
+    ('phantomdynamics.com', 'cdn11.bigcommerce.com'): '/s-if8arfen/',
+    ('shop.etcconnect.com', 'cdn11.bigcommerce.com'): '/s-cr8amw/',
+    ('stagegear.co.uk', 'cdn.ecommercedns.uk'): '/files/2/252792/',
+    ('store.monkeywrenchpro.com', 'cdn11.bigcommerce.com'): '/s-kwym88rop/',
+    ('stormlighting.co.uk', 'cdn.storm.rent'): '/content/',
+    ('thomann.co.uk', 'thumbs.static-thomann.de'): '/thumb/padthumb600x600/pics/bdb/',
+    ('prolight.co.uk', 'plcgd-prolight-gob2b.b-cdn.net'): '/imagecache/',
+    ('mdgfog.com', 'mdgfog.s3.amazonaws.com'): '/uploads/',
+    ('martin.com', 'adn.harmanpro.com'): '/product_attachments/product_attachments/',
+}
 def sha(data): return hashlib.sha256(data).hexdigest()
 def tree(n): return {'tag':n.tag.split('}')[-1],'attrs':dict(n.attrib),'text':n.text or '', 'children':[tree(c) for c in n]}
 def validate(sources=False):
@@ -22,7 +41,7 @@ def validate(sources=False):
         images.update([d['image']] if d['image'] else [])
         details[p.relative_to(ROOT).as_posix()]=d
     count=0
-    referenced_details=set()
+    catalogue_images_by_detail={}
     for p in (ROOT/'json/fixtures').glob('*.json'):
         catalogue=json.loads(p.read_text())
         for f in catalogue['fixtures']:
@@ -34,24 +53,29 @@ def validate(sources=False):
                 old='images/fixtures/'+f['previousImage']
                 assert f['image'] in hosted and ((ROOT/old).is_file()==(old in manifest['images'])), old
                 former_images[old]=hosted[f['image']]
-            if f['image'] in hosted and f['details']:
-                assert details[f['details']]['image']==f['image'],f['fixture']
             if f['details']:
-                referenced_details.add(f['details'])
+                catalogue_images_by_detail.setdefault(f['details'],set()).add(f['image'])
                 d=details[f['details']];assert f['provenance']['sha256']==d['provenance']['sha256'],p
                 for name,m in f['modes'].items():
                     if m.get('sourceMode'):
                         source=next(x for x in d['modes'] if x['name']==m['sourceMode'] and x['channels']==m.get('sourceChannels',m['channels']))
                         assert source['channels']==m.get('sourceChannels',m['channels']),(p,name)
-                        assert source['parameters']==m['parameters'],(p,name)
+                        # A GDTF can include visualisation-only virtual controls that
+                        # do not count towards the reviewed console capacity value.
+                        assert source['parameters']==m.get('sourceParameters',m['parameters']),(p,name)
             assert all(isinstance(m,dict) and m['channels']>=0 for m in f['modes'].values()),p
-    assert referenced_details==set(details),'Unreferenced stored fixture definitions'
+    assert set(catalogue_images_by_detail)==set(details),'Unreferenced stored fixture definitions'
+    for detail_path,photos in catalogue_images_by_detail.items():
+        # Fixture Information selects the catalogue variant before the shared definition's default.
+        if any(photo in hosted for photo in photos):
+            assert details[detail_path]['image'] in photos,detail_path
     for url,entry in hosted.items():
         from urllib.parse import urlsplit
         image, page=urlsplit(url),urlsplit(entry['productPage'])
         assert image.scheme==page.scheme=='https' and image.hostname and page.hostname, url
         domain=page.hostname.removeprefix('www.')
-        assert image.hostname==domain or image.hostname.endswith('.'+domain), url
+        cdn_path=PHOTO_CDNS.get((domain,image.hostname))
+        assert image.hostname==domain or image.hostname.endswith('.'+domain) or (cdn_path and image.path.startswith(cdn_path)), url
         assert not image.username and not image.password and image.path!=page.path, url
     for name in images-set(hosted):
         p=ROOT/name;assert p.is_file(),name

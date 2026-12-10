@@ -213,13 +213,14 @@
         }
       },
       "shortName": "Diablo Prof S",
-      "image": "images/fixtures/ayrton/diablo-profile-s.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2018/12/Product-Diablo-02.png",
       "details": "json/fixture-details/ayrton/diablo-profile-s.json",
       "provenance": {
         "fileName": "Ayrton@Diablo@V2.6_Add_RDM_Personality.gdtf",
         "sha256": "5de6196020ee8097d5fc307f362d2067760fc6d97668e7bf30627947760ed351",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/diablo-profile-s.png"
     },
     {
       "fixture": "Domino LT",
@@ -334,13 +335,14 @@
         }
       },
       "shortName": "Eagle Strike",
-      "image": "images/fixtures/ayrton/eagle-strike.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2025/11/EagleStrikeLT1.png",
       "details": "json/fixture-details/ayrton/eagle-strike.json",
       "provenance": {
         "fileName": "Ayrton@EagleStrike@V1.3_Add_RDM_Personality.gdtf",
         "sha256": "03269d3e8c1dbcca9954b5ef60fbc7b16af4cceb41dda6168309505fd31f4146",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/eagle-strike.png"
     },
     {
       "fixture": "Eurus",
@@ -473,15 +475,15 @@
       "modes": {
         "Basic": {
           "channels": 32,
-          "parameters": null
+          "parameters": 31
         },
         "Standard": {
           "channels": 34,
-          "parameters": null
+          "parameters": 31
         },
         "Extended": {
           "channels": 46,
-          "parameters": null
+          "parameters": 31
         }
       },
       "shortName": "Karif LT",
@@ -568,13 +570,14 @@
         }
       },
       "shortName": "Magic Blade Neo",
-      "image": "images/fixtures/ayrton/magic-blade-neo.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2026/03/MagicBlade-Neo-Ground-625x640.png",
       "details": "json/fixture-details/ayrton/magic-blade-neo.json",
       "provenance": {
         "fileName": "Ayrton@MagicBlade_Neo@V1.1_Add_RDM_Personality.gdtf",
         "sha256": "bbb2ecec2e9b9f189bbdc2a71e2081486e295e6161ea6fdcc3600e88a3f2d459",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/magic-blade-neo.png"
     },
     {
       "fixture": "Magic Dot Neo",
@@ -645,13 +648,14 @@
         }
       },
       "shortName": "MiniPanel FX",
-      "image": "images/fixtures/ayrton/minipanel-fx.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2015/06/Product-MiniPanel-FX-01-Produit.png",
       "details": "json/fixture-details/ayrton/minipanel-fx.json",
       "provenance": {
         "fileName": "Ayrton@MiniPanel_FX@V2.5_Add_RDM_Personality.gdtf",
         "sha256": "3769f1c900ee86eaf4f2ad891968a6a520bbd1a599ff41d9b44e62fb6113c85e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/minipanel-fx.png"
     },
     {
       "fixture": "Mistral",
@@ -675,13 +679,14 @@
         }
       },
       "shortName": "Mistral",
-      "image": "images/fixtures/ayrton/mistral.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2015/01/Product-Mistral-TC-01-Produit-1.png",
       "details": "json/fixture-details/ayrton/mistral.json",
       "provenance": {
         "fileName": "Ayrton@Mistral@V2.3_Add_RDM_Personality.gdtf",
         "sha256": "3ec8fb819d7d4d82a61578199c1cafce468e72a1ff1976c4a6fbbc0828ec70c6",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/mistral.png"
     },
     {
       "fixture": "Naja",
@@ -741,13 +746,14 @@
         }
       },
       "shortName": "Nando 1202",
-      "image": "images/fixtures/ayrton/nando-1202.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2026/04/Nando1202-3.png",
       "details": "json/fixture-details/ayrton/nando-1202.json",
       "provenance": {
         "fileName": "Ayrton@Nando_1202@V1.1_Add_RDM_Personality.gdtf",
         "sha256": "dbdb38a0904991e2dc65a7e0aeec608d16aac727119b755e751e1c4b290b073a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/nando-1202.png"
     },
     {
       "fixture": "Nando 502",
@@ -787,13 +793,14 @@
         }
       },
       "shortName": "Nando 502",
-      "image": "images/fixtures/ayrton/nando-502.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2024/03/Nando-3.png",
       "details": "json/fixture-details/ayrton/nando-502.json",
       "provenance": {
         "fileName": "Ayrton@Nando_502@V2.3_Add_RDM_Personality.gdtf",
         "sha256": "52edeb0c3011647198924133d77a8b77b3df8b99eed46d3c3011a88e98cad081",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/nando-502.png"
     },
     {
       "fixture": "NandoBeam-S3",
@@ -817,13 +824,14 @@
         }
       },
       "shortName": "NandoBeam-S3",
-      "image": "images/fixtures/ayrton/nandobeam-s3.png",
+      "image": "https://e-distribution.pro/wa-data/public/shop/products/40/39/13940/images/2425/product-nandobeam-s3-01-produit.750x0.jpg",
       "details": "json/fixture-details/ayrton/nandobeam-s3.json",
       "provenance": {
         "fileName": "Ayrton@NandoBeam-S3@V1.52_New_SVG.gdtf",
         "sha256": "ccf7a9a4e3cf880b5bcce8d6d795f1ed1c5ac8033afe20862c34a612a551646c",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/nandobeam-s3.png"
     },
     {
       "fixture": "NandoBeam-S6",
@@ -847,13 +855,14 @@
         }
       },
       "shortName": "NandoBeam-S6",
-      "image": "images/fixtures/ayrton/nandobeam-s6.png",
+      "image": "https://sono-audio-pro.com/_next/image?url=https%3A%2F%2Fhel1.your-objectstorage.com%2Fgse-pim%2Fproducts%2Fa8697d35-6b4b-4a16-b445-1bc330175ca7%2F3056dedf-16e6-4611-bfc3-8670245c9702.jpg&w=3840&q=75",
       "details": "json/fixture-details/ayrton/nandobeam-s6.json",
       "provenance": {
         "fileName": "Ayrton@NandoBeam-S6@V1.72_New_SVG.gdtf",
         "sha256": "86421173c1da1aad8f27979456b948f0aeaff91a9d8fb19ec4b5f9f465469bce",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/nandobeam-s6.png"
     },
     {
       "fixture": "NandoBeam-S9",
@@ -877,13 +886,14 @@
         }
       },
       "shortName": "NandoBeam-S9",
-      "image": "images/fixtures/ayrton/nandobeam-s9.png",
+      "image": "https://illuminason.com/wp-content/uploads/2026/10/andobeamS9-detoure.png",
       "details": "json/fixture-details/ayrton/nandobeam-s9.json",
       "provenance": {
         "fileName": "Ayrton@NandoBeam-S9@V1.72_New_SVG.gdtf",
         "sha256": "d069ba8f5947843b3211534f6f5851ccc9d093c19fe8724a46a85de3f301f7a0",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/nandobeam-s9.png"
     },
     {
       "fixture": "Perseo Profile",
@@ -912,13 +922,14 @@
         }
       },
       "shortName": "Perseo Prof",
-      "image": "images/fixtures/ayrton/perseo-profile.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2019/03/Product-Perseo-02.png",
       "details": "json/fixture-details/ayrton/perseo-profile.json",
       "provenance": {
         "fileName": "Ayrton@Perseo_Profile@V2.3_Add_RDM_Personality.gdtf",
         "sha256": "425939d71eeef474a167f1a519352203134138ce8399069faed4cc8966ba7eaf",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/perseo-profile.png"
     },
     {
       "fixture": "RawBeam 350",
@@ -992,13 +1003,14 @@
         }
       },
       "shortName": "Rivale Wash",
-      "image": "images/fixtures/ayrton/rivale-wash.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2024/06/RivaleW-3.png",
       "details": "json/fixture-details/ayrton/rivale-wash.json",
       "provenance": {
         "fileName": "Ayrton@Rivale_Wash@V1.7_Add_RDM_Personality.gdtf",
         "sha256": "f32e95da8bb8085536528620006ceb8cae097fb77cb5426e0f6f17d5ff887e50",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/rivale-wash.png"
     },
     {
       "fixture": "Stradale Profile",
@@ -1017,13 +1029,14 @@
         }
       },
       "shortName": "Stradale Prof",
-      "image": "images/fixtures/ayrton/stradale-profile.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2025/03/StradaleP.png",
       "details": "json/fixture-details/ayrton/stradale-profile.json",
       "provenance": {
         "fileName": "Ayrton@Stradale_Profile@V1.2_Add_RDM_Personality.gdtf",
         "sha256": "f6ba959a501e1fad53bed0e7dac40adc134f95a138654349173d15b6a29040c9",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/stradale-profile.png"
     },
     {
       "fixture": "Veloce Profile",
@@ -1042,13 +1055,14 @@
         }
       },
       "shortName": "Veloce Prof",
-      "image": "images/fixtures/ayrton/veloce-profile.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2024/08/VeloceP-3.png",
       "details": "json/fixture-details/ayrton/veloce-profile.json",
       "provenance": {
         "fileName": "Ayrton@Veloce_Profile@V1.5_Add_RDM_Personality.gdtf",
         "sha256": "53a79d21afe7820348e71ec18309d7e44dde610942f26d387592b241978d9e40",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/veloce-profile.png"
     },
     {
       "fixture": "Veloce Wash",
@@ -1067,13 +1081,14 @@
         }
       },
       "shortName": "Veloce Wash",
-      "image": "images/fixtures/ayrton/veloce-wash.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2025/02/VeloceW.png",
       "details": "json/fixture-details/ayrton/veloce-wash.json",
       "provenance": {
         "fileName": "Ayrton@Veloce_Wash@V1.2_Add_RDM_Personality.gdtf",
         "sha256": "af865a941b873b8b8211248abd5b49ab5bb9abd5c30db4aa2ba1cc205d9dd30b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/veloce-wash.png"
     },
     {
       "fixture": "Zonda 3 FX",
@@ -1117,13 +1132,14 @@
         }
       },
       "shortName": "Zonda 3 FX",
-      "image": "images/fixtures/ayrton/zonda-3-fx.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2022/12/Zonda-3-FX-3-1.png",
       "details": "json/fixture-details/ayrton/zonda-3-fx.json",
       "provenance": {
         "fileName": "Ayrton@Zonda_3_FX@V1.7_Add_RDM_Personality.gdtf",
         "sha256": "7e744d00bc451edb3366864833b2e8d22585b4a1fb29197ee4d35ce198563554",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/zonda-3-fx.png"
     },
     {
       "fixture": "Zonda 3 Wash",
@@ -1152,13 +1168,14 @@
         }
       },
       "shortName": "Zonda 3 Wash",
-      "image": "images/fixtures/ayrton/zonda-3-wash.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2022/12/Zonda-3-Wash-3.png",
       "details": "json/fixture-details/ayrton/zonda-3-wash.json",
       "provenance": {
         "fileName": "Ayrton@Zonda_3_WASH@V1.7_Add_RDM_Personality.gdtf",
         "sha256": "374e39af9b3251f450c79b9c2915c330e5d67836ffffb7a0581bdfa604ac8b11",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/zonda-3-wash.png"
     },
     {
       "fixture": "Zonda 9 FX",
@@ -1202,13 +1219,14 @@
         }
       },
       "shortName": "Zonda 9 FX",
-      "image": "images/fixtures/ayrton/zonda-9-fx.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2022/04/Zonda9-FX-2-1.png",
       "details": "json/fixture-details/ayrton/zonda-9-fx.json",
       "provenance": {
         "fileName": "Ayrton@Zonda_9_FX@V1.7_Add_RDM_Personality.gdtf",
         "sha256": "9222222dcc4500c239bc0e0de40bedf57fb8d6d648496d3a4beb0a499743f4ee",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/zonda-9-fx.png"
     },
     {
       "fixture": "Zonda 9 Wash",
@@ -1237,13 +1255,14 @@
         }
       },
       "shortName": "Zonda 9 Wash",
-      "image": "images/fixtures/ayrton/zonda-9-wash.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2022/04/Zonda9-Wash-5-1.png",
       "details": "json/fixture-details/ayrton/zonda-9-wash.json",
       "provenance": {
         "fileName": "Ayrton@Zonda_9_WASH@V1.7_Add_RDM_Personality.gdtf",
         "sha256": "ddd045855ed03afc8f8db659285ce614f61708273c2c0ea8a2e65af317e0f0b9",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/zonda-9-wash.png"
     }
   ]
 }

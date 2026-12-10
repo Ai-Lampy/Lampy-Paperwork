@@ -43,13 +43,14 @@
         }
       },
       "shortName": "LEDko 6 HD Studio+",
-      "image": "images/fixtures/coemar-lighting/ledko-fullspectrum-6-hd-r--ledko-fullspectrum-6-hd-studio-plus.png",
+      "image": "https://menziebz.cstatic.com/media/cd/91/84/1686807570/Coemar_Ledko_1.png?ts=1686807570",
       "details": "json/fixture-details/coemar-lighting/ledko-fullspectrum-6-hd-studio-plus.json",
       "provenance": {
         "fileName": "Coemar_Lighting@LEDko_FullSpectrum_6_HD_Studio_Plus@rev.10_29042024.gdtf",
         "sha256": "3397f1f928b509a40ca44ef18bf8cd5bf40d58243e475d9e577e221399458369",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "coemar-lighting/ledko-fullspectrum-6-hd-r--ledko-fullspectrum-6-hd-studio-plus.png"
     },
     {
       "fixture": "LEDko FullSpectrum 6 HD-R",

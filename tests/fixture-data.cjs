@@ -25,6 +25,17 @@ c.mvrSafeGeometryXml=()=>'';c.fixtureInfoDefinitionCache=new Map();c.fixtureInfo
  await c.fixtureInfoStoredSource({manufacturer:'Fine Art',fixture:fixture.fixture,mode:'STND',channels:20});assert.equal(requested.length,1,'reopening reuses the loaded definition');
  c.fixtureInfoDefinitionCache.clear();requested=[];
  const preview=await c.fixtureInfoStoredSource({manufacturer:'Fine Art',fixture:fixture.fixture,mode:'STND',channels:20},false);assert.equal(requested.length,0,'metadata and image do not wait for detail downloads');assert.equal(preview.image,fixture.image);assert.equal(preview.detail.modes[0].loading,true);
+ const bizet=JSON.parse(fs.readFileSync(path.join(root,'json/fixtures/robert-juliat.json'))).fixtures.find(f=>f.fixture==='771SX VW');
+ c.fixtureInfoLibraryEntry=()=>({...bizet,modes:Object.fromEntries(Object.entries(bizet.modes).map(([name,value])=>[name,c.normalisePatchMode(value)]))});
+ const bizetRow={manufacturer:'Robert Juliat',fixture:bizet.fixture,mode:'Profile 16b CCT',channels:8};
+ for(const includeDetail of [false,true]){
+  const result=await c.fixtureInfoStoredSource(bizetRow,includeDetail);
+  const mode=result.detail.modes.find(m=>m.name===bizetRow.mode);
+  assert.equal(mode.channels,8);assert.equal(mode.parameters,6,'Fixture Information must show the coarse count before and after loading the GDTF');
+ }
+ const raw=await c.loadFixtureInfoDefinition(bizet.details);
+ assert.equal(raw.modes.find(m=>m.name===bizetRow.mode).parameters,19,'The cached GDTF retains its virtual controls');
+ c.fixtureInfoLibraryEntry=()=>fixture;
  let release;let fetches=0;c.fetchJSONWithFallback=()=>{fetches++;return new Promise(resolve=>{release=resolve})};const one=c.loadFixtureInfoDefinition('shared.json'),two=c.loadFixtureInfoDefinition('shared.json');assert.equal(fetches,1,'concurrent views share one request');release(info.detail);assert.equal(await one,await two);
  c.fetchJSONWithFallback=async()=>{throw Error('offline')};await assert.rejects(c.loadFixtureInfoDefinition('retry.json'),/offline/);assert(!c.fixtureInfoDefinitionCache.has('retry.json'),'a failed request can be retried');c.fetchJSONWithFallback=async()=>info.detail;assert.equal(await c.loadFixtureInfoDefinition('retry.json'),info.detail);
  const host={innerHTML:''};c.$=()=>host;c.escapeHtml=String;c.escapeAttr=String;c.fixtureProductPageUrl=()=>'';c.fixtureInfoHeroMarkup=(name,identity,source,media)=>media;c.gdtfModePanelMarkup=()=>'';vm.runInContext(source('renderGdtfFixtureInfo'),c);c.renderGdtfFixtureInfo(info.detail,info);assert(host.innerHTML.includes(info.image));assert(host.innerHTML.includes('20 Ch'));assert(!host.innerHTML.includes('Wheels'));assert(!host.innerHTML.includes('gdtfSlot'));

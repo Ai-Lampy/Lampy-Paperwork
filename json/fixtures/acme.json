@@ -32,13 +32,14 @@
         }
       },
       "shortName": "Aeco 15",
-      "image": "images/fixtures/acme/aeco-15--mana-profile--supernova.png",
+      "image": "https://en.acmelighting.com/upload/image/20250109/e296b8b317bf6ec1b4125647fc1b9fcd.png",
       "details": "json/fixture-details/acme/aeco-15.json",
       "provenance": {
         "fileName": "ACME@ACME_AECO_15@ACME_AECO__15.gdtf",
         "sha256": "3d2ee2b5bbd614bbb05175d77712198d13de076ed0da3eab358b7e4c6adf2ef5",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/aeco-15--mana-profile--supernova.png"
     },
     {
       "fixture": "Aeco 30 Ip",
@@ -71,13 +72,14 @@
         }
       },
       "shortName": "Aeco 30 IP",
-      "image": "images/fixtures/acme/aeco-30-ip.png",
+      "image": "https://en.acmelighting.com/upload/image/20250207/5d4b405105d3169edf5de6f62f5f8692.png",
       "details": "json/fixture-details/acme/aeco-30-ip.json",
       "provenance": {
         "fileName": "ACME@ACME_AECO_30_IP_(AECO_30_IP)@__ACME_AECO_30_IP__(AECO_30_IP).gdtf",
         "sha256": "0d409822a8dee43c5e06429b47c12df4576c85e3a028b7a236c2cd16e7ebd2d2",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/aeco-30-ip.png"
     },
     {
       "fixture": "Aeco 5",
@@ -104,13 +106,14 @@
         }
       },
       "shortName": "Aeco 5",
-      "image": "images/fixtures/acme/aeco-5.png",
+      "image": "https://en.acmelighting.com/upload/image/20250109/da9eef306059dae79e19af711d642994.png",
       "details": "json/fixture-details/acme/aeco-5.json",
       "provenance": {
         "fileName": "ACME@ACME_AECO_5_(AECO_5)@ACME_AECO_5_(AECO_5).gdtf",
         "sha256": "a98c3b3202983e5f3322604b9fc1146d85efebbebb15f86bca6d644f1d3fdbda",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/aeco-5.png"
     },
     {
       "fixture": "Autolux",
@@ -125,13 +128,14 @@
         }
       },
       "shortName": "Autolux",
-      "image": "images/fixtures/acme/autolux.png",
+      "image": "https://en.acmelighting.com/upload/image/20260302/7a2fd60a6f73ccd585fae0daaa39dc7f.png",
       "details": "json/fixture-details/acme/autolux.json",
       "provenance": {
         "fileName": "ACME@ACME_AUTOLUX_(AUTO_600)@_ACME_AUTOLUX_(AUTO_600).gdtf",
         "sha256": "6f14b616b92b0931bc32f10cdd14e515fd2850e7e08ba6374516b113cd09163b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/autolux.png"
     },
     {
       "fixture": "Blinder Line 10 Ip",
@@ -220,13 +224,14 @@
         }
       },
       "shortName": "Coolie 186",
-      "image": "images/fixtures/acme/coolie-186.png",
+      "image": "https://en.acmelighting.com/upload/image/20241121/f6b336ccdd45d04f9877c67b1f4bd6ae.png",
       "details": "json/fixture-details/acme/coolie-186.json",
       "provenance": {
         "fileName": "ACME@ACME_COOLIE_186_(BW_186)@ACME_COOLIE_186_(BW_186).gdtf",
         "sha256": "ba16b9d1b5757d0bd3bd295e03b50c7c2534068f170bafecbc6f450ef6fb8c79",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/coolie-186.png"
     },
     {
       "fixture": "Cyclone",
@@ -284,13 +289,14 @@
         }
       },
       "shortName": "Geist Bswf",
-      "image": "images/fixtures/acme/geist-bswf.png",
+      "image": "https://en.acmelighting.com/upload/image/20250109/6c2f44b8909e529d86f67a43b4b4484d.png",
       "details": "json/fixture-details/acme/geist-bswf.json",
       "provenance": {
         "fileName": "ACME@ACME_GEIST_BSWF_(XA-500_BSWF)@_ACME_GEIST_BSWF__(XA-500_BSWF).gdtf",
         "sha256": "240a4f46c17fc4175263d4506822c8e0d7aabf0acf84254ed7960056202de7a9",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/geist-bswf.png"
     },
     {
       "fixture": "Gemini",
@@ -381,13 +387,14 @@
         }
       },
       "shortName": "Hue 6 IP",
-      "image": "images/fixtures/acme/hue-6-ip.png",
+      "image": "https://en.acmelighting.com/upload/image/20250918/518a4cb5533d81fd15ce35423d0e2113.png",
       "details": "json/fixture-details/acme/hue-6-ip.json",
       "provenance": {
         "fileName": "ACME@HUE_6_IP_(HUE_6_IP)@HUE_6_IP_(HUE_6_IP).gdtf",
         "sha256": "71c0522faa37591959a498e09061d6832b4e1163fb1018e9eb56d38840fe68d2",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/hue-6-ip.png"
     },
     {
       "fixture": "Hueline 16 Ip",
@@ -448,13 +455,14 @@
         }
       },
       "shortName": "Hyperzone",
-      "image": "images/fixtures/acme/hyperzone.png",
+      "image": "https://en.acmelighting.com/upload/image/20250630/b3b207a34b15903098b61871549b6d51.png",
       "details": "json/fixture-details/acme/hyperzone.json",
       "provenance": {
         "fileName": "ACME@ACME_HYPERZONE_(CM_7_IP)@ACME_HYPERZONE_(CM_7_IP).gdtf",
         "sha256": "b2dcc7c46fd9c04bb75d7518b65791a2a93212744309fb98265bb830c75c94ff",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/hyperzone.png"
     },
     {
       "fixture": "Lightning X",
@@ -499,13 +507,14 @@
         }
       },
       "shortName": "Lightning X",
-      "image": "images/fixtures/acme/lightning-x.png",
+      "image": "https://en.acmelighting.com/upload/image/20250708/e7ba4ea7a0b02d6eda7ac29e2eec7540.png",
       "details": "json/fixture-details/acme/lightning-x.json",
       "provenance": {
         "fileName": "ACME@ACME_LIGHTNING_X_(STROBE_7_IP)@_ACME_LIGHTNING_X__(STROBE_7_IP).gdtf",
         "sha256": "27e1496d6356f3293ff52a66e60ec5c4ddf05209bc40da5ec6bdd2eb3bdc04c9",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/lightning-x.png"
     },
     {
       "fixture": "Lineforce 10 Ip",
@@ -668,13 +677,14 @@
         }
       },
       "shortName": "Mana Hybrid",
-      "image": "images/fixtures/acme/mana-hybrid.png",
+      "image": "https://en.acmelighting.com/upload/image/20241114/912eaee0d7fb007f8f06105faa17fc14.png",
       "details": "json/fixture-details/acme/mana-hybrid.json",
       "provenance": {
         "fileName": "ACME@ACME_MANA_HYBRID_(XA_600_BSW_IP)@_ACME_MANA_HYBRID_(XA_600_BSW_IP).gdtf",
         "sha256": "e198627f3780fffa68cb29e8ed1dcb3d0be9629ae3a749b4a1f8cdbfbe0c0b87",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/mana-hybrid.png"
     },
     {
       "fixture": "Mana Profile",
@@ -707,13 +717,14 @@
         }
       },
       "shortName": "Mana Prof",
-      "image": "images/fixtures/acme/aeco-15--mana-profile--supernova.png",
+      "image": "https://en.acmelighting.com/upload/image/20250109/f418501fcbdf3338a8a1164670990feb.png",
       "details": "json/fixture-details/acme/mana-profile.json",
       "provenance": {
         "fileName": "ACME@ACME_MANA_PROFILE_(XA_600_BSWF_IP)@ACME_MANA_PROFILE_(XA_600_BSWF_IP).gdtf",
         "sha256": "ae72d9bc642ee10421bb0bc1c3e3638b4778fbb49be040abae70637f39509246",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/aeco-15--mana-profile--supernova.png"
     },
     {
       "fixture": "Neozone",
@@ -752,13 +763,14 @@
         }
       },
       "shortName": "Neozone",
-      "image": "images/fixtures/acme/neozone.png",
+      "image": "https://en.acmelighting.com/upload/image/20260516/b53d622854fbe8f80d6aee2ef20dcc00.png",
       "details": "json/fixture-details/acme/neozone.json",
       "provenance": {
         "fileName": "ACME@ACME_NEOZONE_(CM_800Z)@ACME_NEOZONE__(CM_800Z).gdtf",
         "sha256": "846835e5b107f8aa2b1fb8b6df9340aa2d1702d0be208ab2435904a2a88d9892",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/neozone.png"
     },
     {
       "fixture": "Nova Beam",
@@ -773,13 +785,14 @@
         }
       },
       "shortName": "Nova Beam",
-      "image": "images/fixtures/acme/nova-beam--sana-beam.png",
+      "image": "https://en.acmelighting.com/upload/image/20251111/756b15a04be9013b8cdae5fc8f6f88bc.png",
       "details": "json/fixture-details/acme/nova-beam.json",
       "provenance": {
         "fileName": "ACME@ACME_NOVA_BEAM@ACME_NOVA_BEAM.gdtf",
         "sha256": "dadbffa42b5944512a149d4bf7eb990ea434b1e97f0097498254df2a31398d71",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/nova-beam--sana-beam.png"
     },
     {
       "fixture": "Oxygen",
@@ -800,13 +813,14 @@
         }
       },
       "shortName": "Oxygen",
-      "image": "images/fixtures/acme/oxygen.png",
+      "image": "https://en.acmelighting.com/upload/image/20250109/09076d9b637b8ef4992ae64cbcbb496f.png",
       "details": "json/fixture-details/acme/oxygen.json",
       "provenance": {
         "fileName": "ACME@ACME_OXYGEN_(CM-400Z)17_37CH@_ACME_OXYGEN_(CM-400Z)17_37CH.gdtf",
         "sha256": "4215dcafd322809a06ee11ac53b4828cb5480a269938686e9a88fae85e3607af",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/oxygen.png"
     },
     {
       "fixture": "Pasodoble",
@@ -839,13 +853,14 @@
         }
       },
       "shortName": "Pasodoble",
-      "image": "images/fixtures/acme/pasodoble.png",
+      "image": "https://en.acmelighting.com/upload/image/20250118/5464444d5189c958c0d6c167ccbdc5d4.png",
       "details": "json/fixture-details/acme/pasodoble.json",
       "provenance": {
         "fileName": "ACME@ACME_PASODOBLE_(PAR_12)@ACME_PASODOBLE_(PAR_12).gdtf",
         "sha256": "7c073ba7da2222c3915cc33e362c8a627eff002f50d19a3accea19a5898ef319",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/pasodoble.png"
     },
     {
       "fixture": "Pixel Line Ip",
@@ -1154,13 +1169,14 @@
         }
       },
       "shortName": "Sana Beam",
-      "image": "images/fixtures/acme/nova-beam--sana-beam.png",
+      "image": "https://en.acmelighting.com/upload/image/20251226/8a42cc5d064852efe226629382ea14bd.png",
       "details": "json/fixture-details/acme/sana-beam.json",
       "provenance": {
         "fileName": "ACME@ACME_SANA_BEAM_(XA_300_BEAM_IP)@_ACME_SANA_BEAM_(XA_300_BEAM_IP).gdtf",
         "sha256": "b62f7426ed9c2c5b4088ea125c4099cd74b4f766b8a67e0d49b34555da4e8948",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/nova-beam--sana-beam.png"
     },
     {
       "fixture": "Sana Profile",
@@ -1193,13 +1209,14 @@
         }
       },
       "shortName": "Sana Prof",
-      "image": "images/fixtures/acme/sana-profile.png",
+      "image": "https://en.acmelighting.com/upload/image/20251117/1f18e891c804975cdb75baa56dc72bde.png",
       "details": "json/fixture-details/acme/sana-profile.json",
       "provenance": {
         "fileName": "ACME@ACME_SANA_PROFILE_(XA_300_BSWF_IP)@_ACME_SANA_PROFILE_(XA_300_BSWF_IP).gdtf",
         "sha256": "0ff8d758ee3901ca96a1bf1cb9650ac346ff440dac2c69f300f1b4e4bc82d650",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/sana-profile.png"
     },
     {
       "fixture": "Sandane Frost",
@@ -1238,13 +1255,14 @@
         }
       },
       "shortName": "Sandane Frost",
-      "image": "images/fixtures/acme/sandane-frost.png",
+      "image": "https://en.acmelighting.com/upload/image/20241030/cbd0b222b3d53eeb4dbfac01e25cc080.png",
       "details": "json/fixture-details/acme/sandane-frost.json",
       "provenance": {
         "fileName": "ACME@SANDANE_FROST_(PAR_54_IP_EF)@SANDANE_FROST_(PAR_54_IP_EF).gdtf",
         "sha256": "baac400b8970d2a755fe4f8bdbafe607304eca95d1a6f892274667915739a56b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/sandane-frost.png"
     },
     {
       "fixture": "Solar Wind",
@@ -1265,13 +1283,14 @@
         }
       },
       "shortName": "Solar Wind",
-      "image": "images/fixtures/acme/solar-wind.png",
+      "image": "https://en.acmelighting.com/upload/image/20250107/70e36998760bab219ac655d8f54c8bfd.png",
       "details": "json/fixture-details/acme/solar-wind.json",
       "provenance": {
         "fileName": "ACME@ACME_SOLAR_WIND_(XA_500_BSW)@ACME_SOLAR_WIND__(XA_500_BSW).gdtf",
         "sha256": "caf7bbe2882328bddff598a5cf719e5358d18554cee0e2dc932020973b8dcc91",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/solar-wind.png"
     },
     {
       "fixture": "Stage Par 400 Zoom Ip",
@@ -1298,13 +1317,14 @@
         }
       },
       "shortName": "Par 400 Zoom IP",
-      "image": "images/fixtures/acme/stage-par-400-zoom-ip.png",
+      "image": "https://en.acmelighting.com/upload/image/20241118/bfb0caecb5dd6ee11816be1b30537cd8.png",
       "details": "json/fixture-details/acme/stage-par-400-zoom-ip.json",
       "provenance": {
         "fileName": "ACME@ACME_STAGEPAR_400_ZOOM_IP_(MP-400Z_IP)@ACME_STAGEPAR_400_ZOOM_IP_(MP-400Z_IP).gdtf",
         "sha256": "f3361dc3e1adaefb08c9f15d3df8f036e24f1dc902ea0bc68dda19d0df018556",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/stage-par-400-zoom-ip.png"
     },
     {
       "fixture": "Super Dotline",
@@ -1395,13 +1415,14 @@
         }
       },
       "shortName": "Supernova",
-      "image": "images/fixtures/acme/aeco-15--mana-profile--supernova.png",
+      "image": "https://en.acmelighting.com/upload/image/20250109/26f945b3ed5582d26ffffa3bc120971c.png",
       "details": "json/fixture-details/acme/supernova.json",
       "provenance": {
         "fileName": "ACME@ACME_SUPERNOVA_(XA_2000_BSWF_IP)@ACME_SUPERNOVA_(XA_2000_BSWF_IP).gdtf",
         "sha256": "ba191939396f52bdc2ab0bc0ba4b16b122e48fb231f814ddf15ab207d8716172",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/aeco-15--mana-profile--supernova.png"
     },
     {
       "fixture": "Supernova Lt",
@@ -1434,13 +1455,14 @@
         }
       },
       "shortName": "Supernova LT",
-      "image": "images/fixtures/acme/supernova-lt.png",
+      "image": "https://en.acmelighting.com/upload/image/20251129/8eaf278d1a3eb4934acc42216eaba14e.png",
       "details": "json/fixture-details/acme/supernova-lt.json",
       "provenance": {
         "fileName": "ACME@ACME_SUPERNOVA_LT__(XA_2000_BSWF_IP_LT)__@ACME_SUPERNOVA_LT__(XA_2000_BSWF_IP_LT)__.gdtf",
         "sha256": "e536543591af6ccf769e93abe3eebb3d49c6f337a608a07e9827e94307965014",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/supernova-lt.png"
     },
     {
       "fixture": "Tango",
@@ -1473,13 +1495,14 @@
         }
       },
       "shortName": "Tango",
-      "image": "images/fixtures/acme/tango.png",
+      "image": "https://en.acmelighting.com/upload/image/20250118/27f0c64c8bf729311c0cf4ee40813d24.png",
       "details": "json/fixture-details/acme/tango.json",
       "provenance": {
         "fileName": "ACME@ACME_TANGO_(PAR_7)@_ACME_TANGO_(PAR_7).gdtf",
         "sha256": "b7c7bf58dc8920f44bbe871d17d43df4d4b611b505bc35359d47193c1b702297",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/tango.png"
     },
     {
       "fixture": "Theta",
@@ -1506,13 +1529,14 @@
         }
       },
       "shortName": "Theta",
-      "image": "images/fixtures/acme/theta.png",
+      "image": "https://en.acmelighting.com/upload/image/20250109/8588b08eccd609b10e46fcfffb93e68c.png",
       "details": "json/fixture-details/acme/theta.json",
       "provenance": {
         "fileName": "ACME@ACME_THETA(CM_1000_ZF)@ACME_THETA(CM_1000_ZF).gdtf",
         "sha256": "df73ac01ba44545ca0b85561fd9eddcf8bc8cdf4d7e70a4f019c37c95383e595",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/theta.png"
     },
     {
       "fixture": "Tornado",
@@ -1600,13 +1624,14 @@
         }
       },
       "shortName": "Willow 200",
-      "image": "images/fixtures/acme/willow-200.png",
+      "image": "https://en.acmelighting.com/upload/image/20250107/7838409405ab0371135eeb7c37023aef.png",
       "details": "json/fixture-details/acme/willow-200.json",
       "provenance": {
         "fileName": "ACME@_ACME_WILLOW_(BSW_200_IV)@BSW_200_IV.gdtf",
         "sha256": "5ef0a337676bb83933f75c741cc2b91e765bd06e19a64db7146af912eb6daaa5",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/willow-200.png"
     },
     {
       "fixture": "Willow 500",
@@ -1621,13 +1646,14 @@
         }
       },
       "shortName": "Willow 500",
-      "image": "images/fixtures/acme/willow-500.png",
+      "image": "https://en.acmelighting.com/upload/image/20241025/7d04acd08650a6bed7380863dfcb1348.png",
       "details": "json/fixture-details/acme/willow-500.json",
       "provenance": {
         "fileName": "ACME@ACME_WILLOW_(BSW_500_III)@ACME_WILLOW_(BSW_500_III).gdtf",
         "sha256": "57909b60419b85a25e3e6fba550140a8705fd06fde0c92dc33fb2ce388e7998e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "acme/willow-500.png"
     }
   ]
 }

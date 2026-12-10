@@ -28,7 +28,23 @@ const elation=JSON.parse(fs.readFileSync(path.join(root,'json/fixtures/elation.j
 c.repositoryFixturePatchReference.manufacturers.Elation=elation.fixtures;
 assert.equal(c.fixtureModeParameters({manufacturer:'Elation',fixture:'Fuze Profile+',mode:'STD',channels:43}),35);
 assert.equal(c.fixtureModeParameters({manufacturer:'Elation',fixture:'Fuze Profile',mode:'Standard Pan540',channels:38}),32);
+// Capacity uses the reviewed coarse count even when the profile has virtual controls.
+for(const [file,fixtureName,mode,channels,parameters] of [
+ ['robert-juliat','771SX VW','Profile 16b CCT',8,6],
+ ['robe','LEDBeam 600','Mode 3 - Full/ScreenPix',58,38]
+]){
+ const catalogue=JSON.parse(fs.readFileSync(path.join(root,'json/fixtures',file+'.json'),'utf8'));
+ const fixture=catalogue.fixtures.find(entry=>entry.fixture===fixtureName);
+ c.repositoryFixturePatchReference.manufacturers[catalogue.manufacturer]=catalogue.fixtures;
+ assert.equal(c.modeChannels(fixture.modes[mode]),channels,fixtureName+' DMX footprint');
+ assert.equal(c.fixtureModeParameters({manufacturer:catalogue.manufacturer,fixture:fixtureName,mode,channels}),parameters,fixtureName+' coarse parameters');
+}
 assert(source('renderGdtfFixtureInfo').includes('mode.parameters.toLocaleString()'));
+const vw=JSON.parse(fs.readFileSync(path.join(root,'json/fixtures/robert-juliat.json'))).fixtures.find(f=>f.fixture==='771SX VW');
+const vwSource=JSON.parse(fs.readFileSync(path.join(root,vw.details))).modes.find(m=>m.name==='Profile 16b CCT');
+assert.equal(vwSource.channels,8);
+assert.equal(vwSource.parameters,19,'Keep the source count including virtual controls');
+assert.equal(vw.modes['Profile 16b CCT'].sourceParameters,vwSource.parameters);
 assert(source('parseGdtfFixtureInfo').includes('parameters:parseGdtfModeParameterCount(mode)'));
 assert(source('parseGdtfDescription').includes('parameters:parseGdtfModeParameterCount(mode)'));
 console.log('PASS: GDTF geometry instances, virtual parameters, 16-bit channels, nested references, mode counts and 38 × 400 = 15,200.');

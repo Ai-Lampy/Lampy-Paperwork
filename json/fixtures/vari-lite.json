@@ -43,13 +43,14 @@
         }
       },
       "shortName": "Aurora12",
-      "image": "images/fixtures/vari-lite/aurora-strip-12.png",
+      "image": "https://www.vari-lite.com/b-dam/vari-lite/products/aurora-led-strip/images/ST-aurora-led-thumbnail.jpg",
       "details": "json/fixture-details/vari-lite/aurora-strip-12.json",
       "provenance": {
         "fileName": "Vari-Lite@Aurora_Strip_12@Modified_SOCC_Modes_by_GDTFservice.com,_powered_by_Crescit,_commissioned_by_Strand..gdtf",
         "sha256": "26de92be6cc127927f27c21d1667d2ebdf5d4b88b4c0974bf9f7eea1984b25a7",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "vari-lite/aurora-strip-12.png"
     },
     {
       "fixture": "Coda Cyc",
@@ -83,13 +84,14 @@
         }
       },
       "shortName": "CodaLEDCyc",
-      "image": "images/fixtures/vari-lite/coda-cyc.png",
+      "image": "https://www.vari-lite.com/b-dam/vari-lite/products/coda-led-cyc/images/ST-coda-thumbnail.jpg",
       "details": "json/fixture-details/vari-lite/coda-cyc.json",
       "provenance": {
         "fileName": "Vari-Lite@Coda_Cyc@Update_upload_by_GDTFservice.com,_powered_by_Crescit,_commissioned_by_Strand..gdtf",
         "sha256": "5e19449ae16c46d00474c2ee234433d1f3cf794e2f8701ec6a6c44d396dd3a68",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "vari-lite/coda-cyc.png"
     },
     {
       "fixture": "VL1600 Profile",

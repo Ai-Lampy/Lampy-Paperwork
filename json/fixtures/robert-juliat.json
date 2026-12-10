@@ -38,13 +38,14 @@
         }
       },
       "shortName": "654SX 4C",
-      "image": "images/fixtures/robert-juliat/654sx-4c.png",
+      "image": "https://www.robertjuliat.com/images/SULLY-4C/ims/654SX/PhotoHD-Web_SULLY-4C_654SX.jpg",
       "details": "json/fixture-details/robert-juliat/654sx-4c.json",
       "provenance": {
         "fileName": "Robert_Juliat@654SX_4C@1.00.gdtf",
         "sha256": "21a52a6bee09942ec6bb8ff8dc3ebb7f58210ce0910ba35d5fc150766d08456e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robert-juliat/654sx-4c.png"
     },
     {
       "fixture": "671SX CW",
@@ -63,13 +64,14 @@
         }
       },
       "shortName": "671SX CW",
-      "image": "images/fixtures/robert-juliat/671sx-cw--671sx-vw.png",
+      "image": "https://www.robertjuliat.com/images/BIZET/671SX/PhotoWebHD_BIZET_671SX.jpg",
       "details": "json/fixture-details/robert-juliat/671sx-cw.json",
       "provenance": {
         "fileName": "Robert_Juliat@671SX_CW@1_01.gdtf",
         "sha256": "444c2ee3a02eb272cb61c288c6725ae4aa8da7f89acc27b4995ee27ffe84329b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robert-juliat/671sx-cw--671sx-vw.png"
     },
     {
       "fixture": "671SX VW",
@@ -98,13 +100,14 @@
         }
       },
       "shortName": "671SX VW",
-      "image": "images/fixtures/robert-juliat/671sx-cw--671sx-vw.png",
+      "image": "https://www.robertjuliat.com/images/BIZET/671SX/PhotoWebHD_BIZET_671SX.jpg",
       "details": "json/fixture-details/robert-juliat/671sx-vw.json",
       "provenance": {
         "fileName": "Robert_Juliat@671SX_VW@1_01.gdtf",
         "sha256": "e1a1e7e937b30d10b7e72a953af2174aec0272c0d8b48fb738addf5b1d4810b5",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robert-juliat/671sx-cw--671sx-vw.png"
     },
     {
       "fixture": "673SX CW",
@@ -123,13 +126,14 @@
         }
       },
       "shortName": "673SX CW",
-      "image": "images/fixtures/robert-juliat/673sx-cw--673sx-vw.png",
+      "image": "https://www.robertjuliat.com/images/BIZET/673SX/PhotoWebHD_BIZET_673SX.jpg",
       "details": "json/fixture-details/robert-juliat/673sx-cw.json",
       "provenance": {
         "fileName": "Robert_Juliat@673SX_CW@1_01.gdtf",
         "sha256": "9f582e346b8e5036dd4e9e360ef117ed492abc6fc52551e8fd5e234f33e06243",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robert-juliat/673sx-cw--673sx-vw.png"
     },
     {
       "fixture": "673SX VW",
@@ -158,13 +162,14 @@
         }
       },
       "shortName": "673SX VW",
-      "image": "images/fixtures/robert-juliat/673sx-cw--673sx-vw.png",
+      "image": "https://www.robertjuliat.com/images/BIZET/673SX/PhotoWebHD_BIZET_673SX.jpg",
       "details": "json/fixture-details/robert-juliat/673sx-vw.json",
       "provenance": {
         "fileName": "Robert_Juliat@673SX_VW@1_01.gdtf",
         "sha256": "fd055cad23518cd842eee1af7e6e112799d98dd1cf4afa578709776ef188deb6",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robert-juliat/673sx-cw--673sx-vw.png"
     },
     {
       "fixture": "674SX CW",
@@ -183,13 +188,14 @@
         }
       },
       "shortName": "674SX CW",
-      "image": "images/fixtures/robert-juliat/674sx-cw--674sx-vw.png",
+      "image": "https://www.robertjuliat.com/images/BIZET/674SX/PhotoWebHD_BIZET_674SX.jpg",
       "details": "json/fixture-details/robert-juliat/674sx-cw.json",
       "provenance": {
         "fileName": "Robert_Juliat@674SX_CW@1_01.gdtf",
         "sha256": "d0579de950c06118191fd7692a157e062729ad6e17ee3d7ef43dd7429b4e31ff",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robert-juliat/674sx-cw--674sx-vw.png"
     },
     {
       "fixture": "674SX VW",
@@ -218,13 +224,14 @@
         }
       },
       "shortName": "674SX VW",
-      "image": "images/fixtures/robert-juliat/674sx-cw--674sx-vw.png",
+      "image": "https://www.robertjuliat.com/images/BIZET/674SX/PhotoWebHD_BIZET_674SX.jpg",
       "details": "json/fixture-details/robert-juliat/674sx-vw.json",
       "provenance": {
         "fileName": "Robert_Juliat@674SX_VW@1_02.gdtf",
         "sha256": "fa1e142f0f47e630fb3011298e971f34af68124417cedea562e756cc54076813",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robert-juliat/674sx-cw--674sx-vw.png"
     },
     {
       "fixture": "771SX CW",
@@ -233,16 +240,27 @@
       "modes": {
         "Profile 16b": {
           "channels": 6,
-          "parameters": null
+          "parameters": 5,
+          "sourceParameters": 18,
+          "sourceMode": "Profile 16b"
         },
         "Dimmer 8b": {
           "channels": 1,
-          "parameters": null
+          "parameters": 1,
+          "sourceParameters": 14,
+          "sourceMode": "Dimmer 8b"
         }
       },
       "shortName": "771SX CW",
-      "image": "",
-      "details": ""
+      "image": "https://www.robertjuliat.com/images/BIZET/771SX/Image_BIZET_771SX.webp",
+      "details": "json/fixture-details/robert-juliat/771sx-cw.json",
+      "provenance": {
+        "fileName": "Robert_Juliat@771SX_CW@1_01.gdtf",
+        "sha256": "730b0c9c4c971bdf25ae3eea16b20b847d31412438e13bd53b45efc1a896c69e",
+        "extractedAt": "2026-12-10",
+        "shareRevisionId": 111850
+      },
+      "previousImage": "robert-juliat/771sx-cw--771sx-vw.png"
     },
     {
       "fixture": "771SX VW",
@@ -251,24 +269,39 @@
       "modes": {
         "Profile 16b CCT": {
           "channels": 8,
-          "parameters": null
+          "parameters": 6,
+          "sourceParameters": 19,
+          "sourceMode": "Profile 16b CCT"
         },
         "Profile 16b": {
           "channels": 6,
-          "parameters": null
+          "parameters": 5,
+          "sourceParameters": 19,
+          "sourceMode": "Profile 16b"
         },
         "Dimmer 8b CCT": {
           "channels": 2,
-          "parameters": null
+          "parameters": 2,
+          "sourceParameters": 15,
+          "sourceMode": "Dimmer 8b CCT"
         },
         "Dimmer 8b": {
           "channels": 1,
-          "parameters": null
+          "parameters": 1,
+          "sourceParameters": 15,
+          "sourceMode": "Dimmer 8b"
         }
       },
       "shortName": "771SX VW",
-      "image": "",
-      "details": ""
+      "image": "https://www.robertjuliat.com/images/BIZET/771SX/Image_BIZET_771SX.webp",
+      "details": "json/fixture-details/robert-juliat/771sx-vw.json",
+      "provenance": {
+        "fileName": "Robert_Juliat@771SX_VW@1_02.gdtf",
+        "sha256": "01ed75bb5deb642875a1b4d93add42fa25dbc98027864339556b8bc966690204",
+        "extractedAt": "2026-12-10",
+        "shareRevisionId": 111858
+      },
+      "previousImage": "robert-juliat/771sx-cw--771sx-vw.png"
     },
     {
       "fixture": "Dalis 860",
@@ -307,13 +340,14 @@
         }
       },
       "shortName": "Dalis 860",
-      "image": "images/fixtures/robert-juliat/dalis-860.png",
+      "image": "https://www.robertjuliat.com/images/PhotosHD_Products/PhotoWebHD_DALIS_860.png",
       "details": "json/fixture-details/robert-juliat/dalis-860.json",
       "provenance": {
         "fileName": "Robert_Juliat@Dalis_860@1.00.gdtf",
         "sha256": "2576535b40f6046ba6926a5692ff19086c8868f60f5c5bae1eaa20d8b8be8779",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robert-juliat/dalis-860.png"
     }
   ]
 }

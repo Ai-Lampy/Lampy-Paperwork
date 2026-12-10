@@ -59,13 +59,14 @@
         }
       },
       "shortName": "FF26",
-      "image": "images/fixtures/smoke-factory/captain-d--fanfogger-ec26.png",
+      "image": "https://smoke-factory.de/wp/wp-content/uploads/2026/03/Fan-Fogger-II.png",
       "details": "json/fixture-details/smoke-factory/fanfogger-ec26.json",
       "provenance": {
         "fileName": "Smoke_Factory@FanFogger_EC26@2026-07-01.gdtf",
         "sha256": "3a1f0d6d233ec6096f14124c370879d5771b472edbbe87be411bcaaf6ba2f1b7",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "smoke-factory/captain-d--fanfogger-ec26.png"
     },
     {
       "fixture": "Tour Hazer II",
@@ -79,13 +80,14 @@
         }
       },
       "shortName": "THazerII",
-      "image": "images/fixtures/smoke-factory/fan-fogger--tour-hazer-ii.png",
+      "image": "https://smoke-factory.de/wp/wp-content/uploads/2026/03/Landingpage-Hazer-400x400.png",
       "details": "json/fixture-details/smoke-factory/tour-hazer-ii.json",
       "provenance": {
         "fileName": "Smoke_Factory@Tour_Hazer_II@Release_1.0.gdtf",
         "sha256": "484d4dc48a2ac52fc9e3cdc402fda373256a1f764428d676d86fc38adb2c0b89",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "smoke-factory/fan-fogger--tour-hazer-ii.png"
     }
   ]
 }

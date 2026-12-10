@@ -1,3 +1,33 @@
+## V64.31 — Additional approved fixture photos
+
+- Add 11 approved fixture photos from manufacturer and lighting supplier galleries.
+
+## V64.30 — Reviewed fixture photo links
+
+- Use approved manufacturer and supplier photos in the fixture library and Fixture Information. Keep the existing artwork when a proposed replacement is pending, rejected or unavailable from the app.
+
+## V64.29 — Robert Juliat and Roxx fixture definitions
+
+- Extract 38 modes and fixture details from six validated manufacturer profiles: Robert Juliat 771SX CW and VW, and Roxx Show Daylight, FC, Tungsten and TWPlus.
+- Retain the existing fixture names, DMX mode names, footprints, console parameter counts, watts and weights. Keep source parameter counts (including virtual controls), thumbnails and provenance separately; do not store the downloaded GDTF archives.
+- Show the reviewed hardware count in Fixture Information when a stored profile also contains virtual controls.
+
+## V64.28 — MA hardware parameter counts
+
+- Add grandMA3 coarse parameter counts for 139 fixture modes across six manufacturers. Fixture Patch keeps each mode’s existing DMX footprint for addressing.
+
+## V64.27 — Fixture photos for previously unlinked entries
+
+- Add 100 manufacturer fixture photos across 16 libraries, including individual Robe optics that share a fixture definition.
+
+## V64.26 — Ayrton fixture photos
+
+- Use verified manufacturer photos for 16 additional Ayrton fixtures.
+
+## V64.25 — Martin fixture photos
+
+- Add 57 fixture photo candidates from Martin Professional Japan’s product galleries.
+
 ## V64.24 — Verified fixture parameter counts
 
 - Record verified MA output parameter counts for 37 Elation, GLP and Robe fixture modes.
