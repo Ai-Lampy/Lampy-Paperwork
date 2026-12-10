@@ -1,3 +1,7 @@
+## V64.17 — Manufacturer fixture photos
+
+- The Fixture Library, NEW! details and Fixture Information can display verified manufacturer photos. If a photo cannot load, fixture details remain available.
+
 ## V64.16 — 72-way input breaker description
 
 - The 72-way Powerlock input lists a 400 A variable MCCB. The residual-current field is empty.

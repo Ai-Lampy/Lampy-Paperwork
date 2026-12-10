@@ -35,7 +35,7 @@ function launch(storage, globals = {}) {
   const columns = [node('div'),node('div'),node('div')], button=node('button');
   const dialog={querySelectorAll:()=>columns, showModal(){this.open=true;}, close(){this.open=false;}};
   const document = {createElement:node, getElementById:id=>id==='fixtureLibraryNew'?button:dialog};
-  const context=vm.createContext({document,console,localStorage:storage,addEventListener(){},fetchFixtureCatalogueJSON:async file=>{assert.equal(file,'json/fixture-library-baseline.json');return base;},...globals});
+  const context=vm.createContext({document,console,LampyFixturePhotos:require('../js/fixture-photos.js'),localStorage:storage,addEventListener(){},fetchFixtureCatalogueJSON:async file=>{assert.equal(file,'json/fixture-library-baseline.json');return base;},...globals});
   context.window=context;
   vm.runInContext(fs.readFileSync(path.join(root,'js/fixture-library-news.js'),'utf8'),context);
   return {api:context.window.LampyFixtureNews,button,dialog,columns,context};
@@ -122,3 +122,22 @@ async function checkReleaseCatalogue(storage) {
   assert.equal(reopened.button.hidden,true);
   console.log('PASS: library-only notices, incomplete loads, additions, corrections, split columns, saved acknowledgement and project-scoped changes.');
 })().catch(err=>{console.error(err);process.exitCode=1;});
+
+// Photo hosting does not create a library notice. Old shared paths retain
+// their per-model identity when two fixtures move to different photos.
+{
+  const photos = require('../js/fixture-photos.js');
+  const old = 'images/fixtures/maker/shared.png';
+  const fixtures = ['First','Second'].map(name => ({
+    fixture:name, image:'https://manufacturer.example/'+name+'.png', previousImage:'maker/shared.png'
+  }));
+  photos.setCatalogue({Maker:fixtures});
+  for (const f of fixtures) {
+    assert.equal(photos.resolve(old, 'Maker', f.fixture), f.image);
+    assert.equal(photos.resolve(f.image), f.image);
+    assert.deepEqual(snapshot(f), snapshot({...f, previousImage:'', image:old}));
+  }
+  assert.equal(photos.resolve(old,'Other','First'), old);
+  assert.equal(photos.resolve('javascript:alert(1)'), '');
+  assert.equal(photos.resolve(''), '');
+}

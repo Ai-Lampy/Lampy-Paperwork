@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 function source(name){const start=html.search(new RegExp('(?:async )?function '+name+'\\('));assert(start>=0,name);for(let end=html.indexOf('}',start);end>=0;end=html.indexOf('}',end+1)){const code=html.slice(start,end+1);try{new Function('return ('+code+')');return code}catch{}}throw Error(name)}
 const row={manufacturer:'Test',fixture:'Spot',mode:'Full',channels:10,fixId:'1',universe:'2',address:'12'};
-const c=vm.createContext({VERSION:'test',console,app:{gdtfFiles:{}},patchFixtureRows:()=>[row],base64ToBytes:v=>Buffer.from(v,'base64'),patchImportState:{},patchUndoEpoch:0});
+const c=vm.createContext({VERSION:'test',LampyFixturePhotos:require('../js/fixture-photos.js'),console,app:{gdtfFiles:{}},patchFixtureRows:()=>[row],base64ToBytes:v=>Buffer.from(v,'base64'),patchImportState:{},patchUndoEpoch:0});
 for(const name of ['mvrGdtfForRow','fixturePatchMvrFiles','fixturePatchMvrXml','mvrUuid','mvrUuidValue','mvrXmlEscape','mvrAbsoluteAddress','normaliseGdtfFiles','storeGdtfsFromZipEntries','normalisePatchMode','modeChannels','modeParameters','normaliseImportMatch','fixtureModeKey','fixtureInfoStoredSource','loadFixtureInfoDefinition'])vm.runInContext(source(name),c);
 c.mvrSafeGeometryXml=()=>'';c.fixtureInfoDefinitionCache=new Map();c.fixtureInfoModes=[];
 (async()=>{

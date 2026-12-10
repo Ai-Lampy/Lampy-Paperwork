@@ -1151,206 +1151,6 @@
       ],
       "sourceSha256": "46456e4e1d01ad8a74bcc4defc510318aa8ae92bb5aa47a2043e5f99b18930bc"
     },
-    "images/fixtures/chauvet/color-strike-m.png": {
-      "sha256": "767ff944f2adc372be3b830913baf926bd94a988e7412a6d5bb03a9f1d2e6248",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Color Strike M"
-        }
-      ],
-      "sourceSha256": "e333e2529c8f9ab07d2dddb1ad40f7c4b413e110e6010ab6041632a0f53b2828"
-    },
-    "images/fixtures/chauvet/colorado-pxl-curve-12.png": {
-      "sha256": "45bd183c021d570d426dc643456ccd73a172db71016e29d576344310f9b2b7fc",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "COLORado PXL Curve 12"
-        }
-      ],
-      "sourceSha256": "40e0e00934136b23d8334d1a5f57208d11fc4cdfca445ba73c7669afa9493d2b"
-    },
-    "images/fixtures/chauvet/colorado-pxl-curve-5.png": {
-      "sha256": "983da23fee87d816d2c2f49b8505609a2b4797fff7c514a57a8381f1dd1dc43c",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "COLORado PXL Curve 5"
-        }
-      ],
-      "sourceSha256": "f5a56c775c9840ca1af221543d9feff9a7257a760df1dca9978e14b86abbbb89"
-    },
-    "images/fixtures/chauvet/maverick-storm-1-beam.png": {
-      "sha256": "eab4a1ad5f8bb6caf11a534902a97842db5da36c3426b8b4c36654d15b191c56",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Maverick Storm 1 Beam"
-        }
-      ],
-      "sourceSha256": "beaf58a70b72b54694acacf4a54602444091e7d9547e7bca6d15f508c1462362"
-    },
-    "images/fixtures/chauvet/maverick-storm-1-flex.png": {
-      "sha256": "2fce069bed72722aff274c7223f6a4e555d4457fb055ce46317fe269047ee15d",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Maverick Storm 1 Flex"
-        }
-      ],
-      "sourceSha256": "e45e967a88abf2457896095541dd344e25cf5e951a65d6327864032922c70911"
-    },
-    "images/fixtures/chauvet/maverick-storm-1-hybrid.png": {
-      "sha256": "106f141d28dc4fc877fbadde2710fe734fd463b884e229f1f59808741a2439a3",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Maverick Storm 1 Hybrid"
-        }
-      ],
-      "sourceSha256": "8640765ffd1cc0cea7c9c85f32c4f3d5d124a90e26894885f54187937f358cce"
-    },
-    "images/fixtures/chauvet/maverick-storm-2-beamwash.png": {
-      "sha256": "a1d5b0483e885be2ffd366b7ead5be903ad566e11dbfb6e4ac3ad79d5cf4e766",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Maverick Storm 2 BeamWash"
-        }
-      ],
-      "sourceSha256": "185c449d8d5ce1a04adba1a4ce8851f5c3a934457c832228018eeab129458382"
-    },
-    "images/fixtures/chauvet/maverick-storm-2-profile.png": {
-      "sha256": "9c9056f23453788ec0d45cd7c415961b88ee8efaaf7cf3298bd85830f57f183e",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Maverick Storm 2 Profile"
-        }
-      ],
-      "sourceSha256": "00d928dc5a66a7cc6cebce333d5238506fb2634704788ff0ff79464903bd69c4"
-    },
-    "images/fixtures/chauvet/maverick-storm-3-beamwash.png": {
-      "sha256": "44bce5a46f37b0953b2e589c997490f6e637186adcc874915ecbe0946bed4f2b",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Maverick Storm 3 BeamWash"
-        }
-      ],
-      "sourceSha256": "6566cae11002601d4ad611389d9ec8bfe71610633f96fa15c475a5c98545cdbe"
-    },
-    "images/fixtures/chauvet/maverick-storm-3-profile.png": {
-      "sha256": "e7ff03bf268fdb1612ff7ae11df3f1bbb261cdac984236c02973ef36ae8d7bca",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Maverick Storm 3 Profile"
-        }
-      ],
-      "sourceSha256": "82247b1c6be8906d9445d49550273190ba40b72e1d39069af57508cd67357265"
-    },
-    "images/fixtures/chauvet/maverick-storm-4-profile.png": {
-      "sha256": "4566e400c008406ff17598acb989fc64304ea162e48bdc67c4b8a90f016a14e1",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Maverick Storm 4 Profile"
-        }
-      ],
-      "sourceSha256": "04db40ad196270b8053594de1c80950000ef8ada4c09684033f67b2569c05413"
-    },
-    "images/fixtures/chauvet/maverick-storm-4-solowash.png": {
-      "sha256": "ae51af92854599f7cc12ee38617bbd91fbe05b7afa463ac386e7ae7fa84e0b43",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Maverick Storm 4 SoloWash"
-        }
-      ],
-      "sourceSha256": "a07c233c07069ccfd858d12eed15dbf3ffaf66a99d3743e1c6af1ce24e594900"
-    },
-    "images/fixtures/chauvet/rogue-outcast-1-beamwash.png": {
-      "sha256": "3f913da49f16ed539eed3104dbe9568b4e7159343c3c172a92c7dc6af0aaecb1",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Rogue Outcast 1 BeamWash"
-        }
-      ],
-      "sourceSha256": "76411b9aa51eddf662dc5a0a227e7cb0a4eed65cb8a161a130616a99e5f82789"
-    },
-    "images/fixtures/chauvet/strike-array-2.png": {
-      "sha256": "f13da5dbae47e0e65206f00c02e0daef06718167699589e618af3f429b73f92a",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Strike Array 2"
-        }
-      ],
-      "sourceSha256": "609d1061b7688834457c5176628a0e1b0298fba7a07ae2ab8c6d0cce74cbca2c"
-    },
-    "images/fixtures/chauvet/strike-array-2c.png": {
-      "sha256": "45ac540cc4144374fc70cc9ee3f8b473d4bf2a4595abd45f90980d6df878b00b",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "STRIKE Array 2C"
-        }
-      ],
-      "sourceSha256": "1dab4a72086a5f9093f407a4d5b003a838fec850af0faf8bcaa52aeeb8e4853f"
-    },
-    "images/fixtures/chauvet/strike-array-4.png": {
-      "sha256": "14dac47eb548028a147b17ffb51029de9985f4b1f9978f835ca87b4e4d9339b2",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "Strike Array 4"
-        }
-      ],
-      "sourceSha256": "9685d44b0e9cf824f214720a9dfc11ae4b7be3e4a11144a0227bed3884dbb15a"
-    },
-    "images/fixtures/chauvet/strike-array-4c.png": {
-      "sha256": "e429595928422a8a797a463cae89d8638a41ba70202e38659fb933d49e9ff691",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "STRIKE Array 4C"
-        }
-      ],
-      "sourceSha256": "9b1094861cca52bd56ab6b8fd0320c06ce32a4d5093a601ebc71173951e1b66f"
-    },
-    "images/fixtures/chauvet/strike-bolt-1c.png": {
-      "sha256": "0237d14086437cca2fafb0d4bea9324703694c954c40502465a2c34ee1e61116",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "STRIKE Bolt 1C"
-        }
-      ],
-      "sourceSha256": "3734e2b919b41815cc990059848663af6789f0250b965bb04dd0c6ad9c08d0e3"
-    },
-    "images/fixtures/chauvet/strike-p38.png": {
-      "sha256": "1e4635f36337ce894fc202360c64803494542f1417796f35de6712be908180eb",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "STRIKE P38"
-        }
-      ],
-      "sourceSha256": "49cb343eac7f0aa0b70e138c6af7521cb0e8d1ef1b7e0dd587287e5c14b8ca25"
-    },
-    "images/fixtures/chauvet/strike-saber-10.png": {
-      "sha256": "450108edf71ad310e157af4d099561f8cd5ab119c6e08a80c403b9f43641a625",
-      "fixtures": [
-        {
-          "manufacturer": "Chauvet",
-          "fixture": "STRIKE Saber 10"
-        }
-      ],
-      "sourceSha256": "ebbbf920f1c91302f66ee1e0f65a76f52742bdd47d07cdaa4404badfaf5d6b05"
-    },
     "images/fixtures/chroma-q/color-force-ii-12-plus.png": {
       "sha256": "86d78ca852aadc19ec541c53ea92c802952e300781abdf08f1d77bda47a00856",
       "fixtures": [
@@ -6645,6 +6445,237 @@
         }
       ],
       "sourceSha256": "5544af2dd453197b89eff22889adcb1da7a847c6bb2a2de9c1333ca4bfabc240"
+    }
+  },
+  "hosted": {
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/COLORADO-PXL-CURVE-12-FRONT-FEAT.png": {
+      "sha256": "45bd183c021d570d426dc643456ccd73a172db71016e29d576344310f9b2b7fc",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "COLORado PXL Curve 12"
+        }
+      ],
+      "sourceSha256": "40e0e00934136b23d8334d1a5f57208d11fc4cdfca445ba73c7669afa9493d2b",
+      "productPage": "https://chauvetprofessional.com/product/colorado-pxl-curve-12/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2026/04/COLORADO-PXL-CURVE-5-FRONT-FEAT.png": {
+      "sha256": "983da23fee87d816d2c2f49b8505609a2b4797fff7c514a57a8381f1dd1dc43c",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "COLORado PXL Curve 5"
+        }
+      ],
+      "sourceSha256": "f5a56c775c9840ca1af221543d9feff9a7257a760df1dca9978e14b86abbbb89",
+      "productPage": "https://chauvetprofessional.com/product/colorado-pxl-curve-5/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/COLOR-STRIKE-M-FRONT-FEAT.png": {
+      "sha256": "767ff944f2adc372be3b830913baf926bd94a988e7412a6d5bb03a9f1d2e6248",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Color Strike M"
+        }
+      ],
+      "sourceSha256": "e333e2529c8f9ab07d2dddb1ad40f7c4b413e110e6010ab6041632a0f53b2828",
+      "productPage": "https://chauvetprofessional.com/product/color-strike-m/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-1-BEAM-FRONT-FEAT.png": {
+      "sha256": "eab4a1ad5f8bb6caf11a534902a97842db5da36c3426b8b4c36654d15b191c56",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Maverick Storm 1 Beam"
+        }
+      ],
+      "sourceSha256": "beaf58a70b72b54694acacf4a54602444091e7d9547e7bca6d15f508c1462362",
+      "productPage": "https://chauvetprofessional.com/product/maverick-storm-1-beam/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-1-FLEX-FRONT-FEAT.png": {
+      "sha256": "2fce069bed72722aff274c7223f6a4e555d4457fb055ce46317fe269047ee15d",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Maverick Storm 1 Flex"
+        }
+      ],
+      "sourceSha256": "e45e967a88abf2457896095541dd344e25cf5e951a65d6327864032922c70911",
+      "productPage": "https://chauvetprofessional.com/product/maverick-storm-1-flex/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-1-HYBRID-FRONT-FEAT.png": {
+      "sha256": "106f141d28dc4fc877fbadde2710fe734fd463b884e229f1f59808741a2439a3",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Maverick Storm 1 Hybrid"
+        }
+      ],
+      "sourceSha256": "8640765ffd1cc0cea7c9c85f32c4f3d5d124a90e26894885f54187937f358cce",
+      "productPage": "https://chauvetprofessional.com/product/maverick-storm-1-hybrid/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-2-BEAMWASH-FRONT-FEAT.png": {
+      "sha256": "a1d5b0483e885be2ffd366b7ead5be903ad566e11dbfb6e4ac3ad79d5cf4e766",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Maverick Storm 2 BeamWash"
+        }
+      ],
+      "sourceSha256": "185c449d8d5ce1a04adba1a4ce8851f5c3a934457c832228018eeab129458382",
+      "productPage": "https://chauvetprofessional.com/product/maverick-storm-2-beamwash/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-2-PROFILE-FRONT-FEAT.png": {
+      "sha256": "9c9056f23453788ec0d45cd7c415961b88ee8efaaf7cf3298bd85830f57f183e",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Maverick Storm 2 Profile"
+        }
+      ],
+      "sourceSha256": "00d928dc5a66a7cc6cebce333d5238506fb2634704788ff0ff79464903bd69c4",
+      "productPage": "https://chauvetprofessional.com/product/maverick-storm-2-profile/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-3-BEAMWASH-FRONT-FEAT.png": {
+      "sha256": "44bce5a46f37b0953b2e589c997490f6e637186adcc874915ecbe0946bed4f2b",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Maverick Storm 3 BeamWash"
+        }
+      ],
+      "sourceSha256": "6566cae11002601d4ad611389d9ec8bfe71610633f96fa15c475a5c98545cdbe",
+      "productPage": "https://chauvetprofessional.com/product/maverick-storm-3-beamwash/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-3-PROFILE-FRONT-FEAT-1.png": {
+      "sha256": "e7ff03bf268fdb1612ff7ae11df3f1bbb261cdac984236c02973ef36ae8d7bca",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Maverick Storm 3 Profile"
+        }
+      ],
+      "sourceSha256": "82247b1c6be8906d9445d49550273190ba40b72e1d39069af57508cd67357265",
+      "productPage": "https://chauvetprofessional.com/product/maverick-storm-3-profile/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-4-PROFILE-FRONT-FEAT.png": {
+      "sha256": "4566e400c008406ff17598acb989fc64304ea162e48bdc67c4b8a90f016a14e1",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Maverick Storm 4 Profile"
+        }
+      ],
+      "sourceSha256": "04db40ad196270b8053594de1c80950000ef8ada4c09684033f67b2569c05413",
+      "productPage": "https://chauvetprofessional.com/product/maverick-storm-4-profile/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-4-SOLOWASH-FRONT-FEAT.png": {
+      "sha256": "ae51af92854599f7cc12ee38617bbd91fbe05b7afa463ac386e7ae7fa84e0b43",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Maverick Storm 4 SoloWash"
+        }
+      ],
+      "sourceSha256": "a07c233c07069ccfd858d12eed15dbf3ffaf66a99d3743e1c6af1ce24e594900",
+      "productPage": "https://chauvetprofessional.com/product/maverick-storm-4-solowash/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/ROGUE-OUTCAST-1-BEAMWASH-FRONT-YELLOW-RING-FEAT.png": {
+      "sha256": "3f913da49f16ed539eed3104dbe9568b4e7159343c3c172a92c7dc6af0aaecb1",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Rogue Outcast 1 BeamWash"
+        }
+      ],
+      "sourceSha256": "76411b9aa51eddf662dc5a0a227e7cb0a4eed65cb8a161a130616a99e5f82789",
+      "productPage": "https://chauvetprofessional.com/product/rogue-outcast-1-beamwash/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2024/01/STRIKE-ARRAY-1-FRAME-FRONT-FEAT.png": {
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "STRIKE Array 1"
+        }
+      ],
+      "productPage": "https://chauvetprofessional.com/product/strike-array-1/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-2C-FRONT-FEAT.png": {
+      "sha256": "45ac540cc4144374fc70cc9ee3f8b473d4bf2a4595abd45f90980d6df878b00b",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "STRIKE Array 2C"
+        }
+      ],
+      "sourceSha256": "1dab4a72086a5f9093f407a4d5b003a838fec850af0faf8bcaa52aeeb8e4853f",
+      "productPage": "https://chauvetprofessional.com/product/strike-array-2c/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-4C-FRONT-FEAT-1024x1024.png": {
+      "sha256": "e429595928422a8a797a463cae89d8638a41ba70202e38659fb933d49e9ff691",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "STRIKE Array 4C"
+        }
+      ],
+      "sourceSha256": "9b1094861cca52bd56ab6b8fd0320c06ce32a4d5093a601ebc71173951e1b66f",
+      "productPage": "https://chauvetprofessional.com/product/strike-array-4c/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-BOLT-1C-FRONT-COLOR-FEAT.png": {
+      "sha256": "0237d14086437cca2fafb0d4bea9324703694c954c40502465a2c34ee1e61116",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "STRIKE Bolt 1C"
+        }
+      ],
+      "sourceSha256": "3734e2b919b41815cc990059848663af6789f0250b965bb04dd0c6ad9c08d0e3",
+      "productPage": "https://chauvetprofessional.com/product/strike-bolt-1c/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-P38-FRONT-FEAT.png": {
+      "sha256": "1e4635f36337ce894fc202360c64803494542f1417796f35de6712be908180eb",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "STRIKE P38"
+        }
+      ],
+      "sourceSha256": "49cb343eac7f0aa0b70e138c6af7521cb0e8d1ef1b7e0dd587287e5c14b8ca25",
+      "productPage": "https://chauvetprofessional.com/product/strike-p38/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-SABER-10-FRONT-FEAT.png": {
+      "sha256": "450108edf71ad310e157af4d099561f8cd5ab119c6e08a80c403b9f43641a625",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "STRIKE Saber 10"
+        }
+      ],
+      "sourceSha256": "ebbbf920f1c91302f66ee1e0f65a76f52742bdd47d07cdaa4404badfaf5d6b05",
+      "productPage": "https://chauvetprofessional.com/product/strike-saber-10/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-2-FRONT-FEAT.png": {
+      "sha256": "f13da5dbae47e0e65206f00c02e0daef06718167699589e618af3f429b73f92a",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Strike Array 2"
+        }
+      ],
+      "sourceSha256": "609d1061b7688834457c5176628a0e1b0298fba7a07ae2ab8c6d0cce74cbca2c",
+      "productPage": "https://chauvetprofessional.com/product/strike-array-2/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-4-FRONT-FEAT-1024x1024.png": {
+      "sha256": "14dac47eb548028a147b17ffb51029de9985f4b1f9978f835ca87b4e4d9339b2",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Strike Array 4"
+        }
+      ],
+      "sourceSha256": "9685d44b0e9cf824f214720a9dfc11ae4b7be3e4a11144a0227bed3884dbb15a",
+      "productPage": "https://chauvetprofessional.com/product/strike-array-4/"
     }
   }
 }

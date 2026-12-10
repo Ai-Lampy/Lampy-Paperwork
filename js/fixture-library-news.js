@@ -31,7 +31,7 @@ const LampyFixtureNews = (() => {
       return [name, [typeof m === 'number' ? m : m.channels, m.parameters ?? null,
         m.displayName || '', m.watts ?? null, m.weight ?? null]];
     }));
-    return [[f.shortName || f.fixture, f.watts ?? null, f.weight ?? null, f.productPage || '', f.image || ''], modes];
+    return [[f.shortName || f.fixture, f.watts ?? null, f.weight ?? null, f.productPage || '', f.previousImage ? 'images/fixtures/' + f.previousImage : f.image || ''], modes];
   }
   function changes(before, after) {
     const result = [];
@@ -154,11 +154,12 @@ const LampyFixtureNews = (() => {
       const [meta, modes] = current;
       const facts = [meta[0], meta[1] == null ? '' : meta[1] + ' W', meta[2] == null ? '' : meta[2] + ' kg'];
       element(detail, 'p', facts.filter(Boolean).join(' · '));
-      if (/^images\/fixtures\/[\w./%-]+$/i.test(meta[4])) {
+      const photo = LampyFixturePhotos.resolve(meta[4], row.maker, row.name);
+      if (photo) {
         const image = element(detail, 'img');
         image.alt = row.name;
-        image.src = meta[4];
-        image.onerror = () => image.remove();
+        image.onerror = () => image.replaceWith(document.createTextNode('Fixture image unavailable'));
+        image.src = photo;
       }
       if (/^https?:\/\//i.test(meta[3])) {
         const link = element(detail, 'a', 'Manufacturer product page');
