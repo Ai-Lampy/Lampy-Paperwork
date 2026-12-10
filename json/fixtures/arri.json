@@ -123,13 +123,14 @@
         }
       },
       "shortName": "L10C",
-      "image": "images/fixtures/arri/l10-c.png",
+      "image": "https://www.arri.com/resource/image/32716/portrait_ratio1x1/218/218/a406c1cae78b0a94025266e732723bce/49C436E1CA1C9B86852C5BDED3234540/l10-c-man-black-gallery-tilted-left-hanging.jpg",
       "details": "json/fixture-details/arri/l10-c.json",
       "provenance": {
         "fileName": "ARRI@L10-C@DMX_v3.5_13_Jan_2021.gdtf",
         "sha256": "d26ed49b94822d6e76720dffa46496cd5912f6fe661f4fdf1d08543ea05021ea",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "arri/l10-c.png"
     },
     {
       "fixture": "L5-C",
@@ -488,13 +489,14 @@
         }
       },
       "shortName": "L7C",
-      "image": "images/fixtures/arri/l7c.png",
+      "image": "https://www.arri.com/resource/image/32688/portrait_ratio1x1/218/218/1ef5597cfc97500376b74968c828c69d/BE11EA5434883773880A22D0F0D938C2/l7-c-active-silver-gallery-left-down.jpg",
       "details": "json/fixture-details/arri/l7c.json",
       "provenance": {
         "fileName": "ARRI@L7C@DMX_v3.5_13_Jan_2021.gdtf",
         "sha256": "41837a4e19e87242d01cbde78afc86d460b7fac6c1bafa7efbb1a3909140ea6f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "arri/l7c.png"
     },
     {
       "fixture": "L7C Plus",

@@ -1,3 +1,27 @@
+## V64.24 — Verified fixture parameter counts
+
+- Record verified MA output parameter counts for 37 Elation, GLP and Robe fixture modes.
+
+## V64.23 — Ayrton fixture photos
+
+- Use verified manufacturer photos for 13 additional Ayrton fixtures.
+
+## V64.22 — Ayrton Argo 6 FX photo
+
+- Use the verified manufacturer photo for the Argo 6 FX.
+
+## V64.21 — Astera fixture photos
+
+- Load verified manufacturer photos for 18 additional Astera fixtures.
+
+## V64.20 — Astera Helios Tube photo
+
+- Load the Helios Tube photo from Astera’s website.
+
+## V64.19 — Fixture photo replacements
+
+- Add manufacturer photos for fixtures that lacked a candidate and replace rejected photos for review.
+
 ## V64.18 — Fixture catalogue additions
 
 - Add 12 fixtures from Clay Paky, Elation, GLP and Robe with manufacturer photos and documented DMX footprints.

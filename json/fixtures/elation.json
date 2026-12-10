@@ -28,13 +28,14 @@
         }
       },
       "shortName": "Artiste Van Gogh",
-      "image": "images/fixtures/elation/artiste-van-gogh.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/f915a310a2b99df66b90e7f7eae78a61a773a73c_EAV259__IMG__001__a7870009cc7e.jpg?v=1776815568&width=1200",
       "details": "json/fixture-details/elation/artiste-van-gogh.json",
       "provenance": {
         "fileName": "Elation@Artiste_Van_Gogh@25-26-07_Release.gdtf",
         "sha256": "ee3a73bc31fa4b3bb5d58145afe3ab7aa5dfcfd2b3602fe597033190317004f7",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/artiste-van-gogh.png"
     },
     {
       "fixture": "ACL 360 Bar",
@@ -58,13 +59,14 @@
         }
       },
       "shortName": "ACL 360 Bar",
-      "image": "images/fixtures/elation/acl-360-bar.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/b81a50a99ee485d0cc1ae6841a072e9610b13b3b_ACL013__IMG__001__7be733c59458.jpg?v=1776815895&width=850",
       "details": "json/fixture-details/elation/acl-360-bar.json",
       "provenance": {
         "fileName": "Elation@ACL_360_Bar@25-11-04_Release.gdtf",
         "sha256": "f545a9ea9b6a05f464a5f86c56f3ff5b423d2a805ae76050fac6ccc620d2a382",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/acl-360-bar.png"
     },
     {
       "fixture": "ACL 360i",
@@ -88,13 +90,14 @@
         }
       },
       "shortName": "ACL360i",
-      "image": "images/fixtures/elation/acl-360i.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/ae4f31d9ae73236aca4be6a3120d25b3c3a966f6_ACL078__IMG__001__3e6034278829.jpg?v=1776815880&width=850",
       "details": "json/fixture-details/elation/acl-360i.json",
       "provenance": {
         "fileName": "Elation@ACL_360i@25-16-06_Release.gdtf",
         "sha256": "a4b13084863b0d6c24721730bf466b015a3a10733b16b44692607de9e5a0a9ff",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/acl-360i.png"
     },
     {
       "fixture": "Artiste DaVinci",
@@ -133,13 +136,14 @@
         }
       },
       "shortName": "Artiste DaVinci",
-      "image": "images/fixtures/elation/artiste-davinci--artiste-picasso.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/7ded2d739f088ee6b37ab366eaaafa876aabf844_EAD582__IMG__001__d336704959bc.jpg?v=1776816014&width=1200",
       "details": "json/fixture-details/elation/artiste-davinci.json",
       "provenance": {
         "fileName": "Elation@Artiste_DaVinci@25-07-04_Release.gdtf",
         "sha256": "2bfb99ecc5553f7b7f393f5fdea936b035f8ed9382a710b8803f4af83a333931",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/artiste-davinci--artiste-picasso.png"
     },
     {
       "fixture": "Artiste Mondrian",
@@ -168,13 +172,14 @@
         }
       },
       "shortName": "Artiste Mondrian",
-      "image": "images/fixtures/elation/artiste-mondrian.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/6c7fc431c114ce124d028114744e310976ff6b3a_EAM297__IMG__001__d15b9d75013d.jpg?v=1776815154&width=1200",
       "details": "json/fixture-details/elation/artiste-mondrian.json",
       "provenance": {
         "fileName": "Elation@Artiste_Mondrian@_25-13-08_Release.gdtf",
         "sha256": "f32e4230d84f6e8e23474da2b16cb0ffd74a91b0b646fb28db349b6bb90eef99",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/artiste-mondrian.png"
     },
     {
       "fixture": "Artiste Monet",
@@ -193,13 +198,14 @@
         }
       },
       "shortName": "Artiste Monet",
-      "image": "images/fixtures/elation/artiste-monet.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/d08df3ce7e79a19000df7330c5695fe4e3e7d260_Artiste_Monet_LT7.png?v=1776815285&width=1200",
       "details": "json/fixture-details/elation/artiste-monet.json",
       "provenance": {
         "fileName": "Elation@Artiste_Monet@25-13-08_Release.gdtf",
         "sha256": "cdd9541907d713928510518d75b55ee62bb8532de8545aba2fd876d1ad2bafae",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/artiste-monet.png"
     },
     {
       "fixture": "Artiste Picasso",
@@ -228,13 +234,14 @@
         }
       },
       "shortName": "Artiste Picasso",
-      "image": "images/fixtures/elation/artiste-davinci--artiste-picasso.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/59b4bc8e7bf8c0a19b725b06c80bc8ee546b9e71_EAP325__IMG__001__fc4613306717.jpg?v=1776815138&width=1200",
       "details": "json/fixture-details/elation/artiste-picasso.json",
       "provenance": {
         "fileName": "Elation@Artiste_Picasso@25-09-05_Release.gdtf",
         "sha256": "273c0b64b7026b3f091315c44534cf8fcc5291264c9e99b4587bcfc5e14dda47",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/artiste-davinci--artiste-picasso.png"
     },
     {
       "fixture": "Chorus Line 16",
@@ -258,13 +265,14 @@
         }
       },
       "shortName": "CL 16",
-      "image": "images/fixtures/elation/chorus-line-16.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/985e9fcdc32a71605dc2b075fc0c7f44bc4ea4fa_CHO012__IMG__001__8320194efa23.png?v=1776815848&width=850",
       "details": "json/fixture-details/elation/chorus-line-16.json",
       "provenance": {
         "fileName": "Elation@Chorus_Line_16@2023-13-06_First_Release.gdtf",
         "sha256": "1596d2064dcc2590fa26706d8eb63f60084efc146b5e4b7a0154fd4387516ff8",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/chorus-line-16.png"
     },
     {
       "fixture": "Chorus Line 8",
@@ -288,13 +296,14 @@
         }
       },
       "shortName": "CL 8",
-      "image": "images/fixtures/elation/chorus-line-8.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/90fe1020ea3fbda958e3423011af62d70e7661f7_CHO001__IMG__001__ab7ca2e1b319.jpg?v=1776815776&width=850",
       "details": "json/fixture-details/elation/chorus-line-8.json",
       "provenance": {
         "fileName": "Elation@Chorus_Line_8@2023-13-06_First_Release.gdtf",
         "sha256": "f0df4cd2f667b3e5b6da55910d13c8e50989ea1226ca61703aad53fe931b527d",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/chorus-line-8.png"
     },
     {
       "fixture": "COLOUR 5 Profile",
@@ -328,13 +337,14 @@
         }
       },
       "shortName": "CLR 5 Prof",
-      "image": "images/fixtures/elation/colour-5-profile.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/5e60a9b0284e5914c1874ada69134aa65c4a03c9_CLP001__IMG__001__9ee263be331c.jpg?v=1776816011&width=850",
       "details": "json/fixture-details/elation/colour-5-profile.json",
       "provenance": {
         "fileName": "Elation@COLOUR_5_Profile@24-25-03_First_Release.gdtf",
         "sha256": "6e3e6336e9f9e0ceca1b6acf21c74c4ede9b99a126a644e4bbad00070663d193",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/colour-5-profile.png"
     },
     {
       "fixture": "CUEPIX 16IP",
@@ -413,13 +423,14 @@
         }
       },
       "shortName": "CuePix16IP",
-      "image": "images/fixtures/elation/cuepix-16ip.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/8cd613e701d3e7ef468d568dea0e68dd71f6d04a_CUE326__IMG__002__9b003c65b9ea.jpg?v=1776815285&width=1100",
       "details": "json/fixture-details/elation/cuepix-16ip.json",
       "provenance": {
         "fileName": "Elation@CUEPIX_16IP@2024-13-03_First_Release.gdtf",
         "sha256": "54573c790c54fe1cf64094b31257bd5eac8e4ffd6b852e82f8175daea91b10c4",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/cuepix-16ip.png"
     },
     {
       "fixture": "CUEPIX 16IP DTW",
@@ -473,13 +484,14 @@
         }
       },
       "shortName": "CuePix16 IP-DTW",
-      "image": "images/fixtures/elation/cuepix-16ip-dtw.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/b429841260d75efd282dcb8b4e1fa11ddbf8cdb3_CUE207__IMG__003__4f53b4e39f85.jpg?v=1776815403&width=1200",
       "details": "json/fixture-details/elation/cuepix-16ip-dtw.json",
       "provenance": {
         "fileName": "Elation@CUEPIX_16IP_DTW@2024-12-03_First_Release.gdtf",
         "sha256": "b9c468f9b7f2cc79fd26da9ee3088be0159906d0a8ad3cf0ecf9c8c0dabd1750",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/cuepix-16ip-dtw.png"
     },
     {
       "fixture": "Cuepix Blinder WW2",
@@ -508,13 +520,14 @@
         }
       },
       "shortName": "Blinder WW2",
-      "image": "images/fixtures/elation/cuepix-blinder-ww2.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/a2dfb8485edcdaf246c2f51ee60239cb464a5c18_CUE265__IMG__001__8a748414879c.jpg?v=1776815970&width=850",
       "details": "json/fixture-details/elation/cuepix-blinder-ww2.json",
       "provenance": {
         "fileName": "Elation@Cuepix_Blinder_WW2@2023-26-06_First_Release.gdtf",
         "sha256": "aa1ae6b96172291b631f51cb7b47f97224d1d43567e654be3e649ecba5c56267",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/cuepix-blinder-ww2.png"
     },
     {
       "fixture": "CUEPIX BLINDER WW4",
@@ -553,13 +566,14 @@
         }
       },
       "shortName": "Blinder WW4",
-      "image": "images/fixtures/elation/cuepix-blinder-ww4.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/7722e0647b8f71729769e6fe672663b456ec2b17_CUE242__IMG__001__c18695fd802e.jpg?v=1776815992&width=850",
       "details": "json/fixture-details/elation/cuepix-blinder-ww4.json",
       "provenance": {
         "fileName": "Elation@Cuepix_Blinder_WW4@2023-19-06_First_Release.gdtf",
         "sha256": "f90759c80d32153d0c6592bbdde517fdfa6660ad7f621eb82d2174e2f17720a2",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/cuepix-blinder-ww4.png"
     },
     {
       "fixture": "CW Profile HP",
@@ -578,13 +592,14 @@
         }
       },
       "shortName": "CW Prof HP",
-      "image": "images/fixtures/elation/cw-profile-hp.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/16ca082690bb0b2ca99e2b4ca67edbde09c4e760_CWP001__IMG__001__7e6a2be004c1.jpg?v=1776815599&width=850",
       "details": "json/fixture-details/elation/cw-profile-hp.json",
       "provenance": {
         "fileName": "Elation@CW_Profile_HP@24-22-03_First_Release.gdtf",
         "sha256": "5e758f6f13d2bec0d048ca1abb41930c205a1270070dd751b474a642ae417333",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/cw-profile-hp.png"
     },
     {
       "fixture": "CW Profile HP IP",
@@ -613,13 +628,14 @@
         }
       },
       "shortName": "CW Prof HP IP",
-      "image": "images/fixtures/elation/cw-profile-hp-ip.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/0ab35547c0b03001d253fcb3f24a2e682129a9e6_CWP713__IMG__001__c1100e5d522a.jpg?v=1776815387&width=850",
       "details": "json/fixture-details/elation/cw-profile-hp-ip.json",
       "provenance": {
         "fileName": "Elation@CW_Profile_HP_IP@24-26-03_First_Release.gdtf",
         "sha256": "890ba1046465adfdb2cba6265ac60e2bb366d4746616ce27d5447aa2d9f57103",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/cw-profile-hp-ip.png"
     },
     {
       "fixture": "Dartz 360",
@@ -658,13 +674,14 @@
         }
       },
       "shortName": "Dartz360",
-      "image": "images/fixtures/elation/dartz-360.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/9a52b514f22cc4267d1a3efdd11897414280eec0_DAR880__IMG__001__cd987eea5c81.jpg?v=1776815066&width=850",
       "details": "json/fixture-details/elation/dartz-360.json",
       "provenance": {
         "fileName": "Elation@DARTZ_360@2023-22-05_First_Release.gdtf",
         "sha256": "d95d31db1e402d3b78bd202004788f243fea6e50dd92ad9c22b2857640235fd2",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/dartz-360.png"
     },
     {
       "fixture": "DTW 350 IP (2 Cell)",
@@ -788,13 +805,14 @@
         }
       },
       "shortName": "DTW1000",
-      "image": "images/fixtures/elation/dtw-bar-1000.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/7a8700d04cd22500cd57e25bdba2df68699f40d0_DTW392__IMG__001__a904f9f7cda7.jpg?v=1776815686&width=850",
       "details": "json/fixture-details/elation/dtw-bar-1000.json",
       "provenance": {
         "fileName": "Elation@DTW_BAR_1000@2024-27-02_First_Release.gdtf",
         "sha256": "342628ec3f362bac72c8e166b7ead155328cb54ac6b4930d11c44d8ac3a18b21",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/dtw-bar-1000.png"
     },
     {
       "fixture": "Fuze Max Profile",
@@ -843,13 +861,14 @@
         }
       },
       "shortName": "Fuze Max Prof",
-      "image": "images/fixtures/elation/fuze-max-profile--fuze-max-spot.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/ba0efe49ac694277c9026d0a2e0662fcebe6408d_FUZE_MAX_PROFILE_red.jpg?v=1776815138&width=1200",
       "details": "json/fixture-details/elation/fuze-max-profile.json",
       "provenance": {
         "fileName": "Elation@Fuze_Max_Profile@26-13-05_Release.gdtf",
         "sha256": "2a15c0b09d1101d24c0f84a5f7cc85e1ce64bf037bbd84729b9272b5a4847514",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-max-profile--fuze-max-spot.png"
     },
     {
       "fixture": "Fuze Max Spot",
@@ -898,13 +917,14 @@
         }
       },
       "shortName": "Fuze Max Spot",
-      "image": "images/fixtures/elation/fuze-max-profile--fuze-max-spot.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/5a3266ce0fce52dd16dd00c4cab0975675dbc6c4_FUZE_MAX_SPOT_red.jpg?v=1776815569&width=1200",
       "details": "json/fixture-details/elation/fuze-max-spot.json",
       "provenance": {
         "fileName": "Elation@Fuze_Max_Spot@2025-07-05_Release.gdtf",
         "sha256": "1bf50b0177aa9c13177ca14bf2164b6bf52fb8e4e572da9a6562b366c20c1808",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-max-profile--fuze-max-spot.png"
     },
     {
       "fixture": "FUZE PAR Z120 IP",
@@ -973,13 +993,14 @@
         }
       },
       "shortName": "Fuze Z120-IP",
-      "image": "images/fixtures/elation/fuze-par-z120-ip.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/5efc254ff1e7043c3765d4339b8f8285d23f693b_FUZ012__IMG__001__9b4f96c1f486.jpg?v=1776814992&width=850",
       "details": "json/fixture-details/elation/fuze-par-z120-ip.json",
       "provenance": {
         "fileName": "Elation@FUZE_PAR_Z120_IP@24-18-06_First_Release.gdtf",
         "sha256": "a142108506b8564bd01b2595ca8e26b340fb5fa281f743b21ed68783695066cf",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-par-z120-ip.png"
     },
     {
       "fixture": "FUZE PAR Z175",
@@ -1078,13 +1099,14 @@
         }
       },
       "shortName": "Fuze Z175",
-      "image": "images/fixtures/elation/fuze-par-z175.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/4380ebb352d6c3f2119a961eb05bf2b3330db35b_FUZ059__IMG__001__81b486d1b445.jpg?v=1776815435&width=654",
       "details": "json/fixture-details/elation/fuze-par-z175.json",
       "provenance": {
         "fileName": "Elation@Fuze_Par_Z175@24-21-06_First_Release.gdtf",
         "sha256": "2212a4e4540986bdd77758bfe38044b610c7f1b5d543c3f42000a7753253af32",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-par-z175.png"
     },
     {
       "fixture": "FUZE PAR Z60 IP",
@@ -1153,13 +1175,14 @@
         }
       },
       "shortName": "Fuze Z60-IP",
-      "image": "images/fixtures/elation/fuze-par-z60-ip.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/4ecc565ece2b8241b081074d3b7528fd2cf742b4_FUZ001__IMG__001__56fa3ed1522f.jpg?v=1776814851&width=850",
       "details": "json/fixture-details/elation/fuze-par-z60-ip.json",
       "provenance": {
         "fileName": "Elation@FUZE_PAR_Z60_IP@24-18-06_First_Release.gdtf",
         "sha256": "ea8266c864d9322bf4b250cbf4d15938191de6059540567bf3cc9f5cc55da6b8",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-par-z60-ip.png"
     },
     {
       "fixture": "Fuze Pendant",
@@ -1208,13 +1231,14 @@
         }
       },
       "shortName": "Fuze Pendant",
-      "image": "images/fixtures/elation/fuze-pendant.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/9d9ac7ac0c0a15f3cb5cb9c355b233ceaa933c7a_FUZ260__IMG__009__69ccbc509450.jpg?v=1776815388&width=1200",
       "details": "json/fixture-details/elation/fuze-pendant.json",
       "provenance": {
         "fileName": "Elation@Fuze_Pendant@24-23-12_Release.gdtf",
         "sha256": "df31813de0d990b81ddb98661723042edb664f3af5a482b5b0c397941550b3ad",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-pendant.png"
     },
     {
       "fixture": "Fuze Pendant Compact",
@@ -1263,13 +1287,14 @@
         }
       },
       "shortName": "Fuze Pendant Comp",
-      "image": "images/fixtures/elation/fuze-pendant-compact.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/70923bd9df4e7498dec94c2643f721a31fa90315_FUZ292__IMG__015__f1c17e4570f1.jpg?v=1776815287&width=1200",
       "details": "json/fixture-details/elation/fuze-pendant-compact.json",
       "provenance": {
         "fileName": "Elation@Fuze_Pendant_Compact@23-15-09_First_Release.gdtf",
         "sha256": "d7f3ad7996c3af7b2d1a70981e30c134c07c4843ee6e5e19e372373011bf944c",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-pendant-compact.png"
     },
     {
       "fixture": "Fuze PFX",
@@ -1288,13 +1313,14 @@
         }
       },
       "shortName": "Fuze PFX",
-      "image": "images/fixtures/elation/fuze-pfx.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/635d02e094db500eb5e88f1c11864926e0f74307_FUZ719__IMG__001__27bc54525b32.png?v=1776815604&width=1200",
       "details": "json/fixture-details/elation/fuze-pfx.json",
       "provenance": {
         "fileName": "Elation@Fuze_PFX@25-22-09_Release.gdtf",
         "sha256": "086fe1b34a22959640fac2c9c9d34361e64755f06cf0a6fbd4a925f991d87e23",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-pfx.png"
     },
     {
       "fixture": "Fuze Profile",
@@ -1343,13 +1369,14 @@
         }
       },
       "shortName": "Fuze Prof",
-      "image": "images/fixtures/elation/fuze-profile--fuze-profile-cw.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/eab60b015c7475520c06b849001b88e84423bb5b_FUZ495__IMG__002__775b825c0bea.jpg?v=1776815026&width=1200",
       "details": "json/fixture-details/elation/fuze-profile.json",
       "provenance": {
         "fileName": "Elation@Fuze_Profile@25-07-03_Release.gdtf",
         "sha256": "3cbd5a06a8989c4b61dcbc457618a539213a20c7fb94cfd04bdfd99e27818ff4",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-profile--fuze-profile-cw.png"
     },
     {
       "fixture": "Fuze Profile CW",
@@ -1378,13 +1405,14 @@
         }
       },
       "shortName": "Fuze Prof-CW",
-      "image": "images/fixtures/elation/fuze-profile--fuze-profile-cw.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/1f501992733bb1b5935ae54ac6f2dca25dcc2556_FUZ131__IMG__001__b3d925622202.jpg?v=1776815652&width=1200",
       "details": "json/fixture-details/elation/fuze-profile-cw.json",
       "provenance": {
         "fileName": "Elation@Fuze_Profile_CW@First_Release_2024-11-12.gdtf",
         "sha256": "bef24e7baf5531b9b0c16dd106633e6137d1644a459fc218f6fa873d5669f779",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-profile--fuze-profile-cw.png"
     },
     {
       "fixture": "Fuze Profile+",
@@ -1393,31 +1421,31 @@
       "modes": {
         "STD": {
           "channels": 43,
-          "parameters": null
+          "parameters": 35
         },
         "EXT": {
           "channels": 62,
-          "parameters": null
+          "parameters": 38
         },
         "RGB": {
           "channels": 39,
-          "parameters": null
+          "parameters": 33
         },
         "RGB EXT": {
           "channels": 58,
-          "parameters": null
+          "parameters": 36
         },
         "CMY": {
           "channels": 39,
-          "parameters": null
+          "parameters": 33
         },
         "CMY EXT": {
           "channels": 58,
-          "parameters": null
+          "parameters": 36
         },
         "Fuze Profile STD": {
           "channels": 38,
-          "parameters": null
+          "parameters": 32
         }
       },
       "shortName": "Fuze Prof+",
@@ -1442,13 +1470,14 @@
         }
       },
       "shortName": "FuzeSFX",
-      "image": "images/fixtures/elation/fuze-sfx.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/89ae202fa3170c155988939b4acfa394ce85a29f_FUZ406__IMG__002__58ee88d3a569_51e85a0c-274f-454a-b2f6-ac00dc5f19c3.jpg?v=1783577951&width=1200",
       "details": "json/fixture-details/elation/fuze-sfx.json",
       "provenance": {
         "fileName": "Elation@Fuze_SFX@Release_2024-11-11.gdtf",
         "sha256": "e60748aaccfaecaf755fce8c1cfd784a864f65a590fd75cc1193b95b62f7291a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-sfx.png"
     },
     {
       "fixture": "Fuze Teatro",
@@ -1517,13 +1546,14 @@
         }
       },
       "shortName": "Fuze Teatro",
-      "image": "images/fixtures/elation/fuze-teatro.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/75ddc87d91aea0adeb9e45034d8641abffbff984_Fuze_Teatro_right_red.png?v=1776815435&width=1200",
       "details": "json/fixture-details/elation/fuze-teatro.json",
       "provenance": {
         "fileName": "Elation@Fuze_Teatro@24-25-11_Release.gdtf",
         "sha256": "f400cf91014acd2d09ec04f3e84705b43c76f3715070c99b96d87b0404585d38",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-teatro.png"
     },
     {
       "fixture": "Fuze Wash 500 Barndoor",
@@ -1617,13 +1647,14 @@
         }
       },
       "shortName": "Fuze Wash 575",
-      "image": "images/fixtures/elation/fuze-wash-575.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/4a608266c62445dac2744dae89a71a66d4d79795_FUZ761__IMG__001__b9f03c01978f.jpg?v=1776815436&width=850",
       "details": "json/fixture-details/elation/fuze-wash-575.json",
       "provenance": {
         "fileName": "Elation@Fuze_Wash_575@First_Release_2024-11-12.gdtf",
         "sha256": "d4c1d5af50864453f8449d9eaffac2140e07088c946a2b787a22d924303281fa",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-wash-575.png"
     },
     {
       "fixture": "Fuze Wash FR",
@@ -1672,13 +1703,14 @@
         }
       },
       "shortName": "Fuze Wash FR",
-      "image": "images/fixtures/elation/fuze-wash-fr.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/cff18bf19c3044b14d1507738d267d976179f90f_FUZ501__IMG__001__db9a5e743b33.jpg?v=1776815618&width=1200",
       "details": "json/fixture-details/elation/fuze-wash-fr.json",
       "provenance": {
         "fileName": "Elation@Fuze_Wash_FR@2024-25-11_Release.gdtf",
         "sha256": "26379677304f1857492c6d7600d9b74a02cee047b818c9629e567457dd3a10e4",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-wash-fr.png"
     },
     {
       "fixture": "Fuze Wash Z120",
@@ -1707,13 +1739,14 @@
         }
       },
       "shortName": "Fuze Wash Z120",
-      "image": "images/fixtures/elation/fuze-wash-z120.jpg",
+      "image": "https://www.elationlighting.com/cdn/shop/files/a29a9deab626a609d249797d712979e6052a9bcd_FUSE_WASH_Z120_LT5.jpg?v=1776815685&width=1200",
       "details": "json/fixture-details/elation/fuze-wash-z120.json",
       "provenance": {
         "fileName": "Elation@Fuze_Wash_Z120@2023-15-05_First_Release.gdtf",
         "sha256": "80d6372dd137412adceca4542c4d4f696d93112205a97e138fe7d41c1c3bc67a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-wash-z120.jpg"
     },
     {
       "fixture": "Fuze Wash Z350",
@@ -1762,13 +1795,14 @@
         }
       },
       "shortName": "Fuze Wash Z350",
-      "image": "images/fixtures/elation/fuze-wash-z350.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/c55f272e84cc33e78f222f9f226850d14c674d3b_FUZ035__IMG__001__e26ddd09ff95.jpg?v=1776815102&width=850",
       "details": "json/fixture-details/elation/fuze-wash-z350.json",
       "provenance": {
         "fileName": "Elation@Fuze_Wash_Z350@2023-15-05_First_Release.gdtf",
         "sha256": "80ac31573bec2f983784724ba9b498c639d6662b14cd9e115eb9f424d70cdce6",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/fuze-wash-z350.png"
     },
     {
       "fixture": "KL Batten 12",
@@ -1888,13 +1922,14 @@
         }
       },
       "shortName": "KL BAT-12",
-      "image": "images/fixtures/elation/kl-batten-12.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/3bd1a0b0264b7db0d62b0f32f4fe98a8c56bef4e_KLB112__IMG__001__93ca88bf506d.png?v=1776815027&width=1200",
       "details": "json/fixture-details/elation/kl-batten-12.json",
       "provenance": {
         "fileName": "Elation@KL_Batten_12@26-13-05_Release.gdtf",
         "sha256": "fbc076af57ac2eb18eddb1b893866b344b3c0f4d6c1609d07aab2f30d8e88f15",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/kl-batten-12.png"
     },
     {
       "fixture": "KL Batten 48",
@@ -2044,13 +2079,14 @@
         }
       },
       "shortName": "KL BAT-48",
-      "image": "images/fixtures/elation/kl-batten-48.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/cdcb674d04ab524e9b84dcaa90ec9809ea3d9558_KLB248__IMG__001__ed54bcf73a69.png?v=1776814885&width=1200",
       "details": "json/fixture-details/elation/kl-batten-48.json",
       "provenance": {
         "fileName": "Elation@KL_Batten_48@26-14-05_Release.gdtf",
         "sha256": "3cb2afa7792e3ec2dec924362959a3d26d1e3b2cc17db750dc9ab57cb9cf4eb0",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/kl-batten-48.png"
     },
     {
       "fixture": "KL Core IP",
@@ -2149,13 +2185,14 @@
         }
       },
       "shortName": "KL Core-IP",
-      "image": "images/fixtures/elation/kl-core-ip.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/965f39da378c71994446788a7b081cd7c9f6de15_KL_Core_IP_red.png?v=1779861785&width=1200",
       "details": "json/fixture-details/elation/kl-core-ip.json",
       "provenance": {
         "fileName": "Elation@KL_Core_IP@25-25-03_First_Release.gdtf",
         "sha256": "0143ebb6dbbe9b7115e2cadd491cf3d8d2a412d07bef7ec3406b7b8d7bf59c07",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/kl-core-ip.png"
     },
     {
       "fixture": "KL Fresnel 4",
@@ -2189,13 +2226,14 @@
         }
       },
       "shortName": "KL Fresnel 4",
-      "image": "images/fixtures/elation/kl-fresnel-4.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/23cde230ec9dc19f1bd4b4e54b6257f2fbd35603_KLF001__IMG__001__e994ddd43173.jpg?v=1776815336&width=850",
       "details": "json/fixture-details/elation/kl-fresnel-4.json",
       "provenance": {
         "fileName": "Elation@KL_Fresnel_4@2023-28-08_First_Release.gdtf",
         "sha256": "740e6106534731f345deecd0a25fabeb2f4b8fa5caeb22901c1587e4fbaa6c30",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/kl-fresnel-4.png"
     },
     {
       "fixture": "KL Fresnel 4 CW",
@@ -2229,13 +2267,14 @@
         }
       },
       "shortName": "KL Fresnel 4 CW",
-      "image": "images/fixtures/elation/kl-fresnel-4-cw.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/bd6bc2a8998f7e0b850d1145e60041918fb62843_KLF048__IMG__001__773ea5db239f.jpg?v=1776815335&width=1200",
       "details": "json/fixture-details/elation/kl-fresnel-4-cw.json",
       "provenance": {
         "fileName": "Elation@KL_Fresnel_4_CW@23-29-08_First_Release.gdtf",
         "sha256": "e9d6e940d5bf4ab20eb82abd1d117e97082b48105e3b85f5577c09b43236cab2",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/kl-fresnel-4-cw.png"
     },
     {
       "fixture": "KL Fresnel 6",
@@ -2269,13 +2308,14 @@
         }
       },
       "shortName": "KL Fresnel 6",
-      "image": "images/fixtures/elation/kl-fresnel-6.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/5ebe94d889fdf84ac7b1dfc58aea60a122dd0a7c_KLF012__IMG__001__caf4fd39f4af.jpg?v=1776815651&width=850",
       "details": "json/fixture-details/elation/kl-fresnel-6.json",
       "provenance": {
         "fileName": "Elation@KL_Fresnel_6@23-05-09_First_Release.gdtf",
         "sha256": "4e5fd42069f90a4061b42d0486261d45ae675ed6cb53735e49254ab6e8d2591f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/kl-fresnel-6.png"
     },
     {
       "fixture": "KL Fresnel 6 CW PO",
@@ -2309,13 +2349,14 @@
         }
       },
       "shortName": "KL Fresnel 6 CW PO",
-      "image": "images/fixtures/elation/kl-fresnel-6-cw-po.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/cf6cfaf732e9fa4141ab5f432e0bf7a6952e196c_KLF074__IMG__001__b390229f320f.png?v=1776814610&width=2048",
       "details": "json/fixture-details/elation/kl-fresnel-6-cw-po.json",
       "provenance": {
         "fileName": "Elation@KL_Fresnel_6_CW_PO@23-05-09_First_Release.gdtf",
         "sha256": "26e0c555345833b46e2919ad0409b706fb8177ad97a77a11cdf4c995c1077155",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/kl-fresnel-6-cw-po.png"
     },
     {
       "fixture": "KL Fresnel 8",
@@ -2349,13 +2390,14 @@
         }
       },
       "shortName": "KL Fresnel 8",
-      "image": "images/fixtures/elation/kl-fresnel-8.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/9182ac94ce3e7191a943e08811665c65e4c51157_KLF023__IMG__001__42d4bf9b406c.jpg?v=1776815436&width=850",
       "details": "json/fixture-details/elation/kl-fresnel-8.json",
       "provenance": {
         "fileName": "Elation@KL_Fresnel_8@23-05-09_First_Release.gdtf",
         "sha256": "afd99bdbe0a3b5a19c869a8770ccc8ce673ef9d612b3cc803a8bea5074be81b1",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/kl-fresnel-8.png"
     },
     {
       "fixture": "KL Fresnel 8 CW",
@@ -2389,13 +2431,14 @@
         }
       },
       "shortName": "KL Fresnel 8 CW",
-      "image": "images/fixtures/elation/kl-fresnel-8-cw.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/e912161e118985e1c96700d483469d180d68ead3_KLF036__IMG__001__4aeff658a4dc.png?v=1776815029&width=1200",
       "details": "json/fixture-details/elation/kl-fresnel-8-cw.json",
       "provenance": {
         "fileName": "Elation@KL_Fresnel_8_CW@23-05-09_First_Release.gdtf",
         "sha256": "b6718bf5dbd4296928aec9ec9512ec6cd0b83a00dd030f4eb41ea1dde443aec3",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/kl-fresnel-8-cw.png"
     },
     {
       "fixture": "LIMELIGHT PAR S",
@@ -2500,13 +2543,14 @@
         }
       },
       "shortName": "Paladn",
-      "image": "images/fixtures/elation/paladin.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/8b9202b99fbb49b2134d731b25dc27e91d068a70_PAL001__IMG__001__f149324dfc0a.jpg?v=1776815568&width=850",
       "details": "json/fixture-details/elation/paladin.json",
       "provenance": {
         "fileName": "Elation@Paladin@2023-20-12_Release.gdtf",
         "sha256": "fbdc0b02c3e9080aa703732972ae95ab28afedf15de0b42b7257c6d9431e2d3f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/paladin.png"
     },
     {
       "fixture": "Paladin Brick",
@@ -2570,13 +2614,14 @@
         }
       },
       "shortName": "Pal Brick",
-      "image": "images/fixtures/elation/paladin-brick.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/3361ca38aa54b13bb7439a38df21d8c7324e7ce7_Paladin_Brick_LT_R.png?v=1776815472&width=1200",
       "details": "json/fixture-details/elation/paladin-brick.json",
       "provenance": {
         "fileName": "Elation@Paladin_Brick@23-21-09_First_Release.gdtf",
         "sha256": "ca5fe9a49cbf974827d86350402c2cb8c6846b80dc4b2185a43b17ab7266ba7c",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/paladin-brick.png"
     },
     {
       "fixture": "Paladin Cube",
@@ -2640,13 +2685,14 @@
         }
       },
       "shortName": "Pal Cube",
-      "image": "images/fixtures/elation/paladin-cube.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/8fe9ed99fb76ac87d74d7cfc061cf51c097d3133_PALADIN_CUBE_R_LT.png?v=1776815569&width=1200",
       "details": "json/fixture-details/elation/paladin-cube.json",
       "provenance": {
         "fileName": "Elation@Paladin_Cube@23-02-10_First_Release.gdtf",
         "sha256": "f2e65a98ff949da60bcf3b9f08d609c468cdef67c60b87f517eaa1773b378026",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/paladin-cube.png"
     },
     {
       "fixture": "Paladin Panel",
@@ -2710,13 +2756,14 @@
         }
       },
       "shortName": "Pal Panel",
-      "image": "images/fixtures/elation/paladin-panel.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/130490f401a5c7441565b83329e88089b39dded2_PALADIN_PANEL_LT_R.png?v=1776815286&width=1200",
       "details": "json/fixture-details/elation/paladin-panel.json",
       "provenance": {
         "fileName": "Elation@Paladin_Panel@24-30-09_Release.gdtf",
         "sha256": "450883babb6db418e494fdc1ece639a0ade6c6b5b4c62044b5f4eead1891928c",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/paladin-panel.png"
     },
     {
       "fixture": "Paragon LT",
@@ -2745,13 +2792,14 @@
         }
       },
       "shortName": "Para-LT",
-      "image": "images/fixtures/elation/paragon-lt.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/d93fd71b6f85a1c003965a9fdf38d26fbb0fa771_PAR135__IMG__001__ff4c5c8cc826.png?v=1776815191&width=1200",
       "details": "json/fixture-details/elation/paragon-lt.json",
       "provenance": {
         "fileName": "Elation@Paragon_LT@25-12-08_Release.gdtf",
         "sha256": "e7cd37c95ff745b9ea32129b3b3b6c98b5eada725cea7f25ef11ee19d2e5234c",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/paragon-lt.png"
     },
     {
       "fixture": "Paragon S",
@@ -2780,13 +2828,14 @@
         }
       },
       "shortName": "Para-S",
-      "image": "images/fixtures/elation/paragon-s.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/364c338e6a75170347c4f383454c2c1c0e3b7d3a_PAR101__IMG__001__c9f51dc471ca.png?v=1776815154&width=1200",
       "details": "json/fixture-details/elation/paragon-s.json",
       "provenance": {
         "fileName": "Elation@Paragon_S@25-07-07_Release.gdtf",
         "sha256": "6612b8ead8caeff2483ec542b30a57513f5f259e5d97efec7e31cce366d52631",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/paragon-s.png"
     },
     {
       "fixture": "Pixel Bar 120IP",
@@ -2830,13 +2879,14 @@
         }
       },
       "shortName": "Pix Bar 120-IP",
-      "image": "images/fixtures/elation/pixel-bar-120ip.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/f361ad3b0912fcda06459d422f8e7cb5c11104fe_PIX253__IMG__001__a990991e6651.jpg?v=1776815228&width=850",
       "details": "json/fixture-details/elation/pixel-bar-120ip.json",
       "provenance": {
         "fileName": "Elation@Pixel_Bar_120IP@25-06-02_Release.gdtf",
         "sha256": "b7d8dc4326dcc5f71972c5b49a475b8c898036710ce7b7d05191c98049e5bbac",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/pixel-bar-120ip.png"
     },
     {
       "fixture": "Pixel Bar 30IP",
@@ -2915,13 +2965,14 @@
         }
       },
       "shortName": "Beam 5R EXT",
-      "image": "images/fixtures/elation/platinum-beam-5r-extreme.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/d3f9fa780fc83958c3c0b1d568f1a8e1772256a0_EPB888__IMG__001__9ee195bfb78c.jpg?v=1776815863&width=850",
       "details": "json/fixture-details/elation/platinum-beam-5r-extreme.json",
       "provenance": {
         "fileName": "Elation@Platinum_Beam_5R_Extreme@24-22-07_Release.gdtf",
         "sha256": "f1f2791c59d0803db02e7761ca77a5d53441a0b4225bef42b2785b4d9e901b31",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/platinum-beam-5r-extreme.png"
     },
     {
       "fixture": "Platinum FLX",
@@ -3007,13 +3058,14 @@
         }
       },
       "shortName": "Atlas",
-      "image": "images/fixtures/elation/proteus-atlas.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/e618e147f1334e9cf4ce215d48b0d6291f45d751_PRA501__IMG__001__35f9016e108e.png?v=1773381733&width=2048",
       "details": "json/fixture-details/elation/proteus-atlas.json",
       "provenance": {
         "fileName": "Elation@Proteus_Atlas@26-04-03_Release.gdtf",
         "sha256": "9e99bd7091720cc6b13c0b8684fcdad21c64e30f3d960d4f60607c42b75c165b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/proteus-atlas.png"
     },
     {
       "fixture": "Proteus Beam",
@@ -3052,13 +3104,14 @@
         }
       },
       "shortName": "Proteus Beam",
-      "image": "images/fixtures/elation/proteus-beam.png",
+      "image": "https://www.elationlighting.com/cdn/shop/articles/Proteus_Beam.jpg?v=1745355700&width=2048",
       "details": "json/fixture-details/elation/proteus-beam.json",
       "provenance": {
         "fileName": "Elation@Proteus_Beam@2023-27-12_First_Release.gdtf",
         "sha256": "4d97c6edca00948014b7808f61a98267b66edf9ce7c106c226010f95ed8c6159",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/proteus-beam.png"
     },
     {
       "fixture": "Proteus Brutus",
@@ -3132,13 +3185,14 @@
         }
       },
       "shortName": "Proteus Brutus FS",
-      "image": "images/fixtures/elation/proteus-brutus-fs.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/91e1198a5822ca7b5674c1c33c8e288fe0a81688_PRB234__IMG__002__a60926eb1787.png?v=1776284334&width=1200",
       "details": "json/fixture-details/elation/proteus-brutus-fs.json",
       "provenance": {
         "fileName": "Elation@Proteus_Brutus_FS@Release_25-13-03.gdtf",
         "sha256": "3fb7fe6c6510c706fd9fcfccb16cb11e51e42c32566efc8154e4493361b2c850",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/proteus-brutus-fs.png"
     },
     {
       "fixture": "Proteus Excalibur",
@@ -3157,13 +3211,14 @@
         }
       },
       "shortName": "Proteus Excalibur",
-      "image": "images/fixtures/elation/proteus-excalibur.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/df4e92053aab544ee98847298738fbba6b563a69_PRE937__IMG__003__5b5ba8a8bb1e.jpg?v=1776284278&width=1200",
       "details": "json/fixture-details/elation/proteus-excalibur.json",
       "provenance": {
         "fileName": "Elation@Proteus_Excalibur@2023-17-10_Release.gdtf",
         "sha256": "d02e4365b044faecf0f94f4033bcad91c1ae5f53ac41738d1436c63a5626fc96",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/proteus-excalibur.png"
     },
     {
       "fixture": "Proteus Hybrid",
@@ -3237,13 +3292,14 @@
         }
       },
       "shortName": "Proteus Hybrid Max",
-      "image": "images/fixtures/elation/proteus-hybrid-max.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/353ab2fe01db74019b5678463a0884a31c766ecc_PHM012__IMG__010__16f7acfa661c.png?v=1776815398&width=1000",
       "details": "json/fixture-details/elation/proteus-hybrid-max.json",
       "provenance": {
         "fileName": "Elation@Proteus_Hybrid_Max@25-20-06_Release.gdtf",
         "sha256": "ed681f63b749041c17e384651bb9a621dcf637cc13a57d1ef35e1034f67e418a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/proteus-hybrid-max.png"
     },
     {
       "fixture": "Proteus Hybrid Max OPS",
@@ -3342,13 +3398,14 @@
         }
       },
       "shortName": "Proteus Lucius OPS",
-      "image": "images/fixtures/elation/proteus-lucius-ops.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/bec533ab6a5bb09d3b37a169d6df2c52b3d6d15b_PRL734__IMG__002__c347e07d176e.png?v=1776815101&width=1200",
       "details": "json/fixture-details/elation/proteus-lucius-ops.json",
       "provenance": {
         "fileName": "Elation@Proteus_Lucius_OPS@25-19-06_Release.gdtf",
         "sha256": "1c5b805ce32cf5445787439899438063e539e19f04d513d8797ae325f5f60d22",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/proteus-lucius-ops.png"
     },
     {
       "fixture": "Proteus Maximus",
@@ -3377,13 +3434,14 @@
         }
       },
       "shortName": "Proteus Maximus",
-      "image": "images/fixtures/elation/proteus-maximus.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/59edeb9b2f4bb8ba8fed44f87929cad7c8a18def_PROTEUS_MAXIMUS_LT_B.png?v=1776815619&width=2600",
       "details": "json/fixture-details/elation/proteus-maximus.json",
       "provenance": {
         "fileName": "Elation@Proteus_Maximus@2023-26-12_Release.gdtf",
         "sha256": "8c1437400733c181f16cedc71658cc17d1a81016d71ab360cb31eb91640a9f18",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/proteus-maximus.png"
     },
     {
       "fixture": "Proteus Odeon",
@@ -3467,13 +3525,14 @@
         }
       },
       "shortName": "Proteus Radius",
-      "image": "images/fixtures/elation/proteus-radius.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/19d743b0a443298d0562c4b0a9e04ca3f9b506e0_PRD013__IMG__007__2d8b2eed24c8.png?v=1776814959&width=1000",
       "details": "json/fixture-details/elation/proteus-radius.json",
       "provenance": {
         "fileName": "Elation@Proteus_Radius@2024-15-02_First_Release.gdtf",
         "sha256": "6b64e917af7d8eba7ace1b1a2d4e75c4e4b32000d8f7a329447237ec3501ebe8",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/proteus-radius.png"
     },
     {
       "fixture": "Proteus Rayzor 760",
@@ -3517,13 +3576,14 @@
         }
       },
       "shortName": "Proteus Rayzor 760",
-      "image": "images/fixtures/elation/proteus-rayzor-760.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/1590997e5ca653c8bfdf7ddbb8d9bde267e74edb_PROTEUS_RAYZOR_760_LT_SKR.png?v=1776815026&width=2200",
       "details": "json/fixture-details/elation/proteus-rayzor-760.json",
       "provenance": {
         "fileName": "Elation@Proteus_Rayzor_760@25-15-05_Release.gdtf",
         "sha256": "48bd1faf755b60043c58079bfc8c49f08fc091bb6d6e07844a681ed249fb0c15",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/proteus-rayzor-760.png"
     },
     {
       "fixture": "Proteus Rayzor 760 OPS",
@@ -3842,13 +3902,14 @@
         }
       },
       "shortName": "Pulse Bar L",
-      "image": "images/fixtures/elation/pulse-bar-l.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/8d58e9a826a2a98845fc7a76b181823a814d3be9_PUL024__IMG__005__6b32cf1e7613.png?v=1776815102&width=500",
       "details": "json/fixture-details/elation/pulse-bar-l.json",
       "provenance": {
         "fileName": "Elation@Pulse_Bar_L@26-21-07_Release.gdtf",
         "sha256": "77e20fb23442f151e54b74c05985444e6f6c0be62fd3630a622f5ea872dcfa09",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/pulse-bar-l.png"
     },
     {
       "fixture": "Pulse Bar S",
@@ -3902,13 +3963,14 @@
         }
       },
       "shortName": "Pulse Bar S",
-      "image": "images/fixtures/elation/pulse-bar-s.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/f775af254bd2ffba72517405023abb7cbc726458_Pulse_Bar_S_RED_white.png?v=1776815141&width=2048",
       "details": "json/fixture-details/elation/pulse-bar-s.json",
       "provenance": {
         "fileName": "Elation@Pulse_Bar_S@26-23-07_Release.gdtf",
         "sha256": "709b4e73b4e546bb993d6cb870423f65ac7d1c7a09f082eaff99ce494184a0fa",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/pulse-bar-s.png"
     },
     {
       "fixture": "Pulse Panel",
@@ -4038,13 +4100,14 @@
         }
       },
       "shortName": "Pulse Panel FX",
-      "image": "images/fixtures/elation/pulse-panel-fx.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/9841a06f3eb6c8831750a717d17fd86e647a6e6d_Pulse_Panel_FX_Right_RED.png?v=1776814737&width=600",
       "details": "json/fixture-details/elation/pulse-panel-fx.json",
       "provenance": {
         "fileName": "Elation@Pulse_Panel_FX@26-23-07_Release.gdtf",
         "sha256": "28109d1361ddc12da2ca74a37bff156b466061671be47f645e73f118cc6c7c0e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/pulse-panel-fx.png"
     },
     {
       "fixture": "Rayzor 760",
@@ -4088,13 +4151,14 @@
         }
       },
       "shortName": "Rayzor 760",
-      "image": "images/fixtures/elation/rayzor-760.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/0c43ff8e53f9c272f29d5166a324004089e29792_RAY760__IMG__010__1f2d27a53ee4.jpg?v=1773210710&width=1200",
       "details": "json/fixture-details/elation/rayzor-760.json",
       "provenance": {
         "fileName": "Elation@Rayzor_760@2023-15-08_Release.gdtf",
         "sha256": "d8313693f006d7d4bf09b7216b53d32cb8d110caabf4064ab9a3a308c580965b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/rayzor-760.png"
     },
     {
       "fixture": "REBEL Profile",
@@ -4113,13 +4177,14 @@
         }
       },
       "shortName": "REBEL Prof",
-      "image": "images/fixtures/elation/rebel-profile.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/a103c6c9a04f92d14cbd7f4964466f25f10fb4f5_REB001__IMG__005__a2f523688725.png?v=1776815285&width=1000",
       "details": "json/fixture-details/elation/rebel-profile.json",
       "provenance": {
         "fileName": "Elation@REBEL_Profile@25-16-09_Release.gdtf",
         "sha256": "327df24a192ffe31403aabf1b4d5581f561a6751e8b9edcb35da601b5e0688e4",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/rebel-profile.png"
     },
     {
       "fixture": "REBEL Wash 12",
@@ -4188,13 +4253,14 @@
         }
       },
       "shortName": "REBEL Wash 12",
-      "image": "images/fixtures/elation/rebel-wash-12.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/50ace89056451018b128e225b4ebde3062d0c777_REB112__IMG__004__d87c67141c8b.png?v=1776815601&width=1000",
       "details": "json/fixture-details/elation/rebel-wash-12.json",
       "provenance": {
         "fileName": "Elation@REBEL_Wash_12@26-24-07_Release.gdtf",
         "sha256": "d070687b242e22e54903be06057fe4b5fbcc27be96062fbd137373b9a7e91b27",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/rebel-wash-12.png"
     },
     {
       "fixture": "SEVEN BATTEN 14",
@@ -4263,13 +4329,14 @@
         }
       },
       "shortName": "Batten-14",
-      "image": "images/fixtures/elation/seven-batten-14.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/d50296dff43813b83dcf652f325e65c30655c47f_ELATION_Seven_Batten_14_LT_B.jpg?v=1776815336&width=1200",
       "details": "json/fixture-details/elation/seven-batten-14.json",
       "provenance": {
         "fileName": "Elation@Seven_Batten_14@2024-16-02_First_Release.gdtf",
         "sha256": "f1ac7a4df95ceab7eeb938d810926147072e4ab4e13bd2d9f848b8160c7432e8",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/seven-batten-14.png"
     },
     {
       "fixture": "Seven Batten 42",
@@ -5478,13 +5545,14 @@
         }
       },
       "shortName": "Smarty Hybrid",
-      "image": "images/fixtures/elation/smarty-hybrid.png",
+      "image": "https://www.elationlighting.com/cdn/shop/articles/Smarty-Hybrid-640.jpg?v=1745355730&width=2048",
       "details": "json/fixture-details/elation/smarty-hybrid.json",
       "provenance": {
         "fileName": "Elation@Smarty_Hybrid@2023-27-02_First_Release.gdtf",
         "sha256": "282d0382ffdd07c112daff89ecbd974b9b9941dfb907efed260046913eac13e9",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/smarty-hybrid.png"
     },
     {
       "fixture": "Smarty Max",
@@ -5578,13 +5646,14 @@
         }
       },
       "shortName": "SOL Blinder",
-      "image": "images/fixtures/elation/sol-i-blinder.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/ef9f99a19d2cbb4bceecd83f0334ad23710cb50f_SOL001__IMG__004__4caca5c10762.png?v=1776232968&width=1200",
       "details": "json/fixture-details/elation/sol-i-blinder.json",
       "provenance": {
         "fileName": "Elation@SOL_I_Blinder@26-26-03_Release.gdtf",
         "sha256": "c3ad14e96203ccbbdf63a95d80d41dc1722d3af15a0d821e157cec46a2ce3056",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/sol-i-blinder.png"
     },
     {
       "fixture": "SŌL I ACL",
@@ -5593,51 +5662,51 @@
       "modes": {
         "Dim.": {
           "channels": 1,
-          "parameters": null
+          "parameters": 1
         },
         "Dim. & CCT": {
           "channels": 4,
-          "parameters": null
+          "parameters": 4
         },
         "Dim Strobe CCT": {
           "channels": 5,
-          "parameters": null
+          "parameters": 5
         },
         "IRGB": {
           "channels": 6,
-          "parameters": null
+          "parameters": 6
         },
         "Raw Color": {
           "channels": 7,
-          "parameters": null
+          "parameters": 7
         },
         "Dim./CCT/Color Picker": {
           "channels": 9,
-          "parameters": null
+          "parameters": 8
         },
         "Std.": {
           "channels": 14,
-          "parameters": null
+          "parameters": 13
         },
         "Ext.": {
           "channels": 21,
-          "parameters": null
+          "parameters": 14
         },
         "RGB": {
           "channels": 12,
-          "parameters": null
+          "parameters": 11
         },
         "RGB Ext.": {
           "channels": 17,
-          "parameters": null
+          "parameters": 12
         },
         "CMY": {
           "channels": 12,
-          "parameters": null
+          "parameters": 11
         },
         "CMY Ext.": {
           "channels": 17,
-          "parameters": null
+          "parameters": 12
         }
       },
       "shortName": "SOL ACL",
@@ -5652,27 +5721,27 @@
       "modes": {
         "4ch": {
           "channels": 4,
-          "parameters": null
+          "parameters": 4
         },
         "12ch": {
           "channels": 12,
-          "parameters": null
+          "parameters": 12
         },
         "23ch": {
           "channels": 23,
-          "parameters": null
+          "parameters": 23
         },
         "40ch": {
           "channels": 40,
-          "parameters": null
+          "parameters": 40
         },
         "80ch": {
           "channels": 80,
-          "parameters": null
+          "parameters": 80
         },
         "57ch": {
           "channels": 57,
-          "parameters": null
+          "parameters": 57
         }
       },
       "shortName": "SOL Strobe",

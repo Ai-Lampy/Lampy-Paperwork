@@ -570,13 +570,14 @@
         }
       },
       "shortName": "FLEX",
-      "image": "images/fixtures/roxx/flex.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2021/11/ROXX_B.Flex-15W_Black_Main_001.jpg",
       "details": "json/fixture-details/roxx/flex.json",
       "provenance": {
         "fileName": "ROXX@FLEX@TW_24102024C.gdtf",
         "sha256": "670f9f7700e60ad8ce1b3749455cec508049896ba953c9e1326675addbb81853",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/flex.png"
     },
     {
       "fixture": "Icon F4",
@@ -910,13 +911,14 @@
         }
       },
       "shortName": "Neo",
-      "image": "images/fixtures/roxx/neo.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2024/05/ROXX_NEO-Fix_Main_Black-800x800-1.png",
       "details": "json/fixture-details/roxx/neo.json",
       "provenance": {
         "fileName": "ROXX@Neo@RX_A_15072024.gdtf",
         "sha256": "879d26b202117f1902a5e19c2bf975d19813f48c26bedda293acc082fa502da2",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/neo.png"
     },
     {
       "fixture": "Neo fx",
@@ -1060,13 +1062,14 @@
         }
       },
       "shortName": "Neo lite",
-      "image": "images/fixtures/roxx/neo-lite.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2025/09/NEO-lite_Main.002.png",
       "details": "json/fixture-details/roxx/neo-lite.json",
       "provenance": {
         "fileName": "ROXX@Neo_lite@TW_A_29092025.gdtf",
         "sha256": "8985574a5e7ec16ee9dd30d40cf3786f118f1cda012ef9a7b2e50433ca63d109",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/neo-lite.png"
     },
     {
       "fixture": "Neo Mini",

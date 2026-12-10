@@ -11,12 +11,13 @@ def main():
     for p in files:
         d=json.loads(p.read_text())
         for f in d['fixtures']:
-            if f.get('image'):owners[f['image']].add((d['manufacturer'],f['fixture']))
+            if f.get('image') and not f['image'].startswith('https://'):owners[f['image']].add((d['manufacturer'],f['fixture']))
     for p in details:
         d=json.loads(p.read_text())
-        if d.get('image') and d['image'] not in owners:owners[d['image']].add((d['manufacturer'],d['longName'] or d['name']))
+        if d.get('image') and not d['image'].startswith('https://') and d['image'] not in owners:owners[d['image']].add((d['manufacturer'],d['longName'] or d['name']))
     old_manifest_path=ROOT/'json/fixture_image_manifest.json'
-    old_manifest=json.loads(old_manifest_path.read_text())['images'] if old_manifest_path.exists() else {}
+    previous=json.loads(old_manifest_path.read_text()) if old_manifest_path.exists() else {}
+    old_manifest=previous.get('images',{})
     mapping={};manifest={};claimed=set()
     for old,identities in sorted(owners.items()):
         identities=sorted(identities);makers=sorted({image_slug(m) for m,f in identities})
@@ -43,7 +44,7 @@ def main():
         # Replace exact JSON strings only, retaining the surrounding formatting.
         updated=re.sub(r'"images/fixtures/[^"]+"',lambda m:json.dumps(mapping.get(json.loads(m[0]),json.loads(m[0]))),updated)
         if updated!=text:p.write_text(updated)
-    (ROOT/'json/fixture_image_manifest.json').write_text(json.dumps({'format':'lampy-fixture-images-v1','images':dict(sorted(manifest.items()))},indent=2,ensure_ascii=False)+'\n')
+    (ROOT/'json/fixture_image_manifest.json').write_text(json.dumps({**previous,'format':'lampy-fixture-images-v1','images':dict(sorted(manifest.items()))},indent=2,ensure_ascii=False)+'\n')
     print(f'Checked {len(mapping)} fixture images; renamed {sum(a!=b for a,b in mapping.items())}. All image bytes preserved.')
     return mapping
 if __name__=='__main__':main()

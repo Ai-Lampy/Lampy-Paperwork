@@ -833,13 +833,14 @@
         }
       },
       "shortName": "AX1",
-      "image": "images/fixtures/astera/ax1-pixeltube.png",
+      "image": "https://astera-led.com/wp-content/uploads/astera-ax1-pixel-tube-800x800.png",
       "details": "json/fixture-details/astera/ax1-pixeltube.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AX1_PixelTube@tested_by_Astera___V3.gdtf",
         "sha256": "fc79f72c987070eef597596a807b4c0c4fd93c2d693c8203190e785a218a3d68",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/ax1-pixeltube.png"
     },
     {
       "fixture": "AX10 SpotMax",
@@ -998,13 +999,14 @@
         }
       },
       "shortName": "AX10",
-      "image": "images/fixtures/astera/ax10-spotmax.webp",
+      "image": "https://astera-led.com/wp-content/uploads/astera-ax10-spotmax-800x800.png",
       "details": "json/fixture-details/astera/ax10-spotmax.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@Astera_AX10@AX10_with_the_model_of_an_AX5_(dimensions_adjusted).gdtf",
         "sha256": "d8c8dfcc2886c6a78da8b57f9296ef5de22804b1c574660c642b69f41ce19e01",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/ax10-spotmax.webp"
     },
     {
       "fixture": "AX2-100 PixelBar",
@@ -1838,13 +1840,14 @@
         }
       },
       "shortName": "AX2-100",
-      "image": "images/fixtures/astera/ax2-100-pixelbar.png",
+      "image": "https://astera-led.com/wp-content/uploads/AX2-100_PixelBar_V1-800x800.png",
       "details": "json/fixture-details/astera/ax2-100-pixelbar.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AX2-100_PixelBar@Geometrie_rotated_by_90deg_for_Vectorworks.gdtf",
         "sha256": "658d06c8b151945cc24298f44df3486a2d773a9d9684ebe605e44ee82d5484aa",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/ax2-100-pixelbar.png"
     },
     {
       "fixture": "AX2-50 PixelBar",
@@ -2678,13 +2681,14 @@
         }
       },
       "shortName": "AX2-50",
-      "image": "images/fixtures/astera/ax2-50-pixelbar.png",
+      "image": "https://astera-led.com/wp-content/uploads/AX2-50_PixelBar_.V1-800x800.png",
       "details": "json/fixture-details/astera/ax2-50-pixelbar.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AX2-50_PixelBar@Geometrie_rotated_by_90deg_for_Vectorworks.gdtf",
         "sha256": "72dab4f450ad270f4b820aa6c218b35b6a4f750c4fecc5f87aad65ec0ba7ebca",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/ax2-50-pixelbar.png"
     },
     {
       "fixture": "AX3 LightDrop",
@@ -2843,13 +2847,14 @@
         }
       },
       "shortName": "AX3",
-      "image": "images/fixtures/astera/ax3-lightdrop.png",
+      "image": "https://astera-led.com/wp-content/uploads/AX3_WEB-800x800.png",
       "details": "json/fixture-details/astera/ax3-lightdrop.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AX3_LightDrop@tested_by_Astera___V3.gdtf",
         "sha256": "5e279c9a432d46c1bffe6bb6fd719c3803535f64e6cc20399092ca4f9adc4f75",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/ax3-lightdrop.png"
     },
     {
       "fixture": "AX5 TriplePAR",
@@ -3008,13 +3013,14 @@
         }
       },
       "shortName": "AX5",
-      "image": "images/fixtures/astera/ax5-triplepar.png",
+      "image": "https://astera-led.com/wp-content/uploads/AX5_TriplePAR_V1-800x800.png",
       "details": "json/fixture-details/astera/ax5-triplepar.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AX5_TriplePAR@VWX_2025_Fix.gdtf",
         "sha256": "49045c913fa12d3c493c3227b581ca7effa15ca29aeb6b1fac38f2b377b84c9e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/ax5-triplepar.png"
     },
     {
       "fixture": "AX9 PowerPAR",
@@ -3173,13 +3179,14 @@
         }
       },
       "shortName": "AX9",
-      "image": "images/fixtures/astera/ax9-powerpar.png",
+      "image": "https://astera-led.com/wp-content/uploads/ax9-natural-size-800x800.png",
       "details": "json/fixture-details/astera/ax9-powerpar.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AX9_PowerPAR@VWX_2025_Fix.gdtf",
         "sha256": "02b9b38c1b9804baca5f89b971fe6d5c2bd4116e9e6c66a8e9133d66e86b98c3",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/ax9-powerpar.png"
     },
     {
       "fixture": "Helios Tube",
@@ -4013,13 +4020,14 @@
         }
       },
       "shortName": "Helios",
-      "image": "images/fixtures/astera/helios-tube.png",
+      "image": "https://astera-led.com/wp-content/uploads/Helios-Tube_V2-800x800.png",
       "details": "json/fixture-details/astera/helios-tube.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@FP2_Helios_Tube@HVT_Edit_-_Changed_Orientation_(-90-0--90)_-_horizontal_-_display_left_V2.gdtf",
         "sha256": "417d34ef239b21ba677186696e606e8ca8696fb1ca3c17543657bc7358d4f375",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/helios-tube.png"
     },
     {
       "fixture": "HydraPanel",
@@ -4853,13 +4861,14 @@
         }
       },
       "shortName": "HydraPanel",
-      "image": "images/fixtures/astera/hydrapanel.png",
+      "image": "https://astera-led.com/wp-content/uploads/FP6_HydraPanel_with-SF100_on-FlexBase_front_V1-800x800.png",
       "details": "json/fixture-details/astera/hydrapanel.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@FP6_HydraPanel@VWX_2025_Fix.gdtf",
         "sha256": "e3b7e2fe1e0231ae857b94b5d6729a198b201d27ea99bdaaa918e3b3013c3ab5",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/hydrapanel.png"
     },
     {
       "fixture": "Hyperion Tube",
@@ -5693,13 +5702,14 @@
         }
       },
       "shortName": "Hyperion",
-      "image": "images/fixtures/astera/hyperion-tube.png",
+      "image": "https://astera-led.com/wp-content/uploads/HyperionTube_V2-800x800.png",
       "details": "json/fixture-details/astera/hyperion-tube.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@FP3_Hyperion_Tube@HVT_Edit_-changed_orientation_(-90_0_-90)_-_horizontal_-_display_left.gdtf",
         "sha256": "f12777840f0965573c7a2bfeccf0e4eea4241ef4d19fa8f7b29047b22bdab084",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/hyperion-tube.png"
     },
     {
       "fixture": "LeoFresnel",
@@ -6008,13 +6018,14 @@
         }
       },
       "shortName": "Leo Fresnel",
-      "image": "images/fixtures/astera/leofresnel.png",
+      "image": "https://astera-led.com/wp-content/uploads/LeoFresnel_Main_product-e1762764612996-800x800.png",
       "details": "json/fixture-details/astera/leofresnel.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AF250_LeoFresnel@Howl_Jhona_Pendragon.gdtf",
         "sha256": "ddcffe30326c7206df1745444d2611a30cd62d710f5d874eb8ee96815dc1e156",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/leofresnel.png"
     },
     {
       "fixture": "LunaBulb",
@@ -6173,13 +6184,14 @@
         }
       },
       "shortName": "Luna Bulb",
-      "image": "images/fixtures/astera/lunabulb.png",
+      "image": "https://astera-led.com/wp-content/uploads/LunaBulb_WEB-e1762765374783-800x800.png",
       "details": "json/fixture-details/astera/lunabulb.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@FP7_LunaBulb@tested_by_Astera___V1.gdtf",
         "sha256": "2ba76de6b726b865a439a44ab34330df0229a4ebc8fb5cdf85b262e4e8cf5623",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/lunabulb.png"
     },
     {
       "fixture": "NYX Bulb",
@@ -6338,13 +6350,14 @@
         }
       },
       "shortName": "NYX Bulb",
-      "image": "images/fixtures/astera/nyx-bulb.png",
+      "image": "https://astera-led.com/wp-content/uploads/astera-nyx-bulb-e1762764986974-800x800.png",
       "details": "json/fixture-details/astera/nyx-bulb.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@FP5_NYX_Bulb@tested_by_Astera___V3.gdtf",
         "sha256": "62fecac4d0377e975834990b29ce3b6cafc91f5c0d15344ecb6669f6852d72a8",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/nyx-bulb.png"
     },
     {
       "fixture": "PixelBrick",
@@ -6503,13 +6516,14 @@
         }
       },
       "shortName": "PixelBrick",
-      "image": "images/fixtures/astera/pixelbrick.png",
+      "image": "https://astera-led.com/wp-content/uploads/PixelBrick_WEB-800x800.png",
       "details": "json/fixture-details/astera/pixelbrick.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@PB15_PixelBrick@tested_by_Astera___V3.gdtf",
         "sha256": "798441113f765ea7ca0a6e2945e97a0d65be9bb9a42d3796bd24a28e345ec455",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/pixelbrick.png"
     },
     {
       "fixture": "PlutoFresnel",
@@ -6818,13 +6832,14 @@
         }
       },
       "shortName": "Pluto Fresnel",
-      "image": "images/fixtures/astera/plutofresnel.png",
+      "image": "https://astera-led.com/wp-content/uploads/Main_Image_Pluto_ProjectionLens_V1-800x800.png",
       "details": "json/fixture-details/astera/plutofresnel.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AF80_PlutoFresnel@tested_by_Astera___V3.gdtf",
         "sha256": "72eec694061c254fa393fa9a77729955eb87970849f62947bacaa5e85e1c7006",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/plutofresnel.png"
     },
     {
       "fixture": "QuikBeam",
@@ -7133,13 +7148,14 @@
         }
       },
       "shortName": "QuikBeam",
-      "image": "images/fixtures/astera/quikbeam.png",
+      "image": "https://astera-led.com/wp-content/uploads/Main_Image_QuikBeam_side-view_QuikTurn-off_V1-800x800.png",
       "details": "json/fixture-details/astera/quikbeam.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AST-QUKBM_QuikBeam@Tested_by_Astera_V1.gdtf",
         "sha256": "df5f75630eaf3d6e1e35ead412c68238f270c6a5bfec18b3fc3097a97d16759d",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/quikbeam.png"
     },
     {
       "fixture": "QuikPunch",
@@ -7448,13 +7464,14 @@
         }
       },
       "shortName": "QuikPunch",
-      "image": "images/fixtures/astera/quikpunch.png",
+      "image": "https://astera-led.com/wp-content/uploads/QuikPunch_side-view_QuikTurn-off_V1_WEB-800x800.png",
       "details": "json/fixture-details/astera/quikpunch.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AST-QUKPN_QuikPunch@GMA2.gdtf",
         "sha256": "e155aa87146a39970fa8e1931d505f940c7cb5a9c665092dfb552d923f40411a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/quikpunch.png"
     },
     {
       "fixture": "QuikSpot",
@@ -7613,13 +7630,14 @@
         }
       },
       "shortName": "QuikSpot",
-      "image": "images/fixtures/astera/quikspot.png",
+      "image": "https://astera-led.com/wp-content/uploads/QuikSpot_side-view_QuikTurn-off_V1-4-800x800.png",
       "details": "json/fixture-details/astera/quikspot.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AST-QUKSP_QuikSpot@Tested_by_Astera_V1.gdtf",
         "sha256": "b710520954c48f3ab6e0aa5d1da965b7fd7a514a63905668b245c84b0d44f22f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/quikspot.png"
     },
     {
       "fixture": "SolaBulb",
@@ -7778,13 +7796,14 @@
         }
       },
       "shortName": "SolaBulb",
-      "image": "images/fixtures/astera/solabulb.png",
+      "image": "https://astera-led.com/wp-content/uploads/SolaBulb_main-image_zoom_off_V1-800x800.png",
       "details": "json/fixture-details/astera/solabulb.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@AST-BLBSL_SolaBulb@tested_by_Astera_V1.gdtf",
         "sha256": "7fa737a81bac01b5c6a533e4603d64c079da5a84bafb6949f4c9c8cd40f8efe7",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/solabulb.png"
     },
     {
       "fixture": "Titan Tube",
@@ -8618,13 +8637,14 @@
         }
       },
       "shortName": "Titan Tube",
-      "image": "images/fixtures/astera/titan-tube.png",
+      "image": "https://astera-led.com/wp-content/uploads/FP1_TitanTube_V2-800x800.png",
       "details": "json/fixture-details/astera/titan-tube.json",
       "provenance": {
         "fileName": "Astera_LED_Technology@FP1_Titan_Tube@HVT_Edit_-_Changed_Orientation_(-90_0_-90)_horizontal_display_left.gdtf",
         "sha256": "1296fd1a0dcd692cd2973b8d6686c2da62b811e074ff804e9fce42185886fe98",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "astera/titan-tube.png"
     }
   ]
 }

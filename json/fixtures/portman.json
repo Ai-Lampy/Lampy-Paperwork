@@ -128,13 +128,14 @@
         }
       },
       "shortName": "MANTIS",
-      "image": "images/fixtures/portman/mantis.png",
+      "image": "https://portmanlights.com/wp-content/uploads/2021/05/Mantis-slide1.jpg",
       "details": "json/fixture-details/portman/mantis.json",
       "provenance": {
         "fileName": "Portman_Lights@MANTIS@Mantis.gdtf",
         "sha256": "4bb7afe6b1115796940bb4f7449f5925a88378b2f8b14c8a8a9beeb5ae0f6b78",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/mantis.png"
     },
     {
       "fixture": "OMNIRAY",

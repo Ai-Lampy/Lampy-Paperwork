@@ -968,13 +968,14 @@
         }
       },
       "shortName": "Mozart FLR",
-      "image": "images/fixtures/solaris/solaris-mozart-flr.png",
+      "image": "https://tmb.com/wp-content/uploads/2012/06/Solaris-Mozart-FLR-Color-e1565390506619.png",
       "details": "json/fixture-details/solaris/solaris-mozart-flr.json",
       "provenance": {
         "fileName": "Solaris@Solaris_Mozart_FLR@v1.0.10_-_MFR_Release.gdtf",
         "sha256": "ec3a0772c2b78759a8feb8150dcbd911c86d4d931e1af376a821b660663f17e4",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "solaris/solaris-mozart-flr.png"
     },
     {
       "fixture": "Solaris Mozart LR",
@@ -1073,13 +1074,14 @@
         }
       },
       "shortName": "Mozart One",
-      "image": "images/fixtures/solaris/solaris-mozart-one.png",
+      "image": "https://tmb.com/wp-content/uploads/2012/06/Solaris-Mozart-One-400x64.png",
       "details": "json/fixture-details/solaris/solaris-mozart-one.json",
       "provenance": {
         "fileName": "Solaris@Solaris_Mozart_One@v1.0.9_-_MFR_Release.gdtf",
         "sha256": "7c6639d07ee73851d416372a364a1635563eaa93469a9597d1079aca005591b0",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "solaris/solaris-mozart-one.png"
     },
     {
       "fixture": "Solaris Mozart One FLR",
@@ -1143,13 +1145,14 @@
         }
       },
       "shortName": "Mozart UV",
-      "image": "images/fixtures/solaris/solaris-mozart-uv.png",
+      "image": "https://tmb.com/wp-content/uploads/2019/04/mozart-one-uv-emitters-web.png",
       "details": "json/fixture-details/solaris/solaris-mozart-uv.json",
       "provenance": {
         "fileName": "Solaris@Solaris_Mozart_UV@v1.0.7_-_MFR_Release.gdtf",
         "sha256": "8184505f1348cbc6abb05df6aa6ac4582f9a256e220a93a0dac5c8e539ded03a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "solaris/solaris-mozart-uv.png"
     }
   ]
 }

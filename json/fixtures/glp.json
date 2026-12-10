@@ -126,13 +126,14 @@
         }
       },
       "shortName": "S500 Wash",
-      "image": "images/fixtures/glp/impression-s500-wash.png",
+      "image": "https://glp.de/templates/yootheme/cache/17/impression-S500-Wash_2_original-17bf38d6.jpeg",
       "details": "json/fixture-details/glp/impression-s500-wash.json",
       "provenance": {
         "fileName": "GLP@impression_S500_Wash_HC@20250710_S500WashHC_byRG_prelimV2.gdtf",
         "sha256": "6169be4b7da346bb96dd8d0ade92a12ae0c3e85e8a92eea65967defd21c27642",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-s500-wash.png"
     },
     {
       "fixture": "impression X4 Bar 10",
@@ -176,13 +177,14 @@
         }
       },
       "shortName": "X4 Bar 10",
-      "image": "images/fixtures/glp/impression-x4-bar-10--impression-x4-bar-20.png",
+      "image": "https://glp.de/templates/yootheme/cache/58/impression-X4-Bar-10_Header-584c4959.png",
       "details": "json/fixture-details/glp/impression-x4-bar-10.json",
       "provenance": {
         "fileName": "GLP@impression_X4_Bar_10@ledbar.gdtf",
         "sha256": "3a80fc461b9b4fe075f2139813ce514e59e6c125b9ca2d83a1da6ce0007cdcef",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-x4-bar-10--impression-x4-bar-20.png"
     },
     {
       "fixture": "impression X4 Bar 20",
@@ -226,13 +228,14 @@
         }
       },
       "shortName": "X4 Bar 20",
-      "image": "images/fixtures/glp/impression-x4-bar-10--impression-x4-bar-20.png",
+      "image": "https://glp.de/templates/yootheme/cache/86/impression-X4-Bar-20_Header-869049ce.png",
       "details": "json/fixture-details/glp/impression-x4-bar-20.json",
       "provenance": {
         "fileName": "GLP@impression_X4_Bar_20@Added_Virtual_Dimmer_Relations.gdtf",
         "sha256": "a96a2d8364e7d4e1e28c33854e344fa2d12fad676d3003bdbf6519ac7bd23f61",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-x4-bar-10--impression-x4-bar-20.png"
     },
     {
       "fixture": "impression X4 S",
@@ -246,13 +249,14 @@
         }
       },
       "shortName": "X4 S",
-      "image": "images/fixtures/glp/impression-x4-s.png",
+      "image": "https://glp.de/templates/yootheme/cache/a0/impression-X4-S_Header-a02fdbdf.png",
       "details": "json/fixture-details/glp/impression-x4-s.json",
       "provenance": {
         "fileName": "GLP@impression_X4_S@V1.0.0.0_-_High_Resolution_(Extended)_-Mode_19_DMX_Channel.gdtf",
         "sha256": "ca35ac03b0b624335755e407860f93a54380490962059622db5812952af72aae",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-x4-s.png"
     },
     {
       "fixture": "impression X5",
@@ -376,13 +380,14 @@
         }
       },
       "shortName": "X5 Bar 1000",
-      "image": "images/fixtures/glp/impression-x5-bar-1000.png",
+      "image": "https://glp.de/templates/yootheme/cache/ff/impression-X5-Bar-1000_Header12-fff04e41.png",
       "details": "json/fixture-details/glp/impression-x5-bar-1000.json",
       "provenance": {
         "fileName": "GLP@impression_X5_Bar_1000@test.gdtf",
         "sha256": "f90b67592e125adc0eb454526c4930dc1631930c78558961608e6a218c12b916",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-x5-bar-1000.png"
     },
     {
       "fixture": "impression X5 Compact",
@@ -571,13 +576,14 @@
         }
       },
       "shortName": "X5 IP Bar 1000",
-      "image": "images/fixtures/glp/impression-x5-ip-bar-1000.png",
+      "image": "https://glp.de/templates/yootheme/cache/a3/impression-X5-IP-Bar_Header%202-a3a7cb1e.png",
       "details": "json/fixture-details/glp/impression-x5-ip-bar-1000.json",
       "provenance": {
         "fileName": "GLP@impression_X5_IP_Bar_1000@20250327_X5IPBar1000_byRG_prelimV6.gdtf",
         "sha256": "74e36964ce83b951cdf5215453049b077bd4daa2ef1aabe8f189213ceb5cf5e1",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-x5-ip-bar-1000.png"
     },
     {
       "fixture": "JDC Burst 1",
@@ -764,13 +770,14 @@
         }
       },
       "shortName": "JDC Line 1000",
-      "image": "images/fixtures/glp/jdc-line-1000.png",
+      "image": "https://glp.de/templates/yootheme/cache/33/JDC-Line-1000_2-335571a3.jpeg",
       "details": "json/fixture-details/glp/jdc-line-1000.json",
       "provenance": {
         "fileName": "GLP@JDC_Line_1000@20250404_JDCLine1000_byRG_prelimV1.gdtf",
         "sha256": "2bec0cba7a3486940684fe9cfde19dcb7170eb07b2c47c535c8bc5e3f0f4490b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/jdc-line-1000.png"
     },
     {
       "fixture": "JDC Line 500",
@@ -814,13 +821,14 @@
         }
       },
       "shortName": "JDC Line 500",
-      "image": "images/fixtures/glp/jdc-line-500.png",
+      "image": "https://glp.de/templates/yootheme/cache/23/JDC-Line-500_1-23c8b839.jpeg",
       "details": "json/fixture-details/glp/jdc-line-500.json",
       "provenance": {
         "fileName": "GLP@JDC_Line_500@GLP_JDC_Line_500.gdtf",
         "sha256": "84e2113430441627c09e91b6d30c04393ef255e40f02c3344fb77a5a6fc76028",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/jdc-line-500.png"
     },
     {
       "fixture": "JDC1",
@@ -1155,13 +1163,14 @@
         }
       },
       "shortName": "Nexus Uplight",
-      "image": "images/fixtures/glp/nexus-uplight.png",
+      "image": "https://shop.glp.de/media/cc/6e/28/1764168729/Uplight%201-b8a76270.webp?ts=1764168729",
       "details": "json/fixture-details/glp/nexus-uplight.json",
       "provenance": {
         "fileName": "GLP@Nexus_Uplight@20251711_NexusUplight_byRG_sw5-5-0_prelim01.gdtf",
         "sha256": "9225273ee993ca7bc5197684acf645b38a939f2c7b4304f9feaf5ff6ab801c9c",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/nexus-uplight.png"
     },
     {
       "fixture": "TW Dot Pinspot",
@@ -1170,11 +1179,11 @@
       "modes": {
         "Normal": {
           "channels": 4,
-          "parameters": null
+          "parameters": 3
         },
         "Direct": {
           "channels": 7,
-          "parameters": null
+          "parameters": 4
         }
       },
       "shortName": "TW Dot Pinspot",
@@ -1189,11 +1198,11 @@
       "modes": {
         "Normal": {
           "channels": 4,
-          "parameters": null
+          "parameters": 3
         },
         "Direct": {
           "channels": 7,
-          "parameters": null
+          "parameters": 4
         }
       },
       "shortName": "TW Dot Wash",
@@ -1212,15 +1221,15 @@
         },
         "FX": {
           "channels": 72,
-          "parameters": null
+          "parameters": 60
         },
         "Segment": {
           "channels": 187,
-          "parameters": null
+          "parameters": 175
         },
         "Full Segment": {
           "channels": 216,
-          "parameters": null
+          "parameters": 201
         }
       },
       "shortName": "TWYN",
@@ -1330,13 +1339,14 @@
         }
       },
       "shortName": "WildBar 16",
-      "image": "images/fixtures/glp/wildbar-16.png",
+      "image": "https://glp.de/templates/yootheme/cache/f6/Wild-Bar-16_3_original-f6a2cb9f.jpeg",
       "details": "json/fixture-details/glp/wildbar-16.json",
       "provenance": {
         "fileName": "GLP@Wild_Bar_16@20260402_WildBar16_byRG_M3_prelim02.gdtf",
         "sha256": "fdbe0778250353069630e6a7721f96b751564cc5e6ca448a6f40ac3acbff831f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/wildbar-16.png"
     }
   ]
 }

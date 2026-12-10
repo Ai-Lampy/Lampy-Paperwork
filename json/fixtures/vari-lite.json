@@ -134,13 +134,14 @@
         }
       },
       "shortName": "VL2600Profile",
-      "image": "images/fixtures/vari-lite/vl2600-profile.png",
+      "image": "https://www.vari-lite.com/b-dam/vari-lite/products/vl2600-profile/images/vl2600-se-profile-thumbnail.jpg",
       "details": "json/fixture-details/vari-lite/vl2600-profile.json",
       "provenance": {
         "fileName": "Vari-Lite@VL2600_Profile@Update_upload_by_GDTFservice.com,_powered_by_Crescit,_commissioned_by_Vari-Lite..gdtf",
         "sha256": "8e2375c10169bcb20445451236f26d976ed76458d62808309b1d375e1f849952",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "vari-lite/vl2600-profile.png"
     },
     {
       "fixture": "VL2600 Spot",
@@ -185,13 +186,14 @@
         }
       },
       "shortName": "VL2600Wash",
-      "image": "images/fixtures/vari-lite/vl2600-wash.png",
+      "image": "https://www.vari-lite.com/b-dam/vari-lite/products/vl2600-wash/images/vl2600-se-wash-thumbnail.jpg",
       "details": "json/fixture-details/vari-lite/vl2600-wash.json",
       "provenance": {
         "fileName": "Vari-Lite@VL2600_Wash@Update_upload_by_GDTFservice.com,_powered_by_Crescit,_commissioned_by_Vari-Lite..gdtf",
         "sha256": "8fdef4427f71721b920aba1ceaebcaddcb20766c2a497ea29ab5b2ed19f42add",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "vari-lite/vl2600-wash.png"
     },
     {
       "fixture": "VL3600 Profile IP",
@@ -256,13 +258,14 @@
         }
       },
       "shortName": "VL5LED Wash",
-      "image": "images/fixtures/vari-lite/vl5led-wash.png",
+      "image": "https://www.vari-lite.com/b-dam/vari-lite/products/vl5led-wash/VL5LED-WASH_thumbnail.jpg",
       "details": "json/fixture-details/vari-lite/vl5led-wash.json",
       "provenance": {
         "fileName": "Vari-Lite@VL5LED_Wash@Update_upload_by_GDTFservice.com,_powered_by_Crescit,_commissioned_by_Vari-Lite..gdtf",
         "sha256": "11792b28835471ac6396c069b8f13257a8b671b060aa3cdda0880dc12b830704",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "vari-lite/vl5led-wash.png"
     },
     {
       "fixture": "VL6500 Wash",

@@ -474,13 +474,14 @@
         }
       },
       "shortName": "Sharpy",
-      "image": "images/fixtures/clay-paky/sharpy.png",
+      "image": "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_Sharpy.jpg",
       "details": "json/fixture-details/clay-paky/sharpy.json",
       "provenance": {
         "fileName": "Clay_Paky@Sharpy@ClayPaky_Official_File_Fw_Ver_2_25_006.gdtf",
         "sha256": "af21741b90ab3002c9ae5c62b066c445433c8710d82814163447cf7a410f2571",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "clay-paky/sharpy.png"
     },
     {
       "fixture": "Sharpy Plus",
