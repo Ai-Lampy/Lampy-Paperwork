@@ -1,3 +1,11 @@
+## V64.13 — Fixture library baseline location
+
+- Load the Fixture Patch update baseline from the fixture catalogue directory.
+
+## V64.12 — Fixture library updates
+
+- Fixture Patch flags new and changed library fixtures and modes. Browse by manufacturer to see the changed values.
+
 ## V64.11 — Ayrton MagicBlade Neo Extended footprint
 
 - Reserve 175 DMX channels when patching the Ayrton MagicBlade Neo in Extended mode.
