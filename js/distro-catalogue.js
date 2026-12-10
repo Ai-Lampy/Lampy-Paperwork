@@ -34,6 +34,12 @@
         if(o.phaseSource&&o.quantity%3!==0)throw Error('Aux quantity must be a multiple of three.');
         if(o.supportedWayMappings&&(!o.supportedWayMappings.every(v=>ids.has(v))||!o.supportedWayMappings.includes(o.defaultWayMapping)))throw Error('Invalid mapping reference: '+t.name);
       });
+      // Older catalogues declare the connector separately from its protection.
+      if(t.inputConnector===undefined && t.inputConnectorOptions===undefined && t.inputBreakers && typeof t.inputBreakers==='object' && !Array.isArray(t.inputBreakers)){
+        const connectors=Object.keys(t.inputBreakers);
+        if(connectors.length===1)t.inputConnector=connectors[0];
+        else t.inputConnectorOptions=connectors;
+      }
       const inputs=t.inputConnectorOptions||[t.inputConnector];if(!inputs.length||inputs.some(v=>typeof v!=='string'||!v.trim()))throw Error('Missing input connector: '+t.name);
       return {...t,value:t.name,socapexes:soca.quantity,weightKg:Number.isFinite(t.weight_kg??t.weight)?Number(t.weight_kg??t.weight):null};
     });

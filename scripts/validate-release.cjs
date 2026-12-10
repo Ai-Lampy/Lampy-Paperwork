@@ -39,7 +39,9 @@ const cableManifestPath=path.join(root,'json/cable/manifest.json');
 const cableEntries=CableCatalogue.manifest(JSON.parse(fs.readFileSync(cableManifestPath,'utf8')));
 let unavailableCatalogues=0;
 for(const entry of cableEntries){const file=path.join(root,entry.file);if(!fs.existsSync(file)){assert(entry.optional,'Missing required cable catalogue: '+entry.file);unavailableCatalogues++;continue}const catalogue=CableCatalogue.normalise(JSON.parse(fs.readFileSync(file,'utf8')));assert.equal(catalogue.vendor.toLowerCase(),entry.vendor.toLowerCase(),'Cable vendor mismatch: '+entry.file)}
-for(const file of walk(path.join(root,'json')).filter(f=>f.endsWith('.json'))){const data=JSON.parse(fs.readFileSync(file,'utf8'));if(file===cableManifestPath){cableEntries.filter(entry=>!entry.optional||fs.existsSync(path.join(root,entry.file))).forEach(entry=>refs(entry.file))}else refs(data);count++}
+// The baseline records historical values, including artwork that may have since been removed.
+const fixtureBaselinePath=path.join(root,'json/fixture-library-baseline.json');
+for(const file of walk(path.join(root,'json')).filter(f=>f.endsWith('.json'))){const data=JSON.parse(fs.readFileSync(file,'utf8'));if(file===cableManifestPath){cableEntries.filter(entry=>!entry.optional||fs.existsSync(path.join(root,entry.file))).forEach(entry=>refs(entry.file))}else if(file!==fixtureBaselinePath)refs(data);count++}
 for(const file of walk(path.join(root,'info_txt')).filter(f=>f.endsWith('.json')))JSON.parse(fs.readFileSync(file,'utf8'));
 assert(!/on(?:click|change|input)="[^"\n]*escapeAttr\(/.test(html),'HTML encoding used inside JavaScript handler');
 console.log(`PASS: V${version}, script syntax, ${count} JSON references and local asset paths`);

@@ -1,3 +1,11 @@
+## V64.16 — 72-way input breaker description
+
+- The 72-way Powerlock input lists a 400 A variable MCCB. The residual-current field is empty.
+
+## V64.15 — Single entry per distro input connector
+
+- Distro Settings reads the input choices from the connector names under `inputBreakers`. Each connector and its protection can be maintained together.
+
 ## V64.14 — Distro input breakers and fixture library notices
 
 - Define breaker protection separately for each distro input connector. The Power Schematic shows the selected input’s protection.

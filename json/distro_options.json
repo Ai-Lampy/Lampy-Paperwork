@@ -113,11 +113,11 @@
       "inputBreakers": {
         "PowerLock 3P + N + E": [
           {
-            "type": "",
-            "quantity": null,
-            "currentA": null,
+            "type": "Variable MCCB",
+            "quantity": 1,
+            "currentA": 400,
             "Type": "",
-            "poles": "",
+            "poles": "4P+N",
             "residualCurrentMa": null
           }
         ]
@@ -234,8 +234,16 @@
 			"totalCircuits": 1,
 			"breakers": [
 			  {
-			    "type": "",
-			    "quantity": null,
+			    "type": "MCB",
+			    "quantity": 1,
+			    "currentA": 125,
+			    "Type": "C",
+			    "poles": "3P+N",
+			    "residualCurrentMa": null
+			  },
+               {
+			    "type": "Variable RCD with key switch",
+			    "quantity": 1,
 			    "currentA": null,
 			    "Type": "",
 			    "poles": "",
@@ -266,7 +274,6 @@
             "optional": false
         }
       ],
-      "inputConnector": "PowerLock 3P + N + E",
       "dimensions": {
         "width_mm": 855,
         "height_mm": 1200,
@@ -405,7 +412,6 @@
           "optional": false
         }
       ],
-      "inputConnector": "Power Lock 3P + N + E",
       "dimensions": {
         "width_mm": null,
         "height_mm": null,
@@ -582,11 +588,6 @@
 				"feedSupply": true,
 				"optional": false
 			}
-		],
-		"inputConnectorOptions": [
-			"63A 3Ph CEE Form",
-			"125A 3Ph CEE Form",
-			"Power Lock 3P + N + E"
 		],
 		"dimensions": {
 			"width_mm": 600,
@@ -765,11 +766,6 @@
 				"optional": false
 			}
 		],
-		"inputConnectorOptions": [
-			"63A 3Ph CEE Form",
-			"125A 3Ph CEE Form",
-			"Power Lock 3P + N + E"
-		],
 		"dimensions": {
 			"width_mm": null,
 			"height_mm": null,
@@ -908,11 +904,6 @@
 				"feedSupply": true,
 				"optional": true
 			}
-		],
-		"inputConnectorOptions": [
-			"32A 3Ph CEE Form",
-			"63A 3Ph CEE Form",
-			"125A 3Ph CEE Form"
 		],
 		"dimensions": {
 			"width_mm": null,

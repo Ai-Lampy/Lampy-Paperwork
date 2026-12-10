@@ -6,6 +6,20 @@ function source(name){const start=html.search(new RegExp('(?:async )?function '+
 function configured(index=0,name='A'){return D.configure({id:name,name,voltage:'230V',input:'200A P/Lock - 3P + N + E',auxGroups:[],outputGroups:[],feed:null},catalogue.distroType[index],catalogue)}
 function optional(d,connector){const o=d.catalogue.type.outputs.find(o=>o.connector===connector||o.connectorOptions?.includes(connector));D.addOptional(d,o,connector,()=>({meta:{},labels:[{},{},{}]}),text=>({text}));return o}
 assert.deepEqual(catalogue.distroType.map(t=>t.socapexes),[12,8,6,4,2]);assert.equal(catalogue.distroType[0].weightKg,149);assert.equal(catalogue.distroType[1].weightKg,null);
+for(const [index,definition] of raw.distroType.entries()){
+ assert(!Object.hasOwn(definition,'inputConnector') && !Object.hasOwn(definition,'inputConnectorOptions'));
+ const connectors=Object.keys(definition.inputBreakers),type=catalogue.distroType[index];
+ assert.deepEqual(type.inputConnectorOptions || [type.inputConnector],connectors);
+ assert.equal(configured(index).inputConnector,connectors[0]);
+}
+const oldCatalogue=copy(raw);
+oldCatalogue.distroType[0].inputConnector='PowerLock 3P + N + E';
+oldCatalogue.distroType[0].inputBreakers=[{type:'MCB',currentA:63}];
+oldCatalogue.distroType[2].inputConnectorOptions=Object.keys(oldCatalogue.distroType[2].inputBreakers);
+delete oldCatalogue.distroType[2].inputBreakers;
+const oldTypes=D.normalise(oldCatalogue).distroType;
+assert.deepEqual(oldTypes[0].inputBreakers,oldCatalogue.distroType[0].inputBreakers);
+assert.deepEqual(oldTypes[2].inputConnectorOptions,catalogue.distroType[2].inputConnectorOptions);
 for(let i=0;i<5;i++){
  const d=configured(i);assert.equal(D.availableMappings(d).includes('soca_per_phase'),[0,2].includes(i));
  optional(d,'True 1');optional(d,'16A CEE Form');const batch=3;
