@@ -1,3 +1,7 @@
+## V64.11 — Ayrton MagicBlade Neo Extended footprint
+
+- Reserve 175 DMX channels when patching the Ayrton MagicBlade Neo in Extended mode.
+
 ## V64.10 — 72-way protection in saved projects
 
 - Show current catalogue protection for recognised older 72-way distro entries, including the 63A output’s variable RCD with key switch. Preserve custom breaker ratings in saved projects.
