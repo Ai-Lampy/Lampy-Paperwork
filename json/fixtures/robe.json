@@ -458,13 +458,14 @@
         }
       },
       "shortName": "Arianne12",
-      "image": "images/fixtures/robe/arianne-12.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/b9d1c367e4f074ca31eee045b2ad4fe1eb7123ae?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/arianne-12.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Arianne_12@2026-09-02_Initial_release_to_share.gdtf",
         "sha256": "9bc7d0111cbab19d4a268e399673ef1b4c04c0d0d2424fbd57036d7a2a32f5dc",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/arianne-12.png"
     },
     {
       "fixture": "Arianne 2",
@@ -488,13 +489,14 @@
         }
       },
       "shortName": "Arianne2",
-      "image": "images/fixtures/robe/arianne-2.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/47e262a621fc1c8555b03a6babd83a42d3a923e6?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/arianne-2.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Arianne_2@2026-08-31_Pan_tilt_physical_data_added.gdtf",
         "sha256": "2c78a1fa710f786ceac4fcb1e7cc2bdfe9375e874b82505633871e56a84a9f60",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/arianne-2.png"
     },
     {
       "fixture": "Arianne 4",
@@ -518,13 +520,14 @@
         }
       },
       "shortName": "Arianne4",
-      "image": "images/fixtures/robe/arianne-4.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/813cffda1f20d4a853970df36360e2d191b00447?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/arianne-4.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Arianne_4@2026-09-02_Initial_release_to_share.gdtf",
         "sha256": "8a22784216877f28152d3fb06d1ee46e846017557f9793b1a7b8b29d8d41e7c7",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/arianne-4.png"
     },
     {
       "fixture": "Arianne 6",
@@ -548,13 +551,14 @@
         }
       },
       "shortName": "Arianne6",
-      "image": "images/fixtures/robe/arianne-6.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/b8a14ded82a6c5e3e7e1ac2c0d0bb6029edb3a5e?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/arianne-6.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Arianne_6@2026-08-31_Pan_tilt_physical_data_added.gdtf",
         "sha256": "33aeafb296b48f29fb12366dfd68b56cfc31c9721654b60c8b76346fca903398",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/arianne-6.png"
     },
     {
       "fixture": "BMFL Blade",
@@ -598,13 +602,14 @@
         }
       },
       "shortName": "BMFL FollowSpot",
-      "image": "images/fixtures/robe/bmfl-followspot.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/ba1c13388d90cb6dc65ab3b71a43603e6f22b84a?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/bmfl-followspot.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_BMFL_FollowSpot@2026-03-27_Color_macro_open_slot_revision.gdtf",
         "sha256": "33bd43960ff8e8ef079b8757c5cf06f81c360ebc06ff5ec288b2c2615eb033f2",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/bmfl-followspot.png"
     },
     {
       "fixture": "BMFL Followspot LT",
@@ -623,13 +628,14 @@
         }
       },
       "shortName": "BMFL FollowSpot LT",
-      "image": "images/fixtures/robe/bmfl-followspot-lt.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/b110201c5d13303d9ca602ad6f137b36f12498ff?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/bmfl-followspot-lt.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_BMFL_FollowSpot_LT@2026-03-27_Color_macro_open_slot_revision.gdtf",
         "sha256": "fcc5e8092551a738fec061da3bd3a93e70c8561099c248ccfe1d03fa72b1345b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/bmfl-followspot-lt.png"
     },
     {
       "fixture": "BMFL Spot",
@@ -648,13 +654,14 @@
         }
       },
       "shortName": "BMFL Spot",
-      "image": "images/fixtures/robe/bmfl-spot.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/d017cced42e33d41104c891055714cc77a84a0be?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/bmfl-spot.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_BMFL_Spot@2026-03-27_Color_macro_open_slot_revision.gdtf",
         "sha256": "badf9759a773b423dcf9464d6a67fe74d3177d9309de4f9ef6fcc11d94f8a2b0",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/bmfl-spot.png"
     },
     {
       "fixture": "BMFL Wash",
@@ -723,13 +730,14 @@
         }
       },
       "shortName": "BMFL WashBeam",
-      "image": "images/fixtures/robe/bmfl-washbeam--bmfl-washbeam-ev.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/250becbab29bfc7708047c584a64745a4b30a0a9?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/bmfl-washbeam.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_BMFL_WashBeam@2026-03-27_Color_macro_open_slot_revision.gdtf",
         "sha256": "f08b10286cdabba62d5e04ae94610f422b29e091016e7921fe50b7c7813cb8c5",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/bmfl-washbeam--bmfl-washbeam-ev.png"
     },
     {
       "fixture": "BMFL WashBeam EV",
@@ -748,13 +756,14 @@
         }
       },
       "shortName": "BMFL WB EV",
-      "image": "images/fixtures/robe/bmfl-washbeam--bmfl-washbeam-ev.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/531b254255218a53e993c8c4003d224210a73f06?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/bmfl-washbeam-ev.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_BMFL_WashBeam_EV@2026-03-27_Color_macro_open_slot_revision.gdtf",
         "sha256": "84fbe8a3d0a4408903bd2a50d2b4b2d4aa58944d721e4fa12ef786811ca6ac85",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/bmfl-washbeam--bmfl-washbeam-ev.png"
     },
     {
       "fixture": "ColorStrobe",
@@ -1001,13 +1010,14 @@
         }
       },
       "shortName": "CycFX8",
-      "image": "images/fixtures/robe/cycfx-8.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/456ccc678eb949b89c3c10d4053b47e0c26678ae?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/cycfx-8.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_CycFX_8@2025-04-28__Shutter_initial_function_fix_in_Mode_6.gdtf",
         "sha256": "4705b1286b3f60e46e0a5855d6ceccb2a3f09758c903d17fdc6bcb5e1c7b290b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/cycfx-8.png"
     },
     {
       "fixture": "DL4S Profile",
@@ -1301,13 +1311,14 @@
         }
       },
       "shortName": "ESPRITE Fresnel",
-      "image": "images/fixtures/robe/esprite-fresnel.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/ec77e7dab0135ca2a1b713a1469ce147c33843c2?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/esprite-fresnel.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Esprite_Fresnel@2024-05-09__Beam_output_values_update.gdtf",
         "sha256": "e3e0ad312063a7a0bb70e82ce64d01b6fa15e6919c8a776bfcd97fb64c72ff2e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/esprite-fresnel.png"
     },
     {
       "fixture": "Esprite FS",
@@ -1341,13 +1352,14 @@
         }
       },
       "shortName": "EspriteFS",
-      "image": "images/fixtures/robe/esprite-fs.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/c11715a8c5018f47ca121bceef40a3e407073464?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/esprite-fs.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Esprite_FS@2025-11-10__Personality_RDM_number_revision.gdtf",
         "sha256": "faa89643bedcdb93f4c507a48dbb60af68582f4d29cd1e69c93784e2a77f6af5",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/esprite-fs.png"
     },
     {
       "fixture": "Esprite PC",
@@ -1376,13 +1388,14 @@
         }
       },
       "shortName": "ESPRITE™ PC",
-      "image": "images/fixtures/robe/esprite-pc.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/a62dc4962f2d22488c98a417123e91f6f2ea5184?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/esprite-pc.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Esprite_PC@2024-05-09__Beam_output_values_update.gdtf",
         "sha256": "7c731a3cc691ebae3f99604d793e584a643d9fa03a7b9f8634a096b5dad3e057",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/esprite-pc.png"
     },
     {
       "fixture": "Footsie1 MC",
@@ -1406,13 +1419,14 @@
         }
       },
       "shortName": "Footsie1 MC",
-      "image": "images/fixtures/robe/footsie1-mc.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/c7c704a1877c923c5e7238a426456968873ceaa1?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/footsie1-mc.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Footsie1_MC@2025-09-04__Initial_revision.gdtf",
         "sha256": "bffd5194e8df541fb3f7649ae35d5e4f7316cf2de77cd220630f10d197187a1d",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/footsie1-mc.png"
     },
     {
       "fixture": "Footsie1 RGBW",
@@ -1586,13 +1600,14 @@
         }
       },
       "shortName": "Footsie2 MC",
-      "image": "images/fixtures/robe/footsie2-mc.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/a1fafd8480ad85702ff6ffff493bd69d6ca59ec7?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/footsie2-mc.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Footsie2_MC@2025-09-04__Initial_revision.gdtf",
         "sha256": "4ed6ccaf752ccadf26862192654e70f6069bfd3fd86c62e03e77d4f86e49a74e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/footsie2-mc.png"
     },
     {
       "fixture": "Footsie2 RGBW",
@@ -1781,13 +1796,14 @@
         }
       },
       "shortName": "Forte Fresnel",
-      "image": "images/fixtures/robe/forte-fresnel.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/d4461d4132761f8bbc9c36bccbf9689594769daf?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/forte-fresnel.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Forte_Fresnel@2024-03-27__Photometric_data_added.gdtf",
         "sha256": "59a7f0b960a58f5f39d4a9f3149fe40458bbcbac5ee53d9bffd26d2e98caca3b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/forte-fresnel.png"
     },
     {
       "fixture": "Forte FS",
@@ -1806,13 +1822,14 @@
         }
       },
       "shortName": "FORTE FS",
-      "image": "images/fixtures/robe/forte-fs.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/3c71e53d52bf45203dfb103c340277f5e8a766dc?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/forte-fs.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Forte_FS@2025-11-07_Personality_RDM_number_revision.gdtf",
         "sha256": "8c830fb527c7e5e4b899645085bf3b01a14456602961071ad09d9cb50e76bfbc",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/forte-fs.png"
     },
     {
       "fixture": "Forte HCF",
@@ -1851,13 +1868,14 @@
         }
       },
       "shortName": "Forte PC",
-      "image": "images/fixtures/robe/forte-pc.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/e19bf75db5854a2cdaa057c47de0c3c3d0f3f05e?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/forte-pc.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Forte_PC@2024-03-27__Photometric_data_added.gdtf",
         "sha256": "e431ca786d6dc76eadf1fb16057c5293182ef46492e0cbd2d55564169ab4ffc8",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/forte-pc.png"
     },
     {
       "fixture": "GigaPointe",
@@ -1881,13 +1899,14 @@
         }
       },
       "shortName": "GigaPointe",
-      "image": "images/fixtures/robe/gigapointe.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/ba927c47963fc662a1a36ad48319758b0c003b6d?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/gigapointe.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_GigaPointe@mabu_reworked_Zoom_ModeMasterFIx.gdtf",
         "sha256": "a0a8e5d4c85c14c4c7592a7403d2f67b9d8caa7a8a0c1ece9864c6f6ba61445b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/gigapointe.png"
     },
     {
       "fixture": "HolyPATT",
@@ -1906,13 +1925,14 @@
         }
       },
       "shortName": "HolyPATT",
-      "image": "images/fixtures/robe/holypatt.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/92044de1c582d97e7fc2aaf7f147317e596faaa4?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/holypatt.json",
       "provenance": {
         "fileName": "Robe_Lighting@HolyPATT@2025-01-21__Photo_and_thumbnail_revision__bulb_temperature_revision.gdtf",
         "sha256": "6ea6ad99e9e912669343c9182351a8927a8892d0e3dd8364054019d7fc335908",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/holypatt.png"
     },
     {
       "fixture": "iBar 15",
@@ -1985,13 +2005,14 @@
         }
       },
       "shortName": "iBeam 350",
-      "image": "images/fixtures/robe/ibeam-350.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/a863de326b49fe6a4077df3b21ec1463d73d2dc2?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/ibeam-350.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iBeam_350@2026-01-05_Control_channel_update.gdtf",
         "sha256": "a59d20c687403fa8943faef999f3a48d9d2cd107d2d0239c5895126f87101bb6",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/ibeam-350.png"
     },
     {
       "fixture": "iBolt",
@@ -2005,13 +2026,14 @@
         }
       },
       "shortName": "iBolt",
-      "image": "images/fixtures/robe/ibolt.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/31094cbf1d62e0dc46a9b410951c88980134becf?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/ibolt.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iBolt@2026-05-26_Safety_control_channel_fix.gdtf",
         "sha256": "0bcfdc9c7257f0d70fd61e4d3e444406dbda22e5e9ef0a8ef3858fbaa8491270",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/ibolt.png"
     },
     {
       "fixture": "iEsprite",
@@ -2065,13 +2087,14 @@
         }
       },
       "shortName": "LTL FS",
-      "image": "images/fixtures/robe/iesprite-ltl-fs.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/61ded3a3658bca2bfb2a36ffc01e5f008b1d1f30?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/iesprite-ltl-fs.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iEsprite_LTL_FS@2026-07-13_Control_channel_revision.gdtf",
         "sha256": "f36a7b764fa0536ef03a8448d087495e12219568c8f84879767da7e0ca1a3ded",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/iesprite-ltl-fs.png"
     },
     {
       "fixture": "iEsprite LTL WB",
@@ -2085,13 +2108,14 @@
         }
       },
       "shortName": "LTL WB",
-      "image": "images/fixtures/robe/iesprite-ltl-wb.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/73dd55eedf630e1ecf8cd89baf2b727cd56b6437?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/iesprite-ltl-wb.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iEsprite_LTL_WB@2026-07-13_Control_channel_revision.gdtf",
         "sha256": "5540b5d8bc979df888b6b0186153147e08d549e698be444160d9c77268b31fc4",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/iesprite-ltl-wb.png"
     },
     {
       "fixture": "iForte",
@@ -2130,13 +2154,14 @@
         }
       },
       "shortName": "iForte iFresnel",
-      "image": "images/fixtures/robe/iforte-fresnel.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/28fcd84087e602765022d0f99b01331584b4969c?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/iforte-fresnel.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iForte_Fresnel@2025-12-17_Control_channel_update.gdtf",
         "sha256": "83bc9422e0cfc2237fd7c940f6850dd15b8f03efb125923f51c5639ae06c471e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/iforte-fresnel.png"
     },
     {
       "fixture": "iForte FS",
@@ -2155,13 +2180,14 @@
         }
       },
       "shortName": "iFORTE FS",
-      "image": "images/fixtures/robe/iforte-fs.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/862a1b104685be35de5a49aa0e8e02c12e247114?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/iforte-fs.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iForte_FS@2026-07-13_Control_channel_revision.gdtf",
         "sha256": "24e07c34a8e4477c3d49b0784941e76f12d6ef2b17beacb0e46a7f5fa23cfab9",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/iforte-fs.png"
     },
     {
       "fixture": "iForte LTX FS",
@@ -2175,13 +2201,14 @@
         }
       },
       "shortName": "iFORTE LTX FS",
-      "image": "images/fixtures/robe/iforte-ltx-fs.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/5d23c802d2fece43fa51479213a97aec2dfc0faa?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/iforte-ltx-fs.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iForte_LTX_FS@2026-08-10_Open_wheel_slots_color_revision.gdtf",
         "sha256": "61452e483ae583af1e470f1eac67934e9ff38a8db8c8d65b3bf0182c2b6c2617",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/iforte-ltx-fs.png"
     },
     {
       "fixture": "iForte LTX WB",
@@ -2195,13 +2222,14 @@
         }
       },
       "shortName": "iFORTE LTX WB",
-      "image": "images/fixtures/robe/iforte-ltx-wb.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/9428ce42577164fa81a1201c0d58951599e7632c?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/iforte-ltx-wb.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iForte_LTX_WB@2026-07-13_Control_channel_revision.gdtf",
         "sha256": "27adab01c7b0c3b1aa8a3fba420f09f4dfeeb5bdf11b4eea5e8b904db95c8d19",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/iforte-ltx-wb.png"
     },
     {
       "fixture": "iPainte",
@@ -2450,13 +2478,14 @@
         }
       },
       "shortName": "iSpiider",
-      "image": "images/fixtures/robe/ispiider.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/962807d38d81ff47f52de207fc05c51e55ceb621?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/ispiider.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iSpiider@2025-12-03_Reupload_to_share.gdtf",
         "sha256": "bfce13719c099071901a97fa375493559b8095811c8263bbcc362c7e9462b001",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/ispiider.png"
     },
     {
       "fixture": "iSpiider X",
@@ -2515,13 +2544,14 @@
         }
       },
       "shortName": "iSpiiderX",
-      "image": "images/fixtures/robe/ispiider-x.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/79deb48a0566ecea2c764cc0013ed51a8136ddbb?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/ispiider-x.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iSpiiderX@2025-12-03_Reupload_to_share.gdtf",
         "sha256": "f41fc1eb0f1dc6310598bb536f444056343fa5ea3d9f85693fb9ef039b28e950",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/ispiider-x.png"
     },
     {
       "fixture": "iT10 Profile",
@@ -2780,13 +2810,14 @@
         }
       },
       "shortName": "iTetra 2",
-      "image": "images/fixtures/robe/itetra-2.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/5b65b98ca675cc9b8248aaf56fb1582701406d86?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/itetra-2.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_iTetra2@2025-12-03__Reupload_to_share.gdtf",
         "sha256": "c8a1454715cff3cee66d4b57ec0221208bd77f97202aa8c1ad6c0654ed17dabb",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/itetra-2.png"
     },
     {
       "fixture": "LEDBeam 150 FW RGBA",
@@ -2910,13 +2941,14 @@
         }
       },
       "shortName": "LB200",
-      "image": "images/fixtures/robe/ledbeam-200.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/aeebaec0e31a9b29b03d288c4a38607434d8dcaa?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/ledbeam-200.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_LEDBeam_200@2026-08-31_Pan_tilt_physical_data_added.gdtf",
         "sha256": "d663da9cbca0763224995399f2ba79a2128c118c7f53879610f36f4508b99359",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/ledbeam-200.png"
     },
     {
       "fixture": "LEDBeam 350",
@@ -2970,13 +3002,14 @@
         }
       },
       "shortName": "LEDBeam 350 FW",
-      "image": "images/fixtures/robe/ledbeam-350--ledbeam-350-fw--ledbeam-350-rgba.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/7c16e7d0f45129d3a4fc9e6be99a5f1a32e0e115?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/ledbeam-350-fw.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_LEDBeam_350_FW@2026-01-05_Control_channel_update.gdtf",
         "sha256": "a7a621dfad9d7bb82149e1f1723464024b3500c3b43ed172e7ee989b6a9fd307",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/ledbeam-350--ledbeam-350-fw--ledbeam-350-rgba.png"
     },
     {
       "fixture": "LEDBeam 350 RGBA",
@@ -3030,13 +3063,37 @@
         }
       },
       "shortName": "LB400",
-      "image": "images/fixtures/robe/ledbeam-400.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/b381a0f66978af160c9d6e9082ce0a1f7d9ab03a?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/ledbeam-400.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_LEDBeam_400@2026-09-02_Initial_release_to_share.gdtf",
         "sha256": "ecb4c1cec9059ae67e72b7bf9c88e3505f212f331adbd408e7b781ebb3516f1b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/ledbeam-400.png"
+    },
+    {
+      "fixture": "LEDBeam 600",
+      "watts": 800,
+      "weight": 13.5,
+      "modes": {
+        "Mode 1 - LedBeam compatible": {
+          "channels": 22,
+          "parameters": null
+        },
+        "Mode 2 - Festival/TV": {
+          "channels": 27,
+          "parameters": null
+        },
+        "Mode 3 - Full/ScreenPix": {
+          "channels": 58,
+          "parameters": null
+        }
+      },
+      "shortName": "LEDBeam 600",
+      "image": "images/fixtures/robe/ledbeam-600.webp",
+      "details": "",
+      "productPage": "https://www.robe.cz/ledbeam-600"
     },
     {
       "fixture": "LEDForce 18 RGBW",
@@ -3270,13 +3327,14 @@
         }
       },
       "shortName": "MySVPTT",
-      "image": "images/fixtures/robe/mysvopatt.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/09656e019a3ea2409898fe65f34d7a2a930a550a?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/mysvopatt.json",
       "provenance": {
         "fileName": "Robe_Lighting@MySVOPATT@2026-09-02_Initial_release_to_share.gdtf",
         "sha256": "e3a14da60f8279b60bf9f5107cb9af66e2c7d9c83197a75ee602ecf7e3db3cd5",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/mysvopatt.png"
     },
     {
       "fixture": "onePATT",
@@ -3515,13 +3573,14 @@
         }
       },
       "shortName": "PATT2013",
-      "image": "images/fixtures/robe/patt-2013.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/a6d1ced7ab582de28cd8f9a2865e757318824cdd?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/patt-2013.json",
       "provenance": {
         "fileName": "Robe_Lighting@PATT_2013@2023-03-10__Geometry_and_wiring_object_reivison.gdtf",
         "sha256": "8cae8d3b9f1c43622eb6c44a1341b93c53bc72d093e7f3e38396426cd25dc76a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/patt-2013.png"
     },
     {
       "fixture": "PATT 2017",
@@ -3565,13 +3624,14 @@
         }
       },
       "shortName": "PATT2017",
-      "image": "images/fixtures/robe/patt-2017.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/304d69e5330cea5d0e77e7747d5f16d16192ce29?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/patt-2017.json",
       "provenance": {
         "fileName": "Robe_Lighting@PATT_2017@2025-12-03__Reupload_to_share.gdtf",
         "sha256": "8ae51dccfea3a71ac0b765476636340bcc498cd397e0ef3728bd9bdf3fa51a44",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/patt-2017.png"
     },
     {
       "fixture": "picklePATT",
@@ -3645,13 +3705,14 @@
         }
       },
       "shortName": "pixelPATT",
-      "image": "images/fixtures/robe/pixelpatt.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/defe8a276d1ea3e34fa523eb0eb757c74622c585?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/pixelpatt.json",
       "provenance": {
         "fileName": "Robe_Lighting@pixelPATT@2026-02-19__3D_model_update.gdtf",
         "sha256": "64795511fbe34915113f78a03b75d929f848d87371923ed508e65421409576df",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/pixelpatt.png"
     },
     {
       "fixture": "Pointe",
@@ -3720,13 +3781,14 @@
         }
       },
       "shortName": "MotionCamera",
-      "image": "images/fixtures/robe/robospot-motioncamera.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/8a9cbc417b51763a20041409849a29deda12302d?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/robospot-motioncamera.json",
       "provenance": {
         "fileName": "Robe_Lighting@RoboSpot_MotionCamera@2024-06-14__3D_models_revision.gdtf",
         "sha256": "21e70ee0795af227b315f06158e57aa86606985abdd0cd4cdbce6bdb63200ad2",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/robospot-motioncamera.png"
     },
     {
       "fixture": "Scan 575XT",
@@ -3840,13 +3902,14 @@
         }
       },
       "shortName": "Spiider",
-      "image": "images/fixtures/robe/spiider.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/bacf4d213ec3c79f0b0fbc9128588eea91297efa?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/spiider.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Spiider@2025-12-03__Reupload_to_share.gdtf",
         "sha256": "b4fc4af229ec80d124e02aac051ac76f8ea74bbc7cac3cbda1c5a9994743242f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/spiider.png"
     },
     {
       "fixture": "Spikie",
@@ -3865,13 +3928,14 @@
         }
       },
       "shortName": "Spikie",
-      "image": "images/fixtures/robe/spikie-2.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/b8829702e12f446200db32788c7e6a9736d8f4b9?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/spikie-dbc001dadcca.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Spikie@2025-06-10__Pan_tilt_continuous_physical_data_revision.gdtf",
         "sha256": "bce4350d072804f9426e4106b1739df8806dc43eb98b4fd9fc62b75cb5c0cd95",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/spikie-2.png"
     },
     {
       "fixture": "Spikie+",
@@ -3890,13 +3954,14 @@
         }
       },
       "shortName": "Spikie+",
-      "image": "images/fixtures/robe/spikie.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/b8829702e12f446200db32788c7e6a9736d8f4b9?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/spikie-add0c0ccb732.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_SpikiePlus@2025-06-10__Pan_tilt_continuous_physical_data_revision.gdtf",
         "sha256": "a2af677e9d50346f7b97ab585a250e3fa627742805889360abe8644556c67971",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/spikie.png"
     },
     {
       "fixture": "Spote",
@@ -3965,13 +4030,14 @@
         }
       },
       "shortName": "SVB1",
-      "image": "images/fixtures/robe/svb1.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/27ff4c5836679eeea9d56b7ccf0ece5d0f8cb785?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/svb1.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_SVB1@2026-04-27_CTO_channel_revision.gdtf",
         "sha256": "d1e4a2b6d83cca215d2e92b0e8440e445cf45a842825feb3e6a85f326184a1bd",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/svb1.png"
     },
     {
       "fixture": "SVOPATT",
@@ -4005,13 +4071,14 @@
         }
       },
       "shortName": "SVOPATT",
-      "image": "images/fixtures/robe/svopatt.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/5797c42c63f50de033c3d0be1e77a0359997b95f?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/svopatt.json",
       "provenance": {
         "fileName": "Robe_Lighting@SVOPATT@2026-08-17_Zoom_range_revision.gdtf",
         "sha256": "9d5fea8211c55c4405146da91ab4da5c227f68660cc3d8572e59bf3b73e2732e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/svopatt.png"
     },
     {
       "fixture": "SVOPATT Classic",
@@ -4040,13 +4107,14 @@
         }
       },
       "shortName": "SVPTT Classic",
-      "image": "images/fixtures/robe/svopatt-classic.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/1c74b3a9271233b464acd038afda5627087ebcfd?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/svopatt-classic.json",
       "provenance": {
         "fileName": "Robe_Lighting@SVOPATT_Classic@2026-08-13_Empty_wheel_slot_fixed.gdtf",
         "sha256": "e95dd54ac869be8ed637036cbd5f16ebc6fde8e0ac2261107773c17af6d70438",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/svopatt-classic.png"
     },
     {
       "fixture": "T.5 Profile",
@@ -4080,13 +4148,14 @@
         }
       },
       "shortName": "T.5 Profile",
-      "image": "images/fixtures/robe/t-5-profile.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/0bcea92b0cebedb204ea70e82f032e4c6eb36612?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t-5-profile.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Tdot5_Profile@2026-07-13_Control_channel_revision.gdtf",
         "sha256": "884397f99b5d5ec0f6bcad6a3e94b772c0b180ed7bba4704110cb5ea3a2f6a5b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t-5-profile.png"
     },
     {
       "fixture": "T1 Fresnel",
@@ -4120,13 +4189,14 @@
         }
       },
       "shortName": "T1 Fresnel",
-      "image": "images/fixtures/robe/t1-fresnel.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/03835939e0406c1035564f5d50f234cf1df89fc3?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t1-fresnel.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T1_Fresnel@2026-07-20_Color_Control_channel_update.gdtf",
         "sha256": "77d36a420526ff670e4ecccc50c603d777aa6052860a3b6b87feebef91ef8ac8",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t1-fresnel.png"
     },
     {
       "fixture": "T1 PC",
@@ -4160,13 +4230,14 @@
         }
       },
       "shortName": "T1 PC",
-      "image": "images/fixtures/robe/t1-pc.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/a1949735f5d3a06673044e09fabc883e9307d196?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t1-pc.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T1_PC@2026-07-20_Color_control_channel_update.gdtf",
         "sha256": "c2eb428864132358d49518810ac641307b6f90154366133ea6f98dc7131acd1b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t1-pc.png"
     },
     {
       "fixture": "T1 Profile",
@@ -4200,13 +4271,14 @@
         }
       },
       "shortName": "T1Profile",
-      "image": "images/fixtures/robe/t1-profile.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/422fbc138a8a68463837f9885cdfbffbc5076d0a?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t1-profile.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T1_Profile@2026-07-20_Color_Control_channel_update_2.gdtf",
         "sha256": "84db0c8516f1bd1d1dae6e6a13cde743d27f01f19cdf4b253dc7e6604705ed97",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t1-profile.png"
     },
     {
       "fixture": "T1 Profile FS",
@@ -4240,13 +4312,37 @@
         }
       },
       "shortName": "T1ProfileFS",
-      "image": "images/fixtures/robe/t1-profile-fs.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/d56a23f466663b9b3f5bc463e26b15b0550f1c8f?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t1-profile-fs.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T1_Profile_FS@2026-07-20__Color_Control_channel_update.gdtf",
         "sha256": "5d28e36f7fbf1e146fdca0eae8e45529779aa3844a4cdc1a343611ec70937de4",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t1-profile-fs.png"
+    },
+    {
+      "fixture": "T1.5 Profile",
+      "watts": 830,
+      "weight": 26.5,
+      "modes": {
+        "Mode 1 - CMY/RGB": {
+          "channels": 49,
+          "parameters": null
+        },
+        "Mode 2 - Reduced CMY/RGB": {
+          "channels": 33,
+          "parameters": null
+        },
+        "Mode 3 - Five colours (R,G,B,A,Lime)": {
+          "channels": 53,
+          "parameters": null
+        }
+      },
+      "shortName": "T1.5 Profile",
+      "image": "images/fixtures/robe/t1-5-profile.webp",
+      "details": "",
+      "productPage": "https://www.robe.cz/t1dot5-profile"
     },
     {
       "fixture": "T10 Fresnel",
@@ -4700,13 +4796,14 @@
         }
       },
       "shortName": "T2Fresnel",
-      "image": "images/fixtures/robe/t2-fresnel.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/72eda86fff35c4d96e30207f9e03ef919a621af5?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t2-fresnel.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T2_Fresnel@2026-07-21_Color_control_channel_update.gdtf",
         "sha256": "85eb2c48eb4d00913cb4bfa6dd6766cf3dc4863197d73444fbae30913a5ad3ee",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t2-fresnel.png"
     },
     {
       "fixture": "T2 PC",
@@ -4740,13 +4837,14 @@
         }
       },
       "shortName": "T2 PC",
-      "image": "images/fixtures/robe/t2-pc.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/617684f9b07b299f9dd13df73637a4f5f992b3bd?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t2-pc.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T2_PC@2026-07-21_Color_control_channel_update.gdtf",
         "sha256": "ae2fc28b580ce7511c733a3c9027dbeed9152ad6058bc72d319654cb3c637a05",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t2-pc.png"
     },
     {
       "fixture": "T2 Profile",
@@ -4780,13 +4878,14 @@
         }
       },
       "shortName": "T2 Profile",
-      "image": "images/fixtures/robe/t2-profile.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/1bd122c99b2ec5239398fdfd9e73d77845dca4fd?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t2-profile.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T2_Profile@2026-07-21_Color_control_channel_revision.gdtf",
         "sha256": "24712b0e0ed905bd8d43a4866edddbde5c9659e3724b59fd1a0211288fd04d63",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t2-profile.png"
     },
     {
       "fixture": "T2 Profile FS",
@@ -4820,13 +4919,14 @@
         }
       },
       "shortName": "T2ProfileFS",
-      "image": "images/fixtures/robe/t2-profile-fs.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/217022152aad5ab9a14d548109674411f6f8948d?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t2-profile-fs.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T2_Profile_FS@2026-07-21_Color_control_channel_update.gdtf",
         "sha256": "96a2e0fdab43b8cb0a381fd870990d038dd6287ee900c0b70b649f7a0d72096a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t2-profile-fs.png"
     },
     {
       "fixture": "T3 Fresnel",
@@ -4860,13 +4960,14 @@
         }
       },
       "shortName": "T3Fresnel",
-      "image": "images/fixtures/robe/t3-fresnel.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/b877eb2d6caa67ed2e87af05dd6938dc59bbbeeb?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t3-fresnel.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T3_Fresnel@2026-09-03_Beam_revision.gdtf",
         "sha256": "7056bef4847ec5947386214b283157fca21ee276a053a4a359e437d7de9b309e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t3-fresnel.png"
     },
     {
       "fixture": "T3 PC",
@@ -4900,13 +5001,14 @@
         }
       },
       "shortName": "T3PC",
-      "image": "images/fixtures/robe/t3-pc.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/c09478929637abb1b28c2a78c51a3026cdf855b9?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t3-pc.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T3_PC@2026-09-03_Beam_type_revision.gdtf",
         "sha256": "9d68fd3ce8d43a81312991d924b3e9fd0692b3398798920c2c5a04664fc70a4f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t3-pc.png"
     },
     {
       "fixture": "T3 Profile",
@@ -4945,13 +5047,14 @@
         }
       },
       "shortName": "T3 Profile",
-      "image": "images/fixtures/robe/t3-profile.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/39e4f01308ded7b57c70c9a659b42b3a401ceae7?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t3-profile.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T3_Profile@2026-08-21_Prism_empty_wheel_slots_revision.gdtf",
         "sha256": "17618e3dad8cc8537cebbfd940d708333fdb7153a6d4069575bb4daecc25ed14",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t3-profile.png"
     },
     {
       "fixture": "T3 Profile FS",
@@ -4990,13 +5093,14 @@
         }
       },
       "shortName": "T3FS",
-      "image": "images/fixtures/robe/t3-profile-fs.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/f0a304eef1d71e367c6681416a6cc3338a51e305?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t3-profile-fs.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T3_Profile_FS@2026-08-21_Prism_empty_wheel_slots_revision.gdtf",
         "sha256": "6f838716153c1f5775e7f4ef1f3078e586f50404a9c28e047d9040b5ec657783",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t3-profile-fs.png"
     },
     {
       "fixture": "T31 Cyc",
@@ -5050,13 +5154,14 @@
         }
       },
       "shortName": "T31 CYC Slim",
-      "image": "images/fixtures/robe/t31-cyc-slim.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/395da4a73cd0fa3dcfbf5be475f31c9adcbc4cf5?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t31-cyc-slim.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T31_CYC_Slim@2026-07-21_Color_control_channel_update.gdtf",
         "sha256": "c8ce783566f8ca4dd2bb5dc60d01466f3ed42981db96f0e7f3e1ba4512a285f6",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t31-cyc-slim.png"
     },
     {
       "fixture": "T32 Cyc",
@@ -5110,13 +5215,14 @@
         }
       },
       "shortName": "T32 CYC Slim",
-      "image": "images/fixtures/robe/t32-cyc-slim.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/023cac68b58cf5ec6ad7f39e6042132dc2ad928d?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/t32-cyc-slim.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_T32_CYC_Slim@2026-07-21_Color_control_channel_revision.gdtf",
         "sha256": "08eb600b8a090d42b87b3355640c6887d34ecc2e67e8fe51987d9e948bb9e008",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/t32-cyc-slim.png"
     },
     {
       "fixture": "Tarrantula",
@@ -5155,13 +5261,14 @@
         }
       },
       "shortName": "Tarrantula",
-      "image": "images/fixtures/robe/tarrantula.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/6c9de341cb1ae82efd1cbaa4693d7540565e81c6?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/tarrantula.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Tarrantula@2025-12-03__Reupload_to_share.gdtf",
         "sha256": "32ce3ab1dee253e3044e537208cdc92c8d38f8753d0e677a33d5c4f6b0b0c7af",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/tarrantula.png"
     },
     {
       "fixture": "Tetra1",
@@ -5200,13 +5307,14 @@
         }
       },
       "shortName": "Tetra1",
-      "image": "images/fixtures/robe/tetra1.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/0d779a8285c7afd295ab8119df8a6b6b0062a4cc?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/tetra1.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Tetra1@2025-12-03_Reupload_to_share.gdtf",
         "sha256": "8813a42ea6115a093bc7e11b294fe60a52c5e8bc7dfb2f23a25f61af2b93dc3b",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/tetra1.png"
     },
     {
       "fixture": "Tetra2",
@@ -5245,13 +5353,14 @@
         }
       },
       "shortName": "Tetra2",
-      "image": "images/fixtures/robe/tetra2.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/3db48374a321b2e5ef40ad95d3890a6c11b51035?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/tetra2.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Tetra2@2025-12-03_Reupload_to_share.gdtf",
         "sha256": "966e6074e52ee8549399e5c8d3f638cee899ae99cb53fa21d7a7f5d5b0020930",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/tetra2.png"
     },
     {
       "fixture": "TetraX",
@@ -5290,13 +5399,14 @@
         }
       },
       "shortName": "TetraX",
-      "image": "images/fixtures/robe/tetrax.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/3c29fbf541143e8c7fc95072204b3b4db592ef95?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/tetrax.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_TetraX@2025-12-03_Reupload_to_share.gdtf",
         "sha256": "c703840ee3900fab8ceae413f1ef4a91dae9bee2722bf449790f1494ac2ce9d1",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/tetrax.png"
     },
     {
       "fixture": "TX1 PosiProfile",
@@ -5355,13 +5465,14 @@
         }
       },
       "shortName": "TX1 PosiProfile",
-      "image": "images/fixtures/robe/tx1-posiprofile.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/5db8a18088ad5fb16a75442595d5aa0a16e8eb83?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/tx1-posiprofile.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_TX1_PosiProfile@2026-07-21_Color_control_channel_update.gdtf",
         "sha256": "7e0c3582ee267084bbfeb3fa0a30b3642286d1c3cf6d719f355df7c213dab789",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/tx1-posiprofile.png"
     },
     {
       "fixture": "Viva",
@@ -5445,13 +5556,14 @@
         }
       },
       "shortName": "WTF",
-      "image": "images/fixtures/robe/wtf.png",
+      "image": "https://cdn.aws.robe.cz/v1/image/resize/8f62409ff02486e24a18ce6d2e58333ec63c1d85?width=452&height=452&fit=cover&withoutEnlargement=false",
       "details": "json/fixture-details/robe/wtf.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_WTF@2026-07-13_Control_channel_revision.gdtf",
         "sha256": "ae8f6bfd4e8dd4be7cf01e4bedfada892c3fcd32970372fdc415eba7fe692e9f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/wtf.png"
     }
   ]
 }

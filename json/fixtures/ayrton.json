@@ -921,13 +921,14 @@
         }
       },
       "shortName": "RawBeam 350",
-      "image": "images/fixtures/ayrton/rawbeam-350.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2026/06/RawBeam350-1.png",
       "details": "json/fixture-details/ayrton/rawbeam-350.json",
       "provenance": {
         "fileName": "Ayrton@RawBeam_350@V1.3_Add_RDM_Personality.gdtf",
         "sha256": "c1b03df8fce197fc7e228e61125f6ef5947ae068262dc7416c895aa4f5b56285",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/rawbeam-350.png"
     },
     {
       "fixture": "Rivale Profile",
@@ -949,13 +950,14 @@
         "Extended_540": "Extended"
       },
       "shortName": "Rivale Prof",
-      "image": "images/fixtures/ayrton/rivale-profile.png",
+      "image": "https://www.ayrton.eu/wp-content/uploads/2023/04/RivaleProfile-4.png",
       "details": "json/fixture-details/ayrton/rivale-profile.json",
       "provenance": {
         "fileName": "Ayrton@Rivale_Profile@V1.7_Add_RDM_Personality.gdtf",
         "sha256": "6302c65c15770aca08f36a65b26a0a3de728cbdfe3828dd0b2ad47fefbfc4449",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "ayrton/rivale-profile.png"
     },
     {
       "fixture": "Rivale Wash",

@@ -18,13 +18,14 @@
         }
       },
       "shortName": "CaptainD",
-      "image": "images/fixtures/smoke-factory/captain-d--fanfogger-ec26.png",
+      "image": "https://smoke-factory.de/wp/wp-content/uploads/2026/03/Captain-D.-I.png",
       "details": "json/fixture-details/smoke-factory/captain-d.json",
       "provenance": {
         "fileName": "Smoke_Factory@Captain_D@2026-07-01.gdtf",
         "sha256": "89f04b1e4c456f1d9e48513033bf79f8c4e60254a11d8c6adb5ab5e3722caaaa",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "smoke-factory/captain-d--fanfogger-ec26.png"
     },
     {
       "fixture": "Fan Fogger",

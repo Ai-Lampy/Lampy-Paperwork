@@ -272,7 +272,7 @@
         }
       },
       "shortName": "CF 3-12",
-      "image": "",
+      "image": "https://chroma-q.com/media/cache/app_square/2b/c1/56d0127b695bff061373238a6b14.jpeg",
       "details": ""
     },
     {
@@ -562,7 +562,7 @@
         }
       },
       "shortName": "CF 3-48",
-      "image": "",
+      "image": "https://www.chroma-q.com/media/cache/app_square/cc/c5/ed9ba9d1c54645d1ed0921fa7de3.jpeg",
       "details": ""
     },
     {
@@ -732,7 +732,7 @@
         }
       },
       "shortName": "CF 3-72",
-      "image": "",
+      "image": "https://chroma-q.com/media/cache/app_square/0c/fa/5b0d38785df5fa29ce96041f16c2.jpeg",
       "details": ""
     },
     {
@@ -1005,13 +1005,14 @@
         }
       },
       "shortName": "CF II-12",
-      "image": "images/fixtures/chroma-q/color-force-ii-12.png",
+      "image": "https://www.chroma-q.com/media/cache/app_square/6c/f1/48ffa12a6e08ccc53ff54e1e8527.jpeg",
       "details": "json/fixture-details/chroma-q/color-force-ii-12.json",
       "provenance": {
         "fileName": "Chroma-Q@Color_Force_II_12@Release_1.gdtf",
         "sha256": "44b9ea32d0e496c269a300d1356f3f2378659f27df5a38a671d06b3c9b44a5cf",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "chroma-q/color-force-ii-12.png"
     },
     {
       "fixture": "Color Force II 12 Plus",
@@ -1260,13 +1261,14 @@
         }
       },
       "shortName": "CF II-12+",
-      "image": "images/fixtures/chroma-q/color-force-ii-12-plus.png",
+      "image": "https://chroma-q.com/media/cache/app_square/44/1f/29d9ca63b776ca8acc5552b823b7.jpeg",
       "details": "json/fixture-details/chroma-q/color-force-ii-12-plus.json",
       "provenance": {
         "fileName": "Chroma-Q@Color_Force_II_12_Plus@Release_1.gdtf",
         "sha256": "d3e7bbad120ec9069bf618dcc5d197150202ebb0a4f1cbbdf7e606592ce4e32e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "chroma-q/color-force-ii-12-plus.png"
     },
     {
       "fixture": "Color Force II 48",
@@ -1760,13 +1762,14 @@
         }
       },
       "shortName": "CF II-48",
-      "image": "images/fixtures/chroma-q/color-force-ii-48.png",
+      "image": "https://chroma-q.com/media/cache/app_square/c8/3c/71ddc07fc20de619e3e8ff171598.jpeg",
       "details": "json/fixture-details/chroma-q/color-force-ii-48.json",
       "provenance": {
         "fileName": "Chroma-Q@Color_Force_II_48@Release_1.gdtf",
         "sha256": "c09df4305b8a8ba9e6d5e3dd8c2f46e0389d87f2587e5fde378598fad3b1d789",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "chroma-q/color-force-ii-48.png"
     },
     {
       "fixture": "Color Force II 48 Plus",
@@ -2260,13 +2263,14 @@
         }
       },
       "shortName": "CF II-48+",
-      "image": "images/fixtures/chroma-q/color-force-ii-48-plus.png",
+      "image": "https://chroma-q.com/media/cache/app_square/15/5b/0fa39545f0d3241a81dd00a7a0d7.jpeg",
       "details": "json/fixture-details/chroma-q/color-force-ii-48-plus.json",
       "provenance": {
         "fileName": "Chroma-Q@Color_Force_II_48_Plus@Release_1.gdtf",
         "sha256": "f92a99b38ff009e577e376cec42d4fcd536d9a0b356b44a11e663330ab61e346",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "chroma-q/color-force-ii-48-plus.png"
     },
     {
       "fixture": "Color Force II 72",
@@ -3000,13 +3004,14 @@
         }
       },
       "shortName": "CF II-72",
-      "image": "images/fixtures/chroma-q/color-force-ii-72.png",
+      "image": "https://www.chroma-q.com/media/cache/app_square/93/42/f714d694af3a52435470b1c574e5.jpeg",
       "details": "json/fixture-details/chroma-q/color-force-ii-72.json",
       "provenance": {
         "fileName": "Chroma-Q@Color_Force_II_72@Release_1.gdtf",
         "sha256": "2b6b4737858ea6be76a8da1ffe86c5715b8e0aa5530888541a25593c70e18d46",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "chroma-q/color-force-ii-72.png"
     },
     {
       "fixture": "Color Force II 72 Plus",
@@ -3740,13 +3745,14 @@
         }
       },
       "shortName": "CF II-72+",
-      "image": "images/fixtures/chroma-q/color-force-ii-72-plus.png",
+      "image": "https://chroma-q.com/media/cache/app_square/0c/d7/535a638444eb4cad71c251574510.jpeg",
       "details": "json/fixture-details/chroma-q/color-force-ii-72-plus.json",
       "provenance": {
         "fileName": "Chroma-Q@Color_Force_II_72_Plus@Release_1.gdtf",
         "sha256": "75ec5e441286444241111d4656953b9205cbfd971a0bc0236ec32cd396ec6507",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "chroma-q/color-force-ii-72-plus.png"
     }
   ]
 }

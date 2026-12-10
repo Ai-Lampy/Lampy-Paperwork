@@ -438,13 +438,14 @@
         }
       },
       "shortName": "S-TRIBE",
-      "image": "images/fixtures/portman/s-tribe.png",
+      "image": "https://portmanlights.com/wp-content/uploads/2024/10/s-tribe-MAIN.png",
       "details": "json/fixture-details/portman/s-tribe.json",
       "provenance": {
         "fileName": "Portman_Lights@S-Tribe@V.1.00.gdtf",
         "sha256": "0a4b4959456a5c8cefdc985edf00b8b3c0fb2fe992f62199b8754e590f54d99a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "portman/s-tribe.png"
     }
   ]
 }

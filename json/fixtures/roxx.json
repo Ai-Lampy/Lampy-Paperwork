@@ -433,13 +433,14 @@
         }
       },
       "shortName": "Cluster S1",
-      "image": "images/fixtures/roxx/cluster-s1.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2022/03/ROXX-CLUSTER-S1-anavigation.png",
       "details": "json/fixture-details/roxx/cluster-s1.json",
       "provenance": {
         "fileName": "ROXX@Cluster_S1@New_fixture_type_based_on_Cluster_S1_from_Roxx.gdtf",
         "sha256": "69a51e88e02e0e0e5cd89442618e390b83d2a72fbc72a71d2b31a77e3115db83",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/cluster-s1.png"
     },
     {
       "fixture": "Cluster S2",
@@ -483,13 +484,14 @@
         }
       },
       "shortName": "Cluster S2",
-      "image": "images/fixtures/roxx/cluster-s2.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2022/03/Cluster-s2-800x800-1.png",
       "details": "json/fixture-details/roxx/cluster-s2.json",
       "provenance": {
         "fileName": "ROXX@Cluster_S2@New_fixture_type_based_on_Cluster_S2_from_Roxx.gdtf",
         "sha256": "32b2944660f1e57241c4a898e8d92b56b40e476fcb2689f5596045575e772acd",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/cluster-s2.png"
     },
     {
       "fixture": "FLEX",

@@ -1387,6 +1387,45 @@
       }
     },
     {
+      "fixture": "Fuze Profile+",
+      "watts": 781,
+      "weight": 29,
+      "modes": {
+        "STD": {
+          "channels": 43,
+          "parameters": null
+        },
+        "EXT": {
+          "channels": 62,
+          "parameters": null
+        },
+        "RGB": {
+          "channels": 39,
+          "parameters": null
+        },
+        "RGB EXT": {
+          "channels": 58,
+          "parameters": null
+        },
+        "CMY": {
+          "channels": 39,
+          "parameters": null
+        },
+        "CMY EXT": {
+          "channels": 58,
+          "parameters": null
+        },
+        "Fuze Profile STD": {
+          "channels": 38,
+          "parameters": null
+        }
+      },
+      "shortName": "Fuze Prof+",
+      "image": "images/fixtures/elation/fuze-profile-plus.png",
+      "details": "",
+      "productPage": "https://www.elationlighting.com/products/fuze-profile-1"
+    },
+    {
       "fixture": "Fuze SFX",
       "watts": 300.0,
       "weight": 19.3,
@@ -2400,13 +2439,14 @@
         }
       },
       "shortName": "LIMELIGHT PAR S",
-      "image": "images/fixtures/elation/limelight-par-s.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/0ea997c7ae17ae4eee7abd28308d2b0507ce2b45_limeLight_Par_S_Angle_Red___Green.png?v=1776815155&width=1200",
       "details": "json/fixture-details/elation/limelight-par-s.json",
       "provenance": {
         "fileName": "Elation@LIMELIGHT_PAR_S@2024-07-10_Release.gdtf",
         "sha256": "fb698a5e00f9017e6d9acaaddb4708f3becd13c248c400842cdf68cf2937fb33",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/limelight-par-s.png"
     },
     {
       "fixture": "Magma Prime Hazer",
@@ -2912,6 +2952,33 @@
         "sha256": "eeca7500c0cce8005aec757b850f33468ba610c8e48fec3d584aec3be022cd34",
         "extractedAt": "2026-11-05"
       }
+    },
+    {
+      "fixture": "Proteus Artemis Profile L",
+      "watts": 1750,
+      "weight": 48.3,
+      "modes": {
+        "Standard": {
+          "channels": 41,
+          "parameters": null
+        },
+        "Extended": {
+          "channels": 63,
+          "parameters": null
+        },
+        "Fixed Gobo Standard": {
+          "channels": 41,
+          "parameters": null
+        },
+        "Fixed Gobo Extended": {
+          "channels": 63,
+          "parameters": null
+        }
+      },
+      "shortName": "Artemis Prof L",
+      "image": "images/fixtures/elation/proteus-artemis-profile-l.png",
+      "details": "",
+      "productPage": "https://www.elationlighting.com/products/proteus-artemis-profile-l"
     },
     {
       "fixture": "Proteus Atlas",
@@ -3895,13 +3962,14 @@
         }
       },
       "shortName": "Pulse Panel",
-      "image": "images/fixtures/elation/pulse-panel.png",
+      "image": "https://www.elationlighting.com/cdn/shop/files/9841a06f3eb6c8831750a717d17fd86e647a6e6d_Pulse_Panel_FX_Right_RED.png?v=1776814737&width=1200",
       "details": "json/fixture-details/elation/pulse-panel.json",
       "provenance": {
         "fileName": "Elation@Pulse_Panel@25-17-02_Release.gdtf",
         "sha256": "a6d36b9461e8a6e8896add1b9e8df71543d42975e698dc6b20485cf2a512acd0",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "elation/pulse-panel.png"
     },
     {
       "fixture": "Pulse Panel FX",
@@ -5517,6 +5585,100 @@
         "sha256": "c3ad14e96203ccbbdf63a95d80d41dc1722d3af15a0d821e157cec46a2ce3056",
         "extractedAt": "2026-11-05"
       }
+    },
+    {
+      "fixture": "SŌL I ACL",
+      "watts": 154,
+      "weight": 5.6,
+      "modes": {
+        "Dim.": {
+          "channels": 1,
+          "parameters": null
+        },
+        "Dim. & CCT": {
+          "channels": 4,
+          "parameters": null
+        },
+        "Dim Strobe CCT": {
+          "channels": 5,
+          "parameters": null
+        },
+        "IRGB": {
+          "channels": 6,
+          "parameters": null
+        },
+        "Raw Color": {
+          "channels": 7,
+          "parameters": null
+        },
+        "Dim./CCT/Color Picker": {
+          "channels": 9,
+          "parameters": null
+        },
+        "Std.": {
+          "channels": 14,
+          "parameters": null
+        },
+        "Ext.": {
+          "channels": 21,
+          "parameters": null
+        },
+        "RGB": {
+          "channels": 12,
+          "parameters": null
+        },
+        "RGB Ext.": {
+          "channels": 17,
+          "parameters": null
+        },
+        "CMY": {
+          "channels": 12,
+          "parameters": null
+        },
+        "CMY Ext.": {
+          "channels": 17,
+          "parameters": null
+        }
+      },
+      "shortName": "SOL ACL",
+      "image": "images/fixtures/elation/sol-i-acl.png",
+      "details": "",
+      "productPage": "https://www.elationlighting.com/products/sol-i-acl"
+    },
+    {
+      "fixture": "SŌL I Strobe",
+      "watts": 267,
+      "weight": 3.2,
+      "modes": {
+        "4ch": {
+          "channels": 4,
+          "parameters": null
+        },
+        "12ch": {
+          "channels": 12,
+          "parameters": null
+        },
+        "23ch": {
+          "channels": 23,
+          "parameters": null
+        },
+        "40ch": {
+          "channels": 40,
+          "parameters": null
+        },
+        "80ch": {
+          "channels": 80,
+          "parameters": null
+        },
+        "57ch": {
+          "channels": 57,
+          "parameters": null
+        }
+      },
+      "shortName": "SOL Strobe",
+      "image": "images/fixtures/elation/sol-i-strobe.png",
+      "details": "",
+      "productPage": "https://www.elationlighting.com/products/sol-i-strobe"
     },
     {
       "fixture": "Therma Tour 800",

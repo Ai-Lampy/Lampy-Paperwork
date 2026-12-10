@@ -1164,6 +1164,71 @@
       }
     },
     {
+      "fixture": "TW Dot Pinspot",
+      "watts": 20,
+      "weight": 0.58,
+      "modes": {
+        "Normal": {
+          "channels": 4,
+          "parameters": null
+        },
+        "Direct": {
+          "channels": 7,
+          "parameters": null
+        }
+      },
+      "shortName": "TW Dot Pinspot",
+      "image": "images/fixtures/glp/tw-dot-pinspot.png",
+      "details": "",
+      "productPage": "https://glp.de/en/products/static-lights/tw-dot-pinspot"
+    },
+    {
+      "fixture": "TW Dot Wash",
+      "watts": 20,
+      "weight": 0.58,
+      "modes": {
+        "Normal": {
+          "channels": 4,
+          "parameters": null
+        },
+        "Direct": {
+          "channels": 7,
+          "parameters": null
+        }
+      },
+      "shortName": "TW Dot Wash",
+      "image": "images/fixtures/glp/tw-dot-wash.jpg",
+      "details": "",
+      "productPage": "https://glp.de/en/products/static-lights/tw-dot-wash"
+    },
+    {
+      "fixture": "TWYN",
+      "watts": 800,
+      "weight": 16,
+      "modes": {
+        "Basic": {
+          "channels": 43,
+          "parameters": null
+        },
+        "FX": {
+          "channels": 72,
+          "parameters": null
+        },
+        "Segment": {
+          "channels": 187,
+          "parameters": null
+        },
+        "Full Segment": {
+          "channels": 216,
+          "parameters": null
+        }
+      },
+      "shortName": "TWYN",
+      "image": "images/fixtures/glp/twyn.jpg",
+      "details": "",
+      "productPage": "https://glp.de/en/products/entertainment-lighting/moving-lights/twyn-en"
+    },
+    {
       "fixture": "Wild Wash 12",
       "watts": 500.0,
       "weight": 15.0,

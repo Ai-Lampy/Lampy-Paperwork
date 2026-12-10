@@ -1,3 +1,7 @@
+## V64.18 — Fixture catalogue additions
+
+- Add 12 fixtures from Clay Paky, Elation, GLP and Robe with manufacturer photos and documented DMX footprints.
+
 ## V64.17 — Manufacturer fixture photos
 
 - The Fixture Library, NEW! details and Fixture Information can display verified manufacturer photos. If a photo cannot load, fixture details remain available.

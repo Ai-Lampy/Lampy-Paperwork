@@ -90,6 +90,9 @@ async function checkReleaseCatalogue(storage) {
   assert.deepEqual(requests, [manifestPath,makerPath,baselinePath].map(p=>[p,version]));
   assert.equal(view.button.hidden,false,'The published Magic Blade Neo correction must reach the toolbar');
   view.api.open();
+  const magicBlade = view.columns[1].children.find(button => button.textContent === 'Magic Blade Neo');
+  assert.ok(magicBlade, 'Magic Blade Neo must appear in the fixture list');
+  magicBlade.onclick();
   assert.match(allText(view.columns[2]),/Extended · Channels · 174 → 175/);
 }
 (async()=>{

@@ -49,26 +49,6 @@
       ],
       "sourceSha256": "d687e0e321dec08cbfd9515475eadf1a4d468b600b1c749b7a2e776f312b56a8"
     },
-    "images/fixtures/acme/blinder-line-10-ip.png": {
-      "sha256": "0a8e520c36fad66b90f40b404b657133ed49bb8d08f5fc24432c9d19aa5328f6",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Blinder Line 10 Ip"
-        }
-      ],
-      "sourceSha256": "6fb9e2b9fcbf5f50333045b05eba5749422c62b4afa162aaac4c9e6943760244"
-    },
-    "images/fixtures/acme/blinder-line-5-ip.png": {
-      "sha256": "7e9e433312f0a9e373867ec1bf82d450ca6eff026c72cecb695f400225d0ce30",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Blinder Line 5 Ip"
-        }
-      ],
-      "sourceSha256": "e8943e7ffce0acd363cd0f22f1c211b5b8363b8ac2c6a76f8e4e48f173ead933"
-    },
     "images/fixtures/acme/coolie-186.png": {
       "sha256": "2eaf155454c711c951f683059bfa8cf03f360899e5416b0c1d012f93ea3a5ec7",
       "fixtures": [
@@ -78,16 +58,6 @@
         }
       ],
       "sourceSha256": "93a12c1e19da09e96f667a689b086928d369894374f64b07828761c573b70dc8"
-    },
-    "images/fixtures/acme/cyclone.png": {
-      "sha256": "431f5e2082f289dabc77d9dcf9cea473d31546bde744fad34efbfce0be56a533",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Cyclone"
-        }
-      ],
-      "sourceSha256": "d19f897b6b963688c5f4e3cfb65a315780155a4b956ef98af13c494450b3a106"
     },
     "images/fixtures/acme/geist-bswf.png": {
       "sha256": "5466bd45d12b8bd6345de01bc2b36e39a6fda473432ec07f3a7783f8096a858a",
@@ -99,16 +69,6 @@
       ],
       "sourceSha256": "4c9b1e78e09d8763d56db42428a2a003c1eadf362e37e42818cec842c9d4dc75"
     },
-    "images/fixtures/acme/gemini.png": {
-      "sha256": "d9b53fbde0693ef17b3364be6b4c0834126b81ffc397f1bd30283f86752a100f",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Gemini"
-        }
-      ],
-      "sourceSha256": "676fb6099f8353b26df1653e13a608d70c12adddda13f2e8f66188787415fbed"
-    },
     "images/fixtures/acme/hue-6-ip.png": {
       "sha256": "0d51bc471c4efd2cdc6d2673eed3392b3f501df8db19098cf1e51b8465c1af6c",
       "fixtures": [
@@ -118,16 +78,6 @@
         }
       ],
       "sourceSha256": "15c6301918a81fe7fffe2c767b1e97be5543715c2fa05b0efdfc8789eb944768"
-    },
-    "images/fixtures/acme/hueline-16-ip.png": {
-      "sha256": "50d4aa922af8656b0b53d0ccdda91ad1948b8117e34c492af2a682ccf949ca21",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Hueline 16 Ip"
-        }
-      ],
-      "sourceSha256": "057045f6f1ef5e294b3e9d2f7370f7b8dcd72a4cb3dddfadb70570a7c19ffaca"
     },
     "images/fixtures/acme/hyperzone.png": {
       "sha256": "e977de4113e50972ac1ca1904c8dcdefec4a685607594f2ca67d795af8d9f424",
@@ -148,46 +98,6 @@
         }
       ],
       "sourceSha256": "dbe2e58700c9e0b018651032a9ecc091bd123e72651a71152c130ecc72e2b560"
-    },
-    "images/fixtures/acme/lineforce-10-ip.png": {
-      "sha256": "29cc29df52de47e284247702d341bf1945a3f57c59a2285bc674996e60e3e473",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Lineforce 10 Ip"
-        }
-      ],
-      "sourceSha256": "ffc7f2d0dfb92959cbe6275d0effeeb77e559baed01e48b9b51a320b5c2033a1"
-    },
-    "images/fixtures/acme/lineforce-5-ip.png": {
-      "sha256": "facf05ddfd4701322c0d51e7b634fabe8315ac5f3182c07f2ed3b4347d8013d4",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Lineforce 5 Ip"
-        }
-      ],
-      "sourceSha256": "e411d2acf93235ea88e6b61058085a18fc427f11cb74436a9449cca1fcc42df5"
-    },
-    "images/fixtures/acme/lyra-bw.png": {
-      "sha256": "1d2a17f922f8ece9b985c8a938d94412f66c9c4011096738f2fcf7cf3272372d",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Lyra Bw"
-        }
-      ],
-      "sourceSha256": "3fa716db01299c19d8ec990006414c642d9816d72e379d0547a998678b313ccc"
-    },
-    "images/fixtures/acme/lyra.png": {
-      "sha256": "2e0f0c4a339d623d6e5531e59721db07515cffe4458be2508b0ad125762e4661",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Lyra"
-        }
-      ],
-      "sourceSha256": "65cb01d40e0bf77546ce1f895d53ee75d8c0c9bd391e1e2e68ab2b37183c5385"
     },
     "images/fixtures/acme/mana-hybrid.png": {
       "sha256": "a77fe62180ffd8e963bfcc37b272473988c01661e10c6c89567850ad7dc88872",
@@ -243,46 +153,6 @@
       ],
       "sourceSha256": "5edbbaca0c760b991f07e26ad57085b49449be955958e42e2c4a04a4d0780385"
     },
-    "images/fixtures/acme/pixel-line-ip-500.png": {
-      "sha256": "f2d0738a766dafe7628a320bdc4720f828a1035d6e6a7e775f0ef846a3f3a750",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Pixel Line Ip 500"
-        }
-      ],
-      "sourceSha256": "8eb3e6399582bca630b7dcfb9996c8e5dd84321cc10bf18ebb874017db369dfb"
-    },
-    "images/fixtures/acme/pixel-line-ip.png": {
-      "sha256": "6a67386f4bb7c4d6e81535cf1e459c642cf3e003fca814ad3868490ecdc9bb7d",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Pixel Line Ip"
-        }
-      ],
-      "sourceSha256": "5066fe98cd8ca5f6bb5c0b05dd6530876de3298045035931f7a85990f1c2b27a"
-    },
-    "images/fixtures/acme/pulsar-plus-s2.png": {
-      "sha256": "59db45263c69429ffdc19795737f27d187873f32bd66b151c5d50bef2ee66edf",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Pulsar Plus S2"
-        }
-      ],
-      "sourceSha256": "99383a5c62887c0ce592fbfe24e451ba86e2376fcffa7efaa6b1ebd4e86e61ab"
-    },
-    "images/fixtures/acme/pulsar-s2.png": {
-      "sha256": "e431b32699499574413f1766ec7feaf4de895c94865719fa892c0e97003bf60d",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Pulsar S2"
-        }
-      ],
-      "sourceSha256": "7f38c7de382edcc323084ecba301abc614f80525ce611fe65ab2a68a7367e55e"
-    },
     "images/fixtures/acme/sana-profile.png": {
       "sha256": "d55cd8a690d865ffb2c683886c85846c33bfc9cf30034ae419206610c204e4a8",
       "fixtures": [
@@ -323,16 +193,6 @@
       ],
       "sourceSha256": "35c70407a67e9899f7e50f128303d59de6e266412d6ef2114e1d107e33212806"
     },
-    "images/fixtures/acme/super-dotline.png": {
-      "sha256": "9b32a1ead2996d89200a1011dd3abb375b0945e8a63fc8c66ee8737d3deda6f9",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Super Dotline"
-        }
-      ],
-      "sourceSha256": "464cd64abec594949df8d407b1b072b064d35f17b326f073da388e612db67c98"
-    },
     "images/fixtures/acme/supernova-lt.png": {
       "sha256": "c357c5c43a0d16796eda28eb0a32144b29d5280c62ef06925dbe32b8be7aca9a",
       "fixtures": [
@@ -363,26 +223,6 @@
       ],
       "sourceSha256": "2b263c182ae0c83d9d5f5a936053bea3e4684987baf78b2e6438f3a8b7317455"
     },
-    "images/fixtures/acme/tornado.png": {
-      "sha256": "e84838eec730b66b6ba2b39c830aa35a145f333c769674fa0f578ba6a5195ec0",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Tornado"
-        }
-      ],
-      "sourceSha256": "1ffb8999f2a7dadd017d99ca694b012c80eaf1d6862a1eb286f33fcf880fa2ce"
-    },
-    "images/fixtures/acme/tv-light-panel-3000.png": {
-      "sha256": "5465d2f07d775323ff18b36de10c4e678abe6f70bf530ac43bf0a313295a366e",
-      "fixtures": [
-        {
-          "manufacturer": "ACME",
-          "fixture": "Tv Light Panel 3000"
-        }
-      ],
-      "sourceSha256": "e343939b5bb518d61b72e49e205dceb309be79433a0ec8ab68bd5ee954a30a51"
-    },
     "images/fixtures/acme/willow-200.png": {
       "sha256": "7abb2ff054143c49f407e8496b5a91aae438b1252bacd2e4f4926c695009c5b4",
       "fixtures": [
@@ -402,16 +242,6 @@
         }
       ],
       "sourceSha256": "011e58a8cc6dfafb725deb7ebe2aa8ac16c15c4b41ab9bc4e5bd7a81e9059504"
-    },
-    "images/fixtures/antari/hz-500-hazer.png": {
-      "sha256": "64d0c5581779703f4f1fcb989b2d097854842ad10c1d6b980b5b05447faa4a09",
-      "fixtures": [
-        {
-          "manufacturer": "Antari",
-          "fixture": "HZ-500 Hazer"
-        }
-      ],
-      "sourceSha256": "d55403c58a1d599bc3cd6387dcfb48aad605c0203a3cce0f7d3fec95f04b33cb"
     },
     "images/fixtures/arri/arri-skypanel-x.png": {
       "sha256": "8e1de2c92ff7d1d04fb90e05bba77b582dda11dd0124dca344c4d860df9a724a",
@@ -1051,26 +881,6 @@
       ],
       "sourceSha256": "b7ffbc1214cacd0b09b28932919f8b0a0fe12d404825d68ae69310f8d972085c"
     },
-    "images/fixtures/ayrton/rawbeam-350.png": {
-      "sha256": "e3befdcd76e951b641afbdb08e71558c5c78306cb465ad598d7e19d96a7acf59",
-      "fixtures": [
-        {
-          "manufacturer": "Ayrton",
-          "fixture": "RawBeam 350"
-        }
-      ],
-      "sourceSha256": "7143fd248828b5b0de90f6a82e279121bdac92c11440739b498977bb1e74093e"
-    },
-    "images/fixtures/ayrton/rivale-profile.png": {
-      "sha256": "b290a86dd6ccfc8d619c2cccc5e02fc9e30e7411a0788740a59d19ef5cc83084",
-      "fixtures": [
-        {
-          "manufacturer": "Ayrton",
-          "fixture": "Rivale Profile"
-        }
-      ],
-      "sourceSha256": "0440904e8938bbe3da07ea8f8297d64e000d4fa425d0d9ed5cdc752bd491b3ba"
-    },
     "images/fixtures/ayrton/rivale-wash.png": {
       "sha256": "41d0f2cb7795618556c49df4d337850aab46e03b1f0d5070579a1a227dbc2103",
       "fixtures": [
@@ -1151,128 +961,6 @@
       ],
       "sourceSha256": "46456e4e1d01ad8a74bcc4defc510318aa8ae92bb5aa47a2043e5f99b18930bc"
     },
-    "images/fixtures/chroma-q/color-force-ii-12-plus.png": {
-      "sha256": "86d78ca852aadc19ec541c53ea92c802952e300781abdf08f1d77bda47a00856",
-      "fixtures": [
-        {
-          "manufacturer": "Chroma-Q",
-          "fixture": "Color Force II 12 Plus"
-        }
-      ],
-      "sourceSha256": "136794f46bd0f8971cc76b7a9aadcf4e6a5306c5302f02c67507e00b53712771"
-    },
-    "images/fixtures/chroma-q/color-force-ii-12.png": {
-      "sha256": "09add18b95a2363a5dab43b50a8d5c1363b08e7d848a36b8163c535b6228c492",
-      "fixtures": [
-        {
-          "manufacturer": "Chroma-Q",
-          "fixture": "Color Force II 12"
-        }
-      ],
-      "sourceSha256": "585c2010266cac93c114ffab093209ef666f5fad9c2e5f91209b2d4f34686047"
-    },
-    "images/fixtures/chroma-q/color-force-ii-48-plus.png": {
-      "sha256": "b43ab8a9ed6ce868334b4b1dcf5fac8c32d2c4751a69f08a21edb01f8020614b",
-      "fixtures": [
-        {
-          "manufacturer": "Chroma-Q",
-          "fixture": "Color Force II 48 Plus"
-        }
-      ],
-      "sourceSha256": "bf72bc98451c524edc696aefab6b6eb6fdbbe15e572611445557649ebc6b73b2"
-    },
-    "images/fixtures/chroma-q/color-force-ii-48.png": {
-      "sha256": "f68d752c7a9bbb79888533cf9c36434e436d83a8f828f58e414c82233a66459a",
-      "fixtures": [
-        {
-          "manufacturer": "Chroma-Q",
-          "fixture": "Color Force II 48"
-        }
-      ],
-      "sourceSha256": "00218b31a1014b56714318158f68cf0411d4c425d7d1f3572e43a2d5706d7d15"
-    },
-    "images/fixtures/chroma-q/color-force-ii-72-plus.png": {
-      "sha256": "f708cf3e3c4518783536efac5ba1d902da1c52f1d35f3e12d0ffab544504ed2e",
-      "fixtures": [
-        {
-          "manufacturer": "Chroma-Q",
-          "fixture": "Color Force II 72 Plus"
-        }
-      ]
-    },
-    "images/fixtures/chroma-q/color-force-ii-72.png": {
-      "sha256": "cd412e762c1f4df849887f8f5db852c62e7eecc650d1473d31beb0b9877037ae",
-      "fixtures": [
-        {
-          "manufacturer": "Chroma-Q",
-          "fixture": "Color Force II 72"
-        }
-      ]
-    },
-    "images/fixtures/clay-paky/arolla-aqua-hp.png": {
-      "sha256": "c8b7dc0dd901131c7bde9c9a77eba0d25715ea478669386e946a0058d1509fe2",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Arolla Aqua HP"
-        }
-      ],
-      "sourceSha256": "e484b91c55cdcc8355e66dea47d69f69e603eb52220df99edda41b69e9c349bc"
-    },
-    "images/fixtures/clay-paky/arolla-aqua-m-lt.png": {
-      "sha256": "abcb0f767de668ccbf3d35794cd1d3c9df339110abdb2d06c648cd330eaebb38",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Arolla Aqua M-LT"
-        }
-      ],
-      "sourceSha256": "a88bc97d04e8e5097ae73b61ae9b6d7390de2a93acf07b5e1ffa479775fe4541"
-    },
-    "images/fixtures/clay-paky/arolla-aqua-s-lt.png": {
-      "sha256": "bf1dde7b516331d6609e80002f6d25adc085361b0bdc60f67af41074c3b0d13b",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Arolla Aqua S-LT"
-        }
-      ],
-      "sourceSha256": "58d170665442d3146bb16316170175ca109bbb2d4e95baf1f87737b502cf9493"
-    },
-    "images/fixtures/clay-paky/arolla-aqua-wash-hc.png": {
-      "sha256": "7b459467579ccdcf48d91657960af9ea405afc91449ea87beaf6af14d88bc215",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Arolla Aqua Wash HC"
-        }
-      ],
-      "sourceSha256": "ab93ed3cdf319c6e02218e25d068c79d84d312947ad370eb747402490e12d4b6"
-    },
-    "images/fixtures/clay-paky/arolla-profile-hp--arolla-profile-mp.png": {
-      "sha256": "00741967a82fd132f368b521e8a8f1a4d9824977e15282410215fc4d76da6af1",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Arolla Profile HP"
-        },
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Arolla Profile MP"
-        }
-      ],
-      "sourceSha256": "3aacb631f69598e525cf09a788f1d1d665d1d9a07d0da8826148b396ada62988"
-    },
-    "images/fixtures/clay-paky/arolla-spot-mp.png": {
-      "sha256": "8ac9370a22948665c65a35b98f8c7c377a2c77f281db4136c9df70385deaa002",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Arolla Spot MP"
-        }
-      ],
-      "sourceSha256": "97d891d0c59f44f00c7aa665489a9ba48953c365c74601095dab618b3f240f02"
-    },
     "images/fixtures/clay-paky/b-eye-k20.png": {
       "sha256": "d16b5d8f223e0ff2e1ed6a0d8be7ad7a5ca318c1a34030ecdd14a6c06765d052",
       "fixtures": [
@@ -1293,35 +981,29 @@
       ],
       "sourceSha256": "bb0463cb778d7a4530400cb88118c038a2762e9a58eea3983cb745f925819139"
     },
-    "images/fixtures/clay-paky/hy-b-eye-k15.png": {
-      "sha256": "90a73e114669dce1627a56986bef75bffa6a330899d5cbba4661956e82ca59eb",
+    "images/fixtures/clay-paky/cp-omnia-l.jpg": {
+      "sha256": "23d53e2d85d8bada30126b535b2f9620327325fd5eb0eac9da66df36b2ffc5ac",
       "fixtures": [
         {
           "manufacturer": "Clay Paky",
-          "fixture": "HY B-Eye K15"
+          "fixture": "CP Omnia L"
         }
       ],
-      "sourceSha256": "eb7a916f5dcf30eba2d3d1b2340fc3bf65f6228811974a9c2fcd0b927594b50e"
+      "sourceSha256": "23d53e2d85d8bada30126b535b2f9620327325fd5eb0eac9da66df36b2ffc5ac",
+      "sourceUrl": "https://www.claypaky.it/wp-content/uploads/2026/10/Claypaky_CP_Omnia_L.jpg",
+      "productPage": "https://www.claypaky.it/products/cp-omnia-l/"
     },
-    "images/fixtures/clay-paky/midi-b.png": {
-      "sha256": "3abf5ce1eff429c33098b04073c3607375ab91fdd23e6128971c2b616cfccd86",
+    "images/fixtures/clay-paky/cyclop-l.jpg": {
+      "sha256": "75ba258457e4e41fb739d9bc0d27c84db63db885813de5f81535a29ef09a0447",
       "fixtures": [
         {
           "manufacturer": "Clay Paky",
-          "fixture": "Midi-B"
+          "fixture": "Cyclop L"
         }
       ],
-      "sourceSha256": "b3011e61c1dfc9a5978bc3d07bd6976409bf22a2f2f6b372219ccb630065de89"
-    },
-    "images/fixtures/clay-paky/mini-b.png": {
-      "sha256": "338b9b619a03e00f0bdff4c8256c9ee95398ff14823b034e36888ea36c6b701f",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Mini-B"
-        }
-      ],
-      "sourceSha256": "f3398f58b6a2fa9610eaf5de7e4a803c2c729c42a24d6153d1c1c15a79243391"
+      "sourceSha256": "75ba258457e4e41fb739d9bc0d27c84db63db885813de5f81535a29ef09a0447",
+      "sourceUrl": "https://www.claypaky.it/wp-content/uploads/2026/10/Claypaky_Cyclop_L.jpg",
+      "productPage": "https://www.claypaky.it/products/cyclop-l/"
     },
     "images/fixtures/clay-paky/scenius-unico.png": {
       "sha256": "4772172510703e456c7ece6ca9f82446edcc3ae59157006daed70326507e6e3b",
@@ -1333,16 +1015,6 @@
       ],
       "sourceSha256": "15e6ac8998acdd1de371af1f932a0dc0a424849e871899e69b177ed87afb9d6f"
     },
-    "images/fixtures/clay-paky/sharpy-plus.png": {
-      "sha256": "dde8d610ebf671bf59bedd9f0181981eaca2df83b20b9b5964a225f29384b78e",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Sharpy Plus"
-        }
-      ],
-      "sourceSha256": "81eb2ea406d232b8247efdc70437899617b4d83e19e5ab9efa815b3216c3f52f"
-    },
     "images/fixtures/clay-paky/sharpy-wash.png": {
       "sha256": "8f4718e20ca7c358c030c489fee56e6d7b77e7d230d21ec4a5febbf88000286a",
       "fixtures": [
@@ -1352,16 +1024,6 @@
         }
       ],
       "sourceSha256": "b34e142565616b5a728b29d53001248dd4b6cc00245b498c0e1692cea691e70f"
-    },
-    "images/fixtures/clay-paky/sharpy-x-frame.png": {
-      "sha256": "e658a5f34ce2d61ad3654cd1a4a33ae57a7e8c74a6cb8f0a2743ef4f309bff7b",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Sharpy X Frame"
-        }
-      ],
-      "sourceSha256": "3f6215f131c48d9b5ee0a624f4279214e5567fc2d4cd382323298698801167ee"
     },
     "images/fixtures/clay-paky/sharpy.png": {
       "sha256": "eeec864c73ade53e387df60708886ea2cad70f26411b8880081309bbad794472",
@@ -1373,65 +1035,17 @@
       ],
       "sourceSha256": "83fadee9a39f48f40ac5f4fdbf640b8d11d129355ee83b3b1668553c91d167b3"
     },
-    "images/fixtures/clay-paky/skylos.png": {
-      "sha256": "2199b9f205af2a3570c8cff0ad222905a8573ea0f0f9ae60a288a4b76ffef97a",
+    "images/fixtures/clay-paky/ultimo-smart.jpg": {
+      "sha256": "4d34379135accc110b2f0578ce7ef5584d9815d34dc73736fb0544fa112f4451",
       "fixtures": [
         {
           "manufacturer": "Clay Paky",
-          "fixture": "Skylos"
+          "fixture": "Ultimo Smart"
         }
       ],
-      "sourceSha256": "8d692978e3a3f993e513a4815a9d30b1f307181c0868975bcc10698cd628e8ac"
-    },
-    "images/fixtures/clay-paky/tambora-glare.png": {
-      "sha256": "2efdf31d7083dd753b68b669b0c6411597136bfabb1f2006d269590212c61f40",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Tambora Glare"
-        }
-      ],
-      "sourceSha256": "ae5fb762c2294cbbacfc635a4b84ecb61433c95d396ace9c51952c4a95eb1842"
-    },
-    "images/fixtures/clay-paky/ultimo-hybrid.png": {
-      "sha256": "3b0cd41e025eb045af137333dbbb9e4329f38f997eed0c3bef873bd58d49663a",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Ultimo Hybrid"
-        }
-      ],
-      "sourceSha256": "80eb007479691d5ceb472cee8a697c5ed911dfc645b74a74f6dd6ecbc58719ed"
-    },
-    "images/fixtures/clay-paky/volero-cube.png": {
-      "sha256": "dd81d1b4e013dcc5756dc676ee7fcf8ba28f6afa681e80e7547d4830db9d0908",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Volero Cube"
-        }
-      ],
-      "sourceSha256": "d6747a994de6887b4d1ac1c17e8a6c60d2c1379f476cc52b03b7e7443065e7e9"
-    },
-    "images/fixtures/clay-paky/volero-twins.png": {
-      "sha256": "2ea11bffc65b1678941add062c0e9606e8a697b8c7c1a80d2afe6a3afebfdde0",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Volero Twins"
-        }
-      ],
-      "sourceSha256": "81fed0d26df3c1dbbfd44855658bab09f714e5c808ddca16454fad86875ab2ea"
-    },
-    "images/fixtures/clay-paky/volero-wave.png": {
-      "sha256": "308332ad78ddbb2384dc36fc19aa935d5dded2b8cb86902d968c8e7e68ebcf21",
-      "fixtures": [
-        {
-          "manufacturer": "Clay Paky",
-          "fixture": "Volero Wave"
-        }
-      ],
-      "sourceSha256": "a1a17c81037317baa787983a4fef906b9612d809bee64ced234f334723b18ce0"
+      "sourceSha256": "4d34379135accc110b2f0578ce7ef5584d9815d34dc73736fb0544fa112f4451",
+      "sourceUrl": "https://www.claypaky.it/wp-content/uploads/2026/10/Claypaky_UltimoSmart.jpg",
+      "productPage": "https://www.claypaky.it/products/ultimo-smart/"
     },
     "images/fixtures/clay-paky/xtylos.png": {
       "sha256": "3259c8d730201d9ce289c781ae232552dec52eb8b9d6e1f266935be76dfe1499",
@@ -1769,6 +1383,18 @@
       ],
       "sourceSha256": "8763fba995ed73b6735757fdd74c31eaf33d7421d36f1d1d4f4d004932e4754a"
     },
+    "images/fixtures/elation/fuze-profile-plus.png": {
+      "sha256": "149f6f859959e0902eb9d7aca1ff0e033e05034f97f6e388d9faf312145c874a",
+      "fixtures": [
+        {
+          "manufacturer": "Elation",
+          "fixture": "Fuze Profile+"
+        }
+      ],
+      "sourceSha256": "93b1d72ad53d7c51224edd1de0d58deed34b1f0316039668fd8915dea5904bf8",
+      "sourceUrl": "https://www.elationlighting.com/cdn/shop/files/6971c50f91aa94e317413dd9f484fe72b243bda4_Fuze_Profile_red.png?v=1776815102&width=1200",
+      "productPage": "https://www.elationlighting.com/products/fuze-profile-1"
+    },
     "images/fixtures/elation/fuze-sfx.png": {
       "sha256": "dbf34746e0f9cbe3baa451975e54d03c6b4f1fbac213cf2480513d1689f754d9",
       "fixtures": [
@@ -1928,16 +1554,6 @@
       ],
       "sourceSha256": "098980d78978ab3537559f3140792fa9a941e6b70eb4fd05354605b720deaa4c"
     },
-    "images/fixtures/elation/limelight-par-s.png": {
-      "sha256": "9c9a7cceaa1f69e4d1f09bd31b66d7a032692929ad1fc0d04137fb1a0924e75e",
-      "fixtures": [
-        {
-          "manufacturer": "Elation",
-          "fixture": "LIMELIGHT PAR S"
-        }
-      ],
-      "sourceSha256": "44b128b513973f0e8651ec578ad257cdf8fc74cb2bda94ef2f430dbfe9898cae"
-    },
     "images/fixtures/elation/magma-prime-hazer.png": {
       "sha256": "80f009fbcde2f21f0038ebd54389e1cd8cd521233c58a56d36a22bd41744e31c",
       "fixtures": [
@@ -2047,6 +1663,18 @@
         }
       ],
       "sourceSha256": "11abd618372b858cb8b703f7b00f2c21bda108285ef693721db506c9cd61acce"
+    },
+    "images/fixtures/elation/proteus-artemis-profile-l.png": {
+      "sha256": "f3a8fb4f79cf9b34fcd8911b966484c29a2f39bf713d053bc1e1841058e4ad10",
+      "fixtures": [
+        {
+          "manufacturer": "Elation",
+          "fixture": "Proteus Artemis Profile L"
+        }
+      ],
+      "sourceSha256": "691d41345415a8c2664531ce560a59acd03ac438c6ee1baa63677eb768aa42f4",
+      "sourceUrl": "https://www.elationlighting.com/cdn/shop/files/5f6eb8ffc61abd4023df4192c19b83ed3fd92d2c_Artemis_Profie_L_red.png?v=1796427276&width=1200",
+      "productPage": "https://www.elationlighting.com/products/proteus-artemis-profile-l"
     },
     "images/fixtures/elation/proteus-atlas.png": {
       "sha256": "5febf817fbd6d618d72497ded24dbe5e3c5089f0a475f5a3f8176f074b0844b2",
@@ -2257,16 +1885,6 @@
         }
       ],
       "sourceSha256": "18747e7d99ad2157ec723516e60e2be2cc8e886dfc6159ad5f646f7be86391ee"
-    },
-    "images/fixtures/elation/pulse-panel.png": {
-      "sha256": "796f4007449ab9b7fa19caebe6a29ba241f1ca10fd1c4d39c728a34f280e9082",
-      "fixtures": [
-        {
-          "manufacturer": "Elation",
-          "fixture": "Pulse Panel"
-        }
-      ],
-      "sourceSha256": "6d10a5e74e52351bf7b1e836744baa5260e24a66154b57ac16400b033317c261"
     },
     "images/fixtures/elation/rayzor-760.png": {
       "sha256": "d2c1d0e4b108c4f2073fe05ab9df1ca2ec8504bcb590924d2ebe593967264ac0",
@@ -2499,6 +2117,18 @@
       ],
       "sourceSha256": "e84db12c217ad5e479965435e03b6a7d2c17ba64c3c261a73f197f88085b7628"
     },
+    "images/fixtures/elation/sol-i-acl.png": {
+      "sha256": "5f0aff2776327d974db9e5b192c45fa2f2091b68d3215a3db83abf8369b8d59a",
+      "fixtures": [
+        {
+          "manufacturer": "Elation",
+          "fixture": "SŌL I ACL"
+        }
+      ],
+      "sourceSha256": "18384d02ded44f47e33c116424104af59fa14620eca85c6a18912f975845bff3",
+      "sourceUrl": "https://www.elationlighting.com/cdn/shop/files/ee990b19de993825e6469a9db4ebe2c6aa588856_SOL101__IMG__001__52c14f83e78a.png?v=1776815103&width=1200",
+      "productPage": "https://www.elationlighting.com/products/sol-i-acl"
+    },
     "images/fixtures/elation/sol-i-blinder.png": {
       "sha256": "64808fc49c56fc88938397d2ed17095ddda3257afb5b9e60b9d4d1732ab19206",
       "fixtures": [
@@ -2508,6 +2138,18 @@
         }
       ],
       "sourceSha256": "6dc2fa7251c4e75b58664a74a0f323a962c550820b7cb8888bb04b3c5a5d766a"
+    },
+    "images/fixtures/elation/sol-i-strobe.png": {
+      "sha256": "3e0581a46763318cddf6c60cec906858df86d173a83ee5d7aa74692eeda30be9",
+      "fixtures": [
+        {
+          "manufacturer": "Elation",
+          "fixture": "SŌL I Strobe"
+        }
+      ],
+      "sourceSha256": "8004a67b12a97a64d131554b7c1e9e06eb73bce674246b1201ced3c8cbbb4754",
+      "sourceUrl": "https://www.elationlighting.com/cdn/shop/files/a2157915afbecf26ed164cc32cfb3a98e6520624_SO__L_I_Strobe_red.png?v=1796796579&width=1200",
+      "productPage": "https://www.elationlighting.com/products/sol-i-strobe"
     },
     "images/fixtures/elation/therma-tour-800.png": {
       "sha256": "078a4fdb628acfe4818ff81f911f1b66a550fd9258a24a26b44827d32d8d605d",
@@ -3301,6 +2943,42 @@
         }
       ],
       "sourceSha256": "6e59284369d1b122d1b4d07ace3ca8ba5ee0ddeccf6c23261a6ed56682df6a61"
+    },
+    "images/fixtures/glp/tw-dot-pinspot.png": {
+      "sha256": "c4f70705dc26726d4777874587176b5b6432f28f8b039b79e28ef0f7ed6d9157",
+      "fixtures": [
+        {
+          "manufacturer": "GLP",
+          "fixture": "TW Dot Pinspot"
+        }
+      ],
+      "sourceSha256": "94b2098148b4735be827513bb368109c7baffa920650be003695f68fab9b2b9f",
+      "sourceUrl": "https://glp.de/templates/yootheme/cache/97/X5-Dot-Pinspot-TW_HEADER-new-97e31c03.png",
+      "productPage": "https://glp.de/en/products/static-lights/tw-dot-pinspot"
+    },
+    "images/fixtures/glp/tw-dot-wash.jpg": {
+      "sha256": "86d1de319ac07476fa9fbabc1165127af32956f7ad305a17349eadfab0d6f419",
+      "fixtures": [
+        {
+          "manufacturer": "GLP",
+          "fixture": "TW Dot Wash"
+        }
+      ],
+      "sourceSha256": "86d1de319ac07476fa9fbabc1165127af32956f7ad305a17349eadfab0d6f419",
+      "sourceUrl": "https://glp.de/templates/yootheme/cache/3d/X5-Dot-TW_1_original-3daafc27.jpeg",
+      "productPage": "https://glp.de/en/products/static-lights/tw-dot-wash"
+    },
+    "images/fixtures/glp/twyn.jpg": {
+      "sha256": "51bdc689da7d64c45724669f9a6bb47642ab8c62f9960644d2cc681a27892a6b",
+      "fixtures": [
+        {
+          "manufacturer": "GLP",
+          "fixture": "TWYN"
+        }
+      ],
+      "sourceSha256": "51bdc689da7d64c45724669f9a6bb47642ab8c62f9960644d2cc681a27892a6b",
+      "sourceUrl": "https://glp.de/templates/yootheme/cache/b8/TWYN_1a_original-b8d4ef6a.jpeg",
+      "productPage": "https://glp.de/en/products/entertainment-lighting/moving-lights/twyn-en"
     },
     "images/fixtures/glp/wild-wash-12.png": {
       "sha256": "09f878a41cdcb42baef492eec4b1f591b76e273ef1828e0198d4369301be9ba5",
@@ -4437,16 +4115,6 @@
       ],
       "sourceSha256": "a0056b4cbc1a80f6a4765f9002171434f7b5c34cdf168ead77ac9a81d9598856"
     },
-    "images/fixtures/portman/s-tribe.png": {
-      "sha256": "e776a9af1dd5b531cccc1902172429c3cd2182d3a0b4831a9fab71ea174a32ee",
-      "fixtures": [
-        {
-          "manufacturer": "Portman",
-          "fixture": "S-TRIBE"
-        }
-      ],
-      "sourceSha256": "38acf6f5d295d80470afc91f8690e969a0dec1c4bb60c7a28bfee9ccacf7b17a"
-    },
     "images/fixtures/reel-efx/df-50--df-50-dmx.png": {
       "sha256": "71b8fcf04960cc110661ea9f0959a9f24f8440fd8bf3d95afe1d621fc3606bc9",
       "fixtures": [
@@ -4542,46 +4210,6 @@
       ],
       "sourceSha256": "3660204ad1b922b8e27fe604f415f981d9d46b4b50d5f145ea97076748239c64"
     },
-    "images/fixtures/robe/arianne-12.png": {
-      "sha256": "3b0276b9a6a5f4f853877f2ddadcd0d4b23118e67283b0c4aa14fd8548e7a482",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Arianne 12"
-        }
-      ],
-      "sourceSha256": "2e0d25aa9e697637b82f614046b18f996135b694689634194f90a3e60dc9ef5e"
-    },
-    "images/fixtures/robe/arianne-2.png": {
-      "sha256": "55f40773ebac585689863d65c7cb4c51cef9f49184bd452398f2338f5259b9d5",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Arianne 2"
-        }
-      ],
-      "sourceSha256": "c6d04c3bc293275f67e54373c2c3a7bbbbf32463915bebf48515c4ea38821f26"
-    },
-    "images/fixtures/robe/arianne-4.png": {
-      "sha256": "367825a4431f90120eecb817ad54291565091b6fe87d89700f3fce04d800024b",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Arianne 4"
-        }
-      ],
-      "sourceSha256": "4a3a368842faa8c6fd2a15a925d1a4c64b1fe0e0a70627c63ee13a6854fb0692"
-    },
-    "images/fixtures/robe/arianne-6.png": {
-      "sha256": "d9a5a1d4fa5063a6b1487a6ac74700ede0a05d52d5a3b2a05d422202cf89cde3",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Arianne 6"
-        }
-      ],
-      "sourceSha256": "9490326d2af6ee33a09146920e7057d6a6c9f606692660f157799bdcb185a493"
-    },
     "images/fixtures/robe/bmfl-blade.png": {
       "sha256": "4c77f233305aaf780ad4c915f5881cef00dab2a41e6f501fe6e9b6375e12063b",
       "fixtures": [
@@ -4591,36 +4219,6 @@
         }
       ],
       "sourceSha256": "d53953b4e73770d7dff92f580334537866062511b4d17c90502e5a31eb0d34e0"
-    },
-    "images/fixtures/robe/bmfl-followspot-lt.png": {
-      "sha256": "cd8590b38018644010a69fd6a7705b18e6816c5744a99c00eaeba3f0e7db998c",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "BMFL Followspot LT"
-        }
-      ],
-      "sourceSha256": "e2d102c0a23e885ea52e91e7f8744afffe4d232fe1829b11dffe264ca6699ebb"
-    },
-    "images/fixtures/robe/bmfl-followspot.png": {
-      "sha256": "e429cbc6e0b9af4a4b7c16e75a8fe605398141158759533ac25b2701c6b37427",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "BMFL Followspot"
-        }
-      ],
-      "sourceSha256": "d64779087dbd08420cfe3aa9153c97ce64ad18c65eaa8a45bd4ffba6df3959e9"
-    },
-    "images/fixtures/robe/bmfl-spot.png": {
-      "sha256": "012dde4e53a47b1a2947555ade5ade936be7db4bdeb8de25108b1420dae6b6a5",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "BMFL Spot"
-        }
-      ],
-      "sourceSha256": "2caea58a8eb0a12503e64b4482c5c15fbf281b37ce0c77b0629f9b54bdcd85cf"
     },
     "images/fixtures/robe/bmfl-wash--bmfl-wash-xf.png": {
       "sha256": "5c89a94e221502396fc5446ecf088cd7fde2b31f6510d0d2a90bd2e3f9c0294e",
@@ -4635,20 +4233,6 @@
         }
       ],
       "sourceSha256": "3ea7c5a5940254ed13d25200c042c450539b908741cefe88d70f14040a1a451c"
-    },
-    "images/fixtures/robe/bmfl-washbeam--bmfl-washbeam-ev.png": {
-      "sha256": "e680775639d5f3bb4c34636075e3e635c587841bbc5892d31e24a9ec397c2456",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "BMFL WashBeam"
-        },
-        {
-          "manufacturer": "Robe",
-          "fixture": "BMFL WashBeam EV"
-        }
-      ],
-      "sourceSha256": "17881101570c36dfc9751162845137c46a1a126362d7f668f798d7632529013f"
     },
     "images/fixtures/robe/colorstrobe-ip.png": {
       "sha256": "8e6622faacdbfb13270762a486b8ee66ed6b1816b14c2b5adee5982f961289b5",
@@ -4698,16 +4282,6 @@
       ],
       "sourceSha256": "1caab8ec67a9ff94d6bb2377fd2d92f040dc998f9f9ca5494436b2b5285c265e"
     },
-    "images/fixtures/robe/cycfx-8.png": {
-      "sha256": "d26957972d20d5b6f07d90e1a9c90aca2a3f2c63d96a1eba98c17d9591319691",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "CycFX 8"
-        }
-      ],
-      "sourceSha256": "389ccc32679cbd3f374856fd83e067cc726dbd69cfe508b9050f98d092dec6e3"
-    },
     "images/fixtures/robe/dl4s-profile.png": {
       "sha256": "a2ea77eec07248b6a069df3cc9bae2e42cc543094d904f973c7eb3867b4c35c9",
       "fixtures": [
@@ -4751,36 +4325,6 @@
         }
       ]
     },
-    "images/fixtures/robe/esprite-fresnel.png": {
-      "sha256": "b1c45797671ba7ec6433d74a6b8ea87f24a5973b814ce324f68a7c73654d22df",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Esprite Fresnel"
-        }
-      ],
-      "sourceSha256": "88826966ac9ed67610203d4509bb5c5ba4e5615e19713cc08fc2cb79e77f5013"
-    },
-    "images/fixtures/robe/esprite-fs.png": {
-      "sha256": "b13f87f717a25ad3d2b0d421cb412a6aafb4069939faf9b14b88e3b20290a5d4",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Esprite FS"
-        }
-      ],
-      "sourceSha256": "37c5f772bec1e2140805f30ff0ce7e468948b0a7a8ad7799c6a3afe9831f9b87"
-    },
-    "images/fixtures/robe/esprite-pc.png": {
-      "sha256": "352c26357eb1cd0f7354dc323a44dad0ebc8b2409548aa29c7c3c016dbe4991a",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Esprite PC"
-        }
-      ],
-      "sourceSha256": "103cf7f207fc1263362c61c8e1bcf1737aad36dd440af8bf0189772cbfff8a8c"
-    },
     "images/fixtures/robe/esprite.png": {
       "sha256": "ef42430c425f8e9bf0901facb29f7119ee70187a4ae57d3ee33d80594cbe9f85",
       "fixtures": [
@@ -4790,16 +4334,6 @@
         }
       ],
       "sourceSha256": "145e8994d15a446964b19f9201a5b5a490a857f1c6ae7d8b83c1ce81bcc9e38e"
-    },
-    "images/fixtures/robe/footsie1-mc.png": {
-      "sha256": "1c6d28faf049000884c57137c57e84efe610f935fc519eeba412de8fb6132e75",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Footsie1 MC"
-        }
-      ],
-      "sourceSha256": "31b7a18c3b87be7e863cd9439407688f7787ff4e0caf2a192adc4c3dd47a50a8"
     },
     "images/fixtures/robe/footsie1-rgbw.png": {
       "sha256": "b8b0f8b1734181a39b59a82b2bbf0e94131ab8f72663a21cb73146c3c93289a2",
@@ -4838,16 +4372,6 @@
         }
       ],
       "sourceSha256": "464540b84cb20bc560f56d5ac44cfe32e6b34fc6649a69625f5d16986aed855f"
-    },
-    "images/fixtures/robe/footsie2-mc.png": {
-      "sha256": "e71af4e2b1b18e646c67c7487dcdced559222d1709dae906d4f25d6ba110f85a",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Footsie2 MC"
-        }
-      ],
-      "sourceSha256": "dcc60f71bd805be5b1c34e2c783d1a22495eabedbd72c993d0aa5bb6809edd51"
     },
     "images/fixtures/robe/footsie2-rgbw.png": {
       "sha256": "22d1d5883a9a31bc740e5c3b2ac9188317a4cc4a9bcd21b88c8936227d5bebae",
@@ -4907,95 +4431,6 @@
       ],
       "sourceSha256": "4017e1028db72ad737da524f5fe15e4f8c4c3a86248f621771b42419f090e85c"
     },
-    "images/fixtures/robe/forte-fresnel.png": {
-      "sha256": "0981997eded7671bfc88933aa941a2a46da78928f2a087075eaedb59b097a691",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Forte Fresnel"
-        }
-      ],
-      "sourceSha256": "fbd9b8e3fe41dc39c1c8a11b0ecaa001bf2c30c6c18eef7fc5ff8ebf43cc7312"
-    },
-    "images/fixtures/robe/forte-fs.png": {
-      "sha256": "f3a329dcb73cbe831076e785482a3e19cb31f854546f244be09f75bff2ca658c",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Forte FS"
-        }
-      ],
-      "sourceSha256": "3a19252e64879a91c522741eaa25e3f10ac4e5d14fb17fc58704953d0d980d9f"
-    },
-    "images/fixtures/robe/forte-pc.png": {
-      "sha256": "91b04da16cbaa3c514f00bc8ed0697009e971e254685534cb2016da72f092cde",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Forte PC"
-        }
-      ],
-      "sourceSha256": "103a1624e6e327ef73afc173059651ab83412ae8cb065bcdddcd30f655204782"
-    },
-    "images/fixtures/robe/gigapointe.png": {
-      "sha256": "f976c161d9d0e2fb1a8f65cc919b6487a70348f6aa30be81353e5247da9c1419",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "GigaPointe"
-        }
-      ],
-      "sourceSha256": "43e086caf79b8744eb2412abcf86052b2b91206685862cb3f19c0984b2f57915"
-    },
-    "images/fixtures/robe/holypatt.png": {
-      "sha256": "6dea82e5dae904522884a24e716a56d2a6986adb39e7fa077ca69f39bc81c839",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "HolyPATT"
-        }
-      ],
-      "sourceSha256": "4b2cfc112f75d4b9a29434d3d0a59cac0410eb444218ff7d350ad0cdb3b0e0e1"
-    },
-    "images/fixtures/robe/ibeam-350.png": {
-      "sha256": "f6119ee3758ad65fdebb749705b8485e92c2c4104cce678ac76b9e763b465ac1",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iBeam 350"
-        }
-      ]
-    },
-    "images/fixtures/robe/ibolt.png": {
-      "sha256": "8b8cc8de8f831d4fec5c918ff09ff3689428b6798c86f0326258e26762d08ffa",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iBolt"
-        }
-      ],
-      "sourceSha256": "44af93dc1bcac5dbc625771420913561558e467f228f137d6182158f79807602"
-    },
-    "images/fixtures/robe/iesprite-ltl-fs.png": {
-      "sha256": "9327f6a501c805f69f3a6c142a9d24fee358666d0566591256722722142afabe",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iEsprite LTL FS"
-        }
-      ],
-      "sourceSha256": "d104517aa26684d2aa5ff12d85882a9f8e34f78d25471d0e52e13136de62f741"
-    },
-    "images/fixtures/robe/iesprite-ltl-wb.png": {
-      "sha256": "d22615213361b57296236c8dd63448c6522abb25738dd233df888f6e3f53bdac",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iEsprite LTL WB"
-        }
-      ],
-      "sourceSha256": "30e5fbd095f8314d7e4c1419995406d5b612af8e8b5e5db20b06ebd1d2308a2d"
-    },
     "images/fixtures/robe/iesprite.png": {
       "sha256": "b788c6e7b9eff9a7c595271ef32978ee2a3ad4edc3ef36ce0fe772d718af9fe4",
       "fixtures": [
@@ -5005,46 +4440,6 @@
         }
       ],
       "sourceSha256": "3c34cc4ecd60aa86cf0b5a2d85ecade5ffaf290caed92b03e3c4bf58f7edae04"
-    },
-    "images/fixtures/robe/iforte-fresnel.png": {
-      "sha256": "27ef2adf3d4ed794b07e8afcf6cc69dff53aadb9310a9386e9412401948841f6",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iForte Fresnel"
-        }
-      ],
-      "sourceSha256": "dfea6b5ff2bbb79043ac16df5b11903f22708cceeeaebb8946f27fa0f3e96858"
-    },
-    "images/fixtures/robe/iforte-fs.png": {
-      "sha256": "95114a0413ddb1de9220c7dcd7137fc245a2793240af8cc3d33dc8c3d87b9d94",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iForte FS"
-        }
-      ],
-      "sourceSha256": "0b5c15a710bbd0ab7131fb7898193280c54c706e2edf33f082bcd3bcbbdb57b0"
-    },
-    "images/fixtures/robe/iforte-ltx-fs.png": {
-      "sha256": "31bb6d77183d9eab2f60ad0ccb5f420ba5aa55d5a54ba50b220b285a3e4feb98",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iForte LTX FS"
-        }
-      ],
-      "sourceSha256": "761329357ab677e0a5401ddfb388cda45e0a442c50ff3548ef701c0d9e7073e4"
-    },
-    "images/fixtures/robe/iforte-ltx-wb.png": {
-      "sha256": "a758ac07ef12d79581404824362c6615ac893537dc7633b10a383db546c083c0",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iForte LTX WB"
-        }
-      ],
-      "sourceSha256": "88a6f40af16649f923bbfa89e3717328e8a1c36a53a505c27aa19888520404fd"
     },
     "images/fixtures/robe/iforte.png": {
       "sha256": "0700dfe279f1178ced84f91af61f470173c39981f1f9f488f0b6536dd00dc0f6",
@@ -5126,26 +4521,6 @@
       ],
       "sourceSha256": "b699d8496f44fc28894bfd3d339500e324d4e3adb98c101416f0212d29612f8c"
     },
-    "images/fixtures/robe/ispiider-x.png": {
-      "sha256": "0e0c94f53118fcc029715ce9390e15011474ba5ef83af6b0122b5d37eb50ee6b",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iSpiider X"
-        }
-      ],
-      "sourceSha256": "82e89b607af65c1ad7118bea1c51ac652bcafcd009569a46debc8fe66f6fa999"
-    },
-    "images/fixtures/robe/ispiider.png": {
-      "sha256": "08d18f19d70868fb4df96fb3b1a1af50fa4a983772486f414b7df6580d1074d6",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iSpiider"
-        }
-      ],
-      "sourceSha256": "45e4914fd14d9ea434e12d13ba463cb308cf341debfbd178deec2e01d082b20d"
-    },
     "images/fixtures/robe/it10-profile.png": {
       "sha256": "9da24bc27714c736e8424fd6f26bcf586f5a23729771fa3156ae253ada638563",
       "fixtures": [
@@ -5186,16 +4561,6 @@
       ],
       "sourceSha256": "3585ab6607871764f8e4827d4eb710d61a5880c0695089d4443a03f75d477232"
     },
-    "images/fixtures/robe/itetra-2.png": {
-      "sha256": "6827b7dcbb903c00a99be4e906e81523ddc771d34493fcda63f1f8b1dffefc37",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "iTetra 2"
-        }
-      ],
-      "sourceSha256": "1c7754a4fcf9e6d8c83db151a86d137af71b5d41419a3aa973587f8537baee21"
-    },
     "images/fixtures/robe/ledbeam-150-fw-rgba--ledbeam-150-fw-rgbw--ledbeam-150-rgba--ledbeam-150-rgbw.png": {
       "sha256": "3d73cbffdff2ba9fdd00b7bf777bd82230eca66d4aeaa5f5a9adf910d7578f4d",
       "fixtures": [
@@ -5217,16 +4582,6 @@
         }
       ]
     },
-    "images/fixtures/robe/ledbeam-200.png": {
-      "sha256": "2240bc841f02b6f76c6f95e53a866790e7f448d42bc38c54f01432225490a528",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "LEDBeam 200"
-        }
-      ],
-      "sourceSha256": "e5f111f693ebc226d1dd51f3dd6430446b89b7bf9509a0ccfa74f1be88438e8c"
-    },
     "images/fixtures/robe/ledbeam-350--ledbeam-350-fw--ledbeam-350-rgba.png": {
       "sha256": "0c38074fad4f3e919384fc542abdb4ea8105d782d93462b0eb563cb2dcbaf34a",
       "fixtures": [
@@ -5236,24 +4591,22 @@
         },
         {
           "manufacturer": "Robe",
-          "fixture": "LEDBeam 350 FW"
-        },
-        {
-          "manufacturer": "Robe",
           "fixture": "LEDBeam 350 RGBA"
         }
       ],
       "sourceSha256": "37ad6a68cff8be6bf52299fd458c08bfa0ff8415fb3a9448b1a6eab684666e62"
     },
-    "images/fixtures/robe/ledbeam-400.png": {
-      "sha256": "687da3720447ba0b0ca528c073745d710fad1d775e60bcc0b52adb9cdf96dd7d",
+    "images/fixtures/robe/ledbeam-600.webp": {
+      "sha256": "7a807b7b9e0fe49c488be42432bdd66e7413058f8370d006499b2f66270eb554",
       "fixtures": [
         {
           "manufacturer": "Robe",
-          "fixture": "LEDBeam 400"
+          "fixture": "LEDBeam 600"
         }
       ],
-      "sourceSha256": "a35808cdff57f95fcda335e1aaf0541368e940dbf4c0bbb0a1caeb6a06340188"
+      "sourceSha256": "7a807b7b9e0fe49c488be42432bdd66e7413058f8370d006499b2f66270eb554",
+      "sourceUrl": "https://cdn.aws.robe.cz/v1/image/resize/89f2c4edad0e7d0a0347a4414192d72e00b7a186?width=1000",
+      "productPage": "https://www.robe.cz/ledbeam-600"
     },
     "images/fixtures/robe/ledforce-18-rgbw.png": {
       "sha256": "6d3c7ff7b1712d44ef589acd9c82f26385e3dd0d26868baa467d4dfdba6d50ad",
@@ -5333,16 +4686,6 @@
       ],
       "sourceSha256": "8fbd811d942420b2e74fa7657c4b03dc6eb68d89dedab6c6de1bbe91e2d22f47"
     },
-    "images/fixtures/robe/mysvopatt.png": {
-      "sha256": "3aa4090b6a66f5fa2e0b18a8e5d088e698f7fc287b53194dbab25ccd9d8d5948",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "MySVOPATT"
-        }
-      ],
-      "sourceSha256": "046315e9c07aa5b70b1f38e055d2e1234b73e7f340c9cc9c0dc906168ebf79ef"
-    },
     "images/fixtures/robe/onepatt.png": {
       "sha256": "8b634a58812b971f46faa64bfeca49cfbeb23cb995f62fd6696818d190ac373c",
       "fixtures": [
@@ -5393,35 +4736,6 @@
       ],
       "sourceSha256": "72ad7681c7f4e9af347157e6ab154a6ea923e2c82812071b64cb00bf11b7152e"
     },
-    "images/fixtures/robe/patt-2013.png": {
-      "sha256": "02788bb2fde56045197e12f3d8e3eae724f43eeefc03baf61c919b31b7084c44",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "PATT 2013"
-        }
-      ],
-      "sourceSha256": "eb6250209024e05f1a0fc200747f223eda3be5de6aefc8e154cba67ac23ff3b4"
-    },
-    "images/fixtures/robe/patt-2017.png": {
-      "sha256": "4ccbb342cefde8e21006c6330c6b39767172c1e4b4ca4291fc8a41215c1dcbb7",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "PATT 2017"
-        }
-      ],
-      "sourceSha256": "d44cf8ee60cef857ca33bf5a09e7a38f3bb19b581cadca1098adccad5da8aaf5"
-    },
-    "images/fixtures/robe/pixelpatt.png": {
-      "sha256": "ab84dce4732c697c37d3e0eaba9c99f6fe34211cfe25bfec9550335d32624689",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "pixelPATT"
-        }
-      ]
-    },
     "images/fixtures/robe/pointe.png": {
       "sha256": "fae2d51bdc819d79a37eb73ca136fa8d4dcdc1cbb540ccc3703e3f13e0a0f5bb",
       "fixtures": [
@@ -5441,16 +4755,6 @@
         }
       ],
       "sourceSha256": "ad24cff1a1e717082c37bd23b34efab663d45cbd9004957b2f120026b48bfae6"
-    },
-    "images/fixtures/robe/robospot-motioncamera.png": {
-      "sha256": "1ea77bf077cb0be3886ad034f8d12f9ad48bf83f11558467da51c2c8fa667be8",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "RoboSpot MotionCamera"
-        }
-      ],
-      "sourceSha256": "4e4e5b41797cf3e053175ef35a67d9f8cd8fccb5250fcd1cda013548b48d76e5"
     },
     "images/fixtures/robe/scan-575xt.png": {
       "sha256": "90344e55138c8541c49bc00905cce1f9dacb71dc28b56b19676b1d2db568fc7d",
@@ -5472,34 +4776,6 @@
       ],
       "sourceSha256": "87d61809710c60c5a21e64f90eab224d54613b4184bfccf5f3182475d031f0ca"
     },
-    "images/fixtures/robe/spiider.png": {
-      "sha256": "000cd63f5b2120177d5956155c9079f892b1b73bc0f02bfa0af67b8f82c7af22",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Spiider"
-        }
-      ],
-      "sourceSha256": "8852003a26e71563ddb7e1fd181b760d397b12c88cb356084570ee5d6b9ba8d8"
-    },
-    "images/fixtures/robe/spikie-2.png": {
-      "sha256": "ee3b51b3db1af3adf73a46dde2905e75d930069e623cc9365d18bf9fbe5722a6",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Spikie"
-        }
-      ]
-    },
-    "images/fixtures/robe/spikie.png": {
-      "sha256": "43b7d246329b0cda1b7320a1cf327e467198b50a35f7e9f6d6cb4e65103fc90c",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Spikie+"
-        }
-      ]
-    },
     "images/fixtures/robe/spote.png": {
       "sha256": "f6d5f588827fa6a39c08c9029f3078719aa08f7176ddb2c9fc838ad75898ed36",
       "fixtures": [
@@ -5520,85 +4796,17 @@
       ],
       "sourceSha256": "5b85223c79463fdb57d53465d263c4b5a38d27edc72ddb803a43218c9efc5072"
     },
-    "images/fixtures/robe/svb1.png": {
-      "sha256": "248388ff533bb70c96be6b8665dfddad184e6e10701b42b43de09d2cec1882f6",
+    "images/fixtures/robe/t1-5-profile.webp": {
+      "sha256": "28cd631dd13bebe68b397c146de9155c60d129fa605b3776408c4a6840311360",
       "fixtures": [
         {
           "manufacturer": "Robe",
-          "fixture": "SVB1"
+          "fixture": "T1.5 Profile"
         }
       ],
-      "sourceSha256": "8cc25244a4093af435b764d9d9fb7e380e804da77912513cd532c3ab7e45877d"
-    },
-    "images/fixtures/robe/svopatt-classic.png": {
-      "sha256": "e9e9a28f295d47a7016d2a115cd9b81a3ad33af7ef98feb3e0b311bae924147f",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "SVOPATT Classic"
-        }
-      ],
-      "sourceSha256": "5e09bd228ce249348c1d2211f0cd284d111ab35854d5a2a88eae0c2b349edfdf"
-    },
-    "images/fixtures/robe/svopatt.png": {
-      "sha256": "fce9a0e146c75df9f12662fade2512149a58cb8b2c8c53258fc6d9e3fd374f3e",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "SVOPATT"
-        }
-      ],
-      "sourceSha256": "5bd936b63357459bddc218c23c28f1bd556f5480d632f7e3432c9166d6d3f174"
-    },
-    "images/fixtures/robe/t-5-profile.png": {
-      "sha256": "1e9e329ed888338339cd63b6485dc310bb661235396212f9fa2d9343bb753421",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T.5 Profile"
-        }
-      ],
-      "sourceSha256": "450c6a94dec314756c6e563394ce959fd7f8a3a520bd9ded5417415e2fbc1de7"
-    },
-    "images/fixtures/robe/t1-fresnel.png": {
-      "sha256": "dfd28f2d9991c93d6ff71a4e4f4d63701941bd1b7179fadb42ef378b67f76782",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T1 Fresnel"
-        }
-      ],
-      "sourceSha256": "d6f57899642b16265f56c36df340c9b8ceb47aa8adfc3caf6fde62763eeade11"
-    },
-    "images/fixtures/robe/t1-pc.png": {
-      "sha256": "ce9195d806984062ca929ed6b89c81bc8f25baf0bdfe415838bc5955e95fb994",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T1 PC"
-        }
-      ],
-      "sourceSha256": "d85e39b7d1d9a4eb3c1f6a07f9cbd4b9576f95dc182a5e6b31fc1e8db838569c"
-    },
-    "images/fixtures/robe/t1-profile-fs.png": {
-      "sha256": "28785b9f66b4a3289dd0dd0a8de958b6ed065b105d46bcbe121698c97270095f",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T1 Profile FS"
-        }
-      ],
-      "sourceSha256": "6258fae9d2dc72838ded62a791b1fecc91d8e60aaaa6e7483d70335afec8d027"
-    },
-    "images/fixtures/robe/t1-profile.png": {
-      "sha256": "2c5c71744ac4feba0e21bed6783e21200a83b5f88cdc2cafc06cf3b39673639b",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T1 Profile"
-        }
-      ],
-      "sourceSha256": "c947b5a6aaf11cdd42da15853a34d0f35ddff3386ca75915a014ca564d058854"
+      "sourceSha256": "28cd631dd13bebe68b397c146de9155c60d129fa605b3776408c4a6840311360",
+      "sourceUrl": "https://cdn.aws.robe.cz/v1/image/resize/fde08a0fc7d605fb6d653dbe3ed99a76717ab95c?width=1000",
+      "productPage": "https://www.robe.cz/t1dot5-profile"
     },
     "images/fixtures/robe/t10-fresnel--t10-pc--t10-profile.png": {
       "sha256": "2fee1f78525677fd79937e328518d8aeb2ccc2cb9cf4d0bb3a3690710ccd0402",
@@ -5650,96 +4858,6 @@
       ],
       "sourceSha256": "2aeb43a246313b6fd9af15a989b8bf4f1fbd66d0a409dec816c164dc70b21196"
     },
-    "images/fixtures/robe/t2-fresnel.png": {
-      "sha256": "783e15f46ad69b7d1b890c6aa37a1591bda4940fd1df38951cb206a19617510c",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T2 Fresnel"
-        }
-      ],
-      "sourceSha256": "d847c28c0e9a3aad1c8d13fd1d67e637a8a4e925f0b0f8b4f4dd56b963e47eb3"
-    },
-    "images/fixtures/robe/t2-pc.png": {
-      "sha256": "1b9639f0e99d0438ddc571d5e2eb16232102f860841c788cbe226810234516c5",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T2 PC"
-        }
-      ],
-      "sourceSha256": "c5e94e638779f39bab063f83b2390f5a4a2a0c50745bc982af46a4956aba33a8"
-    },
-    "images/fixtures/robe/t2-profile-fs.png": {
-      "sha256": "8a033949c4a8c6bd10f515db379c26e6a73c36d547382b85673fae8fa5e7aba8",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T2 Profile FS"
-        }
-      ],
-      "sourceSha256": "54dfabb7a91620a165d10a4f9fa0ce918c1fcb40943879aed936f3e844a9750c"
-    },
-    "images/fixtures/robe/t2-profile.png": {
-      "sha256": "6c9dddda1a70e690d53ea57ce7a9b1df489395f371a81fd9fdc7d2af4abfce6f",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T2 Profile"
-        }
-      ],
-      "sourceSha256": "9368ae3dbc25d9b61798730636fe9a7e2be9b93707d006c4f07e41326669191a"
-    },
-    "images/fixtures/robe/t3-fresnel.png": {
-      "sha256": "39f99ad570f563d321bc5db030fe1debe838e4beb039d8de90a1485352cb263c",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T3 Fresnel"
-        }
-      ],
-      "sourceSha256": "f53ee472a5730091986d04db14ff283286d05bc8419d0cd386f65c5b8dfd1542"
-    },
-    "images/fixtures/robe/t3-pc.png": {
-      "sha256": "cc8782ba0f1dff1334a51f30576670b8ab52a6868e31d1df028eb7085f280388",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T3 PC"
-        }
-      ],
-      "sourceSha256": "f9d678038d10ee47b785b688b4ccb5a7b3da5c089dd006a723b32814a9220f62"
-    },
-    "images/fixtures/robe/t3-profile-fs.png": {
-      "sha256": "dadec51693e485b114256b18262fe23b3d5af74d5a5fd2eebfaf15ba24201db5",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T3 Profile FS"
-        }
-      ],
-      "sourceSha256": "85bce4bd04e00687e9586a15d7b6d11eaa50bfbe824278e3b9524d2b00b0abc6"
-    },
-    "images/fixtures/robe/t3-profile.png": {
-      "sha256": "4b87817dccad5cd423a764a8ac0b4f4475e8218b2a29e1da9bf12ec843135d75",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T3 Profile"
-        }
-      ],
-      "sourceSha256": "8a4d07728af0d9a2416291862ad95be825c6da09da7248ede2e8003fc60768b6"
-    },
-    "images/fixtures/robe/t31-cyc-slim.png": {
-      "sha256": "3cf4c7bd7376200d44107c99f4f04ef7e10bf727e0bc8c6f297e016ffdaa4a9a",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T31 CYC Slim"
-        }
-      ],
-      "sourceSha256": "5017585b47737b756030e12f7ddb70604432a5a90ea4d8ad5912f309d4c63e69"
-    },
     "images/fixtures/robe/t31-cyc.png": {
       "sha256": "7b2b27a6499352f683fa3dc9c765276e1cf39dc54fcdd7004e8c79e1b074b92f",
       "fixtures": [
@@ -5750,16 +4868,6 @@
       ],
       "sourceSha256": "cd74351e8784b4c3364c8f9c12283f9d34e507641a02eeae676871a5f6c5e2dd"
     },
-    "images/fixtures/robe/t32-cyc-slim.png": {
-      "sha256": "9d54fa09572ef125791da86b1e347082e9567fac66aafa361afb0a46c8777200",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "T32 CYC Slim"
-        }
-      ],
-      "sourceSha256": "817dd36fa90488f6184a3514376350369d668d8cce672eb08a72183ccea7ba38"
-    },
     "images/fixtures/robe/t32-cyc.png": {
       "sha256": "a743207333906c818d830da2809e69eb9611ab6226a0a95ae0ef2c00bf8ae2b8",
       "fixtures": [
@@ -5769,55 +4877,6 @@
         }
       ],
       "sourceSha256": "19d4d2893d88a801f67b4ba93a699802c3afe80dbc80d102ed00d7dba8fe7bec"
-    },
-    "images/fixtures/robe/tarrantula.png": {
-      "sha256": "4f1df197417219bb3ab342259ea8e87f27c9a2bfc7399c4b3a903b7db2b89d7d",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Tarrantula"
-        }
-      ],
-      "sourceSha256": "cb64451e52b7d18c2299fa94c1c521ab697b31eb7697fd110ba20407f349cf22"
-    },
-    "images/fixtures/robe/tetra1.png": {
-      "sha256": "984cd6771549dd3693e42fd4159910cc734b8f3d9678a73b823f0380879cce99",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Tetra1"
-        }
-      ]
-    },
-    "images/fixtures/robe/tetra2.png": {
-      "sha256": "04000cb267ba8c194bdd1e0d1e18e7abed71e3da340175fc3e34e13a65aae7c2",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Tetra2"
-        }
-      ],
-      "sourceSha256": "faadfe7b238bf4c9f7da4316a583187658a16235fc7b88a79891fc1472519d6d"
-    },
-    "images/fixtures/robe/tetrax.png": {
-      "sha256": "464d9e17ebde7d288aa5b3e6e79a045295e43db1ddb222f8492254073899484d",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "TetraX"
-        }
-      ],
-      "sourceSha256": "5afcc6d23b12b852dd8e9d426edfb8851823ecf7de1cbdbbf2db1db035b87a4c"
-    },
-    "images/fixtures/robe/tx1-posiprofile.png": {
-      "sha256": "3a91497e5d0c3f7c9a1404c29d7d9ac9ed3b9132d3d41bbdb524293d31f28b89",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "TX1 PosiProfile"
-        }
-      ],
-      "sourceSha256": "5a7f30b42cff1f1417f32e30e7edd962688f45edb0d7db311f95fabb1efa65dc"
     },
     "images/fixtures/robe/viva-cmy.png": {
       "sha256": "d7465ae53f9051505bf6cb8288eeb918302bb194aaf5a676326009358323d827",
@@ -5838,16 +4897,6 @@
         }
       ],
       "sourceSha256": "0efb72054646d17d987f1794aaf54cae7761460673b6be989db7f21f258f38e8"
-    },
-    "images/fixtures/robe/wtf.png": {
-      "sha256": "4ecf0da741ab56bc7fcd92b3d1e1499077d4c8d6f152e5ca5d41cc92ecc7b9a4",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "WTF!"
-        }
-      ],
-      "sourceSha256": "80bffa84e59cc0c73332ff5a151ec40c586339239727abfe8c49eff74c5a32ab"
     },
     "images/fixtures/robert-juliat/654sx-4c.png": {
       "sha256": "06a29e8c4d44014f198a0aa774e73a95f922537263dc8b6d865c0553a59c1fa1",
@@ -5960,26 +5009,6 @@
         }
       ],
       "sourceSha256": "a52e1049682024c57a58918da7da5c34a1418b410419890c314cf7368c1df72d"
-    },
-    "images/fixtures/roxx/cluster-s1.png": {
-      "sha256": "9aca9fc8a2e35652cb65f2616524d01b83ed3cdbde9e6e440c347b670af1303b",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Cluster S1"
-        }
-      ],
-      "sourceSha256": "e95593474681fa0d7560d7829c00059fa10e6c072e54d458fe155ecb1a65b423"
-    },
-    "images/fixtures/roxx/cluster-s2.png": {
-      "sha256": "1e54e56220232e9150a2cfd7455099c8ec769d3008b7b50e6332081ee9f59b05",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Cluster S2"
-        }
-      ],
-      "sourceSha256": "19e6d1bb119b40b1ec359d6ffa87dab1e8c064876a0b76632930c1ad9d56706f"
     },
     "images/fixtures/roxx/flex.png": {
       "sha256": "cd97551a5eb0557e2156d310ec19d47ef09a751bd3f94378e555db2b456f2ec8",
@@ -6176,10 +5205,6 @@
       "fixtures": [
         {
           "manufacturer": "Smoke Factory",
-          "fixture": "Captain D"
-        },
-        {
-          "manufacturer": "Smoke Factory",
           "fixture": "FanFogger EC26"
         }
       ],
@@ -6356,16 +5381,6 @@
       ],
       "sourceSha256": "622fbe47e69c0ae022eba1fbffa7c9936beff8ba8f557634618152f4f6db5d5d"
     },
-    "images/fixtures/vari-lite/vl1600-profile.png": {
-      "sha256": "9f4566496024e3bf78ed3665b6a4c62d724984aafc9cf0c290c951b8d802bf54",
-      "fixtures": [
-        {
-          "manufacturer": "Vari-Lite",
-          "fixture": "VL1600 Profile"
-        }
-      ],
-      "sourceSha256": "59786c60554c27d1529857b99b0627ce382cf3ab072a0023ab8bf683ac8bc79e"
-    },
     "images/fixtures/vari-lite/vl2600-profile.png": {
       "sha256": "1910eafa641d1c4c1f3a20154120e3ddad2a3c6f3992928cf300ac84b2fcce7e",
       "fixtures": [
@@ -6376,16 +5391,6 @@
       ],
       "sourceSha256": "e808ab58555dbd70051e59241e9d52f270c4dd89267d4b9b76096815efa1ffe8"
     },
-    "images/fixtures/vari-lite/vl2600-spot.png": {
-      "sha256": "21c67285f8feea71112cc93b7d0c7dafede5c08ad95d2e25f71d2cae3e37a396",
-      "fixtures": [
-        {
-          "manufacturer": "Vari-Lite",
-          "fixture": "VL2600 Spot"
-        }
-      ],
-      "sourceSha256": "d9c7917fe361513300059e299ad3a45fcbd5dee8f4fea70ab7fa76f8aed92c13"
-    },
     "images/fixtures/vari-lite/vl2600-wash.png": {
       "sha256": "97c0d1098ea069e5aa98207992ee212e4c8019e398f92a3e4565866dc3013e7c",
       "fixtures": [
@@ -6395,16 +5400,6 @@
         }
       ],
       "sourceSha256": "51f3ec1d90c4f82a02cf4af40adff888f930ab6db6d5d3d1f208fee216506d25"
-    },
-    "images/fixtures/vari-lite/vl3600-profile-ip.png": {
-      "sha256": "b3892c5f2eda2c517754d9932e2a3142462eab771318fa6564ce7931eef5dde6",
-      "fixtures": [
-        {
-          "manufacturer": "Vari-Lite",
-          "fixture": "VL3600 Profile IP"
-        }
-      ],
-      "sourceSha256": "a46708d837a050da4460e86be4835eab8f863942d92c80d0c554978f94f57dee"
     },
     "images/fixtures/vari-lite/vl5led-wash.png": {
       "sha256": "0093f0c4c20ca87589158be69225a87f3a663dd8878f69bace7dfaf7d34fc397",
@@ -6425,50 +5420,743 @@
         }
       ],
       "sourceSha256": "d9175786f8e7b9ed454ebef97c06e41af0ec46bef617596c27e768bbe88c07c1"
-    },
-    "images/fixtures/vari-lite/vl800-eventprofile.png": {
-      "sha256": "d85d3d4dc32a70cb9e99e30417e2ea09364b6a3e0ac537b18e5b87955ddf05fc",
-      "fixtures": [
-        {
-          "manufacturer": "Vari-Lite",
-          "fixture": "VL800 EventProfile"
-        }
-      ],
-      "sourceSha256": "b0037ce47f6edf7edf737118d623f5db5e6408c6f683adc038cf4c31f45a8cc8"
-    },
-    "images/fixtures/vari-lite/vl800-eventwash.png": {
-      "sha256": "7c8b03545ab65144ae5615ad03f81aaad773e904c5dc22559456aa4e1deea9b2",
-      "fixtures": [
-        {
-          "manufacturer": "Vari-Lite",
-          "fixture": "VL800 Eventwash"
-        }
-      ],
-      "sourceSha256": "5544af2dd453197b89eff22889adcb1da7a847c6bb2a2de9c1333ca4bfabc240"
     }
   },
   "hosted": {
-    "https://chauvetprofessional.com/wp-content/uploads/2025/10/COLORADO-PXL-CURVE-12-FRONT-FEAT.png": {
-      "sha256": "45bd183c021d570d426dc643456ccd73a172db71016e29d576344310f9b2b7fc",
+    "https://antari.com/wp-content/uploads/HZ-500_01-500x400.jpg": {
+      "sha256": "64d0c5581779703f4f1fcb989b2d097854842ad10c1d6b980b5b05447faa4a09",
       "fixtures": [
         {
-          "manufacturer": "Chauvet",
-          "fixture": "COLORado PXL Curve 12"
+          "manufacturer": "Antari",
+          "fixture": "HZ-500 Hazer"
         }
       ],
-      "sourceSha256": "40e0e00934136b23d8334d1a5f57208d11fc4cdfca445ba73c7669afa9493d2b",
-      "productPage": "https://chauvetprofessional.com/product/colorado-pxl-curve-12/"
+      "sourceSha256": "d55403c58a1d599bc3cd6387dcfb48aad605c0203a3cce0f7d3fec95f04b33cb",
+      "productPage": "https://antari.com/products/hz-500/"
     },
-    "https://chauvetprofessional.com/wp-content/uploads/2026/04/COLORADO-PXL-CURVE-5-FRONT-FEAT.png": {
-      "sha256": "983da23fee87d816d2c2f49b8505609a2b4797fff7c514a57a8381f1dd1dc43c",
+    "https://cdn.aws.robe.cz/v1/image/resize/023cac68b58cf5ec6ad7f39e6042132dc2ad928d?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "9d54fa09572ef125791da86b1e347082e9567fac66aafa361afb0a46c8777200",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T32 CYC Slim"
+        }
+      ],
+      "sourceSha256": "817dd36fa90488f6184a3514376350369d668d8cce672eb08a72183ccea7ba38",
+      "productPage": "https://www.robe.cz/t32-cyc-slim"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/03835939e0406c1035564f5d50f234cf1df89fc3?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "dfd28f2d9991c93d6ff71a4e4f4d63701941bd1b7179fadb42ef378b67f76782",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T1 Fresnel"
+        }
+      ],
+      "sourceSha256": "d6f57899642b16265f56c36df340c9b8ceb47aa8adfc3caf6fde62763eeade11",
+      "productPage": "https://www.robe.cz/t1-fresnel"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/09656e019a3ea2409898fe65f34d7a2a930a550a?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "3aa4090b6a66f5fa2e0b18a8e5d088e698f7fc287b53194dbab25ccd9d8d5948",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "MySVOPATT"
+        }
+      ],
+      "sourceSha256": "046315e9c07aa5b70b1f38e055d2e1234b73e7f340c9cc9c0dc906168ebf79ef",
+      "productPage": "https://www.robe.cz/mysvopatt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/0bcea92b0cebedb204ea70e82f032e4c6eb36612?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "1e9e329ed888338339cd63b6485dc310bb661235396212f9fa2d9343bb753421",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T.5 Profile"
+        }
+      ],
+      "sourceSha256": "450c6a94dec314756c6e563394ce959fd7f8a3a520bd9ded5417415e2fbc1de7",
+      "productPage": "https://www.robe.cz/t-5-profile"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/0d779a8285c7afd295ab8119df8a6b6b0062a4cc?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "984cd6771549dd3693e42fd4159910cc734b8f3d9678a73b823f0380879cce99",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Tetra1"
+        }
+      ],
+      "productPage": "https://www.robe.cz/tetra1"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/1bd122c99b2ec5239398fdfd9e73d77845dca4fd?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "6c9dddda1a70e690d53ea57ce7a9b1df489395f371a81fd9fdc7d2af4abfce6f",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T2 Profile"
+        }
+      ],
+      "sourceSha256": "9368ae3dbc25d9b61798730636fe9a7e2be9b93707d006c4f07e41326669191a",
+      "productPage": "https://www.robe.cz/t2-profile"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/1c74b3a9271233b464acd038afda5627087ebcfd?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "e9e9a28f295d47a7016d2a115cd9b81a3ad33af7ef98feb3e0b311bae924147f",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "SVOPATT Classic"
+        }
+      ],
+      "sourceSha256": "5e09bd228ce249348c1d2211f0cd284d111ab35854d5a2a88eae0c2b349edfdf",
+      "productPage": "https://www.robe.cz/svopatt-classic"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/217022152aad5ab9a14d548109674411f6f8948d?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "8a033949c4a8c6bd10f515db379c26e6a73c36d547382b85673fae8fa5e7aba8",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T2 Profile FS"
+        }
+      ],
+      "sourceSha256": "54dfabb7a91620a165d10a4f9fa0ce918c1fcb40943879aed936f3e844a9750c",
+      "productPage": "https://www.robe.cz/t2-profile-fs"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/250becbab29bfc7708047c584a64745a4b30a0a9?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "e680775639d5f3bb4c34636075e3e635c587841bbc5892d31e24a9ec397c2456",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "BMFL WashBeam"
+        }
+      ],
+      "sourceSha256": "17881101570c36dfc9751162845137c46a1a126362d7f668f798d7632529013f",
+      "productPage": "https://www.robe.cz/bmfl-washbeam"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/27ff4c5836679eeea9d56b7ccf0ece5d0f8cb785?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "248388ff533bb70c96be6b8665dfddad184e6e10701b42b43de09d2cec1882f6",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "SVB1"
+        }
+      ],
+      "sourceSha256": "8cc25244a4093af435b764d9d9fb7e380e804da77912513cd532c3ab7e45877d",
+      "productPage": "https://www.robe.cz/svb1"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/28fcd84087e602765022d0f99b01331584b4969c?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "27ef2adf3d4ed794b07e8afcf6cc69dff53aadb9310a9386e9412401948841f6",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iForte Fresnel"
+        }
+      ],
+      "sourceSha256": "dfea6b5ff2bbb79043ac16df5b11903f22708cceeeaebb8946f27fa0f3e96858",
+      "productPage": "https://www.robe.cz/iforte-fresnel"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/304d69e5330cea5d0e77e7747d5f16d16192ce29?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "4ccbb342cefde8e21006c6330c6b39767172c1e4b4ca4291fc8a41215c1dcbb7",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "PATT 2017"
+        }
+      ],
+      "sourceSha256": "d44cf8ee60cef857ca33bf5a09e7a38f3bb19b581cadca1098adccad5da8aaf5",
+      "productPage": "https://www.robe.cz/patt-2017"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/31094cbf1d62e0dc46a9b410951c88980134becf?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "8b8cc8de8f831d4fec5c918ff09ff3689428b6798c86f0326258e26762d08ffa",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iBolt"
+        }
+      ],
+      "sourceSha256": "44af93dc1bcac5dbc625771420913561558e467f228f137d6182158f79807602",
+      "productPage": "https://www.robe.cz/ibolt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/395da4a73cd0fa3dcfbf5be475f31c9adcbc4cf5?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "3cf4c7bd7376200d44107c99f4f04ef7e10bf727e0bc8c6f297e016ffdaa4a9a",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T31 CYC Slim"
+        }
+      ],
+      "sourceSha256": "5017585b47737b756030e12f7ddb70604432a5a90ea4d8ad5912f309d4c63e69",
+      "productPage": "https://www.robe.cz/t31-cyc-slim"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/39e4f01308ded7b57c70c9a659b42b3a401ceae7?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "4b87817dccad5cd423a764a8ac0b4f4475e8218b2a29e1da9bf12ec843135d75",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T3 Profile"
+        }
+      ],
+      "sourceSha256": "8a4d07728af0d9a2416291862ad95be825c6da09da7248ede2e8003fc60768b6",
+      "productPage": "https://www.robe.cz/t3-profile"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/3c29fbf541143e8c7fc95072204b3b4db592ef95?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "464d9e17ebde7d288aa5b3e6e79a045295e43db1ddb222f8492254073899484d",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "TetraX"
+        }
+      ],
+      "sourceSha256": "5afcc6d23b12b852dd8e9d426edfb8851823ecf7de1cbdbbf2db1db035b87a4c",
+      "productPage": "https://www.robe.cz/tetrax"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/3c71e53d52bf45203dfb103c340277f5e8a766dc?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "f3a329dcb73cbe831076e785482a3e19cb31f854546f244be09f75bff2ca658c",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Forte FS"
+        }
+      ],
+      "sourceSha256": "3a19252e64879a91c522741eaa25e3f10ac4e5d14fb17fc58704953d0d980d9f",
+      "productPage": "https://www.robe.cz/forte-fs"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/3db48374a321b2e5ef40ad95d3890a6c11b51035?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "04000cb267ba8c194bdd1e0d1e18e7abed71e3da340175fc3e34e13a65aae7c2",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Tetra2"
+        }
+      ],
+      "sourceSha256": "faadfe7b238bf4c9f7da4316a583187658a16235fc7b88a79891fc1472519d6d",
+      "productPage": "https://www.robe.cz/tetra2"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/422fbc138a8a68463837f9885cdfbffbc5076d0a?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "2c5c71744ac4feba0e21bed6783e21200a83b5f88cdc2cafc06cf3b39673639b",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T1 Profile"
+        }
+      ],
+      "sourceSha256": "c947b5a6aaf11cdd42da15853a34d0f35ddff3386ca75915a014ca564d058854",
+      "productPage": "https://www.robe.cz/t1-profile"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/456ccc678eb949b89c3c10d4053b47e0c26678ae?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "d26957972d20d5b6f07d90e1a9c90aca2a3f2c63d96a1eba98c17d9591319691",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "CycFX 8"
+        }
+      ],
+      "sourceSha256": "389ccc32679cbd3f374856fd83e067cc726dbd69cfe508b9050f98d092dec6e3",
+      "productPage": "https://www.robe.cz/cycfx-8"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/47e262a621fc1c8555b03a6babd83a42d3a923e6?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "55f40773ebac585689863d65c7cb4c51cef9f49184bd452398f2338f5259b9d5",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Arianne 2"
+        }
+      ],
+      "sourceSha256": "c6d04c3bc293275f67e54373c2c3a7bbbbf32463915bebf48515c4ea38821f26",
+      "productPage": "https://www.robe.cz/arianne-2"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/531b254255218a53e993c8c4003d224210a73f06?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "e680775639d5f3bb4c34636075e3e635c587841bbc5892d31e24a9ec397c2456",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "BMFL WashBeam EV"
+        }
+      ],
+      "sourceSha256": "17881101570c36dfc9751162845137c46a1a126362d7f668f798d7632529013f",
+      "productPage": "https://www.robe.cz/bmfl-washbeam-ev"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/5797c42c63f50de033c3d0be1e77a0359997b95f?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "fce9a0e146c75df9f12662fade2512149a58cb8b2c8c53258fc6d9e3fd374f3e",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "SVOPATT"
+        }
+      ],
+      "sourceSha256": "5bd936b63357459bddc218c23c28f1bd556f5480d632f7e3432c9166d6d3f174",
+      "productPage": "https://www.robe.cz/svopatt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/5b65b98ca675cc9b8248aaf56fb1582701406d86?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "6827b7dcbb903c00a99be4e906e81523ddc771d34493fcda63f1f8b1dffefc37",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iTetra 2"
+        }
+      ],
+      "sourceSha256": "1c7754a4fcf9e6d8c83db151a86d137af71b5d41419a3aa973587f8537baee21",
+      "productPage": "https://www.robe.cz/itetra2"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/5d23c802d2fece43fa51479213a97aec2dfc0faa?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "31bb6d77183d9eab2f60ad0ccb5f420ba5aa55d5a54ba50b220b285a3e4feb98",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iForte LTX FS"
+        }
+      ],
+      "sourceSha256": "761329357ab677e0a5401ddfb388cda45e0a442c50ff3548ef701c0d9e7073e4",
+      "productPage": "https://www.robe.cz/iforte-ltx-fs"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/5db8a18088ad5fb16a75442595d5aa0a16e8eb83?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "3a91497e5d0c3f7c9a1404c29d7d9ac9ed3b9132d3d41bbdb524293d31f28b89",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "TX1 PosiProfile"
+        }
+      ],
+      "sourceSha256": "5a7f30b42cff1f1417f32e30e7edd962688f45edb0d7db311f95fabb1efa65dc",
+      "productPage": "https://www.robe.cz/tx1-posiprofile"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/617684f9b07b299f9dd13df73637a4f5f992b3bd?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "1b9639f0e99d0438ddc571d5e2eb16232102f860841c788cbe226810234516c5",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T2 PC"
+        }
+      ],
+      "sourceSha256": "c5e94e638779f39bab063f83b2390f5a4a2a0c50745bc982af46a4956aba33a8",
+      "productPage": "https://www.robe.cz/t2-pc"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/61ded3a3658bca2bfb2a36ffc01e5f008b1d1f30?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "9327f6a501c805f69f3a6c142a9d24fee358666d0566591256722722142afabe",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iEsprite LTL FS"
+        }
+      ],
+      "sourceSha256": "d104517aa26684d2aa5ff12d85882a9f8e34f78d25471d0e52e13136de62f741",
+      "productPage": "https://www.robe.cz/iesprite-ltl-fs"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/6c9de341cb1ae82efd1cbaa4693d7540565e81c6?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "4f1df197417219bb3ab342259ea8e87f27c9a2bfc7399c4b3a903b7db2b89d7d",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Tarrantula"
+        }
+      ],
+      "sourceSha256": "cb64451e52b7d18c2299fa94c1c521ab697b31eb7697fd110ba20407f349cf22",
+      "productPage": "https://www.robe.cz/tarrantula"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/72eda86fff35c4d96e30207f9e03ef919a621af5?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "783e15f46ad69b7d1b890c6aa37a1591bda4940fd1df38951cb206a19617510c",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T2 Fresnel"
+        }
+      ],
+      "sourceSha256": "d847c28c0e9a3aad1c8d13fd1d67e637a8a4e925f0b0f8b4f4dd56b963e47eb3",
+      "productPage": "https://www.robe.cz/t2-fresnel"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/73dd55eedf630e1ecf8cd89baf2b727cd56b6437?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "d22615213361b57296236c8dd63448c6522abb25738dd233df888f6e3f53bdac",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iEsprite LTL WB"
+        }
+      ],
+      "sourceSha256": "30e5fbd095f8314d7e4c1419995406d5b612af8e8b5e5db20b06ebd1d2308a2d",
+      "productPage": "https://www.robe.cz/iesprite-ltl-wb"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/79deb48a0566ecea2c764cc0013ed51a8136ddbb?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "0e0c94f53118fcc029715ce9390e15011474ba5ef83af6b0122b5d37eb50ee6b",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iSpiider X"
+        }
+      ],
+      "sourceSha256": "82e89b607af65c1ad7118bea1c51ac652bcafcd009569a46debc8fe66f6fa999",
+      "productPage": "https://www.robe.cz/ispiiderx"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/7c16e7d0f45129d3a4fc9e6be99a5f1a32e0e115?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "0c38074fad4f3e919384fc542abdb4ea8105d782d93462b0eb563cb2dcbaf34a",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "LEDBeam 350 FW"
+        }
+      ],
+      "sourceSha256": "37ad6a68cff8be6bf52299fd458c08bfa0ff8415fb3a9448b1a6eab684666e62",
+      "productPage": "https://www.robe.cz/ledbeam-350-fw"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/813cffda1f20d4a853970df36360e2d191b00447?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "367825a4431f90120eecb817ad54291565091b6fe87d89700f3fce04d800024b",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Arianne 4"
+        }
+      ],
+      "sourceSha256": "4a3a368842faa8c6fd2a15a925d1a4c64b1fe0e0a70627c63ee13a6854fb0692",
+      "productPage": "https://www.robe.cz/arianne-4"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/862a1b104685be35de5a49aa0e8e02c12e247114?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "95114a0413ddb1de9220c7dcd7137fc245a2793240af8cc3d33dc8c3d87b9d94",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iForte FS"
+        }
+      ],
+      "sourceSha256": "0b5c15a710bbd0ab7131fb7898193280c54c706e2edf33f082bcd3bcbbdb57b0",
+      "productPage": "https://www.robe.cz/iforte-fs"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/8a9cbc417b51763a20041409849a29deda12302d?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "1ea77bf077cb0be3886ad034f8d12f9ad48bf83f11558467da51c2c8fa667be8",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "RoboSpot MotionCamera"
+        }
+      ],
+      "sourceSha256": "4e4e5b41797cf3e053175ef35a67d9f8cd8fccb5250fcd1cda013548b48d76e5",
+      "productPage": "https://www.robe.cz/robospot-motioncamera"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/8f62409ff02486e24a18ce6d2e58333ec63c1d85?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "4ecf0da741ab56bc7fcd92b3d1e1499077d4c8d6f152e5ca5d41cc92ecc7b9a4",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "WTF!"
+        }
+      ],
+      "sourceSha256": "80bffa84e59cc0c73332ff5a151ec40c586339239727abfe8c49eff74c5a32ab",
+      "productPage": "https://www.robe.cz/wtf"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/92044de1c582d97e7fc2aaf7f147317e596faaa4?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "6dea82e5dae904522884a24e716a56d2a6986adb39e7fa077ca69f39bc81c839",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "HolyPATT"
+        }
+      ],
+      "sourceSha256": "4b2cfc112f75d4b9a29434d3d0a59cac0410eb444218ff7d350ad0cdb3b0e0e1",
+      "productPage": "https://www.robe.cz/holypatt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/9428ce42577164fa81a1201c0d58951599e7632c?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "a758ac07ef12d79581404824362c6615ac893537dc7633b10a383db546c083c0",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iForte LTX WB"
+        }
+      ],
+      "sourceSha256": "88a6f40af16649f923bbfa89e3717328e8a1c36a53a505c27aa19888520404fd",
+      "productPage": "https://www.robe.cz/iforte-ltx-wb"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/962807d38d81ff47f52de207fc05c51e55ceb621?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "08d18f19d70868fb4df96fb3b1a1af50fa4a983772486f414b7df6580d1074d6",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iSpiider"
+        }
+      ],
+      "sourceSha256": "45e4914fd14d9ea434e12d13ba463cb308cf341debfbd178deec2e01d082b20d",
+      "productPage": "https://www.robe.cz/ispiider"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/a1949735f5d3a06673044e09fabc883e9307d196?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "ce9195d806984062ca929ed6b89c81bc8f25baf0bdfe415838bc5955e95fb994",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T1 PC"
+        }
+      ],
+      "sourceSha256": "d85e39b7d1d9a4eb3c1f6a07f9cbd4b9576f95dc182a5e6b31fc1e8db838569c",
+      "productPage": "https://www.robe.cz/t1-pc"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/a1fafd8480ad85702ff6ffff493bd69d6ca59ec7?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "e71af4e2b1b18e646c67c7487dcdced559222d1709dae906d4f25d6ba110f85a",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Footsie2 MC"
+        }
+      ],
+      "sourceSha256": "dcc60f71bd805be5b1c34e2c783d1a22495eabedbd72c993d0aa5bb6809edd51",
+      "productPage": "https://www.robe.cz/footsie2-mc"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/a62dc4962f2d22488c98a417123e91f6f2ea5184?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "352c26357eb1cd0f7354dc323a44dad0ebc8b2409548aa29c7c3c016dbe4991a",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Esprite PC"
+        }
+      ],
+      "sourceSha256": "103cf7f207fc1263362c61c8e1bcf1737aad36dd440af8bf0189772cbfff8a8c",
+      "productPage": "https://www.robe.cz/esprite-pc"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/a6d1ced7ab582de28cd8f9a2865e757318824cdd?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "02788bb2fde56045197e12f3d8e3eae724f43eeefc03baf61c919b31b7084c44",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "PATT 2013"
+        }
+      ],
+      "sourceSha256": "eb6250209024e05f1a0fc200747f223eda3be5de6aefc8e154cba67ac23ff3b4",
+      "productPage": "https://www.robe.cz/patt-2013"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/a863de326b49fe6a4077df3b21ec1463d73d2dc2?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "f6119ee3758ad65fdebb749705b8485e92c2c4104cce678ac76b9e763b465ac1",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "iBeam 350"
+        }
+      ],
+      "productPage": "https://www.robe.cz/ibeam-350"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/aeebaec0e31a9b29b03d288c4a38607434d8dcaa?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "2240bc841f02b6f76c6f95e53a866790e7f448d42bc38c54f01432225490a528",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "LEDBeam 200"
+        }
+      ],
+      "sourceSha256": "e5f111f693ebc226d1dd51f3dd6430446b89b7bf9509a0ccfa74f1be88438e8c",
+      "productPage": "https://www.robe.cz/ledbeam-200"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/b110201c5d13303d9ca602ad6f137b36f12498ff?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "cd8590b38018644010a69fd6a7705b18e6816c5744a99c00eaeba3f0e7db998c",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "BMFL Followspot LT"
+        }
+      ],
+      "sourceSha256": "e2d102c0a23e885ea52e91e7f8744afffe4d232fe1829b11dffe264ca6699ebb",
+      "productPage": "https://www.robe.cz/bmfl-followspot-lt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/b381a0f66978af160c9d6e9082ce0a1f7d9ab03a?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "687da3720447ba0b0ca528c073745d710fad1d775e60bcc0b52adb9cdf96dd7d",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "LEDBeam 400"
+        }
+      ],
+      "sourceSha256": "a35808cdff57f95fcda335e1aaf0541368e940dbf4c0bbb0a1caeb6a06340188",
+      "productPage": "https://www.robe.cz/ledbeam-400"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/b877eb2d6caa67ed2e87af05dd6938dc59bbbeeb?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "39f99ad570f563d321bc5db030fe1debe838e4beb039d8de90a1485352cb263c",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T3 Fresnel"
+        }
+      ],
+      "sourceSha256": "f53ee472a5730091986d04db14ff283286d05bc8419d0cd386f65c5b8dfd1542",
+      "productPage": "https://www.robe.cz/t3-fresnel"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/b8829702e12f446200db32788c7e6a9736d8f4b9?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "ee3b51b3db1af3adf73a46dde2905e75d930069e623cc9365d18bf9fbe5722a6",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Spikie"
+        },
+        {
+          "manufacturer": "Robe",
+          "fixture": "Spikie+"
+        }
+      ],
+      "productPage": "https://www.robe.cz/spikie"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/b8a14ded82a6c5e3e7e1ac2c0d0bb6029edb3a5e?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "d9a5a1d4fa5063a6b1487a6ac74700ede0a05d52d5a3b2a05d422202cf89cde3",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Arianne 6"
+        }
+      ],
+      "sourceSha256": "9490326d2af6ee33a09146920e7057d6a6c9f606692660f157799bdcb185a493",
+      "productPage": "https://www.robe.cz/arianne-6"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/b9d1c367e4f074ca31eee045b2ad4fe1eb7123ae?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "3b0276b9a6a5f4f853877f2ddadcd0d4b23118e67283b0c4aa14fd8548e7a482",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Arianne 12"
+        }
+      ],
+      "sourceSha256": "2e0d25aa9e697637b82f614046b18f996135b694689634194f90a3e60dc9ef5e",
+      "productPage": "https://www.robe.cz/arianne-12"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/ba1c13388d90cb6dc65ab3b71a43603e6f22b84a?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "e429cbc6e0b9af4a4b7c16e75a8fe605398141158759533ac25b2701c6b37427",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "BMFL Followspot"
+        }
+      ],
+      "sourceSha256": "d64779087dbd08420cfe3aa9153c97ce64ad18c65eaa8a45bd4ffba6df3959e9",
+      "productPage": "https://www.robe.cz/bmfl-followspot"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/ba927c47963fc662a1a36ad48319758b0c003b6d?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "f976c161d9d0e2fb1a8f65cc919b6487a70348f6aa30be81353e5247da9c1419",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "GigaPointe"
+        }
+      ],
+      "sourceSha256": "43e086caf79b8744eb2412abcf86052b2b91206685862cb3f19c0984b2f57915",
+      "productPage": "https://www.robe.cz/gigapointe"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/bacf4d213ec3c79f0b0fbc9128588eea91297efa?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "000cd63f5b2120177d5956155c9079f892b1b73bc0f02bfa0af67b8f82c7af22",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Spiider"
+        }
+      ],
+      "sourceSha256": "8852003a26e71563ddb7e1fd181b760d397b12c88cb356084570ee5d6b9ba8d8",
+      "productPage": "https://www.robe.cz/spiider"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/c09478929637abb1b28c2a78c51a3026cdf855b9?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "cc8782ba0f1dff1334a51f30576670b8ab52a6868e31d1df028eb7085f280388",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T3 PC"
+        }
+      ],
+      "sourceSha256": "f9d678038d10ee47b785b688b4ccb5a7b3da5c089dd006a723b32814a9220f62",
+      "productPage": "https://www.robe.cz/t3-pc"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/c11715a8c5018f47ca121bceef40a3e407073464?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "b13f87f717a25ad3d2b0d421cb412a6aafb4069939faf9b14b88e3b20290a5d4",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Esprite FS"
+        }
+      ],
+      "sourceSha256": "37c5f772bec1e2140805f30ff0ce7e468948b0a7a8ad7799c6a3afe9831f9b87",
+      "productPage": "https://www.robe.cz/esprite-fs"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/c7c704a1877c923c5e7238a426456968873ceaa1?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "1c6d28faf049000884c57137c57e84efe610f935fc519eeba412de8fb6132e75",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Footsie1 MC"
+        }
+      ],
+      "sourceSha256": "31b7a18c3b87be7e863cd9439407688f7787ff4e0caf2a192adc4c3dd47a50a8",
+      "productPage": "https://www.robe.cz/footsie1-mc"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/d017cced42e33d41104c891055714cc77a84a0be?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "012dde4e53a47b1a2947555ade5ade936be7db4bdeb8de25108b1420dae6b6a5",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "BMFL Spot"
+        }
+      ],
+      "sourceSha256": "2caea58a8eb0a12503e64b4482c5c15fbf281b37ce0c77b0629f9b54bdcd85cf",
+      "productPage": "https://www.robe.cz/bmfl-spot"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/d4461d4132761f8bbc9c36bccbf9689594769daf?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "0981997eded7671bfc88933aa941a2a46da78928f2a087075eaedb59b097a691",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Forte Fresnel"
+        }
+      ],
+      "sourceSha256": "fbd9b8e3fe41dc39c1c8a11b0ecaa001bf2c30c6c18eef7fc5ff8ebf43cc7312",
+      "productPage": "https://www.robe.cz/forte-fresnel"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/d56a23f466663b9b3f5bc463e26b15b0550f1c8f?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "28785b9f66b4a3289dd0dd0a8de958b6ed065b105d46bcbe121698c97270095f",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T1 Profile FS"
+        }
+      ],
+      "sourceSha256": "6258fae9d2dc72838ded62a791b1fecc91d8e60aaaa6e7483d70335afec8d027",
+      "productPage": "https://www.robe.cz/t1-profile-fs"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/defe8a276d1ea3e34fa523eb0eb757c74622c585?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "ab84dce4732c697c37d3e0eaba9c99f6fe34211cfe25bfec9550335d32624689",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "pixelPATT"
+        }
+      ],
+      "productPage": "https://www.robe.cz/pixelpatt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/e19bf75db5854a2cdaa057c47de0c3c3d0f3f05e?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "91b04da16cbaa3c514f00bc8ed0697009e971e254685534cb2016da72f092cde",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Forte PC"
+        }
+      ],
+      "sourceSha256": "103a1624e6e327ef73afc173059651ab83412ae8cb065bcdddcd30f655204782",
+      "productPage": "https://www.robe.cz/forte-pc"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/ec77e7dab0135ca2a1b713a1469ce147c33843c2?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "b1c45797671ba7ec6433d74a6b8ea87f24a5973b814ce324f68a7c73654d22df",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Esprite Fresnel"
+        }
+      ],
+      "sourceSha256": "88826966ac9ed67610203d4509bb5c5ba4e5615e19713cc08fc2cb79e77f5013",
+      "productPage": "https://www.robe.cz/esprite-fresnel"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/f0a304eef1d71e367c6681416a6cc3338a51e305?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "dadec51693e485b114256b18262fe23b3d5af74d5a5fd2eebfaf15ba24201db5",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "T3 Profile FS"
+        }
+      ],
+      "sourceSha256": "85bce4bd04e00687e9586a15d7b6d11eaa50bfbe824278e3b9524d2b00b0abc6",
+      "productPage": "https://www.robe.cz/t3-profile-fs"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2024/01/STRIKE-ARRAY-1-FRAME-FRONT-FEAT.png": {
       "fixtures": [
         {
           "manufacturer": "Chauvet",
-          "fixture": "COLORado PXL Curve 5"
+          "fixture": "STRIKE Array 1"
         }
       ],
-      "sourceSha256": "f5a56c775c9840ca1af221543d9feff9a7257a760df1dca9978e14b86abbbb89",
-      "productPage": "https://chauvetprofessional.com/product/colorado-pxl-curve-5/"
+      "productPage": "https://chauvetprofessional.com/product/strike-array-1/"
     },
     "https://chauvetprofessional.com/wp-content/uploads/2025/10/COLOR-STRIKE-M-FRONT-FEAT.png": {
       "sha256": "767ff944f2adc372be3b830913baf926bd94a988e7412a6d5bb03a9f1d2e6248",
@@ -6480,6 +6168,17 @@
       ],
       "sourceSha256": "e333e2529c8f9ab07d2dddb1ad40f7c4b413e110e6010ab6041632a0f53b2828",
       "productPage": "https://chauvetprofessional.com/product/color-strike-m/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/COLORADO-PXL-CURVE-12-FRONT-FEAT.png": {
+      "sha256": "45bd183c021d570d426dc643456ccd73a172db71016e29d576344310f9b2b7fc",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "COLORado PXL Curve 12"
+        }
+      ],
+      "sourceSha256": "40e0e00934136b23d8334d1a5f57208d11fc4cdfca445ba73c7669afa9493d2b",
+      "productPage": "https://chauvetprofessional.com/product/colorado-pxl-curve-12/"
     },
     "https://chauvetprofessional.com/wp-content/uploads/2025/10/MAVERICK-STORM-1-BEAM-FRONT-FEAT.png": {
       "sha256": "eab4a1ad5f8bb6caf11a534902a97842db5da36c3426b8b4c36654d15b191c56",
@@ -6591,14 +6290,16 @@
       "sourceSha256": "76411b9aa51eddf662dc5a0a227e7cb0a4eed65cb8a161a130616a99e5f82789",
       "productPage": "https://chauvetprofessional.com/product/rogue-outcast-1-beamwash/"
     },
-    "https://chauvetprofessional.com/wp-content/uploads/2024/01/STRIKE-ARRAY-1-FRAME-FRONT-FEAT.png": {
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-2-FRONT-FEAT.png": {
+      "sha256": "f13da5dbae47e0e65206f00c02e0daef06718167699589e618af3f429b73f92a",
       "fixtures": [
         {
           "manufacturer": "Chauvet",
-          "fixture": "STRIKE Array 1"
+          "fixture": "Strike Array 2"
         }
       ],
-      "productPage": "https://chauvetprofessional.com/product/strike-array-1/"
+      "sourceSha256": "609d1061b7688834457c5176628a0e1b0298fba7a07ae2ab8c6d0cce74cbca2c",
+      "productPage": "https://chauvetprofessional.com/product/strike-array-2/"
     },
     "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-2C-FRONT-FEAT.png": {
       "sha256": "45ac540cc4144374fc70cc9ee3f8b473d4bf2a4595abd45f90980d6df878b00b",
@@ -6610,6 +6311,17 @@
       ],
       "sourceSha256": "1dab4a72086a5f9093f407a4d5b003a838fec850af0faf8bcaa52aeeb8e4853f",
       "productPage": "https://chauvetprofessional.com/product/strike-array-2c/"
+    },
+    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-4-FRONT-FEAT-1024x1024.png": {
+      "sha256": "14dac47eb548028a147b17ffb51029de9985f4b1f9978f835ca87b4e4d9339b2",
+      "fixtures": [
+        {
+          "manufacturer": "Chauvet",
+          "fixture": "Strike Array 4"
+        }
+      ],
+      "sourceSha256": "9685d44b0e9cf824f214720a9dfc11ae4b7be3e4a11144a0227bed3884dbb15a",
+      "productPage": "https://chauvetprofessional.com/product/strike-array-4/"
     },
     "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-4C-FRONT-FEAT-1024x1024.png": {
       "sha256": "e429595928422a8a797a463cae89d8638a41ba70202e38659fb933d49e9ff691",
@@ -6655,27 +6367,678 @@
       "sourceSha256": "ebbbf920f1c91302f66ee1e0f65a76f52742bdd47d07cdaa4404badfaf5d6b05",
       "productPage": "https://chauvetprofessional.com/product/strike-saber-10/"
     },
-    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-2-FRONT-FEAT.png": {
-      "sha256": "f13da5dbae47e0e65206f00c02e0daef06718167699589e618af3f429b73f92a",
+    "https://chauvetprofessional.com/wp-content/uploads/2026/04/COLORADO-PXL-CURVE-5-FRONT-FEAT.png": {
+      "sha256": "983da23fee87d816d2c2f49b8505609a2b4797fff7c514a57a8381f1dd1dc43c",
       "fixtures": [
         {
           "manufacturer": "Chauvet",
-          "fixture": "Strike Array 2"
+          "fixture": "COLORado PXL Curve 5"
         }
       ],
-      "sourceSha256": "609d1061b7688834457c5176628a0e1b0298fba7a07ae2ab8c6d0cce74cbca2c",
-      "productPage": "https://chauvetprofessional.com/product/strike-array-2/"
+      "sourceSha256": "f5a56c775c9840ca1af221543d9feff9a7257a760df1dca9978e14b86abbbb89",
+      "productPage": "https://chauvetprofessional.com/product/colorado-pxl-curve-5/"
     },
-    "https://chauvetprofessional.com/wp-content/uploads/2025/10/STRIKE-ARRAY-4-FRONT-FEAT-1024x1024.png": {
-      "sha256": "14dac47eb548028a147b17ffb51029de9985f4b1f9978f835ca87b4e4d9339b2",
+    "https://chroma-q.com/media/cache/app_square/0c/d7/535a638444eb4cad71c251574510.jpeg": {
+      "sha256": "f708cf3e3c4518783536efac5ba1d902da1c52f1d35f3e12d0ffab544504ed2e",
       "fixtures": [
         {
-          "manufacturer": "Chauvet",
-          "fixture": "Strike Array 4"
+          "manufacturer": "Chroma-Q",
+          "fixture": "Color Force II 72 Plus"
         }
       ],
-      "sourceSha256": "9685d44b0e9cf824f214720a9dfc11ae4b7be3e4a11144a0227bed3884dbb15a",
-      "productPage": "https://chauvetprofessional.com/product/strike-array-4/"
+      "productPage": "https://chroma-q.com/products/color-force-ii-plus-72"
+    },
+    "https://chroma-q.com/media/cache/app_square/0c/fa/5b0d38785df5fa29ce96041f16c2.jpeg": {
+      "fixtures": [
+        {
+          "manufacturer": "Chroma-Q",
+          "fixture": "Color Force 3 72"
+        }
+      ],
+      "productPage": "https://chroma-q.com/products/color-force-3-72"
+    },
+    "https://chroma-q.com/media/cache/app_square/15/5b/0fa39545f0d3241a81dd00a7a0d7.jpeg": {
+      "sha256": "b43ab8a9ed6ce868334b4b1dcf5fac8c32d2c4751a69f08a21edb01f8020614b",
+      "sourceSha256": "bf72bc98451c524edc696aefab6b6eb6fdbbe15e572611445557649ebc6b73b2",
+      "fixtures": [
+        {
+          "manufacturer": "Chroma-Q",
+          "fixture": "Color Force II 48 Plus"
+        }
+      ],
+      "productPage": "https://chroma-q.com/products/color-force-ii-plus-48"
+    },
+    "https://chroma-q.com/media/cache/app_square/2b/c1/56d0127b695bff061373238a6b14.jpeg": {
+      "fixtures": [
+        {
+          "manufacturer": "Chroma-Q",
+          "fixture": "Color Force 3 12"
+        }
+      ],
+      "productPage": "https://chroma-q.com/products/color-force-3-12"
+    },
+    "https://chroma-q.com/media/cache/app_square/44/1f/29d9ca63b776ca8acc5552b823b7.jpeg": {
+      "sha256": "86d78ca852aadc19ec541c53ea92c802952e300781abdf08f1d77bda47a00856",
+      "sourceSha256": "136794f46bd0f8971cc76b7a9aadcf4e6a5306c5302f02c67507e00b53712771",
+      "fixtures": [
+        {
+          "manufacturer": "Chroma-Q",
+          "fixture": "Color Force II 12 Plus"
+        }
+      ],
+      "productPage": "https://chroma-q.com/products/color-force-ii-plus-12"
+    },
+    "https://chroma-q.com/media/cache/app_square/c8/3c/71ddc07fc20de619e3e8ff171598.jpeg": {
+      "sha256": "f68d752c7a9bbb79888533cf9c36434e436d83a8f828f58e414c82233a66459a",
+      "sourceSha256": "00218b31a1014b56714318158f68cf0411d4c425d7d1f3572e43a2d5706d7d15",
+      "fixtures": [
+        {
+          "manufacturer": "Chroma-Q",
+          "fixture": "Color Force II 48"
+        }
+      ],
+      "productPage": "https://chroma-q.com/en_US/products/color-force-ii-48"
+    },
+    "https://en.acmelighting.com/upload/image/20241015/0c8aba50ae992afd3242ac53393f823b.png": {
+      "sha256": "d9b53fbde0693ef17b3364be6b4c0834126b81ffc397f1bd30283f86752a100f",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Gemini"
+        }
+      ],
+      "sourceSha256": "676fb6099f8353b26df1653e13a608d70c12adddda13f2e8f66188787415fbed",
+      "productPage": "https://en.acmelighting.com/item/GEMINI"
+    },
+    "https://en.acmelighting.com/upload/image/20241015/f1041e4be675e940563e5ebfc548816c.png": {
+      "sha256": "e431b32699499574413f1766ec7feaf4de895c94865719fa892c0e97003bf60d",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Pulsar S2"
+        }
+      ],
+      "sourceSha256": "7f38c7de382edcc323084ecba301abc614f80525ce611fe65ab2a68a7367e55e",
+      "productPage": "https://en.acmelighting.com/item/PULSAR-S2"
+    },
+    "https://en.acmelighting.com/upload/image/20241029/21d638e0296291522c00f9daed16c29d.png": {
+      "sha256": "1d2a17f922f8ece9b985c8a938d94412f66c9c4011096738f2fcf7cf3272372d",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Lyra Bw"
+        }
+      ],
+      "sourceSha256": "3fa716db01299c19d8ec990006414c642d9816d72e379d0547a998678b313ccc",
+      "productPage": "https://en.acmelighting.com/item/LYRA-BW"
+    },
+    "https://en.acmelighting.com/upload/image/20241111/4dfef46fb98c608854525755883d28fd.png": {
+      "sha256": "9b32a1ead2996d89200a1011dd3abb375b0945e8a63fc8c66ee8737d3deda6f9",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Super Dotline"
+        }
+      ],
+      "sourceSha256": "464cd64abec594949df8d407b1b072b064d35f17b326f073da388e612db67c98",
+      "productPage": "https://en.acmelighting.com/item/SUPER-DOTLINE"
+    },
+    "https://en.acmelighting.com/upload/image/20241115/d3b5c522302c271b5341d0bb12630ee9.png": {
+      "sha256": "0a8e520c36fad66b90f40b404b657133ed49bb8d08f5fc24432c9d19aa5328f6",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Blinder Line 10 Ip"
+        }
+      ],
+      "sourceSha256": "6fb9e2b9fcbf5f50333045b05eba5749422c62b4afa162aaac4c9e6943760244",
+      "productPage": "https://en.acmelighting.com/item/BLINDER-LINE-10-IP"
+    },
+    "https://en.acmelighting.com/upload/image/20250109/58a97bcd0887b0f8a255e37c19eba9cc.png": {
+      "sha256": "2e0f0c4a339d623d6e5531e59721db07515cffe4458be2508b0ad125762e4661",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Lyra"
+        }
+      ],
+      "sourceSha256": "65cb01d40e0bf77546ce1f895d53ee75d8c0c9bd391e1e2e68ab2b37183c5385",
+      "productPage": "https://en.acmelighting.com/item/LYRA"
+    },
+    "https://en.acmelighting.com/upload/image/20250109/e321b05837df17aa4aebd92241fcaaa8.png": {
+      "sha256": "5465d2f07d775323ff18b36de10c4e678abe6f70bf530ac43bf0a313295a366e",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Tv Light Panel 3000"
+        }
+      ],
+      "sourceSha256": "e343939b5bb518d61b72e49e205dceb309be79433a0ec8ab68bd5ee954a30a51",
+      "productPage": "https://en.acmelighting.com/item/TV-LIGHT-PANEL-3000"
+    },
+    "https://en.acmelighting.com/upload/image/20250226/86c534cc35f7551fd231d49b777da246.png": {
+      "sha256": "e84838eec730b66b6ba2b39c830aa35a145f333c769674fa0f578ba6a5195ec0",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Tornado"
+        }
+      ],
+      "sourceSha256": "1ffb8999f2a7dadd017d99ca694b012c80eaf1d6862a1eb286f33fcf880fa2ce",
+      "productPage": "https://en.acmelighting.com/item/TORNADO"
+    },
+    "https://en.acmelighting.com/upload/image/20250403/4c72ecbb55309dcfb6a6e40460e9e477.png": {
+      "sha256": "7e9e433312f0a9e373867ec1bf82d450ca6eff026c72cecb695f400225d0ce30",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Blinder Line 5 Ip"
+        }
+      ],
+      "sourceSha256": "e8943e7ffce0acd363cd0f22f1c211b5b8363b8ac2c6a76f8e4e48f173ead933",
+      "productPage": "https://en.acmelighting.com/item/BLINDER-LINE-5-IP"
+    },
+    "https://en.acmelighting.com/upload/image/20250428/6ab4bce2b82881f68f17c56602652226.png": {
+      "sha256": "f2d0738a766dafe7628a320bdc4720f828a1035d6e6a7e775f0ef846a3f3a750",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Pixel Line Ip 500"
+        }
+      ],
+      "sourceSha256": "8eb3e6399582bca630b7dcfb9996c8e5dd84321cc10bf18ebb874017db369dfb",
+      "productPage": "https://en.acmelighting.com/item/PIXEL-LINE-IP-500"
+    },
+    "https://en.acmelighting.com/upload/image/20250428/ce70f60843ab425dd6d50b853542b3f7.png": {
+      "sha256": "6a67386f4bb7c4d6e81535cf1e459c642cf3e003fca814ad3868490ecdc9bb7d",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Pixel Line Ip"
+        }
+      ],
+      "sourceSha256": "5066fe98cd8ca5f6bb5c0b05dd6530876de3298045035931f7a85990f1c2b27a",
+      "productPage": "https://en.acmelighting.com/item/PIXEL-LINE-IP"
+    },
+    "https://en.acmelighting.com/upload/image/20250708/5549e5aafe47fa8f090b8cb00136622f.png": {
+      "sha256": "29cc29df52de47e284247702d341bf1945a3f57c59a2285bc674996e60e3e473",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Lineforce 10 Ip"
+        }
+      ],
+      "sourceSha256": "ffc7f2d0dfb92959cbe6275d0effeeb77e559baed01e48b9b51a320b5c2033a1",
+      "productPage": "https://en.acmelighting.com/item/LINEFORCE-10-IP"
+    },
+    "https://en.acmelighting.com/upload/image/20251024/c56fc59d6f84eed876b147b9ec5bcafd.png": {
+      "sha256": "facf05ddfd4701322c0d51e7b634fabe8315ac5f3182c07f2ed3b4347d8013d4",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Lineforce 5 Ip"
+        }
+      ],
+      "sourceSha256": "e411d2acf93235ea88e6b61058085a18fc427f11cb74436a9449cca1fcc42df5",
+      "productPage": "https://en.acmelighting.com/item/LINEFORCE-5-IP"
+    },
+    "https://en.acmelighting.com/upload/image/20251025/d1aaff4ef5fc612be5885f0e567a70d1.png": {
+      "sha256": "50d4aa922af8656b0b53d0ccdda91ad1948b8117e34c492af2a682ccf949ca21",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Hueline 16 Ip"
+        }
+      ],
+      "sourceSha256": "057045f6f1ef5e294b3e9d2f7370f7b8dcd72a4cb3dddfadb70570a7c19ffaca",
+      "productPage": "https://en.acmelighting.com/item/HUELINE-16-IP"
+    },
+    "https://en.acmelighting.com/upload/image/20251118/91b51345416e32db09dda04eacac3e9a.png": {
+      "sha256": "431f5e2082f289dabc77d9dcf9cea473d31546bde744fad34efbfce0be56a533",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Cyclone"
+        }
+      ],
+      "sourceSha256": "d19f897b6b963688c5f4e3cfb65a315780155a4b956ef98af13c494450b3a106",
+      "productPage": "https://en.acmelighting.com/item/CYCLONE"
+    },
+    "https://en.acmelighting.com/upload/image/20251205/820b814bd31674cde3b923daf26e1479.png": {
+      "sha256": "59db45263c69429ffdc19795737f27d187873f32bd66b151c5d50bef2ee66edf",
+      "fixtures": [
+        {
+          "manufacturer": "ACME",
+          "fixture": "Pulsar Plus S2"
+        }
+      ],
+      "sourceSha256": "99383a5c62887c0ce592fbfe24e451ba86e2376fcffa7efaa6b1ebd4e86e61ab",
+      "productPage": "https://en.acmelighting.com/item/PULSAR-PLUS-S2"
+    },
+    "https://portmanlights.com/wp-content/uploads/2024/10/s-tribe-MAIN.png": {
+      "sha256": "e776a9af1dd5b531cccc1902172429c3cd2182d3a0b4831a9fab71ea174a32ee",
+      "fixtures": [
+        {
+          "manufacturer": "Portman",
+          "fixture": "S-TRIBE"
+        }
+      ],
+      "sourceSha256": "38acf6f5d295d80470afc91f8690e969a0dec1c4bb60c7a28bfee9ccacf7b17a",
+      "productPage": "https://portmanlights.com/luminaires/s-tribe/"
+    },
+    "https://roxxlight.com/wp-content/uploads/2022/03/Cluster-s2-800x800-1.png": {
+      "sha256": "1e54e56220232e9150a2cfd7455099c8ec769d3008b7b50e6332081ee9f59b05",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Cluster S2"
+        }
+      ],
+      "sourceSha256": "19e6d1bb119b40b1ec359d6ffa87dab1e8c064876a0b76632930c1ad9d56706f",
+      "productPage": "https://roxxlight.com/cluster-s2/"
+    },
+    "https://roxxlight.com/wp-content/uploads/2022/03/ROXX-CLUSTER-S1-anavigation.png": {
+      "sha256": "9aca9fc8a2e35652cb65f2616524d01b83ed3cdbde9e6e440c347b670af1303b",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Cluster S1"
+        }
+      ],
+      "sourceSha256": "e95593474681fa0d7560d7829c00059fa10e6c072e54d458fe155ecb1a65b423",
+      "productPage": "https://roxxlight.com/cluster-s1/"
+    },
+    "https://smoke-factory.de/wp/wp-content/uploads/2026/03/Captain-D.-I.png": {
+      "sha256": "1bf13d2acd1aca1e5fae887511c432c44b08bebce29c8a455108b7b561676781",
+      "fixtures": [
+        {
+          "manufacturer": "Smoke Factory",
+          "fixture": "Captain D"
+        }
+      ],
+      "sourceSha256": "cfe31d6b396b51d4be07d2c5a64ae33345dd9890a4f94ba5e34d8ad163c291bb",
+      "productPage": "https://smoke-factory.de/produkt/captain-d/"
+    },
+    "https://ultratecfx.com/wp-content/uploads/2021/10/Versa-Fan-1100-x-1100-150x150.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "Ultratec",
+          "fixture": "Versa Fan"
+        }
+      ],
+      "productPage": "https://ultratecfx.com/atmospherics/products-catalog/versa-fan/"
+    },
+    "https://www.ayrton.eu/wp-content/uploads/2023/04/RivaleProfile-4.png": {
+      "sha256": "b290a86dd6ccfc8d619c2cccc5e02fc9e30e7411a0788740a59d19ef5cc83084",
+      "fixtures": [
+        {
+          "manufacturer": "Ayrton",
+          "fixture": "Rivale Profile"
+        }
+      ],
+      "sourceSha256": "0440904e8938bbe3da07ea8f8297d64e000d4fa425d0d9ed5cdc752bd491b3ba",
+      "productPage": "https://www.ayrton.eu/produit/rivale-profile/"
+    },
+    "https://www.ayrton.eu/wp-content/uploads/2026/06/RawBeam350-1.png": {
+      "sha256": "e3befdcd76e951b641afbdb08e71558c5c78306cb465ad598d7e19d96a7acf59",
+      "fixtures": [
+        {
+          "manufacturer": "Ayrton",
+          "fixture": "RawBeam 350"
+        }
+      ],
+      "sourceSha256": "7143fd248828b5b0de90f6a82e279121bdac92c11440739b498977bb1e74093e",
+      "productPage": "https://www.ayrton.eu/produit/rawbeam-350/"
+    },
+    "https://www.chroma-q.com/media/cache/app_square/6c/f1/48ffa12a6e08ccc53ff54e1e8527.jpeg": {
+      "sha256": "09add18b95a2363a5dab43b50a8d5c1363b08e7d848a36b8163c535b6228c492",
+      "sourceSha256": "585c2010266cac93c114ffab093209ef666f5fad9c2e5f91209b2d4f34686047",
+      "fixtures": [
+        {
+          "manufacturer": "Chroma-Q",
+          "fixture": "Color Force II 12"
+        }
+      ],
+      "productPage": "https://www.chroma-q.com/products/color-force-ii-12"
+    },
+    "https://www.chroma-q.com/media/cache/app_square/93/42/f714d694af3a52435470b1c574e5.jpeg": {
+      "sha256": "cd412e762c1f4df849887f8f5db852c62e7eecc650d1473d31beb0b9877037ae",
+      "fixtures": [
+        {
+          "manufacturer": "Chroma-Q",
+          "fixture": "Color Force II 72"
+        }
+      ],
+      "productPage": "https://www.chroma-q.com/products/color-force-ii-72"
+    },
+    "https://www.chroma-q.com/media/cache/app_square/cc/c5/ed9ba9d1c54645d1ed0921fa7de3.jpeg": {
+      "fixtures": [
+        {
+          "manufacturer": "Chroma-Q",
+          "fixture": "Color Force 3 48"
+        }
+      ],
+      "productPage": "https://www.chroma-q.com/products/color-force-3-48"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_Arolla_Profile_HP.jpg": {
+      "sha256": "00741967a82fd132f368b521e8a8f1a4d9824977e15282410215fc4d76da6af1",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Arolla Profile HP"
+        }
+      ],
+      "sourceSha256": "3aacb631f69598e525cf09a788f1d1d665d1d9a07d0da8826148b396ada62988",
+      "productPage": "https://www.claypaky.it/products/arolla-profile-hp/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_Arolla_Profile_MP.jpg": {
+      "sha256": "00741967a82fd132f368b521e8a8f1a4d9824977e15282410215fc4d76da6af1",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Arolla Profile MP"
+        }
+      ],
+      "sourceSha256": "3aacb631f69598e525cf09a788f1d1d665d1d9a07d0da8826148b396ada62988",
+      "productPage": "https://www.claypaky.it/products/arolla-profile-mp/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_Arolla_Spot_MP.jpg": {
+      "sha256": "8ac9370a22948665c65a35b98f8c7c377a2c77f281db4136c9df70385deaa002",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Arolla Spot MP"
+        }
+      ],
+      "sourceSha256": "97d891d0c59f44f00c7aa665489a9ba48953c365c74601095dab618b3f240f02",
+      "productPage": "https://www.claypaky.it/products/arolla-spot-mp/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_HY_B-EYE_K15.jpg": {
+      "sha256": "90a73e114669dce1627a56986bef75bffa6a330899d5cbba4661956e82ca59eb",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "HY B-Eye K15"
+        }
+      ],
+      "sourceSha256": "eb7a916f5dcf30eba2d3d1b2340fc3bf65f6228811974a9c2fcd0b927594b50e",
+      "productPage": "https://www.claypaky.it/products/hy-b-eye-k15/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_Midi-B.jpg": {
+      "sha256": "3abf5ce1eff429c33098b04073c3607375ab91fdd23e6128971c2b616cfccd86",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Midi-B"
+        }
+      ],
+      "sourceSha256": "b3011e61c1dfc9a5978bc3d07bd6976409bf22a2f2f6b372219ccb630065de89",
+      "productPage": "https://www.claypaky.it/products/midib/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_Mini-B.jpg": {
+      "sha256": "338b9b619a03e00f0bdff4c8256c9ee95398ff14823b034e36888ea36c6b701f",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Mini-B"
+        }
+      ],
+      "sourceSha256": "f3398f58b6a2fa9610eaf5de7e4a803c2c729c42a24d6153d1c1c15a79243391",
+      "productPage": "https://www.claypaky.it/products/mini-b/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_SharpyPlus.jpg": {
+      "sha256": "dde8d610ebf671bf59bedd9f0181981eaca2df83b20b9b5964a225f29384b78e",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Sharpy Plus"
+        }
+      ],
+      "sourceSha256": "81eb2ea406d232b8247efdc70437899617b4d83e19e5ab9efa815b3216c3f52f",
+      "productPage": "https://www.claypaky.it/products/sharpy-plus/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_SharpyXFrame.jpg": {
+      "sha256": "e658a5f34ce2d61ad3654cd1a4a33ae57a7e8c74a6cb8f0a2743ef4f309bff7b",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Sharpy X Frame"
+        }
+      ],
+      "sourceSha256": "3f6215f131c48d9b5ee0a624f4279214e5567fc2d4cd382323298698801167ee",
+      "productPage": "https://www.claypaky.it/products/sharpy-xframe/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_VoleroWave.jpg": {
+      "sha256": "308332ad78ddbb2384dc36fc19aa935d5dded2b8cb86902d968c8e7e68ebcf21",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Volero Wave"
+        }
+      ],
+      "sourceSha256": "a1a17c81037317baa787983a4fef906b9612d809bee64ced234f334723b18ce0",
+      "productPage": "https://www.claypaky.it/products/volero-wave/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/03/Claypaky_TamboraGlare_featured.jpg": {
+      "sha256": "2efdf31d7083dd753b68b669b0c6411597136bfabb1f2006d269590212c61f40",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Tambora Glare"
+        }
+      ],
+      "sourceSha256": "ae5fb762c2294cbbacfc635a4b84ecb61433c95d396ace9c51952c4a95eb1842",
+      "productPage": "https://www.claypaky.it/products/tambora-glare/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/06/Claypaky_ArollaAqua_WashHC.jpg": {
+      "sha256": "7b459467579ccdcf48d91657960af9ea405afc91449ea87beaf6af14d88bc215",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Arolla Aqua Wash HC"
+        }
+      ],
+      "sourceSha256": "ab93ed3cdf319c6e02218e25d068c79d84d312947ad370eb747402490e12d4b6",
+      "productPage": "https://www.claypaky.it/products/arolla-aqua-wash-hc/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/06/Claypaky_HyBeyeK15aqua_featured.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "HY B-Eye K15 Aqua"
+        }
+      ],
+      "productPage": "https://www.claypaky.it/products/hy-b-eye-k15-aqua/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/06/Claypaky_Skylos.jpg": {
+      "sha256": "2199b9f205af2a3570c8cff0ad222905a8573ea0f0f9ae60a288a4b76ffef97a",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Skylos"
+        }
+      ],
+      "sourceSha256": "8d692978e3a3f993e513a4815a9d30b1f307181c0868975bcc10698cd628e8ac",
+      "productPage": "https://www.claypaky.it/products/skylos/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/06/Claypaky_UltimoHybrid.jpg": {
+      "sha256": "3b0cd41e025eb045af137333dbbb9e4329f38f997eed0c3bef873bd58d49663a",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Ultimo Hybrid"
+        }
+      ],
+      "sourceSha256": "80eb007479691d5ceb472cee8a697c5ed911dfc645b74a74f6dd6ecbc58719ed",
+      "productPage": "https://www.claypaky.it/products/ultimo-hybrid/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/06/Claypaky_VoleroCube_featured.jpg": {
+      "sha256": "dd81d1b4e013dcc5756dc676ee7fcf8ba28f6afa681e80e7547d4830db9d0908",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Volero Cube"
+        }
+      ],
+      "sourceSha256": "d6747a994de6887b4d1ac1c17e8a6c60d2c1379f476cc52b03b7e7443065e7e9",
+      "productPage": "https://www.claypaky.it/products/volero-cube/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/06/Claypaky_VoleroTwins_featured.jpg": {
+      "sha256": "2ea11bffc65b1678941add062c0e9606e8a697b8c7c1a80d2afe6a3afebfdde0",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Volero Twins"
+        }
+      ],
+      "sourceSha256": "81fed0d26df3c1dbbfd44855658bab09f714e5c808ddca16454fad86875ab2ea",
+      "productPage": "https://www.claypaky.it/products/volero-twins/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/09/Claypaky_ArollaAqua_HP.jpg": {
+      "sha256": "c8b7dc0dd901131c7bde9c9a77eba0d25715ea478669386e946a0058d1509fe2",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Arolla Aqua HP"
+        }
+      ],
+      "sourceSha256": "e484b91c55cdcc8355e66dea47d69f69e603eb52220df99edda41b69e9c349bc",
+      "productPage": "https://www.claypaky.it/products/arolla-aqua-hp/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/11/Claypaky_ArollaAqua_M-LT_featured.jpg": {
+      "sha256": "abcb0f767de668ccbf3d35794cd1d3c9df339110abdb2d06c648cd330eaebb38",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Arolla Aqua M-LT"
+        }
+      ],
+      "sourceSha256": "a88bc97d04e8e5097ae73b61ae9b6d7390de2a93acf07b5e1ffa479775fe4541",
+      "productPage": "https://www.claypaky.it/products/arolla-aqua-m-lt/"
+    },
+    "https://www.claypaky.it/wp-content/uploads/2025/11/Claypaky_ArollaAqua_S-LT_featured.jpg": {
+      "sha256": "bf1dde7b516331d6609e80002f6d25adc085361b0bdc60f67af41074c3b0d13b",
+      "fixtures": [
+        {
+          "manufacturer": "Clay Paky",
+          "fixture": "Arolla Aqua S-LT"
+        }
+      ],
+      "sourceSha256": "58d170665442d3146bb16316170175ca109bbb2d4e95baf1f87737b502cf9493",
+      "productPage": "https://www.claypaky.it/products/arolla-aqua-s-lt/"
+    },
+    "https://www.elationlighting.com/cdn/shop/files/0ea997c7ae17ae4eee7abd28308d2b0507ce2b45_limeLight_Par_S_Angle_Red___Green.png?v=1776815155&width=1200": {
+      "sha256": "9c9a7cceaa1f69e4d1f09bd31b66d7a032692929ad1fc0d04137fb1a0924e75e",
+      "fixtures": [
+        {
+          "manufacturer": "Elation",
+          "fixture": "LIMELIGHT PAR S"
+        }
+      ],
+      "sourceSha256": "44b128b513973f0e8651ec578ad257cdf8fc74cb2bda94ef2f430dbfe9898cae",
+      "productPage": "https://www.elationlighting.com/products/limelight-par-s"
+    },
+    "https://www.elationlighting.com/cdn/shop/files/9841a06f3eb6c8831750a717d17fd86e647a6e6d_Pulse_Panel_FX_Right_RED.png?v=1776814737&width=1200": {
+      "sha256": "796f4007449ab9b7fa19caebe6a29ba241f1ca10fd1c4d39c728a34f280e9082",
+      "fixtures": [
+        {
+          "manufacturer": "Elation",
+          "fixture": "Pulse Panel"
+        }
+      ],
+      "sourceSha256": "6d10a5e74e52351bf7b1e836744baa5260e24a66154b57ac16400b033317c261",
+      "productPage": "https://www.elationlighting.com/products/pulse-panel"
+    },
+    "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Live_Events/Lighting_Fixtures/Lonestar/Lonestar_Prod_Left_Red_547x400.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Lonestar"
+        }
+      ],
+      "productPage": "https://www.etcconnect.com/lonestar/"
+    },
+    "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Live_Events/Lighting_Fixtures/Lonestar_Prime/LonestarPrime_547x400.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Lonestar Prime"
+        }
+      ],
+      "productPage": "https://www.etcconnect.com/lonestar-prime/"
+    },
+    "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Live_Events/Lighting_Fixtures/Ministar/Ministar_Prod_Cost_red_547x400.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Ministar"
+        }
+      ],
+      "productPage": "https://www.etcconnect.com/ministar/"
+    },
+    "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Live_Events/Lighting_Fixtures/Zeo/ZEO_Right_A_547x400.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Zeo"
+        }
+      ],
+      "productPage": "https://www.etcconnect.com/zeo/"
+    },
+    "https://www.vari-lite.com/b-dam/vari-lite/products/vl1600-profile/vl1600-profile-black_thumb.jpg": {
+      "sha256": "9f4566496024e3bf78ed3665b6a4c62d724984aafc9cf0c290c951b8d802bf54",
+      "fixtures": [
+        {
+          "manufacturer": "Vari-Lite",
+          "fixture": "VL1600 Profile"
+        }
+      ],
+      "sourceSha256": "59786c60554c27d1529857b99b0627ce382cf3ab072a0023ab8bf683ac8bc79e",
+      "productPage": "https://www.vari-lite.com/global/products/vl1600-profile"
+    },
+    "https://www.vari-lite.com/b-dam/vari-lite/products/vl2600-spot/vl2600-spot-thumbnail.jpg": {
+      "sha256": "21c67285f8feea71112cc93b7d0c7dafede5c08ad95d2e25f71d2cae3e37a396",
+      "fixtures": [
+        {
+          "manufacturer": "Vari-Lite",
+          "fixture": "VL2600 Spot"
+        }
+      ],
+      "sourceSha256": "d9c7917fe361513300059e299ad3a45fcbd5dee8f4fea70ab7fa76f8aed92c13",
+      "productPage": "https://www.vari-lite.com/global/products/vl2600-spot"
+    },
+    "https://www.vari-lite.com/b-dam/vari-lite/products/vl3600-profile-ip/vl3600-profile-ip_thumb.jpg": {
+      "sha256": "b3892c5f2eda2c517754d9932e2a3142462eab771318fa6564ce7931eef5dde6",
+      "fixtures": [
+        {
+          "manufacturer": "Vari-Lite",
+          "fixture": "VL3600 Profile IP"
+        }
+      ],
+      "sourceSha256": "a46708d837a050da4460e86be4835eab8f863942d92c80d0c554978f94f57dee",
+      "productPage": "https://www.vari-lite.com/global/products/vl3600-profile-ip"
+    },
+    "https://www.vari-lite.com/b-dam/vari-lite/products/vl800-eventprofile/images/VL800-EVENTPROFILE_thumbnail.jpg": {
+      "sha256": "d85d3d4dc32a70cb9e99e30417e2ea09364b6a3e0ac537b18e5b87955ddf05fc",
+      "fixtures": [
+        {
+          "manufacturer": "Vari-Lite",
+          "fixture": "VL800 EventProfile"
+        }
+      ],
+      "sourceSha256": "b0037ce47f6edf7edf737118d623f5db5e6408c6f683adc038cf4c31f45a8cc8",
+      "productPage": "https://www.vari-lite.com/global/products/vl800-eventprofile"
+    },
+    "https://www.vari-lite.com/b-dam/vari-lite/products/vl800-eventwash/images/VL800-EVENTWASH_thumbnail.jpg": {
+      "sha256": "7c8b03545ab65144ae5615ad03f81aaad773e904c5dc22559456aa4e1deea9b2",
+      "fixtures": [
+        {
+          "manufacturer": "Vari-Lite",
+          "fixture": "VL800 Eventwash"
+        }
+      ],
+      "sourceSha256": "5544af2dd453197b89eff22889adcb1da7a847c6bb2a2de9c1333ca4bfabc240",
+      "productPage": "https://www.vari-lite.com/global/products/vl800-eventwash"
     }
   }
 }
