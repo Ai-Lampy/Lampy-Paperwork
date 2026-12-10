@@ -9,15 +9,25 @@ console.log('PASS: snapshot privacy allowlist, IDs, required note identity, high
 
 // Snapshot data must preserve the owner's effective parameters and each row's internal mode.
 const vm=require('node:vm'),context={LampyPatchShare:{isViewer:false},ensureProjectInfo:()=>({file:{projectName:'Show'},positions:[],projectSettings:{units:{measurement:'metric'}},fixtureNameDisplay:{patch:'full'}}),activePatchSheet:()=>({name:'Tour Patch'}),activePatchRows:()=>[{id:'a',fixture:'Fixture',mode:'Same display name',gdtfMode:'mode-a',channels:16},{id:'b',fixture:'Fixture',mode:'Same display name',gdtfMode:'mode-b',channels:16}],fixtureModeParameters:()=>12,fixturePatchViewOptions:{pdf:{}},projectLogo:()=>({}),selectedVendorLogo:()=>null,secondaryLogo:()=>({}),patchPdfControlData:()=>({}),patchPdfNoteItems:()=>[],patchPdfRevisionRows:()=>[],fixturePatchSharePdfSettings:()=>null};
-vm.createContext(context);vm.runInContext(html.match(/function fixturePatchShareSnapshot\(\)\{[^\n]+/)[0],context);
+function appFunctionSource(name){
+ const start=html.search(new RegExp('^(?:async )?function '+name+'\\s*\\(','m'));
+ assert(start>=0,'Missing app function: '+name);
+ for(let end=html.indexOf('}',start);end>=0;end=html.indexOf('}',end+1)){
+  const source=html.slice(start,end+1);
+  try{new vm.Script('('+source+')');}catch(error){if(error instanceof SyntaxError)continue;throw error;}
+  return source;
+ }
+ throw new Error('Incomplete app function: '+name);
+}
+vm.createContext(context);vm.runInContext(appFunctionSource('fixturePatchShareSnapshot'),context);
 const shared=Core.snapshot(context.fixturePatchShareSnapshot());
 assert.equal(shared.fixtures.reduce((n,row)=>n+row.parameters,0),24);
 assert.equal(shared.fixtures[0].watts,null);assert.equal(shared.fixtures[0].gdtfMode,'mode-a');assert.equal(shared.fixtures[1].gdtfMode,'mode-b');
-context.LampyPatchShare.isViewer=true;vm.runInContext(html.match(/function fixtureModeParameters\(row\)\{[^\n]+/)[0],context);
+context.LampyPatchShare.isViewer=true;vm.runInContext(appFunctionSource('fixtureModeParameters'),context);
 assert.equal(context.fixtureModeParameters(shared.fixtures[0]),12);
 assert.equal(context.fixtureModeParameters({...shared.fixtures[0],parameters:0}),0);
-vm.runInContext(html.match(/function patchGroupKey\(row\)\{[^\n]+/)[0],context);
-vm.runInContext(html.match(/function patchGroups\(\)\{[^\n]+/)[0],context);
+vm.runInContext(appFunctionSource('patchGroupKey'),context);
+vm.runInContext(appFunctionSource('patchGroups'),context);
 for(const rows of [context.activePatchRows(),shared.fixtures]){
  const sample=rows[0];
  context.visiblePatchRows=()=>[...rows,{...sample,id:'blank',gdtfMode:''}];
@@ -167,7 +177,7 @@ const pdfOwner={file:{projectName:'Test Show',version:'7',versionDate:'2026-11-2
 let pdfProject=structuredClone(pdfOwner);
 const pdfContext={ensureProjectInfo:()=>pdfProject,LampyPdfFilenames:Filenames,fixturePatchViewOptions:{pdf:{showControl:false,showSummary:false,showRevisionNotes:false,showSummaryNotes:true,showUniverseTotal:false,headerMainSize:20,headerSubSize:18}},pdfLinkedTemplateValues:()=>({}),formatDisplayDate:x=>x,escapeHtml:value=>String(value??''),escapeAttr:value=>String(value??'')};
 vm.createContext(pdfContext);
-for(const name of ['fixturePatchSharePdfSettings','pdfTemplateValues','pdfPageFooterMarkup','pdfLaterPageHeaderMarkup'])vm.runInContext(html.match(new RegExp('function '+name+'\\([^\\n]+'))[0],pdfContext);
+for(const name of ['fixturePatchSharePdfSettings','pdfTemplateValues','pdfPageFooterMarkup','pdfLaterPageHeaderMarkup'])vm.runInContext(appFunctionSource(name),pdfContext);
 vm.runInContext(html.slice(html.indexOf('function expandPdfTemplate('),html.indexOf('\nfunction ',html.indexOf('function expandPdfTemplate(')+1)),pdfContext);
 const ownerFooter=pdfContext.pdfPageFooterMarkup('Fixture Patch'),ownerHeader=pdfContext.pdfLaterPageHeaderMarkup('Fixture Patch');
 const published=Core.snapshot({fixtures:[{id:'fixture'}],pdfExport:pdfContext.fixturePatchSharePdfSettings()}).pdfExport;
@@ -199,9 +209,9 @@ console.log('PASS: original app header reused, opening dialog validates and reme
 // Fix IDs keep the requested point size even with saved overrides or narrow cells.
 {
  const scope={fixturePatchViewOptions:{tableFormats:{fixId:{fontSize:8,unit:'px'}}},patchFormatCss:x=>x,patchColumnDefaultFormat:()=>({fontSize:16,unit:'pt'}),document:{}};
- vm.createContext(scope);vm.runInContext(html.match(/function patchTableFormatCss\([^\n]+/)[0],scope);assert.equal(scope.patchTableFormatCss('fixId').fontSize,16);assert.equal(scope.patchTableFormatCss('fixId').unit,'pt');
+ vm.createContext(scope);vm.runInContext(appFunctionSource('patchTableFormatCss'),scope);assert.equal(scope.patchTableFormatCss('fixId').fontSize,16);assert.equal(scope.patchTableFormatCss('fixId').unit,'pt');
  const fields=['1','12','123','1234'].map(text=>({textContent:text,style:{},dataset:{},scrollWidth:300,clientWidth:30,closest:s=>s.includes('fixId')?{}:null}));
- vm.runInContext(html.match(/function fitPatchTableText\([\s\S]*?\n}/)[0],scope);scope.fitPatchTableText({querySelectorAll:()=>fields});assert(fields.every(f=>f.style.fontSize==='16pt'&&f.style.whiteSpace==='nowrap'));
+ vm.runInContext(appFunctionSource('fitPatchTableText'),scope);scope.fitPatchTableText({querySelectorAll:()=>fields});assert(fields.every(f=>f.style.fontSize==='16pt'&&f.style.whiteSpace==='nowrap'));
 }
 console.log('PASS: 1–4 digit Fix IDs remain 16 pt with no per-cell font fitting.');
 
