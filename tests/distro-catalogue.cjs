@@ -133,7 +133,8 @@ vm.runInContext(fs.readFileSync(path.join(root,'js/power-schematic.js'),'utf8'),
  for (const [i,type] of catalogue.distroType.entries()) {
    const model=configured(i,'Inventory check');
    sc.app.distros=[model];sc.ranges=[{d:model,idx:0,start:0,count:1}];
-   for(const group of [type.inputBreakers,...type.outputs.map(output=>output.breakers)]) {
+   assert.deepEqual(Object.keys(type.inputBreakers).sort(),[...(type.inputConnectorOptions || [type.inputConnector])].sort());
+   for(const group of [...Object.values(type.inputBreakers),...type.outputs.map(output=>output.breakers)]) {
      assert(Array.isArray(group));
      for(const spec of group) assert(Object.hasOwn(spec,'Type') && !Object.hasOwn(spec,'curve'));
    }
@@ -163,6 +164,24 @@ vm.runInContext(fs.readFileSync(path.join(root,'js/power-schematic.js'),'utf8'),
  type.inputBreakers=[{type:'RCBO',currentA:10,curve:'B'}];
  assert(draw().includes('Input — RCBO 10A B'));
  type.inputBreakers[0].Type='D';assert(draw().includes('Input — RCBO 10A D'));
+
+ const selectable=configured(2,'Selectable inputs');
+ sc.app.distros=[selectable];sc.ranges=[{d:selectable,idx:0,start:0,count:1}];
+ for(const connector of selectable.catalogue.type.inputConnectorOptions){
+   selectable.catalogue.type.inputBreakers[connector]=[];
+ }
+ const inputs=current.distroType[2].inputBreakers;
+ inputs['Power Lock 3P + N + E']=[];
+ inputs['63A 3Ph CEE Form']=[{type:'MCB',currentA:63}];
+ inputs['125A 3Ph CEE Form']=[{type:'MCCB',currentA:125},{type:'RCD',residualCurrentMa:30}];
+ const inputLines=()=>[...draw().matchAll(/<li>Input — ([^<]+)<\/li>/g)].map(m=>m[1]);
+ assert.deepEqual(inputLines(),['MCB 63A']);
+ selectable.inputConnector='125A 3Ph CEE Form';
+ assert.deepEqual(inputLines(),['MCCB 125A','RCD 30mA']);
+ selectable.inputConnector='PowerLock 3P + N + E';
+ assert.deepEqual(inputLines(),[]);
+ selectable.catalogue.type.inputBreakers['Power Lock 3P + N + E']=[{type:'Saved MCCB'}];
+ assert.deepEqual(inputLines(),['Saved MCCB']);
 
 }
 // Both panes expose only the approved configuration fields, with catalogue output actions.

@@ -89,7 +89,7 @@ const LampyFixtureNews = (() => {
     syncButton();
     if (!catalogue || baseline || loading) return;
     readReviewed();
-    loading = fetchJSONWithFallback('json/fixture-library-baseline.json')
+    loading = fetchFixtureCatalogueJSON('json/fixture-library-baseline.json')
       .then(data => { baseline = data; refresh(); })
       .catch(error => console.warn('Fixture library update comparison unavailable', error))
       .finally(() => { loading = null; });

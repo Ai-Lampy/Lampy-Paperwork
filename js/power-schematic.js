@@ -64,7 +64,12 @@ const LampyPowerSchematic = (() => {
       }
     }
 
-    add('Input', saved?.inputBreakers, current?.inputBreakers);
+    const inlet = cableKey(inputConnector(d));
+    function inputSpecs(specs) {
+      if (Array.isArray(specs)) return specs; // Older projects stored a single list for the distro.
+      return Object.entries(specs || {}).find(([connector]) => cableKey(connector) === inlet)?.[1];
+    }
+    add('Input', inputSpecs(saved?.inputBreakers), inputSpecs(current?.inputBreakers));
     for (const output of outputs) {
       const connectors = output.connectorOptions || [output.connector];
       const used = connectors.filter(name => activeConnectors.has(cableKey(name)));

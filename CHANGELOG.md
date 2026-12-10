@@ -1,3 +1,8 @@
+## V64.14 — Distro input breakers and fixture library notices
+
+- Define breaker protection separately for each distro input connector. The Power Schematic shows the selected input’s protection.
+- Load the fixture catalogue and its comparison baseline for the running release so an older offline cache cannot hide a library update.
+
 ## V64.13 — Fixture library baseline location
 
 - Load the Fixture Patch update baseline from the fixture catalogue directory.

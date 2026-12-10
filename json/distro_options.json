@@ -110,16 +110,18 @@
   "distroType": [
     {
       "name": "72 Way / 12 Socapex",
-      "inputBreakers": [
-        {
-          "type": "",
-          "quantity": null,
-          "currentA": null,
-          "Type": "",
-          "poles": "",
-          "residualCurrentMa": null
-        }
-      ],
+      "inputBreakers": {
+        "PowerLock 3P + N + E": [
+          {
+            "type": "",
+            "quantity": null,
+            "currentA": null,
+            "Type": "",
+            "poles": "",
+            "residualCurrentMa": null
+          }
+        ]
+      },
       "outputs": [
         {
           "connector": "Socapex 19-Pin",
@@ -274,16 +276,18 @@
     },
     {
       "name": "48 Way / 8 Socapex",
-      "inputBreakers": [
-        {
-          "type": "",
-          "quantity": null,
-          "currentA": null,
-          "Type": "",
-          "poles": "",
-          "residualCurrentMa": null
-        }
-      ],
+      "inputBreakers": {
+        "Power Lock 3P + N + E": [
+          {
+            "type": "",
+            "quantity": null,
+            "currentA": null,
+            "Type": "",
+            "poles": "",
+            "residualCurrentMa": null
+          }
+        ]
+      },
       "outputs": [
 		  {
 			  "connector": "Socapex 19-Pin",
@@ -411,16 +415,38 @@
     },
 	{
 		"name": "36 Way / 6 Socapex",
-		"inputBreakers": [
-		  {
-		    "type": "",
-		    "quantity": null,
-		    "currentA": null,
-		    "Type": "",
-		    "poles": "",
-		    "residualCurrentMa": null
-		  }
-		],
+		"inputBreakers": {
+			"63A 3Ph CEE Form": [
+				{
+					"type": "",
+					"quantity": null,
+					"currentA": null,
+					"Type": "",
+					"poles": "",
+					"residualCurrentMa": null
+				}
+			],
+			"125A 3Ph CEE Form": [
+				{
+					"type": "",
+					"quantity": null,
+					"currentA": null,
+					"Type": "",
+					"poles": "",
+					"residualCurrentMa": null
+				}
+			],
+			"Power Lock 3P + N + E": [
+				{
+					"type": "",
+					"quantity": null,
+					"currentA": null,
+					"Type": "",
+					"poles": "",
+					"residualCurrentMa": null
+				}
+			]
+		},
 		"outputs": [
 			{
 				"connector": "Socapex 19-Pin",
@@ -571,16 +597,38 @@
 	},
 	{
 		"name": "24 Way / 4 Socapex",
-		"inputBreakers": [
-		  {
-		    "type": "",
-		    "quantity": null,
-		    "currentA": null,
-		    "Type": "",
-		    "poles": "",
-		    "residualCurrentMa": null
-		  }
-		],
+		"inputBreakers": {
+			"63A 3Ph CEE Form": [
+				{
+					"type": "",
+					"quantity": null,
+					"currentA": null,
+					"Type": "",
+					"poles": "",
+					"residualCurrentMa": null
+				}
+			],
+			"125A 3Ph CEE Form": [
+				{
+					"type": "",
+					"quantity": null,
+					"currentA": null,
+					"Type": "",
+					"poles": "",
+					"residualCurrentMa": null
+				}
+			],
+			"Power Lock 3P + N + E": [
+				{
+					"type": "",
+					"quantity": null,
+					"currentA": null,
+					"Type": "",
+					"poles": "",
+					"residualCurrentMa": null
+				}
+			]
+		},
 		"outputs": [
 			{
 				"connector": "Socapex 19-Pin",
@@ -731,16 +779,38 @@
 	},
 	{
 		"name": "12 Way / 2 Socapex",
-		"inputBreakers": [
-		  {
-		    "type": "",
-		    "quantity": null,
-		    "currentA": null,
-		    "Type": "",
-		    "poles": "",
-		    "residualCurrentMa": null
-		  }
-		],
+		"inputBreakers": {
+			"32A 3Ph CEE Form": [
+				{
+					"type": "",
+					"quantity": null,
+					"currentA": null,
+					"Type": "",
+					"poles": "",
+					"residualCurrentMa": null
+				}
+			],
+			"63A 3Ph CEE Form": [
+				{
+					"type": "",
+					"quantity": null,
+					"currentA": null,
+					"Type": "",
+					"poles": "",
+					"residualCurrentMa": null
+				}
+			],
+			"125A 3Ph CEE Form": [
+				{
+					"type": "",
+					"quantity": null,
+					"currentA": null,
+					"Type": "",
+					"poles": "",
+					"residualCurrentMa": null
+				}
+			]
+		},
 		"outputs": [
 			{
 				"connector": "Socapex 19-Pin",

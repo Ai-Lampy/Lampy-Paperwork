@@ -31,17 +31,71 @@ function node(tag) {
     append(el){this.children.push(el);}, replaceChildren(){this.children=[];},
     setAttribute(attr, value){this.attributes[attr]=value;}};
 }
-function launch(storage) {
+function launch(storage, globals = {}) {
   const columns = [node('div'),node('div'),node('div')], button=node('button');
   const dialog={querySelectorAll:()=>columns, showModal(){this.open=true;}, close(){this.open=false;}};
   const document = {createElement:node, getElementById:id=>id==='fixtureLibraryNew'?button:dialog};
-  const context=vm.createContext({window:{addEventListener(){}},document,console,localStorage:storage,fetchJSONWithFallback:async file=>{assert.equal(file,'json/fixture-library-baseline.json');return base;}});
+  const context=vm.createContext({document,console,localStorage:storage,addEventListener(){},fetchFixtureCatalogueJSON:async file=>{assert.equal(file,'json/fixture-library-baseline.json');return base;},...globals});
+  context.window=context;
   vm.runInContext(fs.readFileSync(path.join(root,'js/fixture-library-news.js'),'utf8'),context);
-  return {api:context.window.LampyFixtureNews,button,dialog,columns};
+  return {api:context.window.LampyFixtureNews,button,dialog,columns,context};
 }
 function allText(n){return [n.textContent,...n.children.map(allText)].join(' ');}
+async function checkReleaseCatalogue(storage) {
+  const version=require('../js/app-version.json').version;
+  const manifestPath='json/fixture_library_manifest.json', makerPath='json/fixtures/ayrton.json';
+  const baselinePath='json/fixture-library-baseline.json';
+  const manifest=require('../json/fixture_library_manifest.json');
+  const assets={
+    [manifestPath]:{...manifest,manufacturers:manifest.manufacturers.filter(m=>m.name==='Ayrton')},
+    [makerPath]:require('../'+makerPath),
+    [baselinePath]:{Ayrton:baseline.Ayrton}
+  };
+  const requests=[];
+  // Reproduce an already-open session still controlled by the previous release's worker.
+  const scope='https://example.test/paperwork/', handlers={}, cache=new Map();
+  cache.set(scope+'offline-manifest.json',{sharedBase:'./',assets:Object.keys(assets).map(url=>({url}))});
+  const oldAyrton=structuredClone(assets[makerPath]);
+  oldAyrton.fixtures.find(f=>f.fixture===ayrton.fixture).modes.Extended.channels=174;
+  cache.set(scope+makerPath,oldAyrton);
+  const worker=fs.readFileSync(path.join(root,'js/sw.js'),'utf8').replace("const VERSION='"+version+"'","const VERSION='previous'");
+  vm.runInNewContext(worker,{URL,Response,self:{registration:{scope},location:new URL(scope),
+    addEventListener:(name,fn)=>{handlers[name]=fn;}},
+    caches:{open:async()=>({match:async key=>cache.has(String(key))?Response.json(cache.get(String(key))):undefined})},
+    fetch:async request=>Response.json(assets[new URL(request.url).pathname.slice('/paperwork/'.length)])});
+  async function viaWorker(file){
+    let response;
+    handlers.fetch({request:{url:new URL(file,scope).href,method:'GET',mode:'cors'},respondWith:p=>{response=p;}});
+    return (await response).json();
+  }
+  assert.equal((await viaWorker(makerPath)).fixtures.find(f=>f.fixture===ayrton.fixture).modes.Extended.channels,174);
+  const view=launch(storage,{VERSION:version,FIXTURE_PATCH_REFERENCE_URL:manifestPath,
+    fixturePatchReference:{},repositoryFixturePatchReference:{},
+    migrateProjectPatchModeNames:()=>false,refreshPatchShortNamesFromReference(){},
+    fetchJSONWithFallback:async file=>{
+      const url=new URL(file,'https://example.test/');
+      requests.push([url.pathname.slice(1),url.searchParams.get('v')]);
+      return viaWorker(file);
+    }});
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  for(const name of ['normaliseAssetPath','normalisePatchMode','normaliseFixtureModeAliases','normaliseFixtureList',
+    'normaliseFixtureManufacturerPayload','fixtureReferenceFilePath','fetchFixtureCatalogueJSON','loadSplitFixturePatchReference','loadFixturePatchReference']){
+    const start=html.search(new RegExp('^(?:async )?function '+name+'\\(','m'));
+    assert(start>=0,name);
+    const next=html.slice(start+1).search(/^(?:async )?function /m);
+    vm.runInContext(html.slice(start,start+1+next),view.context);
+  }
+  await view.context.loadFixturePatchReference();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(requests, [manifestPath,makerPath,baselinePath].map(p=>[p,version]));
+  assert.equal(view.button.hidden,false,'The published Magic Blade Neo correction must reach the toolbar');
+  view.api.open();
+  assert.match(allText(view.columns[2]),/Extended · Channels · 174 → 175/);
+}
 (async()=>{
   const data=new Map(), storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+  await checkReleaseCatalogue(storage);
+  data.clear();
   const settle=()=>new Promise(resolve=>setImmediate(resolve));
   const view=launch(storage), library={manufacturers:{Maker:[head]}};
   view.api.setCatalogue(library,['Maker']);await settle();
