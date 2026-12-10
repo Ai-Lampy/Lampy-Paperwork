@@ -68,13 +68,14 @@
         }
       },
       "shortName": "Show mini TW+",
-      "image": "images/fixtures/roxx/b-show-mini-twplus.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2022/03/ROXX_B.SHOW-Mini_Main_MF_TW_800x800-1.jpg",
       "details": "json/fixture-details/roxx/b-show-mini-twplus.json",
       "provenance": {
         "fileName": "ROXX@B-Show_mini_TWPlus@TW_A_18092025.gdtf",
         "sha256": "fae8ecf0b07e79d51880e9fc128addae0fb489609f81f41b1b25522d04bb2d82",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/b-show-mini-twplus.png"
     },
     {
       "fixture": "Cluster B2 FC",
@@ -645,13 +646,14 @@
         }
       },
       "shortName": "Icon F4",
-      "image": "images/fixtures/roxx/icon-f4.png",
+      "image": "https://images.prolighting.de/imagesshop/webpXL/ROXX15204001.jpg",
       "details": "json/fixture-details/roxx/icon-f4.json",
       "provenance": {
         "fileName": "ROXX@Icon_F4@RX_A_28052026.gdtf",
         "sha256": "029d90cb903f4b9f1039a4b974579595a32e33e2a88b6f5c296ff6bdc602f878",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/icon-f4.png"
     },
     {
       "fixture": "Icon F6",
@@ -715,13 +717,14 @@
         }
       },
       "shortName": "Icon F6",
-      "image": "images/fixtures/roxx/icon-f6.png",
+      "image": "https://images.prolighting.de/imagesshop/webpL/ROXX15206001-STD.jpg",
       "details": "json/fixture-details/roxx/icon-f6.json",
       "provenance": {
         "fileName": "ROXX@Icon_F6@RX_B_28052026.gdtf",
         "sha256": "20f60b6fe32ce9c0b20b2101197a61483ddd9071713da92a6005b145d3111395",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/icon-f6.png"
     },
     {
       "fixture": "Icon F8",
@@ -785,13 +788,14 @@
         }
       },
       "shortName": "Icon F8",
-      "image": "images/fixtures/roxx/icon-f8.png",
+      "image": "https://images.prolighting.de/imagesshop/webpXL/ROXX15208001-STD.jpg",
       "details": "json/fixture-details/roxx/icon-f8.json",
       "provenance": {
         "fileName": "ROXX@Icon_F8@RX_B_28052026.gdtf",
         "sha256": "debb4daf0fe6c4a938db2ce9e043a3a2c9ef15d0754b78db84904154a331efd5",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/icon-f8.png"
     },
     {
       "fixture": "Key K36",
@@ -992,13 +996,14 @@
         }
       },
       "shortName": "Neo fx",
-      "image": "images/fixtures/roxx/neo-fx.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2025/03/ROXX_NEO-fx-800x800-1.jpg",
       "details": "json/fixture-details/roxx/neo-fx.json",
       "provenance": {
         "fileName": "ROXX@Neo_fx@RX_C_27012025.gdtf",
         "sha256": "cbf881e963fd32aeebe291dafa4ba189c065b0e7eb9e1bb994c6bc168305d9f8",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/neo-fx.png"
     },
     {
       "fixture": "Neo lite",
@@ -1143,13 +1148,14 @@
         }
       },
       "shortName": "Neo Mini",
-      "image": "images/fixtures/roxx/neo-mini.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2025/05/ROXX-NEO-Mini-small-1.jpg",
       "details": "json/fixture-details/roxx/neo-mini.json",
       "provenance": {
         "fileName": "ROXX@Neo_Mini@RX_A_27062025.gdtf",
         "sha256": "4cbf10c637812b2daf33d08c5d80125cab2ef3dd98e443161047c5e810294e05",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "roxx/neo-mini.png"
     },
     {
       "fixture": "Show Daylight",

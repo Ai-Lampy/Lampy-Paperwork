@@ -108,13 +108,14 @@
         }
       },
       "shortName": "S500 Profile",
-      "image": "images/fixtures/glp/impression-s500-profile.png",
+      "image": "https://glp.de/templates/yootheme/cache/a8/impression-S500-Profile_7_original-a8830b06.webp",
       "details": "json/fixture-details/glp/impression-s500-profile.json",
       "provenance": {
         "fileName": "GLP@impression_S500_Profil_HC@20250404_S500ProfilHC_byRG_prelimV1.gdtf",
         "sha256": "afc1b43fc2830933dc9d45778fe5537900ea83eeb9a3790519435af58469c99d",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-s500-profile.png"
     },
     {
       "fixture": "impression S500 Wash",
@@ -449,13 +450,14 @@
         }
       },
       "shortName": "X5 Compact",
-      "image": "images/fixtures/glp/impression-x5-compact.png",
+      "image": "https://glp.de/templates/yootheme/cache/a8/impression-X5-Compact_Header-a85b3ff9.webp",
       "details": "json/fixture-details/glp/impression-x5-compact.json",
       "provenance": {
         "fileName": "GLP@impression_X5_Compact@20250326_X5Compact_byRG_prelimV2.gdtf",
         "sha256": "8a06b2617406256b46ab4ad3d6b82def48e2ac002a08671392bcba7e3853f181",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/impression-x5-compact.png"
     },
     {
       "fixture": "impression X5 IP",
@@ -950,13 +952,14 @@
         }
       },
       "shortName": "MAD MAXX",
-      "image": "images/fixtures/glp/mad-maxx.png",
+      "image": "https://glp.de/templates/yootheme/cache/c1/Mad-Maxx_2_original-c1a200c7.webp",
       "details": "json/fixture-details/glp/mad-maxx.json",
       "provenance": {
         "fileName": "GLP@MAD_MAXX_CW@20250820_MadMaxxCW_byRG_VRprelim.gdtf",
         "sha256": "08ea1dbe6874dff75cfb2573653008955eebeda285f664301865bb2553209707",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "glp/mad-maxx.png"
     },
     {
       "fixture": "Nexus Shapes Circle",

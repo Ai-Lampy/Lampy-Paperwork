@@ -1,16 +1,6 @@
 {
   "format": "lampy-fixture-images-v1",
   "images": {
-    "images/fixtures/arri/orbiter.png": {
-      "sha256": "18c5386223f29d539cfb591f0dafe2b7be9ce81b7deb29d21fc6810dcb429bad",
-      "sourceSha256": "a6567ff9cbaa7766017cb3bf7372dec0e83b24eff98faa8411ef6eea664499d7",
-      "fixtures": [
-        {
-          "manufacturer": "ARRI",
-          "fixture": "Orbiter"
-        }
-      ]
-    },
     "images/fixtures/ayrton/naja.png": {
       "sha256": "d04010486bde895168ee1b545348b96067f59b6bb11528e727f639e892538ee7",
       "sourceSha256": "dc8d7ab2055182835c7c70024e7278266ee35f200bf90e7bfcf348d55c94d6ab",
@@ -521,26 +511,6 @@
       ],
       "sourceSha256": "ebfd333e44c414fde53c58314ee93a6f21e5144d57b6bc633bb49cc252bcb094"
     },
-    "images/fixtures/robe/bmfl-wash--bmfl-wash-xf.png": {
-      "sha256": "5c89a94e221502396fc5446ecf088cd7fde2b31f6510d0d2a90bd2e3f9c0294e",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "BMFL Wash"
-        }
-      ],
-      "sourceSha256": "3ea7c5a5940254ed13d25200c042c450539b908741cefe88d70f14040a1a451c"
-    },
-    "images/fixtures/robe/dl7f-wash.png": {
-      "sha256": "1562c7d272ddd078761ff7062b34244cf257bf038ec2149a568743da9ceaef16",
-      "sourceSha256": "797220d5b62b4971f7ef8def4983cd97608f410770ef6f36b2d3e10c5c8cc147",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "DL7F Wash"
-        }
-      ]
-    },
     "images/fixtures/robe/footsie2-tw-frost-shield--footsie2-ww-frost-shield.png": {
       "sha256": "51526af01c5be10f998b091e98390c5a041a8e3fc3fcc0f2c8a9c7e325034078",
       "fixtures": [
@@ -554,56 +524,6 @@
         }
       ],
       "sourceSha256": "1d188cdea3f5addb353487b48420ad02a7a8be9aae0e98056ff3fff925274dbf"
-    },
-    "images/fixtures/roxx/icon-f4.png": {
-      "sha256": "0a94fef036831b7897ea62df11942218f5d59b294983de2b2ae5fb1f649663c0",
-      "sourceSha256": "668b176e9bcd13ba4c8c348632b88f9fce214d7e005dbb4afce63568da7d70de",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Icon F4"
-        }
-      ]
-    },
-    "images/fixtures/roxx/icon-f6.png": {
-      "sha256": "efc68cbe1e8327d4e7fc9b98cfc3b3ba2e5935fe3b5cfb78022b94e8411bd175",
-      "sourceSha256": "7808e29938eec8b1651809b0ce06e8566c65276c4bdeade393d1359ead42be10",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Icon F6"
-        }
-      ]
-    },
-    "images/fixtures/roxx/icon-f8.png": {
-      "sha256": "488cf479e934bc4683c4773e731cb8656622c3e7af1f375b7ebbac18c7b94b34",
-      "sourceSha256": "ef6fae778419d1ddddb141025928622cf8180252fd7a883f0cf01a88e12a901b",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Icon F8"
-        }
-      ]
-    },
-    "images/fixtures/roxx/neo-fx.png": {
-      "sha256": "30c48ffca1bc85b323fd89cbac759f6d0cea3d9c12ae03637547809a1c554557",
-      "sourceSha256": "98a38cbb50232e0319e14e0c9ec6ce58d3d87d595017569fd5fcf3619a1a232e",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Neo fx"
-        }
-      ]
-    },
-    "images/fixtures/roxx/neo-mini.png": {
-      "sha256": "d1ed666b66ddc19f18312e73a916a6c1e8ad88bc98f51ab2c81d1a6357c01d34",
-      "sourceSha256": "2334a417451e7e3a0bf6a475c93c9f4cee69f55e65823e5d03954bc511599b3a",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Neo Mini"
-        }
-      ]
     },
     "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png": {
       "sha256": "c068f6cffbaa0e74743143269182bd52028990373ce9b6abf04c208351cd6d41",
@@ -686,165 +606,6 @@
           "fixture": "VL6500 Wash"
         }
       ]
-    },
-    "images/fixtures/glp/impression-s500-profile.png": {
-      "sha256": "9d9d53613b1e5b14964de7c8d1e05a00dc118330e9bc58e98deb5cbc07f02d64",
-      "fixtures": [
-        {
-          "manufacturer": "GLP",
-          "fixture": "impression S500 Profile"
-        }
-      ],
-      "sourceSha256": "b22801fd49b8e2f79cfd0344e6c89d8c307d129c428abba8443b758399aa2fef"
-    },
-    "images/fixtures/glp/impression-x5-compact.png": {
-      "sha256": "b182be64ad83557bdeedb38fb994969476b2f87a7cd44f14d82d7c939024d966",
-      "fixtures": [
-        {
-          "manufacturer": "GLP",
-          "fixture": "impression X5 Compact"
-        }
-      ],
-      "sourceSha256": "10f41212bf24cfb7f51a0b5db1385a6d40a67e97b40b776b8cb2cc1ce41c127e"
-    },
-    "images/fixtures/glp/mad-maxx.png": {
-      "sha256": "4beb0aefa931b96152b2b7bc20a8ed9fc2fd5acbd7e76fa959d1f38c78906b76",
-      "fixtures": [
-        {
-          "manufacturer": "GLP",
-          "fixture": "MAD MAXX"
-        }
-      ],
-      "sourceSha256": "8a4811e652215400911779ef17b8bc23cc92c4f65d62670959f8e13b7594b306"
-    },
-    "images/fixtures/robe/100-ledbeam.png": {
-      "sha256": "b645c926e50b17ab77382469e924c9d3d14a4745e1b8bb7fbf4192d02391b574",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "100 LEDBeam"
-        }
-      ],
-      "sourceSha256": "77fd6cd58c963ed6d9a92b1e056d0e11ce9cac4931fe69c23d469282575d923d"
-    },
-    "images/fixtures/robe/1200-ledwash.png": {
-      "sha256": "ee00b9e76ebdbf44991a338c29e1a8282d03de509e91d9f71a934b083598bbc5",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "1200 LEDWash"
-        }
-      ],
-      "sourceSha256": "dfe00b0ee61a2dc292b38641ed4d84f8dff0c2e66709985fb38de60fe5b75feb"
-    },
-    "images/fixtures/robe/bmfl-blade.png": {
-      "sha256": "4c77f233305aaf780ad4c915f5881cef00dab2a41e6f501fe6e9b6375e12063b",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "BMFL Blade"
-        }
-      ],
-      "sourceSha256": "d53953b4e73770d7dff92f580334537866062511b4d17c90502e5a31eb0d34e0"
-    },
-    "images/fixtures/robe/colorstrobe.png": {
-      "sha256": "f0b92dc9a14f452d4a4696c6da2f033e46efb4eab589442d6b8cc283a79ea649",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "ColorStrobe"
-        }
-      ],
-      "sourceSha256": "5cbe55be248dd37a1fb371278c759c63176d2ca72a7c9ec595dcfbafc93649bc"
-    },
-    "images/fixtures/robe/dl4s-profile.png": {
-      "sha256": "a2ea77eec07248b6a069df3cc9bae2e42cc543094d904f973c7eb3867b4c35c9",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "DL4S Profile"
-        }
-      ],
-      "sourceSha256": "cb0645238b4855e58e1e3eadef3a854f155cc63b81e0e35f4175926f9fb785d0"
-    },
-    "images/fixtures/robe/minime.png": {
-      "sha256": "e47eb1f5f08c2f8467f24e541d5b66b340a0de1c766f52cb63a1a359e31a5db7",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "MiniMe"
-        }
-      ],
-      "sourceSha256": "b3cdd857401ef6c9d0d86f8635442799dc087011e037dc769adaf932ecfb7ce7"
-    },
-    "images/fixtures/robe/molypatt.png": {
-      "sha256": "c474c8a0b11241663692eefc2ba631ddc90efdf5d5ae5417d0b11ebed2a18f4a",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "MolyPATT"
-        }
-      ],
-      "sourceSha256": "8fbd811d942420b2e74fa7657c4b03dc6eb68d89dedab6c6de1bbe91e2d22f47"
-    },
-    "images/fixtures/robe/onepatt.png": {
-      "sha256": "8b634a58812b971f46faa64bfeca49cfbeb23cb995f62fd6696818d190ac373c",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "onePATT"
-        }
-      ]
-    },
-    "images/fixtures/robe/scan-575xt.png": {
-      "sha256": "90344e55138c8541c49bc00905cce1f9dacb71dc28b56b19676b1d2db568fc7d",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Scan 575XT"
-        }
-      ],
-      "sourceSha256": "936b3a727bdbe7ca8096054adb335d397eab69fed9bbc34fcd8c8f59801f857d"
-    },
-    "images/fixtures/robe/silverscan.png": {
-      "sha256": "695294dbffcb1657f5469ff25a8d90349e4dfd2fb835383fcc7b5a156998f7af",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "SilverScan"
-        }
-      ],
-      "sourceSha256": "87d61809710c60c5a21e64f90eab224d54613b4184bfccf5f3182475d031f0ca"
-    },
-    "images/fixtures/robe/viva-cmy.png": {
-      "sha256": "d7465ae53f9051505bf6cb8288eeb918302bb194aaf5a676326009358323d827",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Viva CMY"
-        }
-      ],
-      "sourceSha256": "048e110b46b0c13424e4251be20cf0ae8051d73125e81a370ff15adb44c5c804"
-    },
-    "images/fixtures/robe/viva.png": {
-      "sha256": "2473507eaca6a07caa13307d5ddfa019a4e7d098de0a932e718ec21ca45760fb",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Viva"
-        }
-      ],
-      "sourceSha256": "0efb72054646d17d987f1794aaf54cae7761460673b6be989db7f21f258f38e8"
-    },
-    "images/fixtures/roxx/b-show-mini-twplus.png": {
-      "sha256": "f3d48613b956781ccb0e2cc9ccfe8158796184db82715153140079fc4143c95b",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "B-Show mini TWPlus"
-        }
-      ],
-      "sourceSha256": "7ac295dfc01eaeb4f94260aa55be80d4a5a3836a2824e90323b6cc7a36903e51"
     }
   },
   "hosted": {
@@ -8274,6 +8035,314 @@
         }
       ],
       "productPage": "https://www.vari-lite.com/global/products/aurora"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/c51595ba73d8cabaea3823c24f9ea3fd6cde02e0?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "c474c8a0b11241663692eefc2ba631ddc90efdf5d5ae5417d0b11ebed2a18f4a",
+      "sourceSha256": "8fbd811d942420b2e74fa7657c4b03dc6eb68d89dedab6c6de1bbe91e2d22f47",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "MolyPATT"
+        }
+      ],
+      "productPage": "https://www.robe.cz/molypatt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/7ecfac10bd59472bd47a738aa18c65fee0547d61": {
+      "sha256": "8b634a58812b971f46faa64bfeca49cfbeb23cb995f62fd6696818d190ac373c",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "onePATT"
+        }
+      ],
+      "productPage": "https://www.robe.cz/onepatt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/d315f385f2a9f3a22249b0a3ce779833e4081d1b": {
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "picklePATT"
+        }
+      ],
+      "productPage": "https://www.robe.cz/picklepatt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/44889946e9fc35d35102660c5e61803fe07a62ae?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "90344e55138c8541c49bc00905cce1f9dacb71dc28b56b19676b1d2db568fc7d",
+      "sourceSha256": "936b3a727bdbe7ca8096054adb335d397eab69fed9bbc34fcd8c8f59801f857d",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Scan 575XT"
+        }
+      ],
+      "productPage": "https://www.robe.cz/scan-575-xt"
+    },
+    "https://cdn.aws.robe.cz/v1/image/resize/aee21b8a77e72325d5991958b6757ab11dff5579?width=452&height=452&fit=cover&withoutEnlargement=false": {
+      "sha256": "695294dbffcb1657f5469ff25a8d90349e4dfd2fb835383fcc7b5a156998f7af",
+      "sourceSha256": "87d61809710c60c5a21e64f90eab224d54613b4184bfccf5f3182475d031f0ca",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "SilverScan"
+        }
+      ],
+      "productPage": "https://www.robe.cz/silverscan"
+    },
+    "https://www.arri.com/resource/blob/306474/f0025218bd220eab277754f0a55aa92e/01-arri-orbiter-open-face-30-front-data.jpg": {
+      "sha256": "18c5386223f29d539cfb591f0dafe2b7be9ce81b7deb29d21fc6810dcb429bad",
+      "sourceSha256": "a6567ff9cbaa7766017cb3bf7372dec0e83b24eff98faa8411ef6eea664499d7",
+      "fixtures": [
+        {
+          "manufacturer": "ARRI",
+          "fixture": "Orbiter"
+        }
+      ],
+      "productPage": "https://www.arri.com/en/lighting/led-spotlights/orbiter/in-action/gallery"
+    },
+    "https://www.stagelightingstore.com/Images/ETC%207412A1008.All%20Products_000.default.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "ColorSource PAR Deep Blue"
+        }
+      ],
+      "productPage": "https://www.stagelightingstore.com/ETC-ColorSource-Par-Deep-Blue-Array-Black-Finish"
+    },
+    "https://thumbs.static-thomann.de/thumb/padthumb600x600/pics/bdb/_61/614826/20182289_800.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "ColorSource PAR jr"
+        }
+      ],
+      "productPage": "https://www.thomann.co.uk/etc_colorsource_par_jr.htm"
+    },
+    "https://cdn11.bigcommerce.com/s-dd19b/images/stencil/1280x1280/products/37642/142571/452652__00940.1748445768.jpg?c=2": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Halcyon Gold"
+        }
+      ],
+      "productPage": "https://goknight.com/high-end-systems-hal-g-ub-mi-halcyon-gold-ultra-bright-boxed-w-molded-insert/"
+    },
+    "https://support.etcconnect.com/@api/deki/files/17097/mindtouch.page%2523thumbnail?revision=2": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Halcyon Silent"
+        }
+      ],
+      "productPage": "https://support.etcconnect.com/HES/Fixtures/LED/Halcyon_Silent"
+    },
+    "https://glp.de/templates/yootheme/cache/a8/impression-S500-Profile_7_original-a8830b06.webp": {
+      "sha256": "9d9d53613b1e5b14964de7c8d1e05a00dc118330e9bc58e98deb5cbc07f02d64",
+      "sourceSha256": "b22801fd49b8e2f79cfd0344e6c89d8c307d129c428abba8443b758399aa2fef",
+      "fixtures": [
+        {
+          "manufacturer": "GLP",
+          "fixture": "impression S500 Profile"
+        }
+      ],
+      "productPage": "https://glp.de/en/products/single-source-moving-lights/impression-s500-profile"
+    },
+    "https://glp.de/templates/yootheme/cache/a8/impression-X5-Compact_Header-a85b3ff9.webp": {
+      "sha256": "b182be64ad83557bdeedb38fb994969476b2f87a7cd44f14d82d7c939024d966",
+      "sourceSha256": "10f41212bf24cfb7f51a0b5db1385a6d40a67e97b40b776b8cb2cc1ce41c127e",
+      "fixtures": [
+        {
+          "manufacturer": "GLP",
+          "fixture": "impression X5 Compact"
+        }
+      ],
+      "productPage": "https://glp.de/de/produkte/multi-source-moving-lights/impression-x5-compact"
+    },
+    "https://glp.de/templates/yootheme/cache/c1/Mad-Maxx_2_original-c1a200c7.webp": {
+      "sha256": "4beb0aefa931b96152b2b7bc20a8ed9fc2fd5acbd7e76fa959d1f38c78906b76",
+      "sourceSha256": "8a4811e652215400911779ef17b8bc23cc92c4f65d62670959f8e13b7594b306",
+      "fixtures": [
+        {
+          "manufacturer": "GLP",
+          "fixture": "MAD MAXX"
+        }
+      ],
+      "productPage": "https://glp.de/en/products/multi-source-moving-lights/mad-maxx"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/4a4f8f826e78b4968b020708fedca88f99947029": {
+      "sha256": "b645c926e50b17ab77382469e924c9d3d14a4745e1b8bb7fbf4192d02391b574",
+      "sourceSha256": "77fd6cd58c963ed6d9a92b1e056d0e11ce9cac4931fe69c23d469282575d923d",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "100 LEDBeam"
+        }
+      ],
+      "productPage": "https://www.robe.cz/ledbeam-100"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/5d52c004f0143081c08920c178ab342d602e8a61": {
+      "sha256": "ee00b9e76ebdbf44991a338c29e1a8282d03de509e91d9f71a934b083598bbc5",
+      "sourceSha256": "dfe00b0ee61a2dc292b38641ed4d84f8dff0c2e66709985fb38de60fe5b75feb",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "1200 LEDWash"
+        }
+      ],
+      "productPage": "https://www.robe.cz/ledwash-1200"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/681d2d0f88bb56f1075046a2e3c330d8e3a224ca": {
+      "sha256": "4c77f233305aaf780ad4c915f5881cef00dab2a41e6f501fe6e9b6375e12063b",
+      "sourceSha256": "d53953b4e73770d7dff92f580334537866062511b4d17c90502e5a31eb0d34e0",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "BMFL Blade"
+        }
+      ],
+      "productPage": "https://www.robe.cz/bmfl-blade"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/44901c5a5affa1fd5e53503a22712d88bb65f28d": {
+      "sha256": "5c89a94e221502396fc5446ecf088cd7fde2b31f6510d0d2a90bd2e3f9c0294e",
+      "sourceSha256": "3ea7c5a5940254ed13d25200c042c450539b908741cefe88d70f14040a1a451c",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "BMFL Wash"
+        }
+      ],
+      "productPage": "https://www.robe.cz/bmfl-wash-wash-xf"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/177fc774e7050f486067033fb12e82ee2b52acdc": {
+      "sha256": "f0b92dc9a14f452d4a4696c6da2f033e46efb4eab589442d6b8cc283a79ea649",
+      "sourceSha256": "5cbe55be248dd37a1fb371278c759c63176d2ca72a7c9ec595dcfbafc93649bc",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "ColorStrobe"
+        }
+      ],
+      "productPage": "https://www.robe.cz/colorstrobe"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/a781e2803721bb18288d710877439e8baa192286": {
+      "sha256": "a2ea77eec07248b6a069df3cc9bae2e42cc543094d904f973c7eb3867b4c35c9",
+      "sourceSha256": "cb0645238b4855e58e1e3eadef3a854f155cc63b81e0e35f4175926f9fb785d0",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "DL4S Profile"
+        }
+      ],
+      "productPage": "https://www.robe.cz/dl4s-profile"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/a53bb4b3ca0b7fb41d69849a27b56277701e26a1": {
+      "sha256": "1562c7d272ddd078761ff7062b34244cf257bf038ec2149a568743da9ceaef16",
+      "sourceSha256": "797220d5b62b4971f7ef8def4983cd97608f410770ef6f36b2d3e10c5c8cc147",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "DL7F Wash"
+        }
+      ],
+      "productPage": "https://www.robe.cz/dl7f-wash"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/f47fb68075b4227bea77e2833387794243a8c02c": {
+      "sha256": "e47eb1f5f08c2f8467f24e541d5b66b340a0de1c766f52cb63a1a359e31a5db7",
+      "sourceSha256": "b3cdd857401ef6c9d0d86f8635442799dc087011e037dc769adaf932ecfb7ce7",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "MiniMe"
+        }
+      ],
+      "productPage": "https://www.robe.cz/minime"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/083cb38138ab08c3497626a5782cb0de9bf52f55": {
+      "sha256": "2473507eaca6a07caa13307d5ddfa019a4e7d098de0a932e718ec21ca45760fb",
+      "sourceSha256": "0efb72054646d17d987f1794aaf54cae7761460673b6be989db7f21f258f38e8",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Viva"
+        }
+      ],
+      "productPage": "https://www.robe.cz/viva"
+    },
+    "https://cdn.aws.robe.cz/v1/image/get/6e8f992f072a6dea7bcf9b60da28f031cc031f7e": {
+      "sha256": "d7465ae53f9051505bf6cb8288eeb918302bb194aaf5a676326009358323d827",
+      "sourceSha256": "048e110b46b0c13424e4251be20cf0ae8051d73125e81a370ff15adb44c5c804",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Viva CMY"
+        }
+      ],
+      "productPage": "https://www.robe.cz/viva-cmy"
+    },
+    "https://roxxlight.com/wp-content/uploads/2022/03/ROXX_B.SHOW-Mini_Main_MF_TW_800x800-1.jpg": {
+      "sha256": "f3d48613b956781ccb0e2cc9ccfe8158796184db82715153140079fc4143c95b",
+      "sourceSha256": "7ac295dfc01eaeb4f94260aa55be80d4a5a3836a2824e90323b6cc7a36903e51",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "B-Show mini TWPlus"
+        }
+      ],
+      "productPage": "https://roxxlight.com/b-show-mini-tw/"
+    },
+    "https://images.prolighting.de/imagesshop/webpXL/ROXX15204001.jpg": {
+      "sha256": "0a94fef036831b7897ea62df11942218f5d59b294983de2b2ae5fb1f649663c0",
+      "sourceSha256": "668b176e9bcd13ba4c8c348632b88f9fce214d7e005dbb4afce63568da7d70de",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Icon F4"
+        }
+      ],
+      "productPage": "https://www.prolighting.de/de/lichttechnik/film-und-theater-scheinwerfer/linsenscheinwerfer/roxx-icon-f4-6in1-led-fresnel-4-linse.html"
+    },
+    "https://images.prolighting.de/imagesshop/webpL/ROXX15206001-STD.jpg": {
+      "sha256": "efc68cbe1e8327d4e7fc9b98cfc3b3ba2e5935fe3b5cfb78022b94e8411bd175",
+      "sourceSha256": "7808e29938eec8b1651809b0ce06e8566c65276c4bdeade393d1359ead42be10",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Icon F6"
+        }
+      ],
+      "productPage": "https://www.prolighting.de/en/lighting-effects/film-theatre-lighting/lens-spotlight/124397.html"
+    },
+    "https://images.prolighting.de/imagesshop/webpXL/ROXX15208001-STD.jpg": {
+      "sha256": "488cf479e934bc4683c4773e731cb8656622c3e7af1f375b7ebbac18c7b94b34",
+      "sourceSha256": "ef6fae778419d1ddddb141025928622cf8180252fd7a883f0cf01a88e12a901b",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Icon F8"
+        }
+      ],
+      "productPage": "https://www.prolighting.de/de/lichttechnik/film-und-theater-scheinwerfer/linsenscheinwerfer/roxx-icon-f8-6in1-led-fresnel-8-linse-schwarz-inklusive-8-fach-torblende-und-standard-yoke.html"
+    },
+    "https://roxxlight.com/wp-content/uploads/2025/03/ROXX_NEO-fx-800x800-1.jpg": {
+      "sha256": "30c48ffca1bc85b323fd89cbac759f6d0cea3d9c12ae03637547809a1c554557",
+      "sourceSha256": "98a38cbb50232e0319e14e0c9ec6ce58d3d87d595017569fd5fcf3619a1a232e",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Neo fx"
+        }
+      ],
+      "productPage": "https://roxxlight.com/neo-fx/"
+    },
+    "https://roxxlight.com/wp-content/uploads/2025/05/ROXX-NEO-Mini-small-1.jpg": {
+      "sha256": "d1ed666b66ddc19f18312e73a916a6c1e8ad88bc98f51ab2c81d1a6357c01d34",
+      "sourceSha256": "2334a417451e7e3a0bf6a475c93c9f4cee69f55e65823e5d03954bc511599b3a",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Neo Mini"
+        }
+      ],
+      "productPage": "https://roxxlight.com/neo-mini/"
     }
   }
 }

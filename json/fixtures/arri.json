@@ -2716,13 +2716,14 @@
         }
       },
       "shortName": "Orbiter",
-      "image": "images/fixtures/arri/orbiter.png",
+      "image": "https://www.arri.com/resource/blob/306474/f0025218bd220eab277754f0a55aa92e/01-arri-orbiter-open-face-30-front-data.jpg",
       "details": "json/fixture-details/arri/orbiter.json",
       "provenance": {
         "fileName": "ARRI@Orbiter@DMX_v4.5_29_Dec_Standard_and_ECC.gdtf",
         "sha256": "7343a0685bfd28a7a5a1ad8fad7741309dd90a48970ac6298232f69ddac09e09",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "arri/orbiter.png"
     },
     {
       "fixture": "S60 Pro",

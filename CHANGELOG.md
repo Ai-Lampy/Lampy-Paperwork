@@ -1,3 +1,8 @@
+## V64.32 — Approved fixture photo updates
+
+- Add 29 approved photos from the manufacturer and lighting supplier galleries for ARRI, ETC, GLP, Robe and Roxx, including Robe MolyPATT, onePATT, picklePATT, Scan 575XT and SilverScan.
+- Replace superseded thumbnails and keep existing project image references working in the fixture library and Fixture Information.
+
 ## V64.31 — Additional approved fixture photos
 
 - Add 11 approved fixture photos from manufacturer and lighting supplier galleries.
