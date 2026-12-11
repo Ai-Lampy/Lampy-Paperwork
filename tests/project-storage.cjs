@@ -33,5 +33,32 @@ function session(db=indexedDB){
  await assert.rejects(session().restore(missing),/Missing embedded GDTF/);
  assert.equal(await reader.save(storage,'p',changed),true);
  assert.deepEqual(await session().restore(JSON.parse(value)),changed);
+ // A loaded catalogue can take the full Save & reload snapshot over quota
+ // even when a normal autosave fits and no GDTF files are present.
+ const full={app:small,fixturePatchReference:{manufacturers:{Maker:['F'.repeat(3000)]}},settings:{paperSize:'A4'}};
+ const large=session(),savedBefore=value;
+ const writing=large.save(storage,'p',full);assert.equal(value,savedBefore);
+ assert.equal(await writing,true);
+ const pointer=value,ref=JSON.parse(pointer).browserGdtfBundle;
+ assert.equal(ref.kind,'project');assert.equal(ref.names.length,0);
+ const reopen=session();
+ assert.deepEqual(JSON.parse(JSON.stringify(await reopen.restore(JSON.parse(pointer)))),full);
+ assert.equal(reopen.save(storage,'p',full),true);assert.equal(value,pointer);
+ const withAttachments={...full,app:changed};
+ const interrupted=reopen.save(storage,'p',withAttachments);reopen.cancel();
+ assert.equal(await interrupted,false);assert.equal(value,pointer);
+ const competing=reopen.save(storage,'p',{...full,settings:{}});
+ value='other tab';assert.equal(await competing,false);assert.equal(value,'other tab');value=pointer;
+ refuseMarker=true;await assert.rejects(reopen.save(storage,'p',withAttachments),/Full/);refuseMarker=false;
+ assert.equal(value,pointer);assert.deepEqual(JSON.parse(JSON.stringify(await session().restore(JSON.parse(value)))),full);
+ await assert.rejects(session({}).save(storage,'p',full));assert.equal(value,pointer);
+ await assert.rejects(session().restore({browserGdtfBundle:{...ref,id:999999}}),/Missing saved project/);
+ assert.equal(await reopen.save(storage,'p',withAttachments),true);
+ assert.deepEqual(JSON.parse(JSON.stringify(await session().restore(JSON.parse(value)))),withAttachments);
+ const largeApp={...small,labels:[{text:'x'.repeat(3000)}]};
+ assert.equal(await reopen.save(storage,'p',largeApp),true);
+ assert.deepEqual(JSON.parse(JSON.stringify(await session().restore(JSON.parse(value)))),largeApp);
+ assert.equal(reopen.save(storage,'p',small),true);assert.deepEqual(JSON.parse(value),small);
+ console.log('PASS: full project fallback with and without attachments, cancellation, storage failures and return to small saves.');
  console.log('PASS: GDTF spillover, complete envelopes, byte reuse, missing bundles, stale writes, other-tab changes and preservation after storage failure.');
 })().catch(error=>{console.error(error);process.exitCode=1});

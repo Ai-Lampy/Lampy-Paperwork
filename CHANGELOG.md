@@ -1,3 +1,8 @@
+## V64.42 — Large project saves before reload
+
+- Save the complete project in IndexedDB when the browser cannot fit the full snapshot in local storage, including projects without embedded GDTFs.
+- Verify the stored snapshot before switching saves. Prevent repeated update clicks and scheduled saves from interrupting Save & reload.
+
 ## V64.41 — ETC fixture photos and Resolume Arena icon
 
 - Use the three approved representative images for ETC Desire Fresnel 5 Daylight HDR, Desire Fresnel 7 Daylight HDR and Desire Studio HD.

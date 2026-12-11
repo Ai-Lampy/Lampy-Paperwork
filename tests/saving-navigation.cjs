@@ -15,12 +15,12 @@ status.setSaveStatus('saved');assert.equal(nodes.get('projectSaveWarning').hidde
 status.projectStorageConflict=true;status.setSaveStatus('saved');assert.equal(nodes.get('projectSaveStatus').hidden,true);assert.equal(nodes.get('projectSaveWarning').hidden,false);
 status.projectStorageConflict=false;
 let now=0,saves=0,blocked='',fails=false,intervals=[],states=[],events={};
-const autosave=vm.createContext({Date:{now:()=>now},PROJECT_AUTOSAVE_INTERVAL:900000,projectAutoSaveTimer:null,projectAutoSaveLastAt:0,applicationUpdateBlockedReason:()=>blocked,saveApplicationForUpdate(){if(fails)throw Error('quota');saves++},setSaveStatus:value=>states.push(value),setInterval:(f,ms)=>{intervals.push({f,ms});return 1},setTimeout:f=>f(),window:{addEventListener:(key,f)=>events[key]=f},document:{hidden:false,addEventListener:(key,f)=>events[key]=f},console:{warn(){}}});
+const autosave=vm.createContext({Date:{now:()=>now},appUpdateSaving:false,appUpdateReloading:false,PROJECT_AUTOSAVE_INTERVAL:900000,projectAutoSaveTimer:null,projectAutoSaveLastAt:0,applicationUpdateBlockedReason:()=>blocked,saveApplicationForUpdate(){if(fails)throw Error('quota');saves++},setSaveStatus:value=>states.push(value),setInterval:(f,ms)=>{intervals.push({f,ms});return 1},setTimeout:f=>f(),window:{addEventListener:(key,f)=>events[key]=f},document:{hidden:false,addEventListener:(key,f)=>events[key]=f},console:{warn(){}}});
 for(const name of ['runProjectAutoSave','initialiseProjectAutoSave'])vm.runInContext(source(name),autosave);
 assert(html.includes('const PROJECT_AUTOSAVE_INTERVAL=15*60*1000;'));
 autosave.initialiseProjectAutoSave();autosave.initialiseProjectAutoSave();assert.equal(intervals.length,1);assert.equal(intervals[0].ms,900000);
 now=899999;events.click();assert.equal(saves,0);
-now=900000;intervals[0].f();assert.equal(saves,1);assert.equal(states.at(-1),'saved');events.focus();assert.equal(saves,1);
+now=900000;autosave.appUpdateSaving=true;events.click();assert.equal(saves,0);autosave.appUpdateSaving=false;autosave.appUpdateReloading=true;events.focus();assert.equal(saves,0);autosave.appUpdateReloading=false;intervals[0].f();assert.equal(saves,1);assert.equal(states.at(-1),'saved');events.focus();assert.equal(saves,1);
 now=1800000;blocked='unfinished address review';intervals[0].f();assert.equal(saves,1);
 blocked='';events.click();assert.equal(saves,2);
 now=2700000;fails=true;intervals[0].f();assert.equal(saves,2);assert.equal(states.at(-1),'error');assert.equal(autosave.projectAutoSaveLastAt,1800000);
