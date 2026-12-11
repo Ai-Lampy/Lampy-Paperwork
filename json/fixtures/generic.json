@@ -104,7 +104,7 @@
         }
       },
       "shortName": "Dim",
-      "image": "",
+      "image": "https://plcgd-prolight-gob2b.b-cdn.net/imagecache/1952f9dc-61be-4932-8bcb-c5fc4f656b24/BOTE32-U01_800x800.jpg",
       "details": "json/fixture-details/generic/dimmer.json",
       "provenance": {
         "fileName": "Generic@Dimmer@Generic.gdtf",
@@ -124,13 +124,14 @@
         }
       },
       "shortName": "Generic RGB",
-      "image": "images/fixtures/generic/generic-rgb--rgbw.png",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1msl5OEim4uRefQg0IDWLTjRP4nr-7sTpYNJhgSeUr_uuq7NnPf3JU2niiihH_rvVlckF5rwvw-JjeTm3BtaiDO3vAVLZ03L9oNfIbElMTsjVGuaSlreNFbIjKPWdP9YgqlrUE2zH1jM/s1600/RGB+patches.jpg",
       "details": "json/fixture-details/generic/generic-rgb.json",
       "provenance": {
         "fileName": "Generic@Generic_RGB@V1_RGB.gdtf",
         "sha256": "2e868f21594b5de8cf75a9ccc3bfec55a3c3559fb183da6008384e48ce1d93a9",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "generic/generic-rgb--rgbw.png"
     },
     {
       "fixture": "Omni",
@@ -141,7 +142,7 @@
         }
       },
       "shortName": "Omni",
-      "image": "",
+      "image": "https://m.media-amazon.com/images/I/81V88CTKHgL.jpg",
       "details": "",
       "watts": null,
       "weight": null
@@ -158,13 +159,14 @@
         }
       },
       "shortName": "Generic RGBW",
-      "image": "images/fixtures/generic/generic-rgb--rgbw.png",
+      "image": "https://www.color-hex.com/palettes/3123.png",
       "details": "json/fixture-details/generic/rgbw.json",
       "provenance": {
         "fileName": "Generic@RGBW@V1_RGBW.gdtf",
         "sha256": "b5f8794a84f1054073e75e3131281bb4e37f43634cf44779ef8a428c578adc9f",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "generic/generic-rgb--rgbw.png"
     }
   ]
 }

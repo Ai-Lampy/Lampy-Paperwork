@@ -11,66 +11,6 @@
         }
       ]
     },
-    "images/fixtures/coemar-lighting/ledko-fullspectrum-6-hd-r--ledko-fullspectrum-6-hd-studio-plus.png": {
-      "sha256": "6f5abb125ed53504df022edaa55bf6aa9fcf44e3f0dc6d0cc6dc39e5f2831f68",
-      "fixtures": [
-        {
-          "manufacturer": "Coemar Lighting",
-          "fixture": "LEDko FullSpectrum 6 HD-R"
-        }
-      ],
-      "sourceSha256": "ed8d2b8bde10ce80aeb6ac8af6d9d9abc53eebf4195a1033e40521b79eb6e201"
-    },
-    "images/fixtures/coemar-lighting/relite-led-kit-variwhite-hd-plus-for-desisti-leonardo-1k.png": {
-      "sha256": "ae57b2804ab4eccc4cdb3dec85f187d42c8c792d101b60255d7b7527232fb0ea",
-      "fixtures": [
-        {
-          "manufacturer": "Coemar Lighting",
-          "fixture": "ReLite Led Kit VariWhite HD Plus for DeSisti Leonardo 1K"
-        }
-      ],
-      "sourceSha256": "e9a64b239760bdba0df3c3a8473a0b0af14a13fbbc467b052109b03614e64766"
-    },
-    "images/fixtures/coemar-lighting/relite-led-kit-variwhite-hd-plus-for-desisti-leonardo-2k.png": {
-      "sha256": "5ded55625436ef4fc03ed120e55af8e756e609128eb10465a1683894aac97d3e",
-      "fixtures": [
-        {
-          "manufacturer": "Coemar Lighting",
-          "fixture": "ReLite Led Kit VariWhite HD Plus for DeSisti Leonardo 2K"
-        }
-      ],
-      "sourceSha256": "b0e651a38f1aa12a47883f6d562d9728f60491eff64e775b54b4e57df9b33072"
-    },
-    "images/fixtures/coemar-lighting/romeo-600-fs6-hd-theater.png": {
-      "sha256": "279179b3f2945e73e296f9b194c96e521084615bb5a38c8b47f05572aca8c524",
-      "fixtures": [
-        {
-          "manufacturer": "Coemar Lighting",
-          "fixture": "Romeo 600 FS6 HD Theater"
-        }
-      ],
-      "sourceSha256": "8faf8871b219c5256d506e5bcab09f9b886dd0d72d89303193843891432da411"
-    },
-    "images/fixtures/coemar-lighting/romeo-700-fs6-hd-theater.png": {
-      "sha256": "00341eec9905824d430f63db7d6914b1ea3f9e5797801ac043874863c91aa0c0",
-      "fixtures": [
-        {
-          "manufacturer": "Coemar Lighting",
-          "fixture": "Romeo 700 FS6 HD Theater"
-        }
-      ],
-      "sourceSha256": "adff206756bf827fcb2938286e08146968796b97b92f575bda0063008545e161"
-    },
-    "images/fixtures/er-productions/flameber.png": {
-      "sha256": "725f911c728fe5079119f39a3360dc797829c9db5739d81f7356116f912b16ae",
-      "fixtures": [
-        {
-          "manufacturer": "ER Productions",
-          "fixture": "FLAMEBER"
-        }
-      ],
-      "sourceSha256": "f97532b376b4ed9ad9010de4c37b2204d84df1da5424b9369254c93c0af44601"
-    },
     "images/fixtures/er-productions/laserblade2.png": {
       "sha256": "8934eb4dcaa0b7f430125b9c3dbb686aee2334dd1410df4108e600e1eef33d21",
       "fixtures": [
@@ -80,80 +20,6 @@
         }
       ],
       "sourceSha256": "37f22a4840285291b1a4dbc022ed9b1a9aadc5d1ce1288b33eb8332d35da2d96"
-    },
-    "images/fixtures/etc/fos-4-fresnel-5-daylight-hdr--fos-4-fresnel-5-lustr-x8.png": {
-      "sha256": "031e0e3231768aee28422cfb399ff0250addd63a3116d99533277c7dcc7205e6",
-      "fixtures": [
-        {
-          "manufacturer": "ETC",
-          "fixture": "fos/4 Fresnel 5 Daylight HDR"
-        }
-      ],
-      "sourceSha256": "4033f384b8d33a16acf10840179766fb137c2b764b4c7b9959a8467b09e50404"
-    },
-    "images/fixtures/etc/source-four-led-series-3-daylight-hdr-shared.png": {
-      "sha256": "05704580a90c9192624de601fb7ac7c381ac0c7a71f257984f368fd8f3855483",
-      "fixtures": [
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Daylight HDR 10 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Daylight HDR 14 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Daylight HDR 19 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Daylight HDR 36 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Daylight HDR 50 Degree"
-        }
-      ],
-      "sourceSha256": "1dfa1872d9db50147fdd4561389c91f8308976b92beb45e8ad35152fd6a15aaf"
-    },
-    "images/fixtures/etc/source-four-led-series-3-lustr-x8-shared.png": {
-      "sha256": "3c05d087bb23a3a95066f05b2d277bac8755e3867c7c6060d5de26f4c401eba3",
-      "fixtures": [
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Lustr X8 10 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Lustr X8 14 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Lustr X8 19 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Lustr X8 26 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Lustr X8 36 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Lustr X8 5 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Lustr X8 50 Degree"
-        },
-        {
-          "manufacturer": "ETC",
-          "fixture": "Source Four LED Series 3 Lustr X8 70 Degree"
-        }
-      ],
-      "sourceSha256": "329a50b249be690558ff280b05de4a3111cd6e322df1a991b1cc1a05a8335ee2"
     },
     "images/fixtures/fine-art/fine-1000zlh-perf--fine-1000zlh-spot2--fine-120ls-beam-ip--fine-600-bsw-ii.png": {
       "sha256": "a1106485600e112008563f34814571a91933595cf6253d3876c91cade86ee3c2",
@@ -169,50 +35,6 @@
       ],
       "sourceSha256": "1c8de17967d440f01da4e9214c10a5fdce912de8cee96bca1ed27a4c859aa0a2"
     },
-    "images/fixtures/fine-art/fine-1200e-2-perf.png": {
-      "sha256": "1e7ad291b5844a6339f3f372543a04f5eb1e815d890cf7888fb4f18ee21d7a23",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 1200E_2 PERF"
-        }
-      ],
-      "sourceSha256": "81738729b866539f7747d3f8c4b1c611d965a783b6ceaf18c4e378d2bcdcce91"
-    },
-    "images/fixtures/fine-art/fine-1200l-perf--fine-1400l-bswf.png": {
-      "sha256": "5ef441b27b1c06bf5f13f0d885885fd832e152d338374bb7ad03e72c3395af5a",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 1200L PERF"
-        },
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 1400L BSWF"
-        }
-      ],
-      "sourceSha256": "9446c31389f082dc4a0fc6ed26e08e55eb29ade496412871a4c52dc92ba9dfaa"
-    },
-    "images/fixtures/fine-art/fine-1519-wash.png": {
-      "sha256": "57328bc07d4921fd68b01355189f7c00449a5d1169191ae67eae8af26a4d0983",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 1519 WASH"
-        }
-      ],
-      "sourceSha256": "b1e1a64ce2c273d688d061e13706364cefca1a402ae15bf783663dd3dc34d847"
-    },
-    "images/fixtures/fine-art/fine-1537-pixie--fine-4037-pixie-plus.png": {
-      "sha256": "0e02d3d95afb1ad5c04df4e4b4cbc892147229c2dd70c1cd4290e203aba73ad9",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 1537 PIXIE"
-        }
-      ],
-      "sourceSha256": "bec7cfe649b2dedec2f1d0485251f5af48e38e37957ef5c1c909cfcf3c7fde8f"
-    },
     "images/fixtures/fine-art/fine-2500e-wash.png": {
       "sha256": "f8fe01117ff7d9e15de2f85cc91e99bb6ffe17ea1cf9f1b2649ae9766801d2fc",
       "fixtures": [
@@ -222,356 +44,6 @@
         }
       ],
       "sourceSha256": "d5e31706b76cad3bd8b3d268e1a5beb91440f6d5f60741c2e06728ad503c8fd0"
-    },
-    "images/fixtures/fine-art/fine-372-dg.png": {
-      "sha256": "60e87cbadcd9021908e0a0f3e7ea0e71e9a12ce1b007e4b59b8cab5d974199a5",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 372 DG"
-        }
-      ],
-      "sourceSha256": "4207ecc6bd3270a0132079ee9e6341cb6e4b5f4e0a308a4d3e0f55f1162d2936"
-    },
-    "images/fixtures/fine-art/fine-380-beam.png": {
-      "sha256": "fa45d3e51d69dfa159a925cf047c255bd0b5a9954f73d860d790e0e126cbd81f",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 380 BEAM"
-        }
-      ],
-      "sourceSha256": "7289f32b87b00dc326a39c4ee1ac03c1b92894d499545d5603877315de53ed12"
-    },
-    "images/fixtures/fine-art/fine-400cl.png": {
-      "sha256": "f969a92acde6f483085de3aad0dc0d63fed6a2bdbea9480b82a723a149701748",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 400CL"
-        }
-      ],
-      "sourceSha256": "797db4b53ba9589d74d44a40c50006f5c29e63236263797d603d627f78f996f3"
-    },
-    "images/fixtures/fine-art/fine-4012-pixie--fine-4019-wash-plus.png": {
-      "sha256": "874e1ac4d4f70bb6b54f78235eee45f9619e710a53e9a28dc1ed4d23f828a7be",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 4012 PIXIE"
-        }
-      ],
-      "sourceSha256": "624263b4bdcb550b4b9d8addbaa5dfae27203c8a4f894bd04fc80f865a2f6964"
-    },
-    "images/fixtures/fine-art/fine-4037-wash--fine-4037-wash-plus.png": {
-      "sha256": "a852e4d6137ec1148759c45cbd9ec2c30dbcab7f82791c42632356e7d549df18",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 4037 WASH"
-        }
-      ],
-      "sourceSha256": "1a5b4092f70f6a55f568da44e1455988ca110f5375760eadc14bc7ba1955f9e0"
-    },
-    "images/fixtures/fine-art/fine-420l-spot.png": {
-      "sha256": "1e425a753ac3ea1937c9f0a930e2710a33bc8aaafcbd1067c87e75a72e448101",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 420L SPOT"
-        }
-      ],
-      "sourceSha256": "f4e4705ffd735b1497bbb2b4fb000c7d329321b08d2f0afddd7d07b010707bec"
-    },
-    "images/fixtures/fine-art/fine-960c-strobe-ip.png": {
-      "sha256": "6af773c6a2c867083bc925fb916d604eef1fef3ed5a4298fb44be37839b9f1e1",
-      "fixtures": [
-        {
-          "manufacturer": "Fine Art",
-          "fixture": "FINE 960C STROBE IP"
-        }
-      ],
-      "sourceSha256": "ff73a12c1e3ea44b37b712cd1a65e698c037856b9be450c41df7f627b2b5cc98"
-    },
-    "images/fixtures/generic/generic-rgb--rgbw.png": {
-      "sha256": "f8a91cef335d697274d31273871dc3344cbb646811707f82e32096174ee9cb50",
-      "fixtures": [
-        {
-          "manufacturer": "Generic",
-          "fixture": "Generic RGB"
-        },
-        {
-          "manufacturer": "Generic",
-          "fixture": "RGBW"
-        }
-      ],
-      "sourceSha256": "76cc171e4ae5f2577fc6808d0fcbcb00400b636ddb46fbfb451f0452e9162fd7"
-    },
-    "images/fixtures/look-solutions/viper.png": {
-      "sha256": "c46605b7a8f81a676236277abb3de518f4a967c5d51d4d3b111f2d4166ef45c2",
-      "fixtures": [
-        {
-          "manufacturer": "Look Solutions",
-          "fixture": "Viper"
-        }
-      ],
-      "sourceSha256": "f379d9734950c083a20ddabb3ee0405c877b50177ed694a856539fbb79b44542"
-    },
-    "images/fixtures/martin/era-300-profile--mac-250.png": {
-      "sha256": "5f6c34375c3b8746d19e55debcc0d176c73ecb9dccae91b22f995b354061c260",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "MAC 250"
-        }
-      ],
-      "sourceSha256": "40724b3568228e05816a8fe6f12c4b4078690c6cfa5c86c1f70336a1494127d7"
-    },
-    "images/fixtures/martin/exterior-linear-pro-cove-quad-1ft.png": {
-      "sha256": "3cd61880ae3a83fc4522039b44611c5bee6dae1fa4722dc5dfb4d39a9fdce39d",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "Exterior Linear Pro Cove QUAD 1ft"
-        }
-      ],
-      "sourceSha256": "85b628d582a2ac2797931ae3e922d16256568e7e7f5f2350f6fdd489f54de8fa"
-    },
-    "images/fixtures/martin/exterior-linear-pro-dv-quad-1ft.png": {
-      "sha256": "2110e5a25bd76da59eac2ed1f1d2e18be36145e628902dcda64691bc2d192e74",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "Exterior Linear Pro DV QUAD 1ft"
-        }
-      ],
-      "sourceSha256": "f77e79359876d1d572634a499ad8b09ddda87d1216a08fd9455ddbe4f1b95ff0"
-    },
-    "images/fixtures/martin/vc-strip-15-16x1.png": {
-      "sha256": "a65ee1a8186f90af457eba4e7648bcb0875d27e650ee41e0fcd64c4237cf36d6",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VC-Strip 15 16x1"
-        }
-      ],
-      "sourceSha256": "e8900420623f491c026ea06ef5f6013a20ca3397f3dccdb5d7744372fabd513c"
-    },
-    "images/fixtures/martin/vc-strip-15-32x1.png": {
-      "sha256": "0167296b5a3473cd58090c1f65109d7f7f9653b29e27c364e7d93e0e6c203995",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VC-Strip 15 32x1"
-        }
-      ],
-      "sourceSha256": "6d2913226f22aeb7c43f884c106218b0dbf87c416958548df368ef8afe3b176b"
-    },
-    "images/fixtures/martin/vc-strip-25-16x1.png": {
-      "sha256": "99b2537ad26238c245b8a513a14c6ebfe9ed0622ab58a0dccb5d5fa2b4fd0ca0",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VC-Strip 25 16x1"
-        }
-      ],
-      "sourceSha256": "eeb60cc63592647361d6655777f904c63ad3042258accc16ab042b028d05563a"
-    },
-    "images/fixtures/martin/vc-strip-25-8x1.png": {
-      "sha256": "01771c7a83db99100b74f9341b134d76f971a311f5f8c3ed76941cf62849338a",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VC-Strip 25 8x1"
-        }
-      ],
-      "sourceSha256": "b9d9785c59ebc630ff494b7a627b7c4359a93c58809a998ab15c49c0be79749b"
-    },
-    "images/fixtures/martin/vc-strip-30-16x1.png": {
-      "sha256": "2fcca2eb382d9a1b32d1a9c28cda1a27f5e65e7cbac422591c0a3bb528745285",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VC-Strip 30 16x1"
-        }
-      ],
-      "sourceSha256": "a967f6091f062134b0c1fde3c80ca17e8f0ba5934f20a51aa40162b02a1492f3"
-    },
-    "images/fixtures/martin/vc-strip-30-8x1.png": {
-      "sha256": "aebb8dfbc38332081d5556835d46b5e662551007e380fa1739e69837a6b51e75",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VC-Strip 30 8x1"
-        }
-      ],
-      "sourceSha256": "a3e0a8d2018457c4bdcffc5a0af8d25b93e6078a7664ee25278b95630dfd144f"
-    },
-    "images/fixtures/martin/vc-strip-60-4x1.png": {
-      "sha256": "ca09e42e0e9ede30d8964074bafcab2322b858baf044088b7b1cd435adc4d8b5",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VC-Strip 60 4x1"
-        }
-      ],
-      "sourceSha256": "7ed0ff8bc8e73c750dab65e61fe0e885f920f1caf1bb24c40dbb472834c6ca7e"
-    },
-    "images/fixtures/martin/vc-strip-60-8x1.png": {
-      "sha256": "21a495b8580a600643480282d4d4f9d80c48ff52f645ff8ef2dabfb9c65d64c4",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VC-Strip 60 8x1"
-        }
-      ],
-      "sourceSha256": "2e74b982754d3c851c37636a1c244fe4b1790fdb9fa3350ab30fb2109058db47"
-    },
-    "images/fixtures/martin/vdo-fatron-20-1000-mm.png": {
-      "sha256": "ef6ca674cd94948a24ce5cf71467820204b98c4829ae418127d01b66a52a32b3",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VDO Fatron 20 1000 mm"
-        }
-      ],
-      "sourceSha256": "89567fdcb322e4c2469758f8368a94afce45d5b1b5d54d1ba6c92fdf9bfc77d2"
-    },
-    "images/fixtures/martin/vdo-sceptron-20-1000-mm.png": {
-      "sha256": "f12ee4e852c8b7233c86e586a4197efa1ec5a88db0c3137d89a1c1663956dc70",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VDO Sceptron 20 1000 mm"
-        }
-      ],
-      "sourceSha256": "534074f4abe23a32614c2ecd9c6dfdc33de7e8b984800a7c6ffb72c8059574d4"
-    },
-    "images/fixtures/martin/vdo-sceptron-20-320-mm.png": {
-      "sha256": "60da751de73a9003d015d0f5bf862925c48b5dacdeec86010ec9c5a0af92e1e6",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VDO Sceptron 20 320 mm"
-        }
-      ],
-      "sourceSha256": "7e805a7734f5c6f3570c903f56538bc9da0c285a007ea36492d4370eebbf591f"
-    },
-    "images/fixtures/martin/vdo-sceptron-40-1000-mm.png": {
-      "sha256": "db29d1a806915c31e4a5ed20f0c4d32138f72928b51a20e7609d752e68b5bcdc",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VDO Sceptron 40 1000 mm"
-        }
-      ],
-      "sourceSha256": "78ae9174947cc8b28a12975fcf2761dd3237ef433c286527131792e4f2ea4142"
-    },
-    "images/fixtures/martin/vdo-sceptron-40-320-mm.png": {
-      "sha256": "b6c654e9902134683a0c0e58109ce928bb73ae0df495fd9976d53c3f865acedb",
-      "fixtures": [
-        {
-          "manufacturer": "Martin",
-          "fixture": "VDO Sceptron 40 320 mm"
-        }
-      ],
-      "sourceSha256": "55280533bb0cf17382bd74597dca84b1707d5229563a3376ef06b38951724b94"
-    },
-    "images/fixtures/robe/600-ledwash-sw--800-ledwash-sw.png": {
-      "sha256": "1464ea74bcf8048b97a8b18bbcd29c4aa8977c219a4e77c6629a14cfb1ab2d3d",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "800 LEDWash SW"
-        }
-      ],
-      "sourceSha256": "ebfd333e44c414fde53c58314ee93a6f21e5144d57b6bc633bb49cc252bcb094"
-    },
-    "images/fixtures/robe/footsie2-tw-frost-shield--footsie2-ww-frost-shield.png": {
-      "sha256": "51526af01c5be10f998b091e98390c5a041a8e3fc3fcc0f2c8a9c7e325034078",
-      "fixtures": [
-        {
-          "manufacturer": "Robe",
-          "fixture": "Footsie2 TW Frost Shield"
-        },
-        {
-          "manufacturer": "Robe",
-          "fixture": "Footsie2 WW Frost Shield"
-        }
-      ],
-      "sourceSha256": "1d188cdea3f5addb353487b48420ad02a7a8be9aae0e98056ff3fff925274dbf"
-    },
-    "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png": {
-      "sha256": "c068f6cffbaa0e74743143269182bd52028990373ce9b6abf04c208351cd6d41",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Show Daylight"
-        },
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Show FC"
-        },
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Show Tungsten"
-        },
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Show TWPlus"
-        }
-      ],
-      "sourceSha256": "c068f6cffbaa0e74743143269182bd52028990373ce9b6abf04c208351cd6d41"
-    },
-    "images/fixtures/roxx/show-maxx-twplus-narrow.png": {
-      "sha256": "b9b82c2add5cabc3230bcafb1ce21e1f07ab8ee5afdac65de7a29d8a37c8548d",
-      "fixtures": [
-        {
-          "manufacturer": "Roxx",
-          "fixture": "Show MAXX TWplus Narrow"
-        }
-      ],
-      "sourceSha256": "aec9bed28d7e3058ed8bff6da5de4f13aac57533f11256b938082323451ea027"
-    },
-    "images/fixtures/smoke-factory/fan-fogger--tour-hazer-ii.png": {
-      "sha256": "9217b2abc45a2eccf16d33cdef7c6f3e5fe9b2dd05dfab010720a2c80858299f",
-      "fixtures": [
-        {
-          "manufacturer": "Smoke Factory",
-          "fixture": "Fan Fogger"
-        }
-      ],
-      "sourceSha256": "f75aa3d4ded9e7c42e382ef48e3d0ad3b92565894ccae235ec1a2558fe6a8f52"
-    },
-    "images/fixtures/solaris/solaris-flare-q-plus-rayzr-50cm.png": {
-      "sha256": "cbb21b887cb93ec6ab9db49e9a987eed53d8eeae63cec80f9e9d8a5b3e541c43",
-      "fixtures": [
-        {
-          "manufacturer": "Solaris",
-          "fixture": "Solaris Flare Q plus Rayzr 50cm"
-        }
-      ],
-      "sourceSha256": "eec573aeb59519324ea372561d829d7e53aa64899170900af9c016a2eb45dd1f"
-    },
-    "images/fixtures/solaris/solaris-flare-xl-36.png": {
-      "sha256": "9ad16743a7ad513a6636a6b44bd617b44cf14d4d886418e27c117208ccec6de2",
-      "fixtures": [
-        {
-          "manufacturer": "Solaris",
-          "fixture": "Solaris Flare XL 36"
-        }
-      ],
-      "sourceSha256": "d1af762e5a0ffb1cd91635c9c416a154b04e1014cf20ccbb8b4f007588bcdb8e"
-    },
-    "images/fixtures/solaris/solaris-flare-xl-72.png": {
-      "sha256": "65aad3c2129ed84046c488bdef34671e81b31868a50e4e7ccbddcdbe04e8c55b",
-      "fixtures": [
-        {
-          "manufacturer": "Solaris",
-          "fixture": "Solaris Flare XL 72"
-        }
-      ],
-      "sourceSha256": "388321779e30037285381d2c104fc246fec74b7b8ce0fc0e4f521700ae84c1f5"
     },
     "images/fixtures/vari-lite/vl6500-wash.png": {
       "sha256": "c5117506d1f6c9f8628f71ecccea9787d5a8da42e995540cb7c62c28bfea7083",
@@ -814,7 +286,7 @@
       "sourceSha256": "ebbbf920f1c91302f66ee1e0f65a76f52742bdd47d07cdaa4404badfaf5d6b05",
       "productPage": "https://chauvetprofessional.com/product/strike-saber-10/"
     },
-    "https://antari.com/wp-content/uploads/HZ-500_01-500x400.jpg": {
+    "https://www.showtec.co.uk/onlineshop/image/cache/data/smoke-efx/60622-800x800.jpg": {
       "sha256": "64d0c5581779703f4f1fcb989b2d097854842ad10c1d6b980b5b05447faa4a09",
       "fixtures": [
         {
@@ -823,7 +295,7 @@
         }
       ],
       "sourceSha256": "d55403c58a1d599bc3cd6387dcfb48aad605c0203a3cce0f7d3fec95f04b33cb",
-      "productPage": "https://antari.com/products/hz-500/"
+      "productPage": "https://www.showtec.co.uk/onlineshop/index.php?product_id=582&route=product%2Fproduct"
     },
     "https://www.ayrton.eu/wp-content/uploads/2026/06/RawBeam350-1.png": {
       "sha256": "e3befdcd76e951b641afbdb08e71558c5c78306cb465ad598d7e19d96a7acf59",
@@ -4034,7 +3506,7 @@
       ],
       "productPage": "https://www.fineart-light.com/fine-1400lb-bswf-ip"
     },
-    "https://ossen.fineart-light.com/upload/images/product/20241202/a9edf0f6a43b49febcf7ab3183116335.png": {
+    "https://www.fineart-light.com/upload/images/product/20241202/a9edf0f6a43b49febcf7ab3183116335.png": {
       "sha256": "fbbd0d2717413fd54a43d579ce7993cb562691022949cd39e6954449407ca7a0",
       "sourceSha256": "f10a556ef3ca7979b613587db17d7c2cf2b6a09fdce603d5428a539941f56bbe",
       "fixtures": [
@@ -8361,6 +7833,814 @@
         }
       ],
       "productPage": "https://richardmartinlighting.co.uk/8-light-molefay-2/"
+    },
+    "https://cdn11.bigcommerce.com/s-kwym88rop/products/4092/images/19694/Look-solutions-VI-0200-viper-2-6-fog-machine-side__97159.1710264406.386.513.jpg?c=1": {
+      "sha256": "c46605b7a8f81a676236277abb3de518f4a967c5d51d4d3b111f2d4166ef45c2",
+      "sourceSha256": "f379d9734950c083a20ddabb3ee0405c877b50177ed694a856539fbb79b44542",
+      "fixtures": [
+        {
+          "manufacturer": "Look Solutions",
+          "fixture": "Viper"
+        }
+      ],
+      "productPage": "https://store.monkeywrenchpro.com/look-solutions-viper-2-6-fog-machine-230v-model/"
+    },
+    "https://veranstaltungstechnik-event.de/wp-content/uploads/2019/03/Smoke-Factory-Fan-Fogger.png": {
+      "sha256": "9217b2abc45a2eccf16d33cdef7c6f3e5fe9b2dd05dfab010720a2c80858299f",
+      "sourceSha256": "f75aa3d4ded9e7c42e382ef48e3d0ad3b92565894ccae235ec1a2558fe6a8f52",
+      "fixtures": [
+        {
+          "manufacturer": "Smoke Factory",
+          "fixture": "Fan Fogger"
+        }
+      ],
+      "productPage": "https://veranstaltungstechnik-event.de/product/smoke-factory-fan-fogger/"
+    },
+    "https://gdtf-share.com/images/fixtures/36616_BA4D95CAE8EBE977.png": {
+      "sha256": "9ad16743a7ad513a6636a6b44bd617b44cf14d4d886418e27c117208ccec6de2",
+      "fixtures": [
+        {
+          "manufacturer": "Solaris",
+          "fixture": "Solaris Flare XL 36"
+        }
+      ],
+      "sourceSha256": "d1af762e5a0ffb1cd91635c9c416a154b04e1014cf20ccbb8b4f007588bcdb8e",
+      "productPage": "https://tmb.com/solaris-flare-xl/"
+    },
+    "https://gdtf-share.com/images/fixtures/36616_C8B7F7DCAA52EF2F.png": {
+      "sha256": "65aad3c2129ed84046c488bdef34671e81b31868a50e4e7ccbddcdbe04e8c55b",
+      "fixtures": [
+        {
+          "manufacturer": "Solaris",
+          "fixture": "Solaris Flare XL 72"
+        }
+      ],
+      "sourceSha256": "388321779e30037285381d2c104fc246fec74b7b8ce0fc0e4f521700ae84c1f5",
+      "productPage": "https://tmb.com/solaris-flare-xl/"
+    },
+    "https://gdtf-share.com/images/fixtures/1734_9566BA65946342B6.png": {
+      "sha256": "1464ea74bcf8048b97a8b18bbcd29c4aa8977c219a4e77c6629a14cfb1ab2d3d",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "800 LEDWash SW"
+        }
+      ],
+      "sourceSha256": "ebfd333e44c414fde53c58314ee93a6f21e5144d57b6bc633bb49cc252bcb094",
+      "productPage": "https://gdtf-share.com/userPage.php?name=Robe+Lighting+s.r.o.&page=Revisions&fixtureId=13033"
+    },
+    "https://m.media-amazon.com/images/I/81V88CTKHgL.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "Generic",
+          "fixture": "Omni"
+        }
+      ],
+      "productPage": "https://www.av-iq.com/avcat/ctl1642/index.cfm?manufacturer=lowel-light-manufacturing&product=o1-10"
+    },
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1msl5OEim4uRefQg0IDWLTjRP4nr-7sTpYNJhgSeUr_uuq7NnPf3JU2niiihH_rvVlckF5rwvw-JjeTm3BtaiDO3vAVLZ03L9oNfIbElMTsjVGuaSlreNFbIjKPWdP9YgqlrUE2zH1jM/s1600/RGB+patches.jpg": {
+      "sha256": "f8a91cef335d697274d31273871dc3344cbb646811707f82e32096174ee9cb50",
+      "fixtures": [
+        {
+          "manufacturer": "Generic",
+          "fixture": "Generic RGB"
+        }
+      ],
+      "sourceSha256": "76cc171e4ae5f2577fc6808d0fcbcb00400b636ddb46fbfb451f0452e9162fd7"
+    },
+    "https://www.color-hex.com/palettes/3123.png": {
+      "sha256": "f8a91cef335d697274d31273871dc3344cbb646811707f82e32096174ee9cb50",
+      "fixtures": [
+        {
+          "manufacturer": "Generic",
+          "fixture": "RGBW"
+        }
+      ],
+      "sourceSha256": "76cc171e4ae5f2577fc6808d0fcbcb00400b636ddb46fbfb451f0452e9162fd7",
+      "productPage": "https://www.color-hex.com/color-palette/3123"
+    },
+    "https://plcgd-prolight-gob2b.b-cdn.net/imagecache/1952f9dc-61be-4932-8bcb-c5fc4f656b24/BOTE32-U01_800x800.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "Generic",
+          "fixture": "Dimmer"
+        }
+      ],
+      "productPage": "https://www.prolight.co.uk/Catalogue/Products/Lighting-Control/Dimmers-and-Switch-Packs/BOTE32"
+    },
+    "https://www.coemar.com/wp-content/uploads/2018/01/B01_Coemar_Prodotto_Ellipsoidals_LEDko-LEDko-HD_Prosp_Sfondo-Nero.3789.png": {
+      "sha256": "6f5abb125ed53504df022edaa55bf6aa9fcf44e3f0dc6d0cc6dc39e5f2831f68",
+      "sourceSha256": "ed8d2b8bde10ce80aeb6ac8af6d9d9abc53eebf4195a1033e40521b79eb6e201",
+      "fixtures": [
+        {
+          "manufacturer": "Coemar Lighting",
+          "fixture": "LEDko FullSpectrum 6 HD-R"
+        }
+      ],
+      "productPage": "https://www.coemar.com/products/ledko-plus/"
+    },
+    "https://gdtf-share.com/images/fixtures/17169_8C37555A9A34B19C.png": {
+      "sha256": "ae57b2804ab4eccc4cdb3dec85f187d42c8c792d101b60255d7b7527232fb0ea",
+      "sourceSha256": "e9a64b239760bdba0df3c3a8473a0b0af14a13fbbc467b052109b03614e64766",
+      "fixtures": [
+        {
+          "manufacturer": "Coemar Lighting",
+          "fixture": "ReLite Led Kit VariWhite HD Plus for DeSisti Leonardo 1K"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Coemar+Lighting&page=Revisions&fixtureId=23968"
+    },
+    "https://gdtf-share.com/images/fixtures/17169_D947D55946BD64F2.png": {
+      "sha256": "5ded55625436ef4fc03ed120e55af8e756e609128eb10465a1683894aac97d3e",
+      "sourceSha256": "b0e651a38f1aa12a47883f6d562d9728f60491eff64e775b54b4e57df9b33072",
+      "fixtures": [
+        {
+          "manufacturer": "Coemar Lighting",
+          "fixture": "ReLite Led Kit VariWhite HD Plus for DeSisti Leonardo 2K"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Coemar+Lighting&page=Revisions&fixtureId=23841"
+    },
+    "https://alterlite.fr/wp-content/uploads/2023/11/Romeo-600_1.jpg": {
+      "sha256": "279179b3f2945e73e296f9b194c96e521084615bb5a38c8b47f05572aca8c524",
+      "sourceSha256": "8faf8871b219c5256d506e5bcab09f9b886dd0d72d89303193843891432da411",
+      "fixtures": [
+        {
+          "manufacturer": "Coemar Lighting",
+          "fixture": "Romeo 600 FS6 HD Theater"
+        }
+      ],
+      "productPage": "https://alterlite.fr/catalogue/projecteurs/source/couleur/romeo-600/"
+    },
+    "https://gdtf-share.com/images/fixtures/28415.png": {
+      "sha256": "00341eec9905824d430f63db7d6914b1ea3f9e5797801ac043874863c91aa0c0",
+      "sourceSha256": "adff206756bf827fcb2938286e08146968796b97b92f575bda0063008545e161",
+      "fixtures": [
+        {
+          "manufacturer": "Coemar Lighting",
+          "fixture": "Romeo 700 FS6 HD Theater"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Coemar+Lighting&page=Revisions&fixtureId=28415"
+    },
+    "https://gdtf-share.com/images/fixtures/26384_thumbnail.png": {
+      "sha256": "725f911c728fe5079119f39a3360dc797829c9db5739d81f7356116f912b16ae",
+      "sourceSha256": "f97532b376b4ed9ad9010de4c37b2204d84df1da5424b9369254c93c0af44601",
+      "fixtures": [
+        {
+          "manufacturer": "ER Productions",
+          "fixture": "FLAMEBER"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=ER+Productions&page=Revisions&fixtureId=26384"
+    },
+    "https://cdn11.bigcommerce.com/s-cr8amw/images/stencil/500x659/products/751/2207/D60X_front__85841.1674680927.jpg?c=2": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Desire D60X"
+        }
+      ],
+      "productPage": "https://shop.etcconnect.com/d60x-vivid-led-fixture-etl-blk/"
+    },
+    "https://www.bmisupply.com/images/items/Fullsize/6780343.jpg": {
+      "sha256": "031e0e3231768aee28422cfb399ff0250addd63a3116d99533277c7dcc7205e6",
+      "sourceSha256": "4033f384b8d33a16acf10840179766fb137c2b764b4c7b9959a8467b09e50404",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "fos/4 Fresnel 5 Daylight HDR"
+        }
+      ],
+      "productPage": "https://www.bmisupply.com/ProductDetail/6780343"
+    },
+    "https://www.adorama.com/images/Large/et7400a1182.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Selador Vivid Fire 21"
+        }
+      ],
+      "productPage": "https://www.bhphotovideo.com/c/product/781136-REG/ETC_7400A1182_Selador_Vivid_Fire_LED.html"
+    },
+    "https://cdn11.bigcommerce.com/s-cr8amw/images/stencil/500x659/products/715/2151/vivid-ice__23447.1664472748.jpg?c=2": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Selador Vivid Ice 11"
+        }
+      ],
+      "productPage": "https://shop.etcconnect.com/vivid-ice-led-fixture-11/"
+    },
+    "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Lighting_Fixtures/Selador/Selador_Vivid_clip.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Selador Vivid-R 11"
+        }
+      ],
+      "productPage": "https://www.etcconnect.com/Products/Legacy/Lighting-Fixtures/Classic-Vivid-R/Features.aspx"
+    },
+    "https://www.adorama.com/images/Large/et7400a1174.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Selador Vivid-R 42"
+        }
+      ],
+      "productPage": "https://www.adorama.com/et7400a1174.html"
+    },
+    "https://www.adorama.com/images/Large/et7400a1176.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Selador Vivid-R 63"
+        }
+      ],
+      "productPage": "https://www.adorama.com/etc-selador-vivid-r-63-inch-led-wash-light-fixture/p/et7400a1176"
+    },
+    "https://www.event-rent.co.uk/image/product/135/FB_RECOMMEND/0/2788": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 1 Lustr+"
+        }
+      ],
+      "productPage": "https://www.event-rent.co.uk/etc-source-four-led-lustr-led-profile"
+    },
+    "https://www.la-bs.com/objetsmultimedia/24907/fr/S4LED-STUDIO-N_ETC-LIGHTING_HD02.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 1 Studio HD"
+        }
+      ],
+      "productPage": "https://www.la-bs.com/fr/art/s4led-studio-n_etc-lighting-decoupe-source-four-led-serie-1-studio-hd-etc.htm"
+    },
+    "https://shop.solotech.com/cdn/shop/files/S3DS-1-X10-1-TA-1_1_copy.jpg?v=1687294123": {
+      "sha256": "05704580a90c9192624de601fb7ac7c381ac0c7a71f257984f368fd8f3855483",
+      "sourceSha256": "1dfa1872d9db50147fdd4561389c91f8308976b92beb45e8ad35152fd6a15aaf",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Daylight HDR 10 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/en-ca/products/etc-source-four-led-series-3-daylight-hdr-ellipsoidal-w-xdlt-shutter-10-deg-lens-white"
+    },
+    "https://shop.solotech.com/cdn/shop/files/S3DS-0-X14-TA-Copycopy.jpg?v=1687214086": {
+      "sha256": "05704580a90c9192624de601fb7ac7c381ac0c7a71f257984f368fd8f3855483",
+      "sourceSha256": "1dfa1872d9db50147fdd4561389c91f8308976b92beb45e8ad35152fd6a15aaf",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Daylight HDR 14 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/fr-ca/products/etc-source-four-led-series-3-daylight-hdr-ellipsoidal-w-xdlt-shutter-14-deg-lens-black"
+    },
+    "https://shop.solotech.com/cdn/shop/files/S3DS-5-X19-5-TA_1_copy.jpg?v=1687218043": {
+      "sha256": "05704580a90c9192624de601fb7ac7c381ac0c7a71f257984f368fd8f3855483",
+      "sourceSha256": "1dfa1872d9db50147fdd4561389c91f8308976b92beb45e8ad35152fd6a15aaf",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Daylight HDR 19 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/products/etc-source-four-led-series-3-daylight-hdr-ellipsoidal-w-xdlt-shutter-19-deg-lens-silver"
+    },
+    "https://shop.solotech.com/cdn/shop/files/S3DS-5-X36-5-TA_4c4e3777-43de-464c-94c6-1d0ca82d3679copy.jpg?v=1687285604": {
+      "sha256": "05704580a90c9192624de601fb7ac7c381ac0c7a71f257984f368fd8f3855483",
+      "sourceSha256": "1dfa1872d9db50147fdd4561389c91f8308976b92beb45e8ad35152fd6a15aaf",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Daylight HDR 36 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/products/etc-source-four-led-series-3-daylight-hdr-ellipsoidal-w-xdlt-shutter-36-deg-lens-silver"
+    },
+    "https://shop.solotech.com/cdn/shop/files/S3DS-0-X50-TAcopy_9e2a80b2-7c0d-4e58-944c-dda8d9fd91ce.jpg?v=1687286804": {
+      "sha256": "05704580a90c9192624de601fb7ac7c381ac0c7a71f257984f368fd8f3855483",
+      "sourceSha256": "1dfa1872d9db50147fdd4561389c91f8308976b92beb45e8ad35152fd6a15aaf",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Daylight HDR 50 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/products/etc-source-four-led-series-3-daylight-hdr-ellipsoidal-w-xdlt-shutter-50-deg-lens-black"
+    },
+    "https://shop.solotech.com/cdn/shop/files/S3LS-5-X10-5-TAcopy_81379bbc-b176-4ecf-8fe1-cb2e4d326fde.jpg?v=1687289800": {
+      "sha256": "3c05d087bb23a3a95066f05b2d277bac8755e3867c7c6060d5de26f4c401eba3",
+      "sourceSha256": "329a50b249be690558ff280b05de4a3111cd6e322df1a991b1cc1a05a8335ee2",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Lustr X8 10 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/en-ca/products/etc-source-four-led-series-3-lustr-x8-ellipsoidal-w-xdlt-shutter-10-deg-lens-silver"
+    },
+    "https://shop.solotech.com/cdn/shop/files/S3LS-5-X14-5-TA-Copycopy_ee6a6a2d-2aa8-4c94-8eb2-ed9d5347b0b1.jpg?v=1687289834": {
+      "sha256": "3c05d087bb23a3a95066f05b2d277bac8755e3867c7c6060d5de26f4c401eba3",
+      "sourceSha256": "329a50b249be690558ff280b05de4a3111cd6e322df1a991b1cc1a05a8335ee2",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Lustr X8 14 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/products/etc-source-four-led-series-3-lustr-x8-ellipsoidal-w-xdlt-shutter-14-deg-lens-silver"
+    },
+    "https://shop.solotech.com/cdn/shop/files/S3LS-1-X19-1-TA-1_1_copy_3c47878b-097c-4357-b5c6-e739d0167260.jpg?v=1687295924": {
+      "sha256": "3c05d087bb23a3a95066f05b2d277bac8755e3867c7c6060d5de26f4c401eba3",
+      "sourceSha256": "329a50b249be690558ff280b05de4a3111cd6e322df1a991b1cc1a05a8335ee2",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Lustr X8 19 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/en-ca/products/etc-source-four-led-series-3-lustr-x8-ellipsoidal-w-xdlt-shutter-19-deg-lens-white"
+    },
+    "https://cdn.sanity.io/images/34a9bdip/production/383cb51d480f7f2309514ae18b58c464cb13bdbd-929x776.jpg": {
+      "sha256": "3c05d087bb23a3a95066f05b2d277bac8755e3867c7c6060d5de26f4c401eba3",
+      "sourceSha256": "329a50b249be690558ff280b05de4a3111cd6e322df1a991b1cc1a05a8335ee2",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Lustr X8 26 Degree"
+        }
+      ],
+      "productPage": "https://www.handheldfilms.com/etc-source-four-series-3-lustr-x8-kit"
+    },
+    "https://shop.solotech.com/cdn/shop/files/S3LS-1-X36-1-TA-1_1_copy_a56e49d9-e932-422b-8b59-b0bba95a1fc7.jpg?v=1687296642": {
+      "sha256": "3c05d087bb23a3a95066f05b2d277bac8755e3867c7c6060d5de26f4c401eba3",
+      "sourceSha256": "329a50b249be690558ff280b05de4a3111cd6e322df1a991b1cc1a05a8335ee2",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Lustr X8 36 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/products/etc-source-four-led-series-3-lustr-x8-ellipsoidal-w-xdlt-shutter-36-deg-lens-white"
+    },
+    "https://pik.de/shop/media/catalog/product/s/e/series3_5degree_right_gs0ts28einacrusj.jpg": {
+      "sha256": "3c05d087bb23a3a95066f05b2d277bac8755e3867c7c6060d5de26f4c401eba3",
+      "sourceSha256": "329a50b249be690558ff280b05de4a3111cd6e322df1a991b1cc1a05a8335ee2",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Lustr X8 5 Degree"
+        }
+      ],
+      "productPage": "https://pik.de/shop/produkt/etc-source-four-led-series-3-lustr-x8-schwarz/"
+    },
+    "https://shop.solotech.com/cdn/shop/products/S3LS-1-X50-1-TA-1.jpg?v=1681166687": {
+      "sha256": "3c05d087bb23a3a95066f05b2d277bac8755e3867c7c6060d5de26f4c401eba3",
+      "sourceSha256": "329a50b249be690558ff280b05de4a3111cd6e322df1a991b1cc1a05a8335ee2",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Lustr X8 50 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/products/etc-source-four-led-series-3-lustr-x8-ellipsoidal-w-xdlt-shutter-50-deg-lens-white"
+    },
+    "https://shop.solotech.com/cdn/shop/products/S3LS-1-X70-1-TA-1.jpg?v=1681166924": {
+      "sha256": "3c05d087bb23a3a95066f05b2d277bac8755e3867c7c6060d5de26f4c401eba3",
+      "sourceSha256": "329a50b249be690558ff280b05de4a3111cd6e322df1a991b1cc1a05a8335ee2",
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Source Four LED Series 3 Lustr X8 70 Degree"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/products/etc-source-four-led-series-3-lustr-x8-ellipsoidal-w-xdlt-shutter-70-deg-lens-white"
+    },
+    "https://gdtf-share.com/images/fixtures/27960.png": {
+      "sha256": "1e7ad291b5844a6339f3f372543a04f5eb1e815d890cf7888fb4f18ee21d7a23",
+      "sourceSha256": "81738729b866539f7747d3f8c4b1c611d965a783b6ceaf18c4e378d2bcdcce91",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 1200E_2 PERF"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=FineArt&page=Revisions&fixtureId=27960"
+    },
+    "https://gdtf-share.com/images/fixtures/6106.png": {
+      "sha256": "5ef441b27b1c06bf5f13f0d885885fd832e152d338374bb7ad03e72c3395af5a",
+      "sourceSha256": "9446c31389f082dc4a0fc6ed26e08e55eb29ade496412871a4c52dc92ba9dfaa",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 1200L PERF"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=FineArt&page=Revisions&fixtureId=6106"
+    },
+    "https://26203655.s21i.faiusr.com/4/ABUIABAEGAAg3b6MiQYoyNiVsAcwoAY4oAY.png": {
+      "sha256": "5ef441b27b1c06bf5f13f0d885885fd832e152d338374bb7ad03e72c3395af5a",
+      "sourceSha256": "9446c31389f082dc4a0fc6ed26e08e55eb29ade496412871a4c52dc92ba9dfaa",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 1400L BSWF"
+        }
+      ],
+      "productPage": "https://www.yunchang-sh.com/h-pd-266.html"
+    },
+    "https://gdtf-share.com/images/fixtures/28149.png": {
+      "sha256": "57328bc07d4921fd68b01355189f7c00449a5d1169191ae67eae8af26a4d0983",
+      "sourceSha256": "b1e1a64ce2c273d688d061e13706364cefca1a402ae15bf783663dd3dc34d847",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 1519 WASH"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=FineArt&page=Revisions&fixtureId=28149"
+    },
+    "https://prolight.uz/media/gear/fineart-1537-pixie.webp": {
+      "sha256": "0e02d3d95afb1ad5c04df4e4b4cbc892147229c2dd70c1cd4290e203aba73ad9",
+      "sourceSha256": "bec7cfe649b2dedec2f1d0485251f5af48e38e37957ef5c1c909cfcf3c7fde8f",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 1537 PIXIE"
+        }
+      ],
+      "productPage": "https://prolight.uz/ru/catalog/fineart-1537-pixie"
+    },
+    "https://gdtf-share.com/images/fixtures/18710.png": {
+      "sha256": "60e87cbadcd9021908e0a0f3e7ea0e71e9a12ce1b007e4b59b8cab5d974199a5",
+      "sourceSha256": "4207ecc6bd3270a0132079ee9e6341cb6e4b5f4e0a308a4d3e0f55f1162d2936",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 372 DG"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=FineArt&page=Revisions&fixtureId=18710"
+    },
+    "https://gdtf-share.com/images/fixtures/28099.png": {
+      "sha256": "fa45d3e51d69dfa159a925cf047c255bd0b5a9954f73d860d790e0e126cbd81f",
+      "sourceSha256": "7289f32b87b00dc326a39c4ee1ac03c1b92894d499545d5603877315de53ed12",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 380 BEAM"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=FineArt&page=Revisions&fixtureId=28099"
+    },
+    "https://gdtf-share.com/images/fixtures/25718.png": {
+      "sha256": "f969a92acde6f483085de3aad0dc0d63fed6a2bdbea9480b82a723a149701748",
+      "sourceSha256": "797db4b53ba9589d74d44a40c50006f5c29e63236263797d603d627f78f996f3",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 400CL"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=FineArt&page=Revisions&fixtureId=25718"
+    },
+    "https://www.epical.com.hk/cfolder/epical/Library/Tree/PRODUCT-TREE/1_Moving_Light/3_Moving_LED_Series/Fine_4012_Pixie.jpg": {
+      "sha256": "874e1ac4d4f70bb6b54f78235eee45f9619e710a53e9a28dc1ed4d23f828a7be",
+      "sourceSha256": "624263b4bdcb550b4b9d8addbaa5dfae27203c8a4f894bd04fc80f865a2f6964",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 4012 PIXIE"
+        }
+      ],
+      "productPage": "https://www.epical.com.hk/cfolder/epical/Library/Tree/PDF-TREE/1_Moving_Light/3_Moving_LED_Series/Finr_4012_pixie_S3.pdf"
+    },
+    "https://gdtf-share.com/images/fixtures/33048.png": {
+      "sha256": "a852e4d6137ec1148759c45cbd9ec2c30dbcab7f82791c42632356e7d549df18",
+      "sourceSha256": "1a5b4092f70f6a55f568da44e1455988ca110f5375760eadc14bc7ba1955f9e0",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 4037 WASH"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=FineArt&page=Revisions&fixtureId=33048"
+    },
+    "https://gdtf-share.com/images/fixtures/30264.png": {
+      "sha256": "1e425a753ac3ea1937c9f0a930e2710a33bc8aaafcbd1067c87e75a72e448101",
+      "sourceSha256": "f4e4705ffd735b1497bbb2b4fb000c7d329321b08d2f0afddd7d07b010707bec",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 420L SPOT"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=FineArt&page=Revisions&fixtureId=30264"
+    },
+    "https://gdtf-share.com/images/fixtures/13842.png": {
+      "sha256": "6af773c6a2c867083bc925fb916d604eef1fef3ed5a4298fb44be37839b9f1e1",
+      "sourceSha256": "ff73a12c1e3ea44b37b712cd1a65e698c037856b9be450c41df7f627b2b5cc98",
+      "fixtures": [
+        {
+          "manufacturer": "Fine Art",
+          "fixture": "FINE 960C STROBE IP"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=FineArt&page=Revisions&fixtureId=13842"
+    },
+    "https://gdtf-share.com/images/fixtures/10010.png": {
+      "sha256": "3cd61880ae3a83fc4522039b44611c5bee6dae1fa4722dc5dfb4d39a9fdce39d",
+      "sourceSha256": "85b628d582a2ac2797931ae3e922d16256568e7e7f5f2350f6fdd489f54de8fa",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "Exterior Linear Pro Cove QUAD 1ft"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Martin+Professional&page=Revisions&fixtureId=10010"
+    },
+    "https://adn.harmanpro.com/product_attachments/product_attachments/11125_1728957674/MARTIN_ExteriorLinearPro_DV_QUAD_short_x_large_2x.webp": {
+      "sha256": "2110e5a25bd76da59eac2ed1f1d2e18be36145e628902dcda64691bc2d192e74",
+      "sourceSha256": "f77e79359876d1d572634a499ad8b09ddda87d1216a08fd9455ddbe4f1b95ff0",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "Exterior Linear Pro DV QUAD 1ft"
+        }
+      ],
+      "productPage": "https://www.martin.com/en-US/products/exterior-linear-pro-dv-quad"
+    },
+    "https://medias.audiofanzine.com/images/normal/martin-mac-250-123570.jpg": {
+      "sha256": "5f6c34375c3b8746d19e55debcc0d176c73ecb9dccae91b22f995b354061c260",
+      "sourceSha256": "40724b3568228e05816a8fe6f12c4b4078690c6cfa5c86c1f70336a1494127d7",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "MAC 250"
+        }
+      ],
+      "productPage": "https://en.audiofanzine.com/moving-head/martin/MAC-250/medias/pictures/#id:123570"
+    },
+    "https://gdtf-share.com/images/fixtures/4163_E712872DFD1E54DD.png": {
+      "sha256": "a65ee1a8186f90af457eba4e7648bcb0875d27e650ee41e0fcd64c4237cf36d6",
+      "sourceSha256": "e8900420623f491c026ea06ef5f6013a20ca3397f3dccdb5d7744372fabd513c",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VC-Strip 15 16x1"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Martin+Professional&page=Revisions&fixtureId=5100"
+    },
+    "https://cdn11.bigcommerce.com/s-e6kwfh/images/stencil/1280x1280/products/37619/138767/90357440HU_f__34141.1682448295.jpg?c=2&imbypass=on": {
+      "sha256": "0167296b5a3473cd58090c1f65109d7f7f9653b29e27c364e7d93e0e6c203995",
+      "sourceSha256": "6d2913226f22aeb7c43f884c106218b0dbf87c416958548df368ef8afe3b176b",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VC-Strip 15 32x1"
+        }
+      ],
+      "productPage": "https://www.gearclubdirect.com/martin-vc-strip-32x1-15-rgb/"
+    },
+    "https://shop.captech.no/Images/Product/512x384/152092_0?v=638809917233430000": {
+      "sha256": "99b2537ad26238c245b8a513a14c6ebfe9ed0622ab58a0dccb5d5fa2b4fd0ca0",
+      "sourceSha256": "eeb60cc63592647361d6655777f904c63ad3042258accc16ab042b028d05563a",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VC-Strip 25 16x1"
+        }
+      ],
+      "productPage": "https://shop.captech.no/en-GB/Article/152092"
+    },
+    "https://gdtf-share.com/images/fixtures/4163_744E1E5861339A03.png": {
+      "sha256": "01771c7a83db99100b74f9341b134d76f971a311f5f8c3ed76941cf62849338a",
+      "sourceSha256": "b9d9785c59ebc630ff494b7a627b7c4359a93c58809a998ab15c49c0be79749b",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VC-Strip 25 8x1"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Martin+Professional&page=Revisions&fixtureId=5095"
+    },
+    "https://shop.captech.no/Images/Product/512x384/152112_0?v=638809917236030000": {
+      "sha256": "2fcca2eb382d9a1b32d1a9c28cda1a27f5e65e7cbac422591c0a3bb528745285",
+      "sourceSha256": "a967f6091f062134b0c1fde3c80ca17e8f0ba5934f20a51aa40162b02a1492f3",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VC-Strip 30 16x1"
+        }
+      ],
+      "productPage": "https://shop.captech.no/en-GB/Article/152112"
+    },
+    "https://gdtf-share.com/images/fixtures/4163_8ECB77805C1A771A.png": {
+      "sha256": "aebb8dfbc38332081d5556835d46b5e662551007e380fa1739e69837a6b51e75",
+      "sourceSha256": "a3e0a8d2018457c4bdcffc5a0af8d25b93e6078a7664ee25278b95630dfd144f",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VC-Strip 30 8x1"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Martin+Professional&page=Revisions&fixtureId=5079"
+    },
+    "https://gdtf-share.com/images/fixtures/4163_B7C5FAB9B7448DEB.png": {
+      "sha256": "ca09e42e0e9ede30d8964074bafcab2322b858baf044088b7b1cd435adc4d8b5",
+      "sourceSha256": "7ed0ff8bc8e73c750dab65e61fe0e885f920f1caf1bb24c40dbb472834c6ca7e",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VC-Strip 60 4x1"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Martin+Professional&page=Revisions&fixtureId=5073"
+    },
+    "https://shop.captech.no/Images/Product/512x384/152055_0?v=638809917241530000": {
+      "sha256": "21a495b8580a600643480282d4d4f9d80c48ff52f645ff8ef2dabfb9c65d64c4",
+      "sourceSha256": "2e74b982754d3c851c37636a1c244fe4b1790fdb9fa3350ab30fb2109058db47",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VC-Strip 60 8x1"
+        }
+      ],
+      "productPage": "https://shop.captech.no/en-GB/Article/152055"
+    },
+    "https://cdn.ecommercedns.uk/files/2/252792/5/52197235/vdo-fatron-20-webpage-04-x-large.jpg": {
+      "sha256": "ef6ca674cd94948a24ce5cf71467820204b98c4829ae418127d01b66a52a32b3",
+      "sourceSha256": "89567fdcb322e4c2469758f8368a94afce45d5b1b5d54d1ba6c92fdf9bfc77d2",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VDO Fatron 20 1000 mm"
+        }
+      ],
+      "productPage": "https://www.stagegear.co.uk/martin-vdo-fatron-20-1000mm"
+    },
+    "https://leisuretec.co.uk/cdn/shop/files/MAR1430_Martin_Lighting_90357665HU_Image_2.jpg?v=1765891252": {
+      "sha256": "f12ee4e852c8b7233c86e586a4197efa1ec5a88db0c3137d89a1c1663956dc70",
+      "sourceSha256": "534074f4abe23a32614c2ecd9c6dfdc33de7e8b984800a7c6ffb72c8059574d4",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VDO Sceptron 20 1000 mm"
+        }
+      ],
+      "productPage": "https://leisuretec.co.uk/products/vdo-sceptron-20-led-video-batten-20mm-pixel-pitch-1000mm"
+    },
+    "https://gdtf-share.com/images/fixtures/4797.png": {
+      "sha256": "60da751de73a9003d015d0f5bf862925c48b5dacdeec86010ec9c5a0af92e1e6",
+      "sourceSha256": "7e805a7734f5c6f3570c903f56538bc9da0c285a007ea36492d4370eebbf591f",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VDO Sceptron 20 320 mm"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Martin+Professional&page=Revisions&fixtureId=4797"
+    },
+    "https://leisuretec.co.uk/cdn/shop/files/MAR1438_Martin_Lighting_90357675HU_Image_2.jpg?v=1765891257": {
+      "sha256": "db29d1a806915c31e4a5ed20f0c4d32138f72928b51a20e7609d752e68b5bcdc",
+      "sourceSha256": "78ae9174947cc8b28a12975fcf2761dd3237ef433c286527131792e4f2ea4142",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VDO Sceptron 40 1000 mm"
+        }
+      ],
+      "productPage": "https://leisuretec.co.uk/products/vdo-sceptron-40-led-video-batten-40mm-pixel-pitch-1000mm"
+    },
+    "https://gdtf-share.com/images/fixtures/4163_5CC4DE428DDE5192.png": {
+      "sha256": "b6c654e9902134683a0c0e58109ce928bb73ae0df495fd9976d53c3f865acedb",
+      "sourceSha256": "55280533bb0cf17382bd74597dca84b1707d5229563a3376ef06b38951724b94",
+      "fixtures": [
+        {
+          "manufacturer": "Martin",
+          "fixture": "VDO Sceptron 40 320 mm"
+        }
+      ],
+      "productPage": "https://gdtf-share.com/userPage.php?name=Martin+Professional&page=Revisions&fixtureId=4799"
+    },
+    "https://www.urakataya.com/data/urakataya/product/LED/robe/FOOTSIE2WW_02.jpg": {
+      "sha256": "51526af01c5be10f998b091e98390c5a041a8e3fc3fcc0f2c8a9c7e325034078",
+      "sourceSha256": "1d188cdea3f5addb353487b48420ad02a7a8be9aae0e98056ff3fff925274dbf",
+      "fixtures": [
+        {
+          "manufacturer": "Robe",
+          "fixture": "Footsie2 TW Frost Shield"
+        },
+        {
+          "manufacturer": "Robe",
+          "fixture": "Footsie2 WW Frost Shield"
+        }
+      ],
+      "productPage": "https://www.urakataya.com/product/18833"
+    },
+    "https://d33howksrrrp7h.cloudfront.net/wp-content/uploads/2023/06/200930_ROXX_E-SHOW_Main_MF_off_005.jpg": {
+      "sha256": "c068f6cffbaa0e74743143269182bd52028990373ce9b6abf04c208351cd6d41",
+      "sourceSha256": "c068f6cffbaa0e74743143269182bd52028990373ce9b6abf04c208351cd6d41",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Show Daylight"
+        },
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Show Tungsten"
+        }
+      ],
+      "productPage": "https://roxxlight.com/fr/e-show-d/"
+    },
+    "https://roxxlight.com/wp-content/uploads/2023/06/200930_ROXX_E-SHOW_Main_MF_FC_002.jpg": {
+      "sha256": "c068f6cffbaa0e74743143269182bd52028990373ce9b6abf04c208351cd6d41",
+      "sourceSha256": "c068f6cffbaa0e74743143269182bd52028990373ce9b6abf04c208351cd6d41",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Show FC"
+        }
+      ],
+      "productPage": "https://roxxlight.com/e-show-fc/"
+    },
+    "https://www.procom-me.com/cdn/shop/files/E.Show-MAXX-TW-Main.png?v=1750065261&width=1080": {
+      "sha256": "b9b82c2add5cabc3230bcafb1ce21e1f07ab8ee5afdac65de7a29d8a37c8548d",
+      "sourceSha256": "aec9bed28d7e3058ed8bff6da5de4f13aac57533f11256b938082323451ea027",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Show MAXX TWplus Narrow"
+        }
+      ],
+      "productPage": "https://www.procom-me.com/products/e-show-maxx-tw"
+    },
+    "https://roxxlight.com/wp-content/uploads/2023/06/200930_ROXX_E-SHOW_Main_MF_TW-1000x1000-02.jpg": {
+      "sha256": "c068f6cffbaa0e74743143269182bd52028990373ce9b6abf04c208351cd6d41",
+      "sourceSha256": "c068f6cffbaa0e74743143269182bd52028990373ce9b6abf04c208351cd6d41",
+      "fixtures": [
+        {
+          "manufacturer": "Roxx",
+          "fixture": "Show TWPlus"
+        }
+      ],
+      "productPage": "https://roxxlight.com/e-show-tw/"
+    },
+    "https://shop.solotech.com/cdn/shop/files/TZ-FLARERAYZR50.jpg?v=1683702882": {
+      "sha256": "cbb21b887cb93ec6ab9db49e9a987eed53d8eeae63cec80f9e9d8a5b3e541c43",
+      "sourceSha256": "eec573aeb59519324ea372561d829d7e53aa64899170900af9c016a2eb45dd1f",
+      "fixtures": [
+        {
+          "manufacturer": "Solaris",
+          "fixture": "Solaris Flare Q plus Rayzr 50cm"
+        }
+      ],
+      "productPage": "https://shop.solotech.com/products/solaris-flare-rayzr-rgbw-linear-led-strobe-50cm"
+    },
+    "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Lighting_Fixtures/Desire_Fresnel/Desire_Fresnel_Right_Blue_BarnDoor_547x400.jpg": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Desire Fresnel 5 Daylight HDR"
+        }
+      ],
+      "productPage": "https://www.etcconnect.com/Products/Entertainment-Fixtures/"
+    },
+    "https://cdn11.bigcommerce.com/s-benuoohm6l/images/stencil/728x728/products/9813/16341/Desire_Fresnel_Right_Amber__30629.1693438908.png?c=1": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Desire Fresnel 7 Daylight HDR"
+        }
+      ],
+      "productPage": "https://norcostco.com/etc-desire-fresnel/"
+    },
+    "https://cdn11.bigcommerce.com/s-cr8amw/images/stencil/1280x1280/products/1076/2808/D40_Studio_HD_Front__80766.1719319136.png?c=2": {
+      "fixtures": [
+        {
+          "manufacturer": "ETC",
+          "fixture": "Desire Studio HD"
+        }
+      ],
+      "productPage": "https://shop.etcconnect.com/d40-studio-led-fixture-etl-blk/"
+    },
+    "https://resolume.com/images/software-logos/arena7icon.svg": {
+      "fixtures": [
+        {
+          "manufacturer": "Resolume",
+          "fixture": "Arena 7"
+        },
+        {
+          "manufacturer": "Resolume",
+          "fixture": "Arena 7 Mini"
+        }
+      ],
+      "productPage": "https://resolume.com/download/"
     }
   }
 }

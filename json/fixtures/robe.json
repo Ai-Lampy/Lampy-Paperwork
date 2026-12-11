@@ -352,13 +352,14 @@
         }
       },
       "shortName": "800 LEDWash SW",
-      "image": "images/fixtures/robe/600-ledwash-sw--800-ledwash-sw.png",
+      "image": "https://gdtf-share.com/images/fixtures/1734_9566BA65946342B6.png",
       "details": "json/fixture-details/robe/800-ledwash-sw.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_800_LEDWash_SW@2023-08-14__Share_initial_release.gdtf",
         "sha256": "8da1f25cb9899668d25339b28ed4fb602d8e28a82db3edc2e79be529c3eaf15a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "robe/600-ledwash-sw--800-ledwash-sw.png"
     },
     {
       "fixture": "800X LEDWash",
@@ -1766,14 +1767,15 @@
         }
       },
       "shortName": "Footsie2 TW Frost Shield",
-      "image": "images/fixtures/robe/footsie2-tw-frost-shield--footsie2-ww-frost-shield.png",
+      "image": "https://www.urakataya.com/data/urakataya/product/LED/robe/FOOTSIE2WW_02.jpg",
       "details": "json/fixture-details/robe/footsie2-tw-frost-shield.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Footsie2_TW_Frost_Shield@2025-09-19__Control_channel_update.gdtf",
         "sha256": "5814ef7ac863554dad890a34ccff9c15c1515ff51f43dc1c6bca036717cf63eb",
         "extractedAt": "2026-11-05"
       },
-      "productPage": "https://www.robe.cz/footsie2"
+      "productPage": "https://www.robe.cz/footsie2",
+      "previousImage": "robe/footsie2-tw-frost-shield--footsie2-ww-frost-shield.png"
     },
     {
       "fixture": "Footsie2 WW",
@@ -1829,14 +1831,15 @@
         }
       },
       "shortName": "Footsie2 WW Frost Shield",
-      "image": "images/fixtures/robe/footsie2-tw-frost-shield--footsie2-ww-frost-shield.png",
+      "image": "https://www.urakataya.com/data/urakataya/product/LED/robe/FOOTSIE2WW_02.jpg",
       "details": "json/fixture-details/robe/footsie2-ww-frost-shield.json",
       "provenance": {
         "fileName": "Robe_Lighting@Robin_Footsie2_WW_Frost_Shield@2025-09-19__Control_channel_update.gdtf",
         "sha256": "fbe24acd6cfcc871cf2b91e8ff3b6918fa72114ddd397a70c8e4aa1c978d6fde",
         "extractedAt": "2026-11-05"
       },
-      "productPage": "https://www.robe.cz/footsie2"
+      "productPage": "https://www.robe.cz/footsie2",
+      "previousImage": "robe/footsie2-tw-frost-shield--footsie2-ww-frost-shield.png"
     },
     {
       "fixture": "FORTE",

@@ -1,3 +1,33 @@
+## V64.41 — ETC fixture photos and Resolume Arena icon
+
+- Use the three approved representative images for ETC Desire Fresnel 5 Daylight HDR, Desire Fresnel 7 Daylight HDR and Desire Studio HD.
+- Show Resolume’s Arena 7 app icon for Arena 7 and Arena 7 Mini in the Fixture Library and Fixture Information.
+
+## V64.40 — Fixture photos and Fuze Profile+ identification
+
+- Restore the Fine Art FINE 1700 LH ISPOT and Antari HZ-500 Hazer photos.
+- Keep Elation Fuze Profile+ and Fuze Profile separate in Fixture Information, including their images, product pages, modes, quantities and project edits.
+
+## V64.39 — Approved fixture image links
+
+- Apply approved photos to 64 fixtures across eight manufacturers in the Fixture Library and Fixture Information. Keep product links and saved project references intact.
+
+## V64.38 — Generic fixture artwork
+
+- Use the verified Transcension dimmer and Lowel Omni-light photos and the approved Generic RGB and RGBW colour swatches.
+
+## V64.37 — Robe 800 LEDWash SW photo
+
+- Use Robe’s transparent fixture photo for the 800 LEDWash SW.
+
+## V64.36 — Solaris Flare XL photos
+
+- Use the verified transparent photos for the Solaris Flare XL 36 and XL 72.
+
+## V64.35 — Approved fixture photos
+
+- Add approved fixture photos from manufacturer and lighting supplier galleries.
+
 ## V64.34 — Fixture Information product page links
 
 - Link Fixture Information to model-specific manufacturer and supplier pages, including fixtures with shared photos or no photo.

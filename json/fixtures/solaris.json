@@ -195,14 +195,15 @@
         }
       },
       "shortName": "Flare Q+ Rayzr 50cm",
-      "image": "images/fixtures/solaris/solaris-flare-q-plus-rayzr-50cm.png",
+      "image": "https://shop.solotech.com/cdn/shop/files/TZ-FLARERAYZR50.jpg?v=1683702882",
       "details": "json/fixture-details/solaris/solaris-flare-q-plus-rayzr-50cm.json",
       "provenance": {
         "fileName": "Solaris@Solaris_Flare_Q_plus_Rayzr_50cm@v1.0.32_-_MFR_Release.gdtf",
         "sha256": "d8ab29f57c60f91f5531d1f41080b234fff369ae6195ba5f001be6e5ac57be3a",
         "extractedAt": "2026-11-05"
       },
-      "productPage": "https://tmb.com/solaris-flare-q-rayzr/"
+      "productPage": "https://tmb.com/solaris-flare-q-rayzr/",
+      "previousImage": "solaris/solaris-flare-q-plus-rayzr-50cm.png"
     },
     {
       "fixture": "Solaris Flare XL 120",
@@ -438,14 +439,15 @@
         }
       },
       "shortName": "Flare XL 36",
-      "image": "images/fixtures/solaris/solaris-flare-xl-36.png",
+      "image": "https://gdtf-share.com/images/fixtures/36616_BA4D95CAE8EBE977.png",
       "details": "json/fixture-details/solaris/solaris-flare-xl-36.json",
       "provenance": {
         "fileName": "Solaris@Solaris_Flare_XL_36@v1.0.0_-_MFR_Release.gdtf",
         "sha256": "312a154bbf23ce54514c819e4c7b1d425938bfb5c47a84fd3eda022fb7efbabb",
         "extractedAt": "2026-11-05"
       },
-      "productPage": "https://tmb.com/solaris-flare-xl/"
+      "productPage": "https://tmb.com/solaris-flare-xl/",
+      "previousImage": "solaris/solaris-flare-xl-36.png"
     },
     {
       "fixture": "Solaris Flare XL 72",
@@ -709,14 +711,15 @@
         }
       },
       "shortName": "Flare XL 72",
-      "image": "images/fixtures/solaris/solaris-flare-xl-72.png",
+      "image": "https://gdtf-share.com/images/fixtures/36616_C8B7F7DCAA52EF2F.png",
       "details": "json/fixture-details/solaris/solaris-flare-xl-72.json",
       "provenance": {
         "fileName": "Solaris@Solaris_Flare_XL_72@v1.0.0_-_MFR_Release.gdtf",
         "sha256": "4f5665fb0ac4f9fd159aec6ecdbc1e1cb822f6ddffb4607c9407d71183ebb842",
         "extractedAt": "2026-11-05"
       },
-      "productPage": "https://tmb.com/solaris-flare-xl/"
+      "productPage": "https://tmb.com/solaris-flare-xl/",
+      "previousImage": "solaris/solaris-flare-xl-72.png"
     },
     {
       "fixture": "Solaris Flare XLR 1x16",

@@ -18,6 +18,30 @@ c.mvrSafeGeometryXml=()=>'';c.fixtureInfoDefinitionCache=new Map();c.fixtureInfo
  c.capturePatchUndoAssets=()=>JSON.parse(JSON.stringify({gdtfFiles:c.app.gdtfFiles}));c.storeGdtfFile=file=>{c.app.gdtfFiles[file.fileName]=file};
  const imported=await c.storeGdtfsFromZipEntries({[name]:Buffer.from([1])});assert.equal(imported[0].fileName,'fixture-new.gdtf');assert.equal(imported[0].originalFileName,name);assert.equal(imported[0].origin,'imported-mvr');assert.equal(c.app.gdtfFiles[name].sha256,'old');assert.equal(c.patchImportState.assetChanges.length,1);
  // Fixture Information requests stored JSON only, and uses standalone artwork.
+ for(const name of ['fixtureOverrideKey','normaliseFixtureOverrides','fixtureOverrideFor','fixtureInfoMetadataSource','fixtureInfoLibraryEntry'])vm.runInContext(source(name),c);
+ const elation=JSON.parse(fs.readFileSync(path.join(root,'json/fixtures/elation.json'))).fixtures;
+ c.repositoryFixturePatchReference={manufacturers:{Elation:elation}};
+ const standard={manufacturer:'Elation',fixture:'Fuze Profile',mode:'STD',channels:20};
+ const plus={...standard,fixture:'Fuze Profile+'};
+ const overrides=c.normaliseFixtureOverrides({'elation|fuzeprofile':{...plus,shortName:'Plus edit'}});
+ c.ensureProjectInfo=()=>({fixtureOverrides:overrides});
+ assert.equal(c.fixtureOverrideFor(standard),null);
+ assert.equal(c.fixtureOverrideFor(plus).shortName,'Plus edit');
+ assert.equal(c.fixtureInfoLibraryEntry({...plus,fixture:' fuze PROFILE + '}).fixture,plus.fixture);
+ const originalRows=c.patchFixtureRows;
+ c.patchFixtureRows=()=>[standard,plus,plus];
+ c.fetchJSONWithFallback=async file=>JSON.parse(fs.readFileSync(path.join(root,file)));
+ for(const model of [standard,plus]){
+  const expected=elation.find(item=>item.fixture===model.fixture);
+  for(const detailed of [false,true]){
+   const result=await c.fixtureInfoStoredSource(model,detailed);
+   assert.equal(result.image,expected.image);
+   assert.equal(result.productPage,expected.productPage);
+   assert.equal(result.quantity,model===plus?2:1);
+   assert.equal(result.detail.modes.length,Object.keys(expected.modes).length);
+  }
+ }
+ c.patchFixtureRows=originalRows;
  const fixture=JSON.parse(fs.readFileSync(path.join(root,'json/fixtures/fine-art.json'))).fixtures.find(f=>f.fixture==='FINE 407 WASH');
  c.repositoryFixturePatchReference={manufacturers:{'Fine Art':[fixture]}};c.fixtureInfoLibraryEntry=()=>fixture;c.fixtureOverrideFor=()=>null;c.fixtureInfoMetadataSource=()=>({});let requested=[];
  c.fetchJSONWithFallback=async file=>{requested.push(file);return JSON.parse(fs.readFileSync(path.join(root,file)))};

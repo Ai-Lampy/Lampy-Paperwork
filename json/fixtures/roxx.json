@@ -1200,7 +1200,7 @@
         }
       },
       "shortName": "Show DL",
-      "image": "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png",
+      "image": "https://d33howksrrrp7h.cloudfront.net/wp-content/uploads/2023/06/200930_ROXX_E-SHOW_Main_MF_off_005.jpg",
       "details": "json/fixture-details/roxx/show-daylight.json",
       "provenance": {
         "fileName": "ROXX@Show_Daylight@RX_C_02022026.gdtf",
@@ -1208,7 +1208,8 @@
         "extractedAt": "2026-12-10",
         "shareRevisionId": 127037
       },
-      "productPage": "https://roxxlight.com/e-show-d/"
+      "productPage": "https://roxxlight.com/e-show-d/",
+      "previousImage": "roxx/show-daylight--show-fc--show-tungsten--show-twplus.png"
     },
     {
       "fixture": "Show FC",
@@ -1281,7 +1282,7 @@
         }
       },
       "shortName": "Show FC",
-      "image": "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2023/06/200930_ROXX_E-SHOW_Main_MF_FC_002.jpg",
       "details": "json/fixture-details/roxx/show-fc.json",
       "provenance": {
         "fileName": "ROXX@Show_FC@RX_D_02022026.gdtf",
@@ -1289,7 +1290,8 @@
         "extractedAt": "2026-12-10",
         "shareRevisionId": 127040
       },
-      "productPage": "https://roxxlight.com/e-show-fc/"
+      "productPage": "https://roxxlight.com/e-show-fc/",
+      "previousImage": "roxx/show-daylight--show-fc--show-tungsten--show-twplus.png"
     },
     {
       "fixture": "Show MAXX TWplus Narrow",
@@ -1358,14 +1360,15 @@
         }
       },
       "shortName": "SWMAX TW+ N",
-      "image": "images/fixtures/roxx/show-maxx-twplus-narrow.png",
+      "image": "https://www.procom-me.com/cdn/shop/files/E.Show-MAXX-TW-Main.png?v=1750065261&width=1080",
       "details": "json/fixture-details/roxx/show-maxx-twplus-narrow.json",
       "provenance": {
         "fileName": "ROXX@Show_MAXX_TWplus_Narrow@TW_A_20112023.gdtf",
         "sha256": "ab46591e0691dc23ad5628611357b866621ea45edd2e82a9554567426c09b441",
         "extractedAt": "2026-11-05"
       },
-      "productPage": "https://roxxlight.com/e-show-maxx/"
+      "productPage": "https://roxxlight.com/e-show-maxx/",
+      "previousImage": "roxx/show-maxx-twplus-narrow.png"
     },
     {
       "fixture": "Show Tungsten",
@@ -1394,7 +1397,7 @@
         }
       },
       "shortName": "Show Tungsten",
-      "image": "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png",
+      "image": "https://d33howksrrrp7h.cloudfront.net/wp-content/uploads/2023/06/200930_ROXX_E-SHOW_Main_MF_off_005.jpg",
       "details": "json/fixture-details/roxx/show-tungsten.json",
       "provenance": {
         "fileName": "ROXX@Show_Tungsten@RX_C_02022026.gdtf",
@@ -1402,7 +1405,8 @@
         "extractedAt": "2026-12-10",
         "shareRevisionId": 127398
       },
-      "productPage": "https://roxxlight.com/e-show-t/"
+      "productPage": "https://roxxlight.com/e-show-t/",
+      "previousImage": "roxx/show-daylight--show-fc--show-tungsten--show-twplus.png"
     },
     {
       "fixture": "Show TWPlus",
@@ -1475,7 +1479,7 @@
         }
       },
       "shortName": "Show TW+",
-      "image": "images/fixtures/roxx/show-daylight--show-fc--show-tungsten--show-twplus.png",
+      "image": "https://roxxlight.com/wp-content/uploads/2023/06/200930_ROXX_E-SHOW_Main_MF_TW-1000x1000-02.jpg",
       "details": "json/fixture-details/roxx/show-twplus.json",
       "provenance": {
         "fileName": "ROXX@Show_TWPlus@RX_D_02022026.gdtf",
@@ -1483,7 +1487,8 @@
         "extractedAt": "2026-12-10",
         "shareRevisionId": 127042
       },
-      "productPage": "https://roxxlight.com/e-show-tw/"
+      "productPage": "https://roxxlight.com/e-show-tw/",
+      "previousImage": "roxx/show-daylight--show-fc--show-tungsten--show-twplus.png"
     }
   ]
 }

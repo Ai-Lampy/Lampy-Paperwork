@@ -110,13 +110,14 @@
         }
       },
       "shortName": "FINE 1200E/2 PERF",
-      "image": "images/fixtures/fine-art/fine-1200e-2-perf.png",
+      "image": "https://gdtf-share.com/images/fixtures/27960.png",
       "details": "json/fixture-details/fine-art/fine-1200e-2-perf.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_1200E_2_PERF@FINE_1200E_2__PERF.gdtf",
         "sha256": "4c8a1a52cda62aaac34a9590ea30c92b5467d85b7830ecf51df3beca6b5a9d46",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-1200e-2-perf.png"
     },
     {
       "fixture": "FINE 1200L PERF",
@@ -140,13 +141,14 @@
         }
       },
       "shortName": "FINE1200LHPERF",
-      "image": "images/fixtures/fine-art/fine-1200l-perf--fine-1400l-bswf.png",
+      "image": "https://gdtf-share.com/images/fixtures/6106.png",
       "details": "json/fixture-details/fine-art/fine-1200l-perf.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_1200L_PERF@20251230.gdtf",
         "sha256": "ba91092c02edb76595ffa8faac33bc3920524bce95287d410055b0865801c032",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-1200l-perf--fine-1400l-bswf.png"
     },
     {
       "fixture": "FINE 120LS BEAM IP",
@@ -202,13 +204,14 @@
         }
       },
       "shortName": "FINE 1400L BSWF",
-      "image": "images/fixtures/fine-art/fine-1200l-perf--fine-1400l-bswf.png",
+      "image": "https://26203655.s21i.faiusr.com/4/ABUIABAEGAAg3b6MiQYoyNiVsAcwoAY4oAY.png",
       "details": "json/fixture-details/fine-art/fine-1400l-bswf.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_1400L_BSWF@FINE_1400L__BSWF.gdtf",
         "sha256": "98f26016daeb3ddfeb69ff43e8ce5e229674d35524560c5352d84d0add3f0ef6",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-1200l-perf--fine-1400l-bswf.png"
     },
     {
       "fixture": "FINE 1400LB BSWF IP",
@@ -296,13 +299,14 @@
         }
       },
       "shortName": "FINE 1519 WASH",
-      "image": "images/fixtures/fine-art/fine-1519-wash.png",
+      "image": "https://gdtf-share.com/images/fixtures/28149.png",
       "details": "json/fixture-details/fine-art/fine-1519-wash.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_1519_WASH@FINE_1519__WASH.gdtf",
         "sha256": "1535b6c0bc6eb16684dc71bd04f2c9dea7245338ef2d0269fa3cfa775a4fdefa",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-1519-wash.png"
     },
     {
       "fixture": "FINE 1537 PIXIE",
@@ -331,13 +335,14 @@
         }
       },
       "shortName": "FINE 1537 PIXIE",
-      "image": "images/fixtures/fine-art/fine-1537-pixie--fine-4037-pixie-plus.png",
+      "image": "https://prolight.uz/media/gear/fineart-1537-pixie.webp",
       "details": "json/fixture-details/fine-art/fine-1537-pixie.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_1537_PIXIE@FINE_1537__PIXIE.gdtf",
         "sha256": "61471e1771dd6f96880dce2e1f1f27fc43dad212365d47f044452e5aa88b081e",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-1537-pixie--fine-4037-pixie-plus.png"
     },
     {
       "fixture": "FINE 1700 LH ISPOT",
@@ -361,7 +366,7 @@
         }
       },
       "shortName": "FINE 1700 LH ISPOT",
-      "image": "https://ossen.fineart-light.com/upload/images/product/20241202/a9edf0f6a43b49febcf7ab3183116335.png",
+      "image": "https://www.fineart-light.com/upload/images/product/20241202/a9edf0f6a43b49febcf7ab3183116335.png",
       "details": "json/fixture-details/fine-art/fine-1700-lh-ispot.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_1700_LH_ISPOT@FINE_1700_LH__ISPOT.gdtf",
@@ -519,13 +524,14 @@
         }
       },
       "shortName": "FINE 372 DG",
-      "image": "images/fixtures/fine-art/fine-372-dg.png",
+      "image": "https://gdtf-share.com/images/fixtures/18710.png",
       "details": "json/fixture-details/fine-art/fine-372-dg.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_372_DG@FINE_372__DG.gdtf",
         "sha256": "8fcffc8ca04828a414dfc1229f29f5e1e9640fbe8e589362ee68607155c8f475",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-372-dg.png"
     },
     {
       "fixture": "FINE 380 BEAM",
@@ -549,13 +555,14 @@
         }
       },
       "shortName": "FINE 380 BEAM",
-      "image": "images/fixtures/fine-art/fine-380-beam.png",
+      "image": "https://gdtf-share.com/images/fixtures/28099.png",
       "details": "json/fixture-details/fine-art/fine-380-beam.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_380_BEAM@FINE_380__BEAM.gdtf",
         "sha256": "7242c6fbd0bff325030388b6e84aea5b5b60047ddc689f312204dfe9e7e92352",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-380-beam.png"
     },
     {
       "fixture": "FINE 380 BSW",
@@ -616,13 +623,14 @@
         }
       },
       "shortName": "FINE 400CL",
-      "image": "images/fixtures/fine-art/fine-400cl.png",
+      "image": "https://gdtf-share.com/images/fixtures/25718.png",
       "details": "json/fixture-details/fine-art/fine-400cl.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_400CL@FINE_400CL.gdtf",
         "sha256": "1652a8c5ef011630dc5c7c5390a2d675ce1299b647591b40b7525efbc9d10791",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-400cl.png"
     },
     {
       "fixture": "FINE 400D LEKO",
@@ -683,13 +691,14 @@
         }
       },
       "shortName": "FINE 4012 PIXIE",
-      "image": "images/fixtures/fine-art/fine-4012-pixie--fine-4019-wash-plus.png",
+      "image": "https://www.epical.com.hk/cfolder/epical/Library/Tree/PRODUCT-TREE/1_Moving_Light/3_Moving_LED_Series/Fine_4012_Pixie.jpg",
       "details": "json/fixture-details/fine-art/fine-4012-pixie.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_4012_PIXIE@FINE_4012__PIXIE.gdtf",
         "sha256": "5a0e021c3df194c94777eaefdefa9904f6268999a808577b30a75cf8475434ad",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-4012-pixie--fine-4019-wash-plus.png"
     },
     {
       "fixture": "FINE 4019 WASH PLUS",
@@ -792,13 +801,14 @@
         }
       },
       "shortName": "FINE 4037 PIXIE",
-      "image": "images/fixtures/fine-art/fine-4037-wash--fine-4037-wash-plus.png",
+      "image": "https://gdtf-share.com/images/fixtures/33048.png",
       "details": "json/fixture-details/fine-art/fine-4037-wash.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_4037_WASH@FINE_4037__WASH.gdtf",
         "sha256": "dadc4cb0ed148abf12623eaf26f78bf7ec7fef0862a8a3085341f18b25887f1a",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-4037-wash--fine-4037-wash-plus.png"
     },
     {
       "fixture": "FINE 4037 WASH PLUS",
@@ -881,13 +891,14 @@
         }
       },
       "shortName": "FINE 420L SPOT",
-      "image": "images/fixtures/fine-art/fine-420l-spot.png",
+      "image": "https://gdtf-share.com/images/fixtures/30264.png",
       "details": "json/fixture-details/fine-art/fine-420l-spot.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_420L_SPOT@FINE_420L__SPOT.gdtf",
         "sha256": "1e674ed9f9a1c8638b6e3e676a112f07f46190f7eff039f2dd73e8dbc36a2290",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-420l-spot.png"
     },
     {
       "fixture": "FINE 470 BSW",
@@ -1038,13 +1049,14 @@
         }
       },
       "shortName": "FINE 960C STROBE IP",
-      "image": "images/fixtures/fine-art/fine-960c-strobe-ip.png",
+      "image": "https://gdtf-share.com/images/fixtures/13842.png",
       "details": "json/fixture-details/fine-art/fine-960c-strobe-ip.json",
       "provenance": {
         "fileName": "Fine_Art@FINE_960C_STROBE_IP@FINE_960C_STROBE__IP.gdtf",
         "sha256": "2f37b5d4df19023888f8e4571b582f95d498095fdef3dbb61fcf1be72b0e42b7",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "fine-art/fine-960c-strobe-ip.png"
     }
   ]
 }

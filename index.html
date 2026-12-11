@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Lampy Paperwork — browser-based lighting paperwork, fixture patch, power, network, rack and MVR tools." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Cpath d='M21 9h22v8l-5 9v9h-4v20h-4V35h-4v-9l-5-9z' fill='%23fff'/%3E%3C/svg%3E" />
-<title>Lampy Paperwork V64.34</title>
+<title>Lampy Paperwork V64.41</title>
 <style>
 :root{--label-w:18mm;--label-h:34mm;--label-gap:0.5mm;--gap-y:2mm;--radius:3mm;--border:1mm;--border-col:#ffffff;--front-aux-w:18mm;--front-aux-h:34mm;--front-output-w:72mm;--front-output-h:34mm;--rear-soca-w:70mm;--rear-soca-h:50mm;--rear-aux-w:85mm;--rear-aux-h:30mm;--rear-aux-gap:5mm;--rear-output-w:90mm;--rear-output-h:60mm;--top-size:18pt;--bottom-size:14pt;--top-align:center;--bottom-align:center;--top-v-align:center;--bottom-v-align:center;--top-font:Cochin,'Times New Roman',Times,serif;--bottom-font:Cochin,'Times New Roman',Times,serif;--top-weight:700;--bottom-weight:700;--top-transform:none;--bottom-transform:none;--top-text-align:center;--bottom-text-align:center;--app-font:Arial,Helvetica,sans-serif;--project-header-font:Arial,Helvetica,sans-serif;--project-subheader-font:Arial,Helvetica,sans-serif;--project-body-font:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}body{margin:0;font-family:var(--project-body-font);background:#f6f7f9;color:#111}h1{margin:0;font-size:28px;font-family:var(--project-header-font)}h2{font-family:var(--project-header-font)}h3,h4{font-family:var(--project-subheader-font)}h2,h3{margin:0 0 12px}button,input,select,textarea{font-style:inherit;font-variant-caps:inherit;font-weight:inherit;font-width:inherit;font-size:inherit;line-height:inherit;font-family:inherit;font-size-adjust:inherit;font-kerning:inherit;font-variant-alternates:inherit;font-variant-ligatures:inherit;font-variant-numeric:inherit;font-variant-east-asian:inherit;font-variant-position:inherit;font-variant-emoji:inherit;font-feature-settings:inherit;font-optical-sizing:inherit;font-variation-settings:inherit}.reportIssueBtn{border:2px solid #111;background:#fff;color:#111;border-radius:60px;padding:8px 8px;font-weight:900;text-decoration:none;white-space:nowrap}.reportIssueBtn:hover{background:#111;color:#fff}.btn{border:2px solid #000;background:rgb(217, 217, 217);border-radius:7px;padding:10px 12px;cursor:pointer}.btn:hover{background:#f7f9fc}.btn.primary{background:#00a61d;color:#fff;border:2px solid #000;font-weight:700}.btn.danger{color:#b42318}.btn.add{font-weight:800;font-size:14px;line-height:1;padding:8px;background:#00a61d;color:#fff;border:2px solid #000}.gear{font-size:24px;border:1px solid #d9dee7;background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer}.gear:hover{background:#f7f9fc}.tourLogoSlot{display:flex;align-items:center;justify-content:center;width:165px;min-width:0;max-width:100%}.tourLogo{display:block;max-width:160px;max-height:54px;object-fit:contain}.tourLogoExport{position:absolute;top:5mm;right:5mm;z-index:3}.tourLogoUploadPreview{border:1px dashed #cfd6e1;border-radius:8px;background:#fff;min-height:130px;display:flex;align-items:center;justify-content:center;padding:14px}.tourLogoUploadPreview img{max-width:260px;max-height:120px;object-fit:contain}.logoActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.menuButton{position:fixed;right:18px;top:18px;z-index:18;border:1px solid #d9dee7;background:#111;color:#fff;border-radius:999px;width:46px;height:46px;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(16,24,40,.18)}.menuButton:hover{background:#2a2a2a}.actionSidebar{position:fixed;right:18px;top:74px;width:min(260px,calc(100vw - 36px));z-index:17;border:1px solid #dfe3ea;border-radius:10px;background:#fff;box-shadow:0 18px 48px rgba(16,24,40,.22);padding:12px;transform:translateX(calc(100% + 28px));transition:transform .18s ease}.actionMenuOpen .actionSidebar{transform:translateX(0)}.actionSidebar h2{font-size:15px;margin:0 0 10px}.actionSidebar .btn{width:100%;margin:0 0 8px;text-align:left;font-weight:800}
@@ -1225,11 +1225,11 @@ p.libraryNewsChange{padding:5px 8px;border-left:3px solid #ad7200}
 @media(max-width:650px){.libraryNewsColumns{grid-template-columns:1fr 1fr}.libraryNewsColumns section:last-child{grid-column:1/-1}}
 </style>
 <style id="dynamicPrintPageStyle">@page{size:A4 landscape;margin:5mm}</style>
-<link rel="stylesheet" href="js/app-sidebar.css?v=64.34">
-<script src="js/patch-pdf-front-page.js?v=64.34"></script>
-<script src="js/loom-pdf.js?v=64.34"></script>
-<script src="js/loom-colours.js?v=64.34"></script>
-<script src="js/app-sidebar.js?v=64.34"></script>
+<link rel="stylesheet" href="js/app-sidebar.css?v=64.41">
+<script src="js/patch-pdf-front-page.js?v=64.41"></script>
+<script src="js/loom-pdf.js?v=64.41"></script>
+<script src="js/loom-colours.js?v=64.41"></script>
+<script src="js/app-sidebar.js?v=64.41"></script>
 </head>
 <body>
 <header class="topHeader"><div class="top"><div id="projectHeaderLogoSlot" class="topLogoGroup"></div><div class="topTitle"><h1 id="appTitle">Untitled Project</h1><div id="viewerRevision" hidden></div></div><div class="topActions"><div id="tourLogoSlot" class="tourLogoSlot"></div><div class="projectErrorsControl" id="projectErrorsControl" hidden><button type="button" class="reportIssueBtn" id="projectErrorsButton" aria-haspopup="menu" aria-expanded="false" aria-controls="projectErrorsMenu" onclick="toggleProjectErrorsMenu()">Errors<span id="projectErrorsBadge" class="projectErrorsBadge" hidden></span></button><div id="projectErrorsMenu" class="projectErrorsMenu" role="menu" hidden></div></div></div></div>
@@ -1316,31 +1316,31 @@ p.libraryNewsChange{padding:5px 8px;border-left:3px solid #ad7200}
 <div id="positionPdfModal" class="modal hidden"><div class="modalCard" style="width:min(1200px,100%);"><div class="modalHead fixturePatchPDFModalHead"><h2>Position Summary Export</h2><div class="fixturePatchExportActions"><button class="btn primary" type="button" onclick="downloadPositionSummary()">Export to PDF</button></div><button class="close" onclick="closePositionSummaryPreview()">×</button></div><div class="exportControls"><div class="ctl"><label>Paper Size</label><select id="positionPdfPaperSize"><option value="A4">A4</option><option value="A3">A3</option><option value="A2">A2</option><option value="A1">A1</option><option value="A0">A0</option></select></div><div class="ctl"><label>Orientation</label><select id="positionPdfOrientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></div><div class="ctl" data-pdf-preview-dpi-control><label>Export DPI</label><select data-pdf-preview-dpi onchange="updatePdfPreviewDpi(this)"><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="450">450 DPI</option></select></div><div class="ctl"><label>Zoom</label><div class="zoomControls"><button class="btn" type="button" aria-label="Zoom out" data-position-pdf-zoom="out">−</button><button class="btn" type="button" aria-label="Fit page" data-position-pdf-zoom="fit">Fit</button><button class="btn" type="button" aria-label="Zoom in" data-position-pdf-zoom="in">+</button></div></div><div class="ctl"><label>Layout</label><select id="positionPdfLayout" onchange="updatePositionSummaryLayout(this.value)"><option value="rectangles">Rectangles</option><option value="boxes">Boxes</option></select></div><div class="ctl"><label>Columns</label><input id="positionPdfColumns" type="number" min="1" max="8" value="2" onchange="updatePositionSummaryGrid()"></div><div class="ctl"><label>Rows</label><input id="positionPdfRows" type="number" min="1" max="12" value="6" onchange="updatePositionSummaryGrid()"></div><div class="ctl" data-pdf-logo-preview-controls></div><div class="hint" id="positionPdfInfo"></div></div><div class="pdfPageStage"><div id="positionPdfPages"></div></div></div></div>
 <aside id="distroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2>Add Distro</h2><button class="close" type="button" onclick="closeDistroSettings()">×</button></div><div class="frontEditorBody"><div id="distroCards"></div></div></aside>
 <aside id="singleDistroSettingsModal" class="frontEditorPane hidden"><div class="frontEditorHead"><h2 id="singleDistroSettingsTitle">Distro Settings</h2><button class="close" onclick="closeSingleDistroSettings()">×</button></div><div id="singleDistroSettingsBody" class="frontEditorBody"></div></aside>
-<link id="powerSchematicStyles" rel="stylesheet" href="js/power-schematic.css?v=64.34">
-<script src="js/power-schematic.js?v=64.34"></script>
-<script src="js/distro-catalogue.js?v=64.34"></script>
-<script src="js/cable-catalogue.js?v=64.34"></script>
-<script src="js/truck-pack.js?v=64.34"></script>
-<script src="js/truck-pack-view.js?v=64.34"></script>
-<link rel="stylesheet" href="js/truck-pack.css?v=64.34">
-<script src="js/project-core.js?v=64.34"></script>
-<script src="js/project-storage.js?v=64.34"></script>
-<script src="js/patch-sharing-core.js?v=64.34"></script>
-<script src="js/local-project-recovery.js?v=64.34"></script>
-<script src="js/patch-sharing.js?v=64.34"></script>
-<link rel="stylesheet" href="js/patch-sharing.css?v=64.34">
+<link id="powerSchematicStyles" rel="stylesheet" href="js/power-schematic.css?v=64.41">
+<script src="js/power-schematic.js?v=64.41"></script>
+<script src="js/distro-catalogue.js?v=64.41"></script>
+<script src="js/cable-catalogue.js?v=64.41"></script>
+<script src="js/truck-pack.js?v=64.41"></script>
+<script src="js/truck-pack-view.js?v=64.41"></script>
+<link rel="stylesheet" href="js/truck-pack.css?v=64.41">
+<script src="js/project-core.js?v=64.41"></script>
+<script src="js/project-storage.js?v=64.41"></script>
+<script src="js/patch-sharing-core.js?v=64.41"></script>
+<script src="js/local-project-recovery.js?v=64.41"></script>
+<script src="js/patch-sharing.js?v=64.41"></script>
+<link rel="stylesheet" href="js/patch-sharing.css?v=64.41">
 
-<script src="js/archive.js?v=64.34"></script>
-<script src="js/fixture-photos.js?v=64.34"></script>
-<script src="js/fixture-library-news.js?v=64.34"></script>
-<script src="js/ui-support.js?v=64.34" defer></script>
-<script src="js/patch-address-review.js?v=64.34" defer></script>
-<script src="js/patch-history.js?v=64.34"></script>
-<script src="js/pdf-filenames.js?v=64.34"></script>
-<script src="js/app-updates.js?v=64.34"></script>
+<script src="js/archive.js?v=64.41"></script>
+<script src="js/fixture-photos.js?v=64.41"></script>
+<script src="js/fixture-library-news.js?v=64.41"></script>
+<script src="js/ui-support.js?v=64.41" defer></script>
+<script src="js/patch-address-review.js?v=64.41" defer></script>
+<script src="js/patch-history.js?v=64.41"></script>
+<script src="js/pdf-filenames.js?v=64.41"></script>
+<script src="js/app-updates.js?v=64.41"></script>
 <script>
 'use strict';
-const VERSION='64.34';
+const VERSION='64.41';
 const AUTOSAVE_DELAY=700;
 const BACKGROUND_VALIDATION_DELAY=180;
 const DEFAULT_FONT="Cochin,'Times New Roman',Times,serif";
@@ -1634,7 +1634,11 @@ function normalisePdfSize(value,allowed,fallback){const number=parseFloat(value)
 function limitPdfTemplateLines(value){return String(value??'').replace(/\r\n?/g,'\n').split('\n').slice(0,2).join('\n')}
 function normaliseProjectSettings(value){const base=defaultProjectSettings(),source=value&&typeof value==='object'?value:{},typography=source.typography||{},units=source.units||{},power=source.power||{},pdf=source.pdf||{},first=pdf.firstHeader||{},footer=pdf.footer||{},laterSource=pdf.laterHeader&&typeof pdf.laterHeader==='object'?pdf.laterHeader:{},voltage=parseFloat(power.voltage),projectFont=normaliseProjectFont(typography.bodyFont,normaliseProjectFont(typography.headerFont,base.typography.bodyFont)),title=normalisePdfTextStyle(first.title,base.pdf.firstHeader.title),footerStyle=normalisePdfTextStyle(footer.style,base.pdf.footer.style),later=normalisePdfTextStyle(laterSource,base.pdf.laterHeader,true),hasLaterTemplates=['left','centre','right'].some(key=>Object.prototype.hasOwnProperty.call(laterSource,key));title.size=normalisePdfSize(title.size,PDF_TITLE_SIZES,base.pdf.firstHeader.title.size);const subtitle={...title,size:Math.max(8,title.size-2)};footerStyle.size=normalisePdfSize(footerStyle.size,PDF_FOOTER_SIZES,base.pdf.footer.style.size);if(hasLaterTemplates){later.left=limitPdfTemplateLines(laterSource.left);later.centre=limitPdfTemplateLines(laterSource.centre);later.right=limitPdfTemplateLines(laterSource.right)}else{later.left='';later.centre='';later.right='';later[later.align==='left'?'left':later.align==='right'?'right':'centre']='{document}'}return {typography:{headerFont:projectFont,subheaderFont:projectFont,bodyFont:projectFont},units:{weight:units.weight==='lb'?'lb':'kg',measurement:units.measurement==='imperial'?'imperial':'metric'},power:{voltage:Number.isFinite(voltage)&&voltage>0?voltage:230},pdf:{paper:['A4','A3','A2','A1','A0'].includes(String(pdf.paper||'').toUpperCase())?String(pdf.paper).toUpperCase():'A4',orientation:pdf.orientation==='portrait'?'portrait':'landscape',dpi:[150,300,450].includes(parseInt(pdf.dpi,10))?parseInt(pdf.dpi,10):450,documentDefaults:Object.fromEntries(LampyPdfFilenames.documents.map(([key])=>{const saved=pdf.documentDefaults?.[key]||{},row={};if(['A4','A3','A2','A1','A0'].includes(saved.paper))row.paper=saved.paper;if(['portrait','landscape'].includes(saved.orientation))row.orientation=saved.orientation;if([150,300,450].includes(Number(saved.dpi)))row.dpi=Number(saved.dpi);for(const field of ['headerMainSize','headerSubSize'])if(Number.isFinite(Number(saved[field]))&&Number(saved[field])>=8&&Number(saved[field])<=30)row[field]=Math.round(Number(saved[field])/2)*2;return [key,row]})),fileNames:LampyPdfFilenames.normalise(pdf.fileNames),firstHeader:{title,subtitle},laterHeader:later,footer:{left:limitPdfTemplateLines(footer.left??base.pdf.footer.left),centre:limitPdfTemplateLines(footer.centre??base.pdf.footer.centre),right:limitPdfTemplateLines(footer.right??base.pdf.footer.right),style:footerStyle}}}}
 function defaultProjectInfo(){return {skipConsoleRemovalConfirmation:false,file:{projectName:'',jobType:'',jobSubtype:'',dateFrom:'',dateTo:'',version:'',versionDate:'',projectOwner:'',email:'',phoneNumber:'',includeOwnerDetailsInPdfFooters:false},production:{tourManager:'',productionManager:'',lightingDesigner:'',tourLightingDirector:'',lightingCrewChief:'',lightingVendor:'',vendorRep:'',vendorRepEmail:'',vendorDetails:'',vendorContact:''},customFields:[],customProductionFields:[],productionOrder:[],productionContacts:{},productionVisible:defaultProductionVisibility(),logo:{name:'',dataUrl:''},secondaryLogo:{name:'',dataUrl:''},vendorLogoOverride:{vendorName:'',name:'',dataUrl:''},logoVisibility:{vendor:false,secondary:false},exportLogoMode:'tour',exportLogos:{tour:true,vendor:false,secondary:false},projectSettings:{typography:{headerFont:'Arial,Helvetica,sans-serif',subheaderFont:'Arial,Helvetica,sans-serif',bodyFont:'Arial,Helvetica,sans-serif'},units:{weight:'kg',measurement:'metric'},power:{voltage:230},pdf:{paper:'A4',orientation:'landscape',dpi:450,fileNames:LampyPdfFilenames.normalise(),firstHeader:{title:{font:'Arial,Helvetica,sans-serif',size:18,bold:true,italic:false,underline:false,colour:'#111111'},subtitle:{font:'Arial,Helvetica,sans-serif',size:16,bold:true,italic:false,underline:false,colour:'#111111'}},laterHeader:{font:'Arial,Helvetica,sans-serif',size:7,bold:true,italic:false,underline:false,colour:'#111111',align:'center',left:'',centre:'{document}',right:''},footer:{left:'Page {page} of {pages}',centre:'{project} • Version {version}',right:'{owner}\n{email} \\ {phone}',style:{font:'Arial,Helvetica,sans-serif',size:7,bold:false,italic:false,underline:false,colour:'#667085'}}}},fixtureNameDisplay:{power:'full',fanOut:'full',labels:'full',patch:'full'},fixtureOverrides:{},labelPreview:null,fanOutFormat:{font:"Cochin,'Times New Roman',Times,serif",fontSize:16,align:'center',bold:true,italic:false,underline:false},powerFormat:{font:"Georgia,'Times New Roman',serif",align:'center'},ipAddressFormat:{font:"Cochin,'Times New Roman',Times,serif",align:'center'},deviceConfigFormat:{font:"Cochin,'Times New Roman',Times,serif",align:'center',columns:defaultDeviceConfigColumns()},deviceConfigTableSorts:{},deviceConfigPdf:{excludedRows:[],hiddenLocations:[]},positionSummaryFormat:{layout:'rectangles',sortBy:'name',grids:{rectangles:{columns:2,rows:6},boxes:{columns:4,rows:4}}},ipDeviceOrder:[],ipLocationOrder:[],vlanSetup:{enabled:false,globalSubnet:'',globalSubnetEnabled:false,templateSource:'Generic',templateMode:'automatic',templateCustomised:false,vlans:vlanTemplateRows('Generic')},powerSheets:{},powerAuxSheets:{},powerSupplies:[],positions:[],ignoredProjectErrors:[],homeLayout:null,revisions:[]}}
-function fixtureOverrideKey(manufacturer,fixture){return [manufacturer,fixture].map(value=>normaliseImportMatch(value)).join('|')}
+function fixtureOverrideKey(manufacturer,fixture){
+ // A plus sign can identify a distinct model, even when the rest of the name matches.
+ const model=String(fixture??'').toLowerCase().replace(/[^a-z0-9+]+/g,'');
+ return normaliseImportMatch(manufacturer)+'|'+model;
+}
 function normaliseFixtureOverrides(value){const out={};Object.values(value&&typeof value==='object'&&!Array.isArray(value)?value:{}).forEach(item=>{if(!item||typeof item!=='object')return;const manufacturer=String(item.manufacturer||'').trim(),fixture=String(item.fixture||'').trim(),key=fixtureOverrideKey(manufacturer,fixture);if(!manufacturer||!fixture||key==='|')return;out[key]={manufacturer,fixture,shortName:String(item.shortName||fixture).trim()||fixture,weight:Number.isFinite(parseFloat(item.weight))?parseFloat(item.weight):null,watts:Number.isFinite(parseFloat(item.watts))?parseFloat(item.watts):null}});return out}
 function fixtureOverrideFor(row){return ensureProjectInfo().fixtureOverrides?.[fixtureOverrideKey(row?.manufacturer,row?.fixture)]||null}
 function applyFixtureOverrideToRow(row){const override=fixtureOverrideFor(row);if(!override)return row;row.shortName=override.shortName||row.fixture;row.weight=override.weight;row.watts=override.watts;return row}
@@ -4896,7 +4900,15 @@ function parseGdtfModeParameterCount(mode,doc=mode?.ownerDocument){
 function gdtfAttr(node,...names){return names.map(name=>node?.getAttribute?.(name)).find(value=>value!==null&&value!=='')||''}
 function gdtfModeChannelList(mode){return xmlChildrenByName(mode,'DMXChannel').map(channel=>{const logical=xmlChildrenByName(channel,'LogicalChannel'),functions=logical.flatMap(item=>xmlChildrenByName(item,'ChannelFunction')),attributes=[...new Set(logical.map(item=>gdtfAttr(item,'Attribute')).concat(functions.map(item=>gdtfAttr(item,'Attribute'))).filter(Boolean))],functionNames=[...new Set(functions.map(item=>gdtfAttr(item,'Name','CustomName')).filter(Boolean))],offsets=gdtfOffsetValues(channel);return {offsets:offsets.length?offsets.join(', '):'Virtual',attribute:attributes.join(', ')||'—',functions:functionNames.join(' • ')||'—',geometry:gdtfAttr(channel,'Geometry')||'—',dmxBreak:gdtfAttr(channel,'DMXBreak')||'—',sort:offsets[0]||Number.MAX_SAFE_INTEGER}}).sort((a,b)=>a.sort-b.sort)}
 function parseGdtfFixtureInfo(xml,fileName){const doc=new DOMParser().parseFromString(xml,'text/xml');if(doc.getElementsByTagName('parsererror').length)throw new Error('Invalid GDTF description.xml');const fixtureType=xmlChildrenByName(doc,'FixtureType')[0]||doc.documentElement,modes=xmlChildrenByName(doc,'DMXMode').map(mode=>({name:gdtfAttr(mode,'Name')||'Mode',channels:parseGdtfModeChannelCount(mode,doc),parameters:parseGdtfModeParameterCount(mode),channelList:gdtfModeChannelList(mode)}));return {manufacturer:gdtfAttr(fixtureType,'Manufacturer','LongNameManufacturer'),name:gdtfAttr(fixtureType,'Name')||fileName.replace(/\.gdtf$/i,''),longName:gdtfAttr(fixtureType,'LongName'),modes}}
-function fixtureInfoLibraryEntry(row){const manufacturers=repositoryFixturePatchReference.manufacturers||{},maker=Object.keys(manufacturers).find(name=>normaliseImportMatch(name)===normaliseImportMatch(row?.manufacturer));return (manufacturers[maker]||[]).find(item=>normaliseImportMatch(item.fixture)===normaliseImportMatch(row?.fixture))||null}
+function fixtureInfoLibraryEntry(row){
+ const manufacturers=repositoryFixturePatchReference.manufacturers||{};
+ const maker=Object.keys(manufacturers).find(name=>normaliseImportMatch(name)===normaliseImportMatch(row?.manufacturer));
+ const fixtures=manufacturers[maker]||[];
+ const exact=fixtures.find(item=>item.fixture===row?.fixture);
+ if(exact)return exact;
+ const key=fixtureOverrideKey(maker,row?.fixture);
+ return fixtures.find(item=>fixtureOverrideKey(maker,item.fixture)===key)||null;
+}
 function fixtureProductPageUrl(value){try{const url=new URL(String(value||''));return url.protocol==='https:'||url.protocol==='http:'?url.href:''}catch{return''}}
 async function fixtureInfoStoredSource(row,includeDetail=true){
  if(!Object.keys(repositoryFixturePatchReference.manufacturers||{}).length)await loadFixturePatchReference();

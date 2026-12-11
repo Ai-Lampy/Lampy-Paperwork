@@ -40,14 +40,15 @@
         }
       },
       "shortName": "FFog",
-      "image": "images/fixtures/smoke-factory/fan-fogger--tour-hazer-ii.png",
+      "image": "https://veranstaltungstechnik-event.de/wp-content/uploads/2019/03/Smoke-Factory-Fan-Fogger.png",
       "details": "json/fixture-details/smoke-factory/fan-fogger.json",
       "provenance": {
         "fileName": "Smoke_Factory@Fan_Fogger@1000.gdtf",
         "sha256": "bc9f06916f7982e565b706ced0eb76dfea104c555dd64a02b8aca378d0f62652",
         "extractedAt": "2026-11-05"
       },
-      "productPage": "https://veranstaltungstechnik-event.de/product/smoke-factory-fan-fogger/"
+      "productPage": "https://veranstaltungstechnik-event.de/product/smoke-factory-fan-fogger/",
+      "previousImage": "smoke-factory/fan-fogger--tour-hazer-ii.png"
     },
     {
       "fixture": "FanFogger EC26",

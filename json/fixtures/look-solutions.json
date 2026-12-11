@@ -35,13 +35,14 @@
         }
       },
       "shortName": "Viper",
-      "image": "images/fixtures/look-solutions/viper.png",
+      "image": "https://cdn11.bigcommerce.com/s-kwym88rop/products/4092/images/19694/Look-solutions-VI-0200-viper-2-6-fog-machine-side__97159.1710264406.386.513.jpg?c=1",
       "details": "json/fixture-details/look-solutions/viper.json",
       "provenance": {
         "fileName": "Look_Solutions@Viper@New_PNG.gdtf",
         "sha256": "ef5ed6adba7c2341dc46c228fb6a958b24146a679c5d609be89293220bbb8b9c",
         "extractedAt": "2026-11-05"
-      }
+      },
+      "previousImage": "look-solutions/viper.png"
     }
   ]
 }

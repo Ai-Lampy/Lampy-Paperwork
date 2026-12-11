@@ -3,6 +3,16 @@ import argparse, hashlib, json, pathlib, re, zipfile, xml.etree.ElementTree as E
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Media hosts used by the reviewed manufacturer and supplier product galleries.
 PHOTO_CDNS = {
+    ('norcostco.com', 'cdn11.bigcommerce.com'): '/s-benuoohm6l/images/stencil/728x728/products/9813/16341/',
+    ('handheldfilms.com', 'cdn.sanity.io'): '/images/34a9bdip/production/',
+    ('yunchang-sh.com', '26203655.s21i.faiusr.com'): '/4/ABUIABAEGAAg3b6MiQYoyNiVsAcwoAY4oAY.png',
+    ('en.audiofanzine.com', 'medias.audiofanzine.com'): '/images/normal/martin-mac-250-123570.jpg',
+    ('gearclubdirect.com', 'cdn11.bigcommerce.com'): '/s-e6kwfh/',
+    ('roxxlight.com', 'd33howksrrrp7h.cloudfront.net'): '/wp-content/uploads/2023/06/200930_ROXX_E-SHOW_Main_MF_off_005.jpg',
+    ('tmb.com', 'gdtf-share.com'): (
+        '/images/fixtures/36616_BA4D95CAE8EBE977.png',
+        '/images/fixtures/36616_C8B7F7DCAA52EF2F.png',
+    ),
     ('coloursound.com', 'static.wixstatic.com'): '/media/cf9a35_',
     ('gearsource.com', 'sharetribe.imgix.net'): '/653f6985-d80a-45ef-b0d6-9412d2305b81/',
     ('accled.fr', 'static.wixstatic.com'): '/media/178194_',
@@ -21,6 +31,13 @@ PHOTO_CDNS = {
     ('mdgfog.com', 'mdgfog.s3.amazonaws.com'): '/uploads/',
     ('martin.com', 'adn.harmanpro.com'): '/product_attachments/product_attachments/',
 }
+# Individually verified photos with a separate reference page or no supplier gallery.
+DIRECT_SUBMISSIONS = {
+    'https://www.adorama.com/images/Large/et7400a1182.jpg': ('ETC', 'Selador Vivid Fire 21', 'https://www.bhphotovideo.com/c/product/781136-REG/ETC_7400A1182_Selador_Vivid_Fire_LED.html'),
+    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1msl5OEim4uRefQg0IDWLTjRP4nr-7sTpYNJhgSeUr_uuq7NnPf3JU2niiihH_rvVlckF5rwvw-JjeTm3BtaiDO3vAVLZ03L9oNfIbElMTsjVGuaSlreNFbIjKPWdP9YgqlrUE2zH1jM/s1600/RGB+patches.jpg': ('Generic', 'Generic RGB', None),
+    'https://m.media-amazon.com/images/I/81V88CTKHgL.jpg': ('Generic', 'Omni', 'https://www.av-iq.com/avcat/ctl1642/index.cfm?manufacturer=lowel-light-manufacturing&product=o1-10'),
+}
+
 def sha(data): return hashlib.sha256(data).hexdigest()
 def tree(n): return {'tag':n.tag.split('}')[-1],'attrs':dict(n.attrib),'text':n.text or '', 'children':[tree(c) for c in n]}
 def validate(sources=False):
@@ -72,6 +89,11 @@ def validate(sources=False):
             assert details[detail_path]['image'] in photos,detail_path
     for url,entry in hosted.items():
         from urllib.parse import urlsplit
+        if url in DIRECT_SUBMISSIONS:
+            manufacturer, fixture, reference = DIRECT_SUBMISSIONS[url]
+            assert entry['fixtures'] == [{'manufacturer': manufacturer, 'fixture': fixture}], url
+            assert entry.get('productPage') == reference, url
+            continue
         image, page=urlsplit(url),urlsplit(entry['productPage'])
         assert image.scheme==page.scheme=='https' and image.hostname and page.hostname, url
         domain=page.hostname.removeprefix('www.')
