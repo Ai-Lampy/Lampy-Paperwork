@@ -1987,6 +1987,33 @@
       "productPage": "https://www.martinjp.com/moving-wash/mac-quantum-wash/"
     },
     {
+      "fixture": "MAC Quantum XIP",
+      "watts": 775,
+      "weight": 25,
+      "modes": {
+        "Compact": {
+          "channels": 44,
+          "parameters": null
+        },
+        "Basic": {
+          "channels": 50,
+          "parameters": null
+        },
+        "Extended": {
+          "channels": 60,
+          "parameters": null
+        },
+        "Ludicrous": {
+          "channels": 64,
+          "parameters": null
+        }
+      },
+      "shortName": "Quantum XIP",
+      "image": "https://adn.harmanpro.com/productattachment/14663/product_attachment/vert_medium-240b0b9623d103808aec2c0024a3ab88.webp",
+      "details": "",
+      "productPage": "https://www.martin.com/en-US/products/mac-quantum-xip"
+    },
+    {
       "fixture": "MAC Ultra Performance",
       "watts": 1380.0,
       "weight": 44.0,

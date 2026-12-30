@@ -33,6 +33,7 @@ PHOTO_CDNS = {
 }
 # Individually verified photos with a separate reference page or no supplier gallery.
 DIRECT_SUBMISSIONS = {
+    'https://adn.harmanpro.com/productattachment/14663/product_attachment/vert_medium-240b0b9623d103808aec2c0024a3ab88.webp': ('Martin', 'MAC Quantum XIP', 'https://www.martin.com/en-US/products/mac-quantum-xip'),
     'https://www.adorama.com/images/Large/et7400a1182.jpg': ('ETC', 'Selador Vivid Fire 21', 'https://www.bhphotovideo.com/c/product/781136-REG/ETC_7400A1182_Selador_Vivid_Fire_LED.html'),
     'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1msl5OEim4uRefQg0IDWLTjRP4nr-7sTpYNJhgSeUr_uuq7NnPf3JU2niiihH_rvVlckF5rwvw-JjeTm3BtaiDO3vAVLZ03L9oNfIbElMTsjVGuaSlreNFbIjKPWdP9YgqlrUE2zH1jM/s1600/RGB+patches.jpg': ('Generic', 'Generic RGB', None),
     'https://m.media-amazon.com/images/I/81V88CTKHgL.jpg': ('Generic', 'Omni', 'https://www.av-iq.com/avcat/ctl1642/index.cfm?manufacturer=lowel-light-manufacturing&product=o1-10'),
